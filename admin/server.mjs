@@ -101,7 +101,8 @@ async function send() {
       await new Promise((r) => setTimeout(r, 12_000));
       const res = await fetch(`https://api.github.com/repos/${owner}/${repo}/actions/runs?head_sha=${last}&per_page=1`, { headers: { 'User-Agent': 'site-dashboard' } }).catch(() => undefined);
       if (res && !res.ok) break;
-      const job = res && (await res.json()).workflow_runs?.[0];
+      // An answer can come empty: ask again the next time.
+      const job = (await res?.json().catch(() => undefined))?.workflow_runs?.[0];
       if (job?.status === 'completed') return end(job.conclusion === 'success', job.conclusion === 'success' ? 'done' : `GitHub: ${job.conclusion}\n${job.html_url}`);
     }
     end(true, 'sent');
