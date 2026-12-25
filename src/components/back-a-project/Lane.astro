@@ -1,0 +1,625 @@
+---
+/**
+ * Six closed shops, one per kind of business. On a phone the lane is walked sideways with the thumb;
+ * on wide screens it goes down in two terraces. The steel is lifted by lane.ts; without it, it stands open.
+ */
+import MarketAwning from '~/components/art/MarketAwning.astro';
+import MarketGoods from '~/components/art/MarketGoods.astro';
+import MarketRoof from '~/components/art/MarketRoof.astro';
+import MarketScene from '~/components/art/MarketScene.astro';
+import MarketShutter from '~/components/art/MarketShutter.astro';
+import { trades, type MarketCopy } from './shape';
+
+interface Props {
+  copy: MarketCopy;
+}
+const { copy } = Astro.props;
+---
+
+<div class="lane" data-lane>
+  <ul aria-describedby="market-preview">
+    {
+      trades.map((trade) => {
+        const s = copy.stalls[trade];
+        return (
+          <li class:list={['stall', trade]} data-stall={trade}>
+            <div class="house">
+              <MarketRoof trade={trade} class="roof" />
+              <div class="sign"><h3>{s.title}</h3></div>
+              <p class="say">{s.text}</p>
+              {trade === 'food' && <div class="awning" aria-hidden="true"><MarketAwning a="red" b="white" /></div>}
+              {trade === 'trade' && <div class="awning" aria-hidden="true"><MarketAwning a="green" b="white" n={13} edge="point" /></div>}
+              {trade === 'services' && <div class="awning tin" aria-hidden="true" />}
+              <div class="front">
+                <div class="hole" id={`inside-${trade}`} data-hole>
+                  <MarketScene trade={trade} label={s.inside} />
+                  <MarketShutter trade={trade} rows={11} />
+                </div>
+              </div>
+            </div>
+            <div class="foot">
+              <i class="glow" data-glow />
+              <MarketGoods trade={trade} class="goods" />
+              <button class="plate peek" type="button" aria-expanded="false" aria-controls={`inside-${trade}`} data-peek>
+                {copy.peek}<span class="visually-hidden">: {s.title}</span>
+              </button>
+            </div>
+          </li>
+        );
+      })
+    }
+  </ul>
+</div>
+<!-- Painted on the road: nobody should take the examples for real projects. -->
+<p class="road" id="market-preview">{copy.preview}</p>
+
+<script>
+  import './lane';
+</script>
+
+<style>
+  .lane {
+    --pave: 5.4rem;
+    --kerb: 0.85rem;
+    position: relative;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    /* The rest of the town, low behind the shops. */
+    background:
+      linear-gradient(var(--teal-d) 0 0) 0 100% / 100% 14rem no-repeat;
+  }
+  .road {
+    position: relative;
+    padding: 1rem var(--edge) 1.7rem;
+    background:
+      linear-gradient(90deg, var(--white) 55%, transparent 55%) 0 calc(100% - 0.55rem) / 4.5rem 4px repeat-x,
+      var(--deep);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.1);
+    text-wrap: balance;
+  }
+  ul {
+    display: flex;
+    align-items: flex-end;
+    inline-size: max-content;
+  }
+
+  .stall {
+    --open: 0;
+    --in: 1rem;
+    --wall: var(--white);
+    --shade: var(--white-d);
+    --slab: var(--red);
+    --slab-d: var(--red-d);
+    /* Words end above whatever stands in front of them. */
+    --clear: calc(var(--tall, 6rem) - 2.8rem);
+    --w: 20rem;
+    container-type: inline-size;
+    flex: none;
+    inline-size: min(var(--w), 88vw);
+    scroll-snap-align: center;
+    color: var(--deep);
+  }
+  .stall[data-open] {
+    --open: 1;
+  }
+  :global(.no-js) .stall {
+    --open: 1;
+  }
+  .house {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: 0.5rem;
+    padding: 1.2rem var(--in) 0;
+    background:
+      linear-gradient(var(--slab) 0 9px, var(--slab-d) 9px 14px, transparent 14px),
+      linear-gradient(to right, var(--shade) 0 10px, transparent 10px),
+      var(--wall);
+  }
+  .stall :global(.roof) {
+    justify-self: start;
+    grid-row: 1;
+    grid-column: 1 / -1;
+    block-size: var(--roof, 5rem);
+    inline-size: auto;
+    max-inline-size: none;
+    margin-block-start: calc(-1.2rem - var(--roof, 5rem));
+  }
+  .sign {
+    margin-block-start: 0.35rem;
+  }
+  h3 {
+    font-size: min(var(--size, 13cqi), 4.6rem);
+    white-space: nowrap;
+  }
+  .say {
+    font-size: clamp(1.0625rem, 4.4cqi, 1.3125rem);
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.2);
+  }
+  .awning {
+    position: relative;
+    z-index: 2;
+    margin-inline: calc(var(--in) * -0.8);
+    margin-block-end: -1.1rem;
+  }
+  .awning :global(svg) {
+    inline-size: 100%;
+    block-size: 3.6rem;
+  }
+
+  /* The opening. The picture and the steel share one frame. */
+  .front {
+    position: relative;
+    /* As tall as its picture, or taller when the words beside it need more room. */
+    min-block-size: var(--tallest, 50cqi);
+    border: 7px solid var(--deep);
+    border-block-end: 0;
+    background: var(--deep);
+  }
+  .hole {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    --rest: calc(var(--open) * 0.9);
+  }
+  :global(.js) .hole {
+    cursor: pointer;
+  }
+  .foot {
+    position: relative;
+    display: grid;
+    align-items: center;
+    block-size: calc(var(--pave) + var(--kerb));
+    padding: 0 calc(var(--in) + 0.5rem) var(--kerb);
+    background:
+      repeating-linear-gradient(to left, var(--white) 0 2.6rem, var(--teal) 2.6rem 5.2rem) 0 100% / 100% var(--kerb) no-repeat,
+      linear-gradient(var(--mint-x) 0 4px, var(--mint-d) 4px);
+  }
+  .peek {
+    position: relative;
+    z-index: 2;
+    min-block-size: 2.9rem;
+  }
+  .peek[aria-expanded='true'] {
+    --face: var(--yellow);
+    --side: var(--orange-d);
+  }
+  :global(.no-js) .peek {
+    display: none;
+  }
+  .glow {
+    position: absolute;
+    inset: 0 calc(var(--in) - 0.4rem) var(--kerb);
+    background: linear-gradient(var(--glow) 60%, #f3d98f 60%);
+    clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+    transform: scaleY(var(--open));
+    transform-origin: 50% 0;
+  }
+  .stall :global(.goods) {
+    position: absolute;
+    z-index: 1;
+    inset-block-end: calc(var(--kerb) + 1.4rem);
+    block-size: var(--tall, 6rem);
+    inline-size: auto;
+    max-inline-size: none;
+    pointer-events: none;
+  }
+
+  /* 1. Home cooking: white tiles, a red sign, the menu on a slate. */
+  .food {
+    --w: 21rem;
+    --roof: 4.6rem;
+    --size: 16cqi;
+    --tall: 4.7rem;
+  }
+  .food .house {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, var(--beside, 1fr));
+    column-gap: 0.7rem;
+    background:
+      linear-gradient(var(--slab) 0 9px, var(--slab-d) 9px 14px, transparent 14px),
+      linear-gradient(to right, var(--shade) 0 10px, transparent 10px),
+      repeating-linear-gradient(transparent 0 calc(1.5rem - 2px), var(--mint) calc(1.5rem - 2px) 1.5rem),
+      repeating-linear-gradient(90deg, transparent 0 calc(1.5rem - 2px), var(--mint) calc(1.5rem - 2px) 1.5rem),
+      var(--white);
+  }
+  .food .sign {
+    grid-column: 1 / -1;
+    padding: 0.1rem 0.8rem 0.25rem;
+    background: var(--red);
+    box-shadow:
+      inset 0 0 0 4px var(--red),
+      inset 0 0 0 6px var(--yellow),
+      -6px 7px 0 var(--mint-d);
+    color: var(--white);
+    text-align: center;
+  }
+  .food h3 {
+    text-shadow: -0.04em 0.05em 0 var(--red-d);
+  }
+  .food .awning {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    margin-block-start: 0.6rem;
+  }
+  .food .front {
+    grid-row: 4;
+    grid-column: 1;
+    --tallest: 52cqi;
+  }
+  .food .say {
+    grid-row: 4;
+    grid-column: 2;
+    align-self: start;
+    margin-block: 1.5rem var(--clear);
+    padding: 0.4rem 0.55rem 0.6rem;
+    background: var(--deep);
+    box-shadow:
+      0 0 0 4px var(--wood),
+      -4px 6px 0 4px var(--wood-d);
+    color: var(--white);
+  }
+  .food :global(.goods) {
+    inset-inline-end: 0.7rem;
+  }
+  .food .foot {
+    justify-items: start;
+  }
+
+  /* 2. Sewing: a narrow, tall shop, its sign tacked down with a running stitch. */
+  .sewing {
+    --w: 16rem;
+    --roof: 6.6rem;
+    --wall: var(--yellow);
+    --shade: var(--yellow-d);
+    --slab: var(--white);
+    --slab-d: var(--white-d);
+    --size: 25cqi;
+    --tall: 8.4rem;
+  }
+  .sewing :global(.roof) {
+    justify-self: center;
+  }
+  .sewing .sign {
+    margin-inline: calc(var(--in) * -0.4);
+    padding: 0.1rem 0.6rem 0.2rem;
+    border-radius: 0.5rem;
+    background: var(--teal);
+    outline: 3px dashed var(--white);
+    outline-offset: -9px;
+    box-shadow: -6px 7px 0 var(--yellow-d);
+    color: var(--white);
+    text-align: center;
+  }
+  .sewing .say {
+    padding-block: 0.9rem 0.8rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .sewing .front {
+    --tallest: 80cqi;
+  }
+  .sewing :global(.goods) {
+    inset-inline-end: -0.4rem;
+  }
+  .sewing .foot {
+    justify-items: start;
+  }
+
+  /* 3. Handmade: a mud-brick workshop under a dome, its name painted straight on the wall. */
+  .crafts {
+    --w: 19rem;
+    --wall: var(--orange);
+    --shade: var(--orange-m);
+    --size: 17cqi;
+    --tall: 5.4rem;
+  }
+  .crafts .house {
+    padding-block-start: 0;
+    background:
+      linear-gradient(to right, var(--shade) 0 12px, transparent 12px),
+      var(--wall);
+  }
+  .crafts :global(.roof) {
+    inline-size: calc(100% + 2 * var(--in));
+    margin-inline: calc(var(--in) * -1);
+    block-size: auto;
+    margin-block-start: calc(-32cqi + 0.9rem);
+  }
+  .crafts .sign {
+    margin: 0;
+    text-align: center;
+  }
+  .crafts .say {
+    margin-block-end: 0.8rem;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .crafts .front {
+    --tallest: 66cqi;
+    margin-inline: 8cqi;
+    border-color: var(--yellow);
+    border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+    overflow: hidden;
+  }
+  .crafts .hole {
+    border-radius: inherit;
+  }
+  .crafts :global(.goods) {
+    inset-inline-start: 0.2rem;
+  }
+  .crafts .foot {
+    justify-items: end;
+  }
+
+  /* 4. Repairs: a tin shed that has been extended twice. */
+  .services {
+    --w: 20rem;
+    --roof: 6rem;
+    --wall: var(--red);
+    --shade: var(--red-d);
+    --slab: var(--white-d);
+    --slab-d: var(--mint-x);
+    --size: 15.4cqi;
+    --tall: 5.4rem;
+  }
+  .services .house {
+    grid-template-columns: minmax(0, var(--beside, 1fr)) minmax(0, 1.75fr);
+    column-gap: 0.7rem;
+    background:
+      linear-gradient(var(--slab) 0 9px, var(--slab-d) 9px 14px, transparent 14px),
+      repeating-linear-gradient(90deg, var(--red-d) 0 3px, transparent 3px 1.4rem),
+      var(--wall);
+  }
+  .services .sign {
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-block: 0.7rem 1rem;
+    padding: 0 0.8rem 0.15rem;
+    background: var(--deep);
+    box-shadow:
+      0 0 0 4px var(--wood),
+      -5px 8px 0 4px var(--red-d);
+    color: var(--yellow);
+    transform: rotate(-1.6deg);
+  }
+  .services .front {
+    --tallest: 50cqi;
+    grid-row: 4;
+    grid-column: 2;
+    border-color: var(--teal-d);
+  }
+  .services .tin {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    margin: 0 calc(var(--in) * -0.8) -0.5rem;
+    block-size: 1.9rem;
+    background:
+      linear-gradient(transparent 0 78%, rgb(4 23 25 / 0.45) 78%),
+      repeating-linear-gradient(90deg, var(--mint-x) 0 0.35rem, var(--white-d) 0.35rem 1.1rem);
+    clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+  }
+  .services .say {
+    grid-row: 4;
+    grid-column: 1;
+    margin-block: 1.1rem var(--clear);
+    color: var(--white);
+  }
+  .services :global(.goods) {
+    inset-inline-start: 0.7rem;
+  }
+  .services .foot {
+    justify-items: end;
+  }
+
+  /* 5. Buying and selling: the corner shop, with somebody living upstairs. */
+  .trade {
+    --w: 21rem;
+    --roof: 7.4rem;
+    --wall: var(--mint);
+    --shade: var(--mint-d);
+    --slab: var(--white);
+    --slab-d: var(--mint-x);
+    --size: 17cqi;
+    --tall: 5.4rem;
+  }
+  .trade :global(.roof) {
+    justify-self: center;
+  }
+  .trade .house {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, var(--beside, 1fr));
+    column-gap: 0.7rem;
+  }
+  .trade .sign {
+    grid-column: 1 / -1;
+    padding: 0 0.8rem 0.2rem;
+    background: var(--yellow);
+    border-block-end: 6px solid var(--yellow-d);
+    box-shadow: -6px 6px 0 var(--mint-d);
+    text-align: center;
+  }
+  .trade .awning {
+    grid-row: 3;
+    grid-column: 1 / -1;
+    margin-block-start: 0.5rem;
+  }
+  .trade .front {
+    --tallest: 50cqi;
+    grid-row: 4;
+    grid-column: 1;
+    border-color: var(--teal);
+  }
+  .trade .say {
+    grid-row: 4;
+    grid-column: 2;
+    align-self: start;
+    margin-block: 1.6rem var(--clear);
+    padding: 0.35rem 0.55rem 0.5rem;
+    background: var(--white);
+    border-block-start: 6px solid var(--red);
+    box-shadow: -4px 5px 0 var(--mint-d);
+  }
+  .trade :global(.goods) {
+    inset-inline-end: 0.4rem;
+  }
+  .trade .foot {
+    justify-items: start;
+  }
+
+  /* 6. Growing: low, wide and green, with most of it on the roof. */
+  .farming {
+    --w: 20rem;
+    --wall: var(--white);
+    --shade: var(--white-d);
+    --slab: var(--wood);
+    --slab-d: var(--wood-d);
+    --size: 23cqi;
+    --tall: 4.4rem;
+  }
+  .farming .house {
+    background:
+      linear-gradient(var(--slab) 0 9px, var(--slab-d) 9px 14px, transparent 14px),
+      linear-gradient(to right, rgb(4 23 25 / 0.2) 0 10px, transparent 10px),
+      linear-gradient(transparent calc(100% - 2rem), var(--green) calc(100% - 2rem)),
+      var(--wall);
+    grid-template-columns: minmax(0, var(--beside, 0.95fr)) minmax(0, 1.75fr);
+    column-gap: 0.8rem;
+  }
+  .farming :global(.roof) {
+    inline-size: calc(100% + 2 * var(--in) - 1rem);
+    margin-inline: calc(var(--in) * -1 + 0.5rem);
+    block-size: auto;
+    margin-block-start: calc((100cqi - 2rem) * -0.3 - 1.2rem);
+  }
+  .farming .sign {
+    grid-row: 2;
+    grid-column: 1;
+    margin-block-start: 0.6rem;
+    color: var(--green-d);
+    text-shadow: none;
+  }
+  .farming .say {
+    grid-row: 3;
+    grid-column: 1;
+    margin-block-end: var(--clear);
+  }
+  .farming .front {
+    --tallest: 56cqi;
+    grid-row: 2 / 5;
+    grid-column: 2;
+    margin-block-start: 0.9rem;
+    border-color: var(--green-d);
+  }
+  .farming :global(.goods) {
+    inset-inline-start: 0.4rem;
+  }
+  .farming .foot {
+    justify-items: end;
+  }
+
+  /* English signs: the long names take two lines, like any painter would. */
+  h3:lang(en) {
+    line-height: 1.02;
+    padding-block: 0.3rem 0.35rem;
+  }
+  .food:lang(en) {
+    --size: 12cqi;
+  }
+  .sewing:lang(en) {
+    --size: 22cqi;
+  }
+  .services:lang(en) h3,
+  .trade:lang(en) h3 {
+    white-space: normal;
+  }
+  .services:lang(en) {
+    --size: 13cqi;
+  }
+  .trade:lang(en) {
+    --size: 13.4cqi;
+  }
+  .farming:lang(en) {
+    --size: 13cqi;
+  }
+  .farming:lang(en) .sign {
+    grid-column: 1 / -1;
+    margin-block-start: 0.1rem;
+  }
+  .farming:lang(en) .front {
+    grid-row: 3 / 5;
+    margin-block-start: 0.2rem;
+  }
+  @media (max-width: 59.99rem) {
+    .stall:lang(en) .house {
+      --beside: 1.25fr;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .lane {
+      --pave: clamp(4.6rem, 9svh, 5.6rem);
+      --kerb: 1rem;
+      overflow: visible;
+      background: none;
+    }
+    ul {
+      display: grid;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      inline-size: auto;
+    }
+    .stall {
+      inline-size: auto;
+      align-self: end;
+      --in: clamp(1.2rem, 2vw, 2.4rem);
+    }
+    .house {
+      margin-inline: clamp(0.4rem, 1vw, 1rem);
+    }
+    /* The lane goes down a level: the pavement above is held up by a stone wall. */
+    .services,
+    .trade,
+    .farming {
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-block-start: clamp(7rem, 11vw, 11rem);
+      background:
+        linear-gradient(var(--deep) 0 0.9rem, transparent 0.9rem),
+        repeating-linear-gradient(transparent 0 calc(3rem - 4px), #0a454b calc(3rem - 4px) 3rem),
+        repeating-linear-gradient(90deg, transparent 0 calc(8rem - 4px), #0a454b calc(8rem - 4px) 8rem),
+        var(--teal-d);
+    }
+    .road {
+      padding: 1.3rem var(--edge) 2.4rem;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+    .food { grid-column: span 9; }
+    .sewing { grid-column: span 7; }
+    .crafts { grid-column: span 8; }
+    .services { grid-column: span 8; }
+    .trade { grid-column: span 9; }
+    .farming { grid-column: span 7; }
+    .stall {
+      --tall: 6.4rem;
+      --roof: clamp(4rem, 6.4vw, 7rem);
+    }
+    .trade {
+      --roof: clamp(7rem, 10.5vw, 11rem);
+    }
+    .sewing {
+      --tall: 9rem;
+    }
+    .sewing :global(.roof) {
+      justify-self: start;
+    }
+    :is(.food, .services, .trade, .farming) :global(.goods) {
+      margin-inline: 1.2rem;
+    }
+  }
+</style>

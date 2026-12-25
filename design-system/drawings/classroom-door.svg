@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="330" viewBox="0 0 200 330">
+  <title>A classroom door, slightly open</title>
+  <path fill="#7fb3a4" d="M0 24h20v306H0z"/>
+  <path fill="#fff" d="M12 12h176v318H12z"/>
+  <path fill="#d3e6df" d="M12 12h10v318H12z"/>
+  <path fill="#08292c" d="M28 28h144v302H28z"/>
+  <path fill="#ffc533" d="M28 28h144v302H28z"/>
+  <path fill="#ff7a1a" d="M28 300h144v30H28z"/>
+  <path fill="#17707a" d="M32 120h46v8H32zM36 98h8v22h-8zM48 92h10v28H48zM62 102h8v18h-8zM32 176h46v8H32zM38 156h16v20H38z"/>
+  <path fill="#fff" opacity="0.9" d="M96 28h8v30h-8z"/>
+  <circle cx="100" cy="64" r="11" fill="#fff"/>
+  <g>
+    <path fill="#9c2813" d="M62 32l10-4v302l-10-6z"/>
+    <path fill="#c8371f" d="M72 28h100v302H72z"/>
+    <path fill="#9c2813" d="M86 48h72v92H86zM86 170h72v136H86z"/>
+    <path fill="#d9f0e6" d="M92 48h28v40H92zM126 48h32v40h-32zM92 94h28v40H92zM126 94h32v40h-32z"/>
+    <path fill="#c8371f" d="M94 170h64v128H94z"/>
+    <path fill="#ffc533" d="M100 220h50v8h-50zM100 236h34v8h-34z"/>
+    <path fill="#08292c" d="M80 152h14v7H80z"/>
+    <circle cx="82" cy="155" r="6" fill="#ffd566"/>
+  </g>
+</svg>

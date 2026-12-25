@@ -1,0 +1,133 @@
+---
+/** Ask for a paper: an airmail envelope as big as the page, next to the box it goes in. */
+import PostBox from '~/components/art/PostBox.astro';
+import { mailto, site } from '~/lib/content';
+import type { TransparencyCopy } from './copy';
+
+interface Props {
+  copy: TransparencyCopy['ask'];
+}
+const { copy } = Astro.props;
+---
+
+<section class="ask" aria-labelledby="ask-title">
+  <div class="inner">
+    <div class="envelope">
+      <div class="face">
+        <h2 id="ask-title">{copy.title}</h2>
+        <p>{copy.text}</p>
+        <a class="plate" href={mailto(copy.subject)}>{copy.action}</a>
+        <p class="to"><span class="ltr">{site.email}</span></p>
+        <svg class="postage" viewBox="0 0 92 108" aria-hidden="true" focusable="false">
+          <path fill="var(--white-d)" d="M0 0h92v108H0z"></path>
+          {Array.from({ length: 9 }, (_, i) => (<><circle cx="0" cy={6 + i * 12} r="3.600" fill="var(--mint)" /><circle cx="92" cy={6 + i * 12} r="3.600" fill="var(--mint)" /></>))}
+          <path fill="var(--teal)" d="M10 10h72v88H10z"></path><path fill="var(--yellow)" d="M18 78a28 28 0 0 1 56 0z"></path><path fill="var(--orange)" d="M28 78a18 18 0 0 1 36 0z"></path><path fill="var(--mint)" d="M10 78h72v5H10z"></path>
+          {[-60, -30, 0, 30, 60].map((a) => <path fill="var(--yellow)" d="M-3-33 0-45 3-33z" transform={`translate(46 78) rotate(${a})`} />)}
+        </svg>
+      </div>
+    </div>
+    <PostBox class="box" />
+  </div>
+  <div class="pavement" aria-hidden="true"></div>
+</section>
+
+<style>
+  .ask {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background: linear-gradient(var(--white) 0 0.7rem, var(--mint-d) 0.7rem 1.2rem, transparent 1.2rem), var(--mint);
+  }
+  .pavement {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    block-size: 4.6rem;
+    background: linear-gradient(var(--mint-x) 0 5px, var(--mint-d) 5px);
+  }
+  .inner {
+    display: grid;
+    padding: 3.6rem var(--edge) 1.4rem;
+    max-inline-size: calc(var(--wide) + 2rem);
+    margin-inline: auto;
+  }
+  /* Red and teal stripes all the way round: it is going far. */
+  .envelope {
+    padding: 0.8rem;
+    background: repeating-linear-gradient(-45deg, var(--red) 0 1.1rem, var(--white) 1.1rem 1.8rem, var(--teal) 1.8rem 2.9rem, var(--white) 2.9rem 3.6rem);
+    box-shadow: -0.8rem 1rem 0 var(--mint-d);
+  }
+  .face {
+    position: relative;
+    padding: 1.5rem 1.3rem 1.4rem;
+    background: var(--white);
+  }
+  h2 {
+    max-inline-size: calc(100% - 4.6rem);
+    font-size: clamp(2.4rem, 12vw, 4rem);
+  }
+  p {
+    margin-block: 0.8rem 1.4rem;
+    font-size: var(--t-lead);
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.12);
+  }
+  .to {
+    margin-block: 1.4rem 0;
+    padding-block-end: 0.3rem;
+    border-block-end: 3px solid var(--mint-d);
+    font-size: 1.0625rem;
+    font-weight: 700;
+  }
+  .postage {
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-end: 1rem;
+    inline-size: 4rem;
+    block-size: auto;
+    rotate: 5deg;
+  }
+  .inner :global(.box) {
+    inline-size: 9rem;
+    block-size: auto;
+    margin-block-start: 1.6rem;
+    margin-inline: auto 1rem;
+    overflow: visible;
+  }
+  @media (min-width: 48rem) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr) clamp(12rem, 20vw, 18rem);
+      column-gap: clamp(2rem, 5vw, 5rem);
+      align-items: end;
+      padding-block: 5rem 1.6rem;
+    }
+    .envelope {
+      margin-block-end: 5.6rem;
+      padding: 1.1rem;
+      rotate: -1.4deg;
+    }
+    .face {
+      padding: 2.6rem 3rem 2.4rem;
+    }
+    h2 {
+      max-inline-size: calc(100% - 10rem);
+      font-size: clamp(3rem, 6.5vw, 6.6rem);
+    }
+    .postage {
+      inset-block-start: 1.8rem;
+      inset-inline-end: 1.8rem;
+      inline-size: 8.4rem;
+    }
+    p {
+      max-inline-size: 34rem;
+    }
+    .to {
+      max-inline-size: none;
+      font-size: 1.375rem;
+    }
+    .inner :global(.box) {
+      inline-size: 100%;
+      margin: 0;
+    }
+  }
+</style>

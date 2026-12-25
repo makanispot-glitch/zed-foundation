@@ -1,0 +1,17 @@
+{
+  "seo": {
+    "title": "Publications",
+    "description": "Guides, research and readings from Zed Foundation on small business, the job market and economic empowerment."
+  },
+  "title": "Publications",
+  "lead": "Guides, research and readings on small business and the job market. Take one off the shelf.",
+  "filter": "Show",
+  "all": "All",
+  "count": "Publications",
+  "none": "Nothing of this kind yet.",
+  "source": "Original source",
+  "published": "Published",
+  "requestText": "We send the full copy by email. Ask for it and we’ll reply.",
+  "more": "From the same shelf",
+  "back": "All publications"
+}

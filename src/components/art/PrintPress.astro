@@ -1,0 +1,91 @@
+---
+/**
+ * The printing press of a small newspaper, from the front. The paper comes out of its bottom edge.
+ * `data-gear` turns, `data-run` holds marks that travel down each cylinder, `data-lamp` is the running light.
+ */
+import { ink } from './palette';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const teeth = (n: number, r: number) => Array.from({ length: n }, (_, i) => `rotate(${(i * 360) / n}) translate(0 ${-r})`);
+const gears = [
+  { x: 236, y: 262, r: 62, n: 14, c: ink.yellow, way: 1 },
+  { x: 236, y: 146, r: 36, n: 9, c: ink.red, way: -1 },
+  { x: 964, y: 262, r: 62, n: 14, c: ink.yellow, way: 1 },
+  { x: 964, y: 146, r: 36, n: 9, c: ink.red, way: -1 },
+] as const;
+/** Cylinders, top to bottom: y, height, paint, and the marks on them that show the turning. */
+const rolls = [
+  { y: 24, h: 88, c: ink.white, mark: '#aed3c5', gap: 44, m: 3 },
+  { y: 122, h: 40, c: ink.red, mark: '#e2563d', gap: 20, m: 4 },
+  { y: 168, h: 28, c: ink.deep, mark: '#17707a', gap: 14, m: 4 },
+  { y: 202, h: 108, c: ink.orange, mark: '#ffc533', gap: 54, m: 10 },
+  { y: 316, h: 34, c: ink.teal, mark: '#17707a', gap: 17, m: 4 },
+] as const;
+---
+
+<svg class={className} viewBox="0 0 1200 400" aria-hidden="true" focusable="false">
+  <defs>
+    {rolls.map((r, i) => <clipPath id={`press-roll-${i}`}><path d={`M290 ${r.y}h620v${r.h}H290z`} /></clipPath>)}
+  </defs>
+  <!-- spare reels of paper, end on -->
+  {([[72, 336, 62], [150, 356, 42], [104, 232, 48]] as const).map(([x, y, r]) => (
+    <>
+      <circle cx={x - 7} cy={y + 2} r={r} fill="#7fb3a4" />
+      <circle cx={x} cy={y} r={r} fill="#fff" />
+      <circle cx={x} cy={y} r={r * 0.72} fill="none" stroke="#d3e6df" stroke-width="4" />
+      <circle cx={x} cy={y} r={r * 0.34} fill="#c9792b" />
+      <circle cx={x} cy={y} r={r * 0.2} fill="#08292c" />
+    </>
+  ))}
+  <!-- the reel shaft and the cross beam -->
+  <path fill="#041719" d="M270 50h660v14H270zM286 30h628v340H286z"></path>
+  <!-- cylinders -->
+  {
+    rolls.map((r, i) => (
+      <g clip-path={`url(#press-roll-${i})`}>
+        <path fill={r.c[0]} d={`M290 ${r.y}h620v${r.h}H290z`} />
+        <g data-run={r.gap}>
+          {Array.from({ length: Math.ceil(r.h / r.gap) + 2 }, (_, k) => (
+            <path fill={r.mark} d={i === 3 ? `M340 ${r.y - r.gap + k * r.gap + 12}h150v26H340zM520 ${r.y - r.gap + k * r.gap + 12}h70v26h-70zM620 ${r.y - r.gap + k * r.gap + 12}h240v26H620z` : `M290 ${r.y - r.gap + k * r.gap + 8}h620v${r.m}H290z`} />
+          ))}
+        </g>
+        <path fill={r.c[1]} d={`M290 ${r.y + r.h * 0.74}h620v${r.h * 0.26}H290z`} />
+        <path fill={r.c[1]} d={`M290 ${r.y}h14v${r.h}h-14z`} />
+      </g>
+    ))
+  }
+  <!-- the two cheeks that hold everything -->
+  {
+    [186, 914].map((x) => (
+      <>
+        <path fill={ink.teal[1]} d={`M${x} 400V64q0-44 44-44h12v380z`} />
+        <path fill={ink.teal[0]} d={`M${x + 14} 400V66q0-46 46-46 40 0 40 46v334z`} />
+        <path fill="#17707a" d={`M${x + 28} 40q8-10 30-10 24 0 30 12v10H${x + 28}z`} />
+        <path fill={ink.teal[1]} d={`M${x - 14} 372h128v28H${x - 14}z`} />
+      </>
+    ))
+  }
+  {
+    gears.map((g) => (
+      <g transform={`translate(${g.x} ${g.y})`}>
+        <circle cx="-6" cy="6" r={g.r} fill="#041719" />
+        <g data-gear={g.way * (360 / g.n)}>
+          {teeth(g.n, g.r).map((t) => <path fill={g.c[1]} transform={t} d="M-7-8h14l3 14h-20z" />)}
+          <circle r={g.r - 3} fill={g.c[1]} />
+          <circle r={g.r - 8} fill={g.c[0]} />
+          {[0, 90, 180, 270].map((a) => <circle fill={ink.teal[0]} transform={`rotate(${a + 20})`} cy={-g.r * 0.5} r={g.r * 0.17} />)}
+        </g>
+        <circle r={g.r * 0.2} fill="#08292c" />
+      </g>
+    ))
+  }
+  <!-- the running light -->
+  <circle cx="964" cy="76" r="17" fill="#041719"></circle>
+  <circle cx="964" cy="76" r="12" fill="#8f2210"></circle>
+  <circle data-lamp opacity="0" cx="964" cy="76" r="13" fill="#ffd566"></circle>
+  <!-- the lip the paper leaves by -->
+  <path fill="#041719" d="M250 352h700v48H250z"></path>
+  <path fill="#d3e6df" d="M250 352h700v9H250z"></path>
+</svg>

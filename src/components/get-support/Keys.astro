@@ -1,0 +1,300 @@
+---
+/** The way in: a brass knocker, and three keys on the porter's board. Every key goes to its own door. */
+import DoorKey from '~/components/art/DoorKey.astro';
+import RingKnocker from '~/components/art/RingKnocker.astro';
+import { doors, type SupportCopy } from './shape';
+
+interface Props {
+  copy: SupportCopy;
+}
+const { copy } = Astro.props;
+---
+
+<section class="keys" data-keys aria-labelledby="support-title">
+  <div class="door" aria-hidden="true"><i class="panel"></i><i class="panel"></i></div>
+  <div class="knocker" data-knocker><RingKnocker /></div>
+  <div class="words">
+    <h1 id="support-title">{copy.title}</h1>
+    <p>{copy.lead}</p>
+  </div>
+  <ul class="board">
+    {
+      doors.map((d) => (
+        <li class={d}>
+          <a href={`#${d}`}>
+            <i class="hook" aria-hidden="true" />
+            <DoorKey kind={d} class="key" />
+            <span class="tag">{copy.routes[d].title}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+  <i class="skirt" aria-hidden="true"></i>
+</section>
+
+<script>
+  import './doors';
+</script>
+
+<style>
+  .keys {
+    --floor: 1.6rem;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(var(--head) + 0.6rem) var(--edge) calc(var(--floor) + 1.6rem);
+    background: var(--orange);
+  }
+  /* You are standing close: the door is wider than the screen. */
+  .door {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 var(--floor);
+    display: grid;
+    grid-template: 15.6rem 1fr / 1fr;
+    gap: 1.2rem;
+    padding: var(--head) 0.5rem 0.9rem;
+  }
+  .panel {
+    /* Raised, and lit from the right. */
+    background: var(--orange);
+    box-shadow:
+      inset -7px 7px 0 #ff9142,
+      inset 7px -7px 0 var(--orange-m);
+    opacity: 0.8;
+  }
+  .skirt {
+    position: absolute;
+    inset: auto 0 0;
+    block-size: var(--floor);
+    background: linear-gradient(var(--white) 0 0.5rem, var(--mint-d) 0.5rem 1rem, var(--mint-x) 1rem);
+  }
+  .words {
+    padding-block-start: 0.5rem;
+    padding-inline: 0.4rem 6.4rem;
+  }
+  h1 {
+    font-size: clamp(3rem, 16.5vw, 6rem);
+    line-height: 1.12;
+  }
+  :lang(en) h1 {
+    font-size: clamp(2.6rem, 13.2vw, 5.4rem);
+    line-height: 1;
+  }
+  .words p {
+    margin-block: 0.6rem 0;
+    margin-inline-end: -6rem;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.2);
+  }
+  .knocker {
+    position: absolute;
+    inset-block-start: calc(var(--head) + 0.9rem);
+    inset-inline-end: 1.5rem;
+    inline-size: 6.2rem;
+  }
+  .knocker :global(svg) {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .board {
+    display: grid;
+    gap: 0.7rem;
+    margin-block-start: 1.5rem;
+    padding: 0.9rem 0.8rem;
+    background: var(--deep);
+    border: 7px solid var(--wood);
+    border-block-end-color: var(--wood-d);
+    border-left-color: var(--wood-d);
+    box-shadow: -7px 9px 0 var(--orange-d);
+  }
+  .board a {
+    display: grid;
+    grid-template-columns: 5.2rem minmax(0, 1fr);
+    align-items: center;
+    min-block-size: 4.2rem;
+    text-decoration: none;
+  }
+  .board :global(.key) {
+    grid-area: 1 / 1;
+    justify-self: center;
+    inline-size: auto;
+    block-size: 5.2rem;
+    margin-block: -0.8rem;
+    rotate: 90deg;
+    transition: transform var(--d2) var(--ease-swing);
+  }
+  .board a:dir(ltr) :global(.key) {
+    rotate: -90deg;
+  }
+  .hook {
+    display: none;
+  }
+  .tag {
+    --face: var(--mint);
+    --ink: var(--deep);
+    display: grid;
+    align-items: center;
+    min-block-size: 4.2rem;
+    margin-inline-start: 0.7rem;
+    padding: 0.2rem 1.6rem 0.35rem 0.8rem;
+    padding-inline: 1.7rem 0.6rem;
+    /* A luggage tag, its point towards the key. */
+    clip-path: polygon(0 0, calc(100% - 1.2rem) 0, 100% 50%, calc(100% - 1.2rem) 100%, 0 100%);
+    background: radial-gradient(circle at calc(100% - 1rem) 50%, var(--deep) 0.28rem, transparent 0.31rem), var(--face);
+    color: var(--ink);
+    font: 400 clamp(1.45rem, 6.6vw, 2rem) / 1.2 var(--font-sign);
+  }
+  .tag:dir(ltr) {
+    clip-path: polygon(1.2rem 0, 100% 0, 100% 100%, 1.2rem 100%, 0 50%);
+    background: radial-gradient(circle at 1rem 50%, var(--deep) 0.28rem, transparent 0.31rem), var(--face);
+    line-height: 1.02;
+  }
+  .business .tag {
+    --face: var(--red);
+    --ink: var(--white);
+  }
+  .family .tag {
+    --face: var(--teal-l);
+    --ink: var(--white);
+  }
+  .board a:is(:hover, :focus-visible) .tag {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.2em;
+  }
+  .board a:is(:hover, :focus-visible) :global(.key) {
+    transform: rotate(18deg);
+  }
+
+  @media (min-width: 40rem) {
+    .door {
+      grid-template-rows: 17rem 1fr;
+    }
+    .keys {
+      --floor: 2.6rem;
+      padding-block-end: calc(var(--floor) + 3rem);
+    }
+    .words {
+      padding-inline-end: 11rem;
+    }
+    .words p {
+      margin-inline-end: 0;
+    }
+    .knocker {
+      inset-inline-end: 5vw;
+      inline-size: 9rem;
+    }
+    .board {
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.4rem;
+      margin-block-start: 2.4rem;
+      padding: 2rem 1.6rem 1.6rem;
+    }
+    .board li {
+      display: grid;
+    }
+    .board a {
+      position: relative;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+    }
+    .hook {
+      display: block;
+      position: absolute;
+      z-index: 1;
+      inset-block-start: -0.6rem;
+      left: calc(50% - 0.35rem);
+      inline-size: 0.7rem;
+      block-size: 1.7rem;
+      border: 4px solid var(--white-d);
+      border-block-start: 0;
+      border-radius: 0 0 0.5rem 0.5rem;
+    }
+    .board :global(.key),
+    .board a:dir(ltr) :global(.key) {
+      block-size: 9.4rem;
+      margin: 0 0 -1.4rem;
+      rotate: none;
+      transform-origin: 50% 6%;
+    }
+    /* On the wide board the tags hang under the keys. */
+    .tag,
+    .tag:dir(ltr) {
+      block-size: 100%;
+      min-block-size: 5.6rem;
+      margin: 0;
+      padding: 1.8rem 0.8rem 0.8rem;
+      clip-path: polygon(50% 0, 100% 1.5rem, 100% 100%, 0 100%, 0 1.5rem);
+      background: radial-gradient(circle at 50% 1.1rem, var(--deep) 0.32rem, transparent 0.36rem), var(--face);
+      font-size: clamp(1.4rem, 2.6vw, 2.5rem);
+      text-align: center;
+      text-wrap: balance;
+    }
+    .tag:lang(en) {
+      font-size: clamp(1.25rem, 1.8vw, 2.1rem);
+    }
+  }
+  @media (min-width: 60rem) {
+    .keys {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      grid-template-rows: auto 1fr;
+      column-gap: 4vw;
+      align-items: center;
+      min-block-size: min(100svh, 56rem);
+      padding-block-start: calc(var(--head) + 1rem);
+    }
+    .door {
+      grid-template: 1fr / 1fr 1.35fr;
+      gap: 3rem;
+      padding: calc(var(--head) + 0.4rem) 1.6rem 1.8rem;
+    }
+    .words {
+      align-self: start;
+      padding: 1.6rem 1rem 0;
+    }
+    h1 {
+      font-size: clamp(5rem, 8.8vw, 9.4rem);
+    }
+    :lang(en) h1 {
+      font-size: clamp(4.2rem, 7vw, 7.6rem);
+    }
+    .words p {
+      margin-block-start: 1.2rem;
+    }
+    .words {
+      grid-area: 1 / 1;
+    }
+    .board {
+      grid-area: 1 / 2 / 3 / 3;
+    }
+    .knocker {
+      grid-area: 2 / 1;
+      position: relative;
+      inset: auto;
+      align-self: end;
+      justify-self: end;
+      margin: 0 0 1.5rem;
+      margin-inline-end: 1.5rem;
+      inline-size: clamp(9rem, 27svh, 14rem);
+    }
+    .board {
+      margin: 0;
+      padding: 3rem 2.4rem 2.4rem;
+    }
+    .board :global(.key),
+    .board a:dir(ltr) :global(.key) {
+      block-size: clamp(12rem, 34svh, 18rem);
+    }
+    .tag,
+    .tag:dir(ltr) {
+      min-block-size: 8.4rem;
+    }
+  }
+</style>

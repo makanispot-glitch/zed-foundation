@@ -1,0 +1,319 @@
+---
+/** The long bench everybody works at, seen from above. Each role is a canvas tool roll lying open on it. */
+import BenchTool, { type ToolKind } from '~/components/art/BenchTool.astro';
+import type { Item } from '~/lib/content';
+import type { JoinCopy } from './shape';
+
+interface Props {
+  copy: JoinCopy['volunteer'];
+  roles: Item<'opportunities'>[];
+}
+const { copy, roles } = Astro.props;
+type Tools = { w: number; list: readonly (readonly [ToolKind, x: number, tilt?: number])[] };
+const kits: Record<string, Tools> = {
+  training: { w: 500, list: [['bell', 48], ['pointer', 116, -3], ['chalk', 156, 4], ['chalk', 184, -3], ['marker', 226, 2], ['notebook', 292, -2], ['ruler', 364, 3], ['pen', 410], ['folder', 460, 2]] },
+  'business-support': { w: 370, list: [['calculator', 46, -3], ['pencil', 106, 2], ['stamp', 160], ['folder', 238, 3], ['pen', 296, -4], ['notebook', 338, 2]] },
+  research: { w: 370, list: [['chart', 44, -2], ['recorder', 108, 2], ['magnifier', 172, 5], ['pen', 232, -3], ['pencil', 258, 3], ['folder', 318, -2]] },
+  campaigns: { w: 500, list: [['megaphone', 60, -4], ['poster', 128, 3], ['poster', 164, -4], ['brush', 216, 2], ['tape', 282], ['flag', 368, 3], ['marker', 406, -3], ['poster', 452, 5]] },
+};
+const spare: Tools = { w: 370, list: [['ruler', 40, -2], ['pencil', 90, 3], ['notebook', 150], ['marker', 214, -3], ['folder', 278, 2], ['pen', 340, 3]] };
+const tones = ['teal', 'red', 'white', 'deep'] as const;
+const rolls = roles.map((r, i) => ({ ...r, kit: kits[r.slug] ?? spare, tone: tones[i % tones.length] ?? 'teal' }));
+---
+
+<section class="bench" id="volunteer" data-bench aria-labelledby="bench-title">
+  <div class="top">
+    <div class="words">
+      <h2 id="bench-title">{copy.title}</h2>
+      <p>{copy.text}</p>
+    </div>
+    <svg class="left-over" viewBox="0 0 330 150" aria-hidden="true" focusable="false">
+      <!-- What somebody forgot on the bench: a glass of tea from above, a ring it left before, a folding rule. -->
+      <circle cx="54" cy="104" r="30" fill="none" stroke="#c9792b" stroke-width="5" stroke-dasharray="120 14 40 20"></circle>
+      <circle cx="104" cy="66" r="44" fill="#c9792b"></circle>
+      <circle cx="110" cy="60" r="42" fill="#d3e6df"></circle><circle cx="112" cy="58" r="37" fill="#fff"></circle>
+      <circle cx="111" cy="59" r="23" fill="#d3e6df"></circle><circle cx="112" cy="58" r="18" fill="#9c2813"></circle><path fill="#e2563d" d="M112 40a18 18 0 0 1 18 18h-6a12 12 0 0 0-12-12z"></path>
+      <path fill="#c9792b" d="M176 124l70-94 74 66-12 14-60-56-56 80z"></path>
+      <path fill="#ffc533" d="M182 118l66-92 14 10-66 92z"></path><path fill="#e79d16" d="M250 26l76 68-12 14-74-66z"></path>
+      <path fill="none" stroke="#08292c" stroke-width="2.500" d="M196 116l-7-5M206 102l-7-5M216 88l-7-5M226 74l-7-5M236 60l-7-5M262 52l5-6M275 63l5-6M288 75l5-6M301 86l5-6"></path>
+      <circle cx="250" cy="34" r="8" fill="#9c2813"></circle>
+    </svg>
+  </div>
+
+  <ul>
+    {
+      rolls.map((r) => (
+        <li id={r.slug} class:list={['roll', r.tone]} data-roll>
+          <div class="outer" data-outer>
+            <div class="cloth" data-cloth>
+              <div class="flap">
+                <svg viewBox={`0 -182 ${r.kit.w} 182`} preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+                  {r.kit.list.map(([kind, x, tilt = 0]) => (
+                    <BenchTool kind={kind} x={x} tilt={tilt} />
+                  ))}
+                </svg>
+              </div>
+              <div class="pocket">
+                <h3>{r.title}</h3>
+                <p>{r.summary}</p>
+              </div>
+            </div>
+          </div>
+          <i class="coil" data-coil aria-hidden="true" />
+        </li>
+      ))
+    }
+  </ul>
+  <div class="lip" aria-hidden="true"></div>
+</section>
+
+<script>
+  import './bench';
+</script>
+
+<style>
+  .bench {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: 3.2rem var(--edge) 0;
+    background:
+      repeating-linear-gradient(transparent 0 calc(9.5rem - 4px), #e09a45 calc(9.5rem - 4px) 9.5rem),
+      var(--wood);
+    color: var(--deep);
+  }
+  .top {
+    display: grid;
+    max-inline-size: var(--wide);
+    margin-inline: auto;
+  }
+  h2 {
+    font-size: clamp(3rem, 15.5vw, 6rem);
+    line-height: 1.15;
+  }
+  :lang(en) h2 {
+    font-size: clamp(2.6rem, 13vw, 5rem);
+    line-height: 1;
+  }
+  .words p {
+    max-inline-size: 30rem;
+    margin-block-start: 0.8rem;
+    font-size: var(--t-lead);
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.12);
+  }
+  .left-over {
+    display: none;
+  }
+
+  ul {
+    display: grid;
+    gap: 2.6rem;
+    max-inline-size: var(--wide);
+    margin: 2.2rem auto 3.4rem;
+  }
+  .roll {
+    --flap: var(--teal-d);
+    --face: var(--teal);
+    --low: var(--deep-d);
+    --thread: var(--mint-d);
+    --ink: var(--white);
+    --name: var(--yellow);
+    position: relative;
+    scroll-margin-block-start: 5rem;
+  }
+  .roll.red {
+    --flap: var(--red-d);
+    --face: var(--red);
+    --low: #5f1509;
+    --thread: #ffb7a3;
+    --name: var(--white);
+  }
+  .roll.white {
+    --flap: var(--mint-x);
+    --face: var(--white);
+    --low: var(--wood-d);
+    --thread: var(--teal);
+    --ink: var(--deep);
+    --name: var(--deep);
+  }
+  .roll.deep {
+    --flap: var(--deep-d);
+    --face: var(--deep);
+    --low: var(--wood-d);
+    --thread: var(--teal-l);
+  }
+  /* Two boxes that move against each other let the cloth grow without changing its size. */
+  .outer {
+    overflow: clip;
+    overflow-clip-margin: 0;
+    margin-inline-end: 1rem;
+    padding-block-end: 0.6rem;
+  }
+  .cloth {
+    border-radius: 0.3rem;
+    background: var(--flap);
+    box-shadow: 0 0.6rem 0 var(--wood-d);
+  }
+  .flap {
+    position: relative;
+    padding: 0.9rem 0.8rem 0;
+  }
+  .flap svg {
+    inline-size: 100%;
+    block-size: auto;
+    max-block-size: 9rem;
+    overflow: visible;
+  }
+  /* The band that keeps the tools upright. */
+  .flap::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 2.1rem;
+    block-size: 0.7rem;
+    background: var(--face);
+    opacity: 0.92;
+  }
+  .pocket {
+    position: relative;
+    margin-block-start: -1.1rem;
+    padding: 1.05rem 1.2rem 1.3rem;
+    border-radius: 0 0 0.3rem 0.3rem;
+    background: var(--face);
+    color: var(--ink);
+  }
+  .pocket::before,
+  .pocket::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0.5rem;
+    border-block-start: 3px dashed var(--thread);
+  }
+  .pocket::before {
+    inset-block-start: 0.45rem;
+  }
+  .pocket::after {
+    inset-block-end: 0.45rem;
+  }
+  h3 {
+    font-size: clamp(2.3rem, 9vw, 3.3rem);
+    line-height: 1.2;
+    color: var(--name);
+  }
+  :lang(en) h3 {
+    font-size: clamp(2rem, 8vw, 2.9rem);
+    line-height: 1.05;
+  }
+  .pocket p {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.12);
+  }
+  /* What is still rolled up. */
+  .coil {
+    position: absolute;
+    z-index: 1;
+    inset-block: -0.35rem 0.15rem;
+    inset-inline-end: 0;
+    inline-size: 1.9rem;
+    border-radius: 0.5rem;
+    background: linear-gradient(90deg, var(--low) 0 14%, var(--flap) 14% 46%, var(--face) 46% 86%, var(--flap) 86%);
+    box-shadow: -0.35rem 0.5rem 0 -0.05rem var(--wood-d);
+  }
+  /* The tape that ties it. */
+  .coil::before,
+  .coil::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 24%;
+    block-size: 0.5rem;
+    background: linear-gradient(90deg, var(--orange-d) 40%, var(--orange) 40%);
+  }
+  .coil::after {
+    inset-block: auto 22%;
+  }
+  .roll:target .cloth {
+    outline: 5px solid var(--yellow);
+    outline-offset: -5px;
+  }
+
+  /* The front edge of the bench, with its row of screws. */
+  .lip {
+    margin-inline: calc(var(--edge) * -1);
+    block-size: 2.4rem;
+    background:
+      radial-gradient(circle at 50% 50%, var(--red-d) 0 4px, transparent 5px) 0 0.45rem / 7.5rem 1rem repeat-x,
+      linear-gradient(#ffe0a3 0 0.45rem, var(--wood-d) 0.45rem 1.5rem, #a85f1c 1.5rem);
+  }
+
+  @media (min-width: 40rem) {
+    .roll:nth-child(odd) {
+      margin-inline-end: 12%;
+    }
+    .roll:nth-child(even) {
+      margin-inline-start: 12%;
+    }
+  }
+  @media (min-width: 60rem) {
+    .bench {
+      padding-block-start: 4.6rem;
+    }
+    .top {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+    h2 {
+      font-size: min(8vw, 8rem);
+    }
+    :lang(en) h2 {
+      font-size: min(6.8vw, 6.8rem);
+    }
+    .left-over {
+      display: block;
+      inline-size: clamp(17rem, 25vw, 24rem);
+      block-size: auto;
+      margin-inline-end: 3vw;
+    }
+    ul {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 3.4rem clamp(1.5rem, 2.6vw, 2.8rem);
+      margin-block: 3rem 4.6rem;
+    }
+    .roll:nth-child(n) {
+      grid-column: span 5;
+      margin-inline: 0;
+    }
+    .roll:is(:nth-child(4n + 1), :nth-child(4n)) {
+      grid-column: span 7;
+    }
+    .roll:nth-child(even) {
+      margin-block-start: 2.2rem;
+    }
+    .roll:nth-child(4n) {
+      margin-block-start: 0;
+    }
+    .roll:nth-child(4n + 3) {
+      margin-block-start: 1.6rem;
+    }
+    .flap {
+      padding: 1.5rem 1.6rem 0;
+    }
+    .flap svg {
+      max-block-size: clamp(11rem, 15vw, 15rem);
+    }
+    .pocket {
+      padding: 1.35rem 1.8rem 1.7rem;
+    }
+    .pocket p {
+      font-size: 1.3125rem;
+    }
+    .coil {
+      inline-size: 2.6rem;
+    }
+    .outer {
+      margin-inline-end: 1.4rem;
+    }
+  }
+</style>

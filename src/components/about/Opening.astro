@@ -1,0 +1,149 @@
+---
+/** A wall in the street. The painter has just finished our name and hung his cradle under it. */
+import PainterCradle from '~/components/art/PainterCradle.astro';
+import type { AboutCopy } from './copy';
+
+interface Props {
+  copy: Pick<AboutCopy, 'title' | 'lead'>;
+}
+const { copy } = Astro.props;
+/** Where each stroke of the roller stopped, from the right: the second coat is still wet. */
+const strokes = [88, 132, 104, 150, 70, 118, 142, 84, 126, 96, 148, 110];
+---
+
+<section class="opening" data-wall aria-labelledby="about-title">
+  <div class="inner">
+    <div class="board">
+      <h1 id="about-title">
+        <span class="coat" data-coat>{copy.title}</span>
+        <span class="chalk" aria-hidden="true">{copy.title}</span>
+      </h1>
+    </div>
+    <p class="lead">{copy.lead}</p>
+    <div class="cradle" data-cradle><PainterCradle /></div>
+  </div>
+  <svg class="coatline" viewBox="0 0 1200 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="#aed3c5" d="M0 0h1200v14H0z"></path>
+    {strokes.map((h, i) => <path fill="#083b40" d={`M${1100 - i * 100 - 9} 0h100v${h - 4}q0 8-8 8h-84q-8 0-8-8z`} opacity="0.22" />)}
+    {strokes.map((h, i) => <path fill={i === 3 || i === 4 ? '#17707a' : '#0c4f55'} d={`M${1100 - i * 100} 0h101v${h - 12}q0 8-8 8h-85q-8 0-8-8z`} />)}
+    <path fill="#0c4f55" d="M700 0h201v52l-26 14-30-22-36 30-44-18-40 26-25-14z"></path>
+  </svg>
+</section>
+
+<script>
+  import './opening';
+</script>
+
+<style>
+  .opening {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(var(--teal) 0 0) 0 0 / 100% calc(100% - var(--rough) + 1px) no-repeat, var(--mint);
+    color: var(--white);
+    --rough: clamp(3.4rem, 9vw, 8rem);
+    padding-block-end: var(--rough);
+  }
+  .coatline {
+    position: absolute;
+    inset: auto 0 0;
+    inline-size: 100%;
+    block-size: var(--rough);
+  }
+  .inner {
+    display: grid;
+    padding: calc(var(--head) + 0.6rem) var(--edge) 0.6rem;
+    max-inline-size: calc(var(--wide) + 8rem);
+    margin-inline: auto;
+  }
+  .board {
+    container-type: inline-size;
+  }
+  /* Two chalk lines, snapped with a string, keep the letters level. */
+  h1 {
+    position: relative;
+    padding-block: 0.06em 0.1em;
+    font-size: 27cqi;
+    line-height: 1.06;
+    color: var(--yellow);
+    background: linear-gradient(var(--teal-l) 0 0) 0 0 / 100% 3px no-repeat, linear-gradient(var(--teal-l) 0 0) 0 100% / 100% 3px no-repeat;
+  }
+  :lang(en) h1 {
+    font-size: 19.2cqi;
+    line-height: 0.98;
+  }
+  .coat,
+  .chalk {
+    display: block;
+    text-wrap: balance;
+  }
+  .coat {
+    position: relative;
+    z-index: 1;
+    text-shadow: -0.035em 0.04em 0 var(--red);
+  }
+  .chalk {
+    position: absolute;
+    inset: 0.06em 0 auto;
+    color: var(--teal-l);
+  }
+  .lead {
+    margin-block: 1.1rem 0;
+    max-inline-size: 36rem;
+    font-size: var(--t-lead);
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.1);
+  }
+  .cradle {
+    position: relative;
+    z-index: 2;
+    margin-block-start: 1.8rem;
+    margin-inline: -0.4rem;
+  }
+  .cradle :global(svg) {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  @media (min-width: 40rem) {
+    h1 {
+      font-size: 17.4cqi;
+      line-height: 1.16;
+    }
+    :lang(en) h1 {
+      font-size: 10.2cqi;
+      line-height: 1.1;
+    }
+    .cradle {
+      inline-size: 100%;
+      max-inline-size: 34rem;
+      margin-inline-start: auto;
+    }
+  }
+  @media (min-width: 60rem) {
+    .opening {
+      display: grid;
+      min-block-size: min(100svh, 58rem);
+    }
+    .inner {
+      inline-size: 100%;
+      grid-template: auto 1fr / minmax(0, 1fr) minmax(0, 1.32fr);
+      column-gap: clamp(2rem, 5vw, 6rem);
+      padding-block: calc(var(--head) + 0.8rem) 1.2rem;
+    }
+    .board {
+      grid-column: 1 / -1;
+    }
+    .lead {
+      align-self: start;
+      margin-block-start: clamp(1.6rem, 5svh, 3.4rem);
+      font-size: clamp(1.375rem, 1.85vw, 1.85rem);
+    }
+    .cradle {
+      inline-size: 100%;
+      max-inline-size: none;
+      margin: 0;
+      align-self: start;
+    }
+  }
+</style>

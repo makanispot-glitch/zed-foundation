@@ -1,0 +1,23 @@
+---
+/** Striped canvas awning with a scalloped edge, seen straight on. */
+const n = 11;
+const w = 400 / n;
+const stripes = Array.from({ length: n }, (_, i) => ({ x: i * w, pale: i % 2 === 0 }));
+---
+
+<svg viewBox="-14 0 428 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  {
+    stripes.map(({ x, pale }) => {
+      // Slope: top edge narrower than the front edge.
+      const top = (v: number) => (14 + (v / 400) * 372).toFixed(1);
+      const low = (v: number) => (-14 + (v / 400) * 428).toFixed(1);
+      const lw = 428 / n;
+      return (
+        <>
+          <path fill={pale ? '#ffffff' : '#ff7a1a'} d={`M${top(x)} 0L${top(x + w)} 0L${low(x + w)} 62L${low(x)} 62z`} />
+          <path fill={pale ? '#d3e6df' : '#d85c08'} d={`M${low(x)} 62h${lw.toFixed(2)}v12a${(lw / 2).toFixed(2)} 17 0 0 1-${lw.toFixed(2)} 0z`} />
+        </>
+      );
+    })
+  }
+</svg>

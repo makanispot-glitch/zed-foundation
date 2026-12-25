@@ -1,0 +1,160 @@
+---
+/**
+ * Who does what, as one job: a sign goes up on two ropes. The teams wind one, the volunteers pull the
+ * other, and the board keeps its eye on the level. Point at a side and the sign tips towards the other.
+ */
+import HoistedSign from '~/components/art/HoistedSign.astro';
+import { path, type Locale } from '~/i18n';
+import type { AboutCopy } from './copy';
+
+interface Props {
+  copy: AboutCopy['governance'];
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+const [board, teams, volunteers] = copy.items;
+---
+
+<section class="how" data-hoist aria-labelledby="how-title">
+  <div class="inner">
+    <h2 id="how-title">{copy.title}</h2>
+    <div class="rig">
+      <div class="part board" data-card>
+        <h3>{board.title}</h3>
+        <p>{board.text}</p>
+      </div>
+      <HoistedSign />
+    </div>
+    <div class="part teams" data-side="left">
+      <h3>{teams.title}</h3>
+      <p>{teams.text}</p>
+    </div>
+    <div class="part volunteers" data-side="right">
+      <h3>{volunteers.title}</h3>
+      <p>{volunteers.text}</p>
+    </div>
+    <a class="plate" href={path(locale, '/transparency/')}>{copy.action}</a>
+  </div>
+</section>
+
+<script>
+  import './how';
+</script>
+
+<style>
+  .how {
+    position: relative;
+    overflow: clip;
+    background: var(--teal);
+    color: var(--white);
+  }
+  .inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0 1.2rem;
+    padding: 3rem var(--edge) 3.4rem;
+    max-inline-size: calc(var(--wide) + 4rem);
+    margin-inline: auto;
+  }
+  h2 {
+    grid-column: 1 / -1;
+    font-size: var(--t-sign-l);
+    color: var(--yellow);
+  }
+  h3 {
+    font-size: 1.75rem;
+  }
+  .board {
+    margin: 1rem 0.6rem 1.6rem;
+    padding: 0.9rem 1.2rem 1.1rem;
+    background: var(--yellow);
+    box-shadow: 0 0.5rem 0 var(--yellow-d);
+    color: var(--deep);
+  }
+  .rig {
+    grid-column: 1 / -1;
+    margin-inline: -0.6rem;
+  }
+  .rig :global(svg) {
+    inline-size: 100%;
+    block-size: auto;
+  }
+  /* The picture keeps its sides: the winch is on the left in both languages, and so are its words. */
+  .teams,
+  .volunteers {
+    margin-block-start: 0.8rem;
+  }
+  .part p {
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.1);
+  }
+  :lang(ar) .teams {
+    order: 2;
+  }
+  :lang(ar) .volunteers {
+    order: 1;
+  }
+  .plate {
+    order: 3;
+    grid-column: 1 / -1;
+    justify-self: start;
+    margin-block-start: 1.8rem;
+  }
+
+  @media (min-width: 60rem) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr) minmax(0, 1fr);
+      grid-template-rows: auto auto auto;
+      column-gap: 0;
+      padding-block: 4rem 4.5rem;
+    }
+    h2 {
+      grid-area: 1 / 1 / auto / -1;
+      font-size: min(8vw, 8.5rem);
+      align-self: end;
+    }
+    .rig {
+      grid-area: 2 / 1 / span 2 / -1;
+      position: relative;
+      margin: 1.4rem 0 0;
+    }
+    h3 {
+      font-size: clamp(2rem, 2.7vw, 2.8rem);
+    }
+    /* The board stands on the level, between the two ropes. */
+    .board {
+      position: absolute;
+      inset-block-end: 49.7%;
+      left: 36.4%;
+      inline-size: 27.2%;
+      margin: 0;
+      padding: 0.9rem 1.2rem 1.1rem;
+      box-shadow: none;
+      background: var(--white);
+      transform-origin: 50% 100%;
+    }
+    .teams,
+    .volunteers {
+      grid-row: 4;
+      margin-block-start: 0.6rem;
+    }
+    .teams {
+      grid-column: 1;
+    }
+    .volunteers {
+      grid-column: 3;
+    }
+    :lang(ar) .teams {
+      grid-column: 3;
+    }
+    :lang(ar) .volunteers {
+      grid-column: 1;
+    }
+    .plate {
+      grid-area: 4 / 2;
+      justify-self: center;
+      align-self: start;
+      margin-block-start: 1.2rem;
+    }
+  }
+</style>

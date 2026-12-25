@@ -1,0 +1,50 @@
+---
+/** A little house of the illustrated street map. SVG group; (x, y) is the middle of its foot. */
+import { ink, type Ink } from './palette';
+interface Props {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  color: Ink;
+  /** What stands on the roof. */
+  top?: 'tank' | 'dish' | 'wash' | 'loft' | undefined;
+  /** An awning over a shop on the ground floor. */
+  shop?: Ink | undefined;
+}
+const { x, y, w, h, color, top, shop } = Astro.props;
+const [lit, dark] = ink[color];
+const pale = color === 'white' || color === 'mint' || color === 'yellow' || color === 'wood';
+const glass = pale ? ink.teal[0] : ink.yellow[0];
+const cols = Math.max(2, Math.round(w / 32));
+const floors = Math.max(1, Math.floor((h - 40) / 34));
+const step = w / cols;
+const panes = Array.from({ length: floors * cols }, (_, i) => ({ px: (i % cols) * step + step / 2 - w / 2, py: -h + 14 + Math.floor(i / cols) * 34, shut: (i * 7 + w) % 5 === 0 }));
+const n = 6;
+---
+
+<g transform={`translate(${x} ${y})`}>
+  <path fill="#7fb3a4" d={`M${-w / 2} 0h${w}l-18 12h${-w}z`}></path>
+  {top === 'tank' && <><path fill={ink.deep[0]} d={`M${-w * 0.2} ${-h - 14}h4v14h-4zM${-w * 0.2 + 28} ${-h - 14}h4v14h-4z`} /><path fill={ink.white[1]} d={`M${-w * 0.2 - 4} ${-h - 34}h40v20h-40z`} /><path fill="#fff" d={`M${-w * 0.2 + 8} ${-h - 34}h28v20h-28z`} /></>}
+  {top === 'dish' && <><path fill={ink.deep[0]} d={`M${w * 0.2} ${-h - 16}h4v16h-4z`} /><path fill="#fff" d={`M${w * 0.2 - 14} ${-h - 34}q0 26 26 26z`} /><path stroke={ink.red[0]} stroke-width="3" d={`M${w * 0.2 - 2} ${-h - 20}l12-12`} /></>}
+  {top === 'wash' && <><path fill={ink.deep[0]} d={`M${-w * 0.36} ${-h - 26}h3v26h-3zM${w * 0.36} ${-h - 26}h3v26h-3zM${-w * 0.36} ${-h - 26}h${w * 0.73}v2h${-w * 0.73}z`} /><path fill={ink.orange[0]} d={`M${-w * 0.26} ${-h - 24}h14v14h-14z`} /><path fill="#fff" d={`M${-w * 0.26 + 18} ${-h - 24}h12v18h-12z`} /><path fill={ink.red[0]} d={`M${-w * 0.26 + 34} ${-h - 24}h10v12h-10z`} /></>}
+  {top === 'loft' && <><path fill={ink.red[1]} d={`M-14 ${-h - 40}h28v40h-28z`} /><path fill={ink.red[0]} d={`M-6 ${-h - 40}h20v40h-20z`} /><path fill={ink.yellow[0]} d={`M-2 ${-h - 30}h12v10h-12zM-2 ${-h - 14}h12v10h-12z`} /><path fill={ink.orange[0]} d={`M-18 ${-h - 40}L0 ${-h - 56}l18 16z`} /></>}
+  <path fill={dark} d={`M${-w / 2} ${-h}h${w}V0h${-w}z`}></path>
+  <path fill={lit} d={`M${-w / 2 + 9} ${-h}h${w - 9}V0h${9 - w}z`}></path>
+  <path fill={pale ? ink.red[0] : '#fff'} d={`M${-w / 2 - 4} ${-h - 5}h${w + 8}v9h${-w - 8}z`}></path>
+  {panes.map((p) => <path fill={p.shut ? dark : glass} d={`M${(p.px - 7).toFixed(1)} ${p.py}h15v19h-15z`} />)}
+  {
+    shop ? (
+      <>
+        <path fill={ink.deep[0]} d={`M${-w / 2 + 12} -28h${w - 20}V0h${20 - w}z`} />
+        <path fill={ink.yellow[0]} d={`M${-w / 2 + 18} -22h${(w - 32) * 0.55}V-6h${-(w - 32) * 0.55}z`} />
+        {Array.from({ length: n }, (_, i) => {
+          const s = (w + 4) / n;
+          return <path fill={i % 2 ? '#fff' : ink[shop][0]} d={`M${(-w / 2 - 2 + i * s).toFixed(1)} -36h${s.toFixed(1)}v10a${(s / 2).toFixed(1)} 6 0 0 1-${s.toFixed(1)} 0z`} />;
+        })}
+      </>
+    ) : (
+      <><path fill={ink.deep[0]} d="M-9-24H9V0H-9z" /><path fill={ink.orange[0]} d="M-5-24H9V0H-5z" /></>
+    )
+  }
+</g>

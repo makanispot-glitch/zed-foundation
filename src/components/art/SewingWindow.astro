@@ -1,0 +1,52 @@
+---
+/** A lit window with a family sewing machine on the sill table. */
+import { ink } from './palette';
+const louvres = Array.from({ length: 11 }, (_, i) => 24 + i * 17);
+---
+
+<svg viewBox="0 0 300 250" aria-hidden="true" focusable="false">
+  <!-- frame and light -->
+  <path fill="#083b40" d="M34 6h232v214H34z"></path>
+  <path fill="#fff" d="M46 6h220v208H46z"></path>
+  <path fill="#ffc533" d="M58 18h196v196H58z"></path>
+  <path fill="#ffd566" d="M58 18h196l-70 196H58z"></path>
+  <!-- curtain, gathered to one side -->
+  <path fill={ink.orange[0]} d="M254 18v120q-26-10-28-46-1-40-24-74z"></path>
+  <path fill={ink.orange[1]} d="M226 92q-1-40-24-74h13q22 34 22 78zM240 18h6q-2 60 4 118l-6-4q-8-54-4-114z"></path>
+  <!-- machine -->
+  <g data-machine>
+    <path fill={ink.red[0]} d="M58 186q30-8 44-4l18 4v28H58z"></path>
+    <path fill={ink.red[1]} d="M72 183l8 31h-8l-6-29zM92 181l5 33h-7l-4-33z"></path>
+    <path fill="#c9792b" d="M58 196h196v18H58z"></path>
+    <path fill="#f3b155" d="M58 196h196v7H58z"></path>
+    <path fill="#08292c" d="M92 182h134q5 0 5 5v9H87v-9q0-5 5-5z"></path>
+    <path fill="#08292c" d="M212 184v-66q0-18-18-18H112q-14 0-14 14v46h26v-24q0-8 8-8h40q12 0 12 12v44z"></path>
+    <path fill="#17707a" d="M212 184h-7v-64q0-13-13-13H112q-7 0-7 7l-7 0q0-14 14-14h82q18 0 18 18z"></path>
+    <path fill="none" stroke="#ffc533" stroke-width="3" stroke-linecap="round" d="M134 117h38M116 124v22"></path>
+    <path fill="#d3e6df" d="M108 160h5v18h-5zM103 176h16v5h-16z"></path>
+    <path fill="#08292c" d="M150 82h3v18h-3z"></path>
+    <path fill="#c8371f" d="M145 84h13v13h-13zM143 81h17v4h-17zM143 95h17v4h-17z"></path>
+    <path fill="none" stroke="#c8371f" stroke-width="2" d="M146 90L104 110v52"></path>
+    <g data-wheel>
+      <circle cx="222" cy="122" r="21" fill="#08292c"></circle>
+      <circle cx="222" cy="122" r="14" fill="#ffd566"></circle>
+      <path stroke="#08292c" stroke-width="5" d="M222 106v32M208 114l28 16M208 130l28-16"></path>
+      <circle cx="222" cy="122" r="5" fill="#d3e6df"></circle>
+    </g>
+  </g>
+  <!-- wooden shutters (شيش), folded open -->
+  {[2, 254].map((x) => (
+    <g transform={`translate(${x} 4)`}>
+      <path fill={ink.mint[1]} d="M0 0h44v216H0z" />
+      <path fill={ink.mint[0]} d="M6 0h38v216H6z" />
+      {louvres.map((y) => (
+        <>
+          <path fill="#7fb3a4" d={`M12 ${y - 12}h26v11H12z`} />
+          <path fill="#fff" d={`M12 ${y - 12}h26v4H12z`} />
+        </>
+      ))}
+    </g>
+  ))}
+  <path fill={ink.white[1]} d="M26 224h252v12H26z"></path>
+  <path fill="#fff" d="M20 216h262v11H20z"></path>
+</svg>

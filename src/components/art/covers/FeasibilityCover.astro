@@ -1,0 +1,73 @@
+---
+/** The shop drawn before it is built: a floor plan in chalk, a ruler, and a sum still waiting for its figures. */
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const lines = Array.from({ length: 14 }, (_, i) => i);
+const ticks = Array.from({ length: 17 }, (_, i) => i);
+---
+
+<svg class="art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMax slice" focusable="false">
+  <path fill="#0c4f55" d="M0-200h300v600H0z"></path>
+  <!-- drafting paper -->
+  {lines.map((i) => <path fill="#125f67" d={`M${12 + i * 21.300}-200h1.500v600h-1.500zM0 ${120 + i * 21.300}h300v1.500H0z`} />)}
+  <!-- fittings -->
+  <path fill="#ff7a1a" d="M172 160h72v22h-50v46h-22z"></path>
+  <path fill="#d85c08" d="M172 160h6v68h-6z"></path>
+  <path fill="#d9f0e6" d="M52 160h22v104H52z"></path>
+  <path fill="#aed3c5" d="M52 160h22v5H52zM52 183h22v5H52zM52 209h22v5H52zM52 235h22v5H52zM52 259h22v5H52z"></path>
+  <path fill="#ffc533" d="M196 268h48v26h-48z"></path>
+  <path fill="#e79d16" d="M196 268h6v26h-6zM216 268h5v26h-5z"></path>
+  <circle cx="219" cy="207" r="11" fill="#c8371f"></circle>
+  <circle cx="121" cy="190" r="11" fill="#c8371f"></circle>
+  <!-- walls, with a window on the street side and the door swinging in -->
+  <path fill="#fff" d="M38 146h220v10H48v142h42v10H38zM248 146h10v162H156v-10h92z"></path>
+  <path fill="#d9f0e6" d="M178 301h52v4h-52z"></path>
+  <path fill="#fff" d="M90 236h7v72h-7z"></path>
+  <path fill="none" stroke="#fff" stroke-width="2.500" d="M97 237a62 62 0 0 1 59 62"></path>
+  <!-- the sum: bars to add, one line, and an empty box for the answer -->
+  <g fill="#fff">
+    <path d="M40 326h54l-1 7H41zM40 342h36l-1 7H41zM40 358h46l-1 7H41zM36 374h66l-1 4H36z"></path>
+    <path d="M108 337h6v7h7v6h-7v7h-6v-7h-7v-6h7z"></path>
+  </g>
+  <!-- ruler -->
+  <g transform="translate(118 392) rotate(-24)">
+    <path fill="#083b40" d="M-4 8h216v34H-4z"></path>
+    <path fill="#c9792b" d="M0 0h216v36H0z"></path>
+    <path fill="#f3b155" d="M0 0h216v30H0z"></path>
+    {ticks.map((i) => <path fill="#08292c" d={`M${10 + i * 12.200} 0h2.200v${i % 4 === 0 ? 16 : 9}h-2.200z`} />)}
+    <circle cx="203" cy="20" r="4.500" fill="#083b40"></circle>
+  </g>
+  <!-- pencil -->
+  <g transform="translate(276 214) rotate(18)">
+    <path fill="#083b40" d="M-13 6h16v112l-8 20-8-14z"></path>
+    <path fill="#e2563d" d="M-8 0H8v112H-8z"></path>
+    <path fill="#9c2813" d="M-8 0h5v112h-5z"></path>
+    <path fill="#d3e6df" d="M-8-12H8V0H-8z"></path>
+    <path fill="#ff7a1a" d="M-8-22q8-7 16 0v10H-8z"></path>
+    <path fill="#fbe0a8" d="M-8 112H8L2 132h-4z"></path>
+    <path fill="#08292c" d="M-2 132h4l-2 8z"></path>
+  </g>
+</svg>
+<strong class="t">{title}</strong>
+
+<style>
+  .art {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .t {
+    position: absolute;
+    inset: 5cqi 7cqi auto;
+    color: #fff;
+    font: 400 15.500cqi/1.18 'Lalezar', 'Vazirmatn Variable', sans-serif;
+    text-wrap: balance;
+  }
+  .t:lang(en) {
+    line-height: 0.96;
+    inset-block-start: 7cqi;
+  }
+</style>

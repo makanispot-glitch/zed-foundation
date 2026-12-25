@@ -1,0 +1,241 @@
+---
+/** Every other programme: a classroom door on a long corridor. Works for one door and for twenty. */
+import BagHooks from '~/components/art/BagHooks.astro';
+import SchoolDoor from '~/components/art/SchoolDoor.astro';
+import Pager from '~/components/site/Pager.astro';
+import { path, useUi, type Locale } from '~/i18n';
+import { programmesPath, type Item, type ProgrammesPage } from '~/lib/content';
+
+interface Props {
+  title: string;
+  locale: Locale;
+  items: Item<'programmes'>[];
+  /** The way back to the list, on pages of one programme. */
+  back?: string;
+  /** Which page of the list this is. From page 2 on the corridor is the whole page. */
+  view?: ProgrammesPage;
+  /** The number of the page, beside its title. */
+  note?: string | undefined;
+}
+const { title, locale, items, back, view, note } = Astro.props;
+const t = useUi(locale);
+const alone = Boolean(view && view.page > 1);
+const [Title, Name] = alone ? (['h1', 'h2'] as const) : (['h2', 'h3'] as const);
+/** A campaign and a class do not share a door, even when each is alone in the corridor. */
+const paint = (p: Item<'programmes'>, i: number) => i + (p.category === 'campaign' ? 2 : 1);
+---
+
+<section class:list={['corridor', { few: items.length < 3, alone }]} aria-labelledby="corridor-title">
+  <i class="beam" aria-hidden="true"></i>
+  <div class="hall">
+    <div class="top">
+      <Title class="title" id="corridor-title">{title}</Title>
+      {note && <p>{note}</p>}
+    </div>
+    <ul>
+      {
+        items.map((p, i) => (
+          <li>
+            <SchoolDoor class="door" n={paint(p, i)} />
+            <div class="sign">
+              <p class="kind"><span>{t.categories[p.category]}</span>{p.state && <span>{t.states[p.state]}</span>}</p>
+              <Name class:list={['name', { long: p.title.length > 45 }]}><a href={path(locale, `/programs/${p.slug}/`)}>{p.title}</a></Name>
+              <p class="sum">{p.summary}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+    {items.length === 1 && <BagHooks class="bags" />}
+  </div>
+  {view && view.pages > 1 && <div class="pages"><Pager locale={locale} page={view.page} pages={view.pages} list="programmes" to={(n) => path(locale, programmesPath(n))} /></div>}
+  <div class="floor">
+    {back && <a class="plate teal" href={path(locale, '/programs/')}>{back}</a>}
+  </div>
+</section>
+
+<style>
+  .corridor {
+    --dado: 6.4rem;
+    position: relative;
+    overflow: clip;
+    background: var(--mint);
+  }
+  .beam {
+    display: block;
+    block-size: 1.7rem;
+    background: linear-gradient(var(--white) 0 0.6rem, var(--mint-d) 0.6rem 1.1rem, var(--mint-x) 1.1rem);
+  }
+  .hall {
+    max-inline-size: calc(var(--wide) + 4rem);
+    margin-inline: auto;
+    padding: 1.8rem var(--edge) 0;
+  }
+  .title {
+    font-size: var(--t-sign-l);
+  }
+  .top p {
+    font-size: var(--t-lead);
+    font-weight: 700;
+  }
+  .alone .beam {
+    display: none;
+  }
+  .alone .hall {
+    padding-block-start: calc(var(--head) + 1rem);
+  }
+  .alone .title {
+    font-size: var(--t-sign-xl);
+  }
+  /* The skirting board and the floor of the corridor, then the numbers on the wall downstairs. */
+  .pages {
+    --wall: var(--mint-x);
+    --dots: var(--deep);
+    padding: 2rem var(--edge) 2.6rem;
+    border-block-start: 0.5rem solid var(--mint-x);
+    background: var(--mint);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+    column-gap: 2rem;
+  }
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 7.6rem minmax(0, 1fr);
+    gap: 1.1rem;
+    padding-block-start: 1.4rem;
+  }
+  /* The painted dado and the skirting run behind every door. */
+  li::before {
+    content: '';
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline: -100vw;
+    block-size: 4.7rem;
+    z-index: 0;
+    background: linear-gradient(var(--teal) 0 0.3rem, var(--mint-d) 0.3rem calc(100% - 0.7rem), var(--teal-l) 0);
+  }
+  li :global(.door) {
+    position: relative;
+    z-index: 1;
+    align-self: end;
+    inline-size: 100%;
+    block-size: auto;
+  }
+  .sign {
+    position: relative;
+    z-index: 1;
+    align-self: end;
+    margin-block-end: 5.6rem;
+  }
+  /* Strips of paper pasted over the name: what it is, and where it stands. */
+  .kind {
+    display: flex;
+    flex-wrap: wrap;
+    margin-block-end: 0.45rem;
+    font-weight: 700;
+    line-height: 1.5;
+    transform: rotate(-1deg);
+  }
+  .kind span {
+    padding: 0.02rem 0.65rem 0.12rem;
+    background: var(--red);
+    color: var(--white);
+  }
+  .kind span + span {
+    background: var(--yellow);
+    color: var(--deep);
+  }
+  .name {
+    font-size: var(--t-sign-s);
+    overflow-wrap: anywhere;
+  }
+  .name.long {
+    font-size: 1.375rem;
+  }
+  .name a {
+    text-decoration: none;
+  }
+  .name a::after {
+    content: '';
+    position: absolute;
+    inset: -6rem -0.4rem -5.4rem;
+    inset-inline-start: -9rem;
+  }
+  .name a:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .name a:focus-visible::after {
+    outline: 3px solid var(--deep);
+    border-radius: var(--r);
+  }
+  .sum {
+    margin-block-start: 0.35rem;
+    overflow-wrap: anywhere;
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.15);
+  }
+  li:is(:hover, :focus-within) .name a {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--orange);
+  }
+  li:is(:hover, :focus-within) :global(.leaf) {
+    transform: scaleX(0.55);
+  }
+  .hall {
+    position: relative;
+  }
+  .hall :global(.bags) {
+    display: none;
+  }
+  .floor {
+    position: relative;
+    display: grid;
+    align-items: start;
+    justify-items: start;
+    min-block-size: 3.4rem;
+    padding: 1.3rem max(var(--edge), (100vw - var(--wide) - 4rem) / 2 + var(--edge)) 0;
+    background:
+      repeating-linear-gradient(to left, var(--white) 0 3.2rem, var(--teal-d) 3.2rem 6.4rem) 0 100% / 100% 0.9rem no-repeat,
+      var(--mint-x);
+  }
+  .floor:has(a) {
+    padding-block-end: 2.6rem;
+  }
+  @media (min-width: 60rem) {
+    .hall {
+      padding-block-start: 2.6rem;
+    }
+    li {
+      grid-template-columns: 9.6rem minmax(0, 1fr);
+      gap: 1.6rem;
+      padding-block-start: 2.2rem;
+    }
+    .few ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .few li {
+      grid-template-columns: 12rem minmax(0, 1fr);
+    }
+    .few .name:not(.long) {
+      font-size: var(--t-sign-m);
+    }
+    .hall :global(.bags) {
+      display: block;
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-end: calc(var(--edge) + 1rem);
+      inline-size: min(36vw, 35rem);
+      block-size: auto;
+    }
+    .sum {
+      font-size: 1.1875rem;
+      max-inline-size: 24rem;
+    }
+  }
+</style>

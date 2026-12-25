@@ -1,0 +1,374 @@
+---
+/**
+ * One stretch of the afternoon street, drawn in units: 440 tall, standing on its bottom edge.
+ * `x` is always counted from the side the journey starts on, so the street mirrors with the language
+ * while every object keeps its own light from the right.
+ */
+import Crate from '~/components/art/Crate.astro';
+import Shelf from '~/components/art/Shelf.astro';
+import Stock from '~/components/art/Stock.astro';
+import { ink } from '~/components/art/palette';
+
+export type Place = 'idea' | 'study' | 'training' | 'papers' | 'shop' | 'trees' | 'pole' | 'narrow' | 'balcony';
+interface Props {
+  kind: Place;
+  heads: 'left' | 'right';
+}
+const { kind, heads } = Astro.props;
+const stops: readonly Place[] = ['idea', 'study', 'training', 'papers', 'shop'];
+const W = stops.includes(kind) ? 520 : 240;
+const H = 440;
+/** Left edge of something `w` wide that starts `x` units along the way, `up` units above the pavement (its bottom). */
+const put = (x: number, w: number, up = 0) => `translate(${heads === 'left' ? W - x - w : x} ${H - up})`;
+const [wood, woodD] = ink.wood;
+const tealL = '#17707a';
+---
+
+<svg class="street-art" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+  {
+    kind === 'idea' && (
+      <>
+        {/* a home, with a light on upstairs */}
+        <g transform={put(4, 470)}>
+          <g transform="translate(-232 -456)">
+            <path fill="#083b40" d="M296 74h7v44h-7zM280 112h40v6h-40z" />
+            <path fill={ink.white[1]} d="M262 34a46 46 0 0 0 66 54z" />
+            <path fill="#fff" d="M264 30a47 47 0 0 0 67 54z" />
+            <path stroke="#083b40" stroke-width="4" stroke-linecap="round" d="M297 57l27-29" />
+            <circle cx="325" cy="27" r="6" fill={ink.red[0]} />
+          </g>
+          <path fill={ink.teal[1]} d="M0-330h470V0H0z" />
+          <path fill={ink.teal[0]} d="M14-330h456V0H14z" />
+          <path fill={ink.teal[1]} d="M14-46h456V0H14z" />
+          <path fill={ink.white[1]} d="M-8-330h486v14H-8z" />
+          <path fill="#fff" d="M-8-338h486v12H-8z" />
+        </g>
+        <g transform={put(98, 190, 172)}>
+          <path fill={ink.teal[1]} d="M-10-122h196V8H-10z" />
+          <path fill="#fff" d="M28-134h134V0H28z" />
+          <path fill={ink.yellow[0]} d="M37-125h116V-6H37z" />
+          <circle cx="95" cy="-72" r="42" fill="#ffd566" />
+          <path fill={ink.deep[0]} d="M93.500-125h3v26h-3zM87-101h16v12H87z" />
+          <path fill="#fff" d="M95-91c13 0 22 9 22 21 0 11-10 15-11 25H84c-1-10-11-14-11-25 0-12 9-21 22-21z" />
+          <path fill={ink.white[1]} d="M84-41h22v5H84z" />
+          <path fill={ink.orange[0]} d="M153-125v78q-20-12-20-38 0-24-14-40z" />
+          <path fill={ink.orange[1]} d="M119-125h9q12 18 11 42 2 20 14 30v6q-20-12-20-38 0-24-14-40z" />
+          {[0, 158].map((x) => (
+            <g transform={`translate(${x} -134)`}>
+              <path fill={ink.mint[1]} d="M0 0h32v134H0z" />
+              <path fill={ink.mint[0]} d="M5 0h27v134H5z" />
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path fill="#7fb3a4" d={`M9 ${8 + i * 15.500}h19v8H9z`} />)}
+            </g>
+          ))}
+          <path fill={ink.white[1]} d="M18 4h154v8H18z" />
+          <path fill="#fff" d="M12-3h166v9H12z" />
+        </g>
+        <g transform={put(368, 86)}>
+          <path fill="#fff" d="M-7-184H93V0H-7z" />
+          <path fill={ink.orange[1]} d="M0-176h86V0H0z" />
+          <path fill={ink.orange[0]} d="M9-176h77V0H9z" />
+          <path fill={ink.orange[1]} d="M18-164h58v62H18zM18-88h58v66H18z" />
+          <path fill="#ff9142" d="M23-159h53v57H23zM23-83h53v61H23z" />
+          <circle cx="16" cy="-94" r="5" fill={ink.deep[0]} />
+          <path fill={ink.white[1]} d="M-14-8h114v8H-14z" />
+        </g>
+        <g transform={put(478, 42)}>
+          <path fill={woodD} d="M15-90h10V-30H15z" />
+          <path fill={ink.green[1]} d="M-14-168h64v84h-64z" />
+          <path fill={ink.green[0]} d="M0-168h50v84H0z" />
+          <path fill={ink.red[1]} d="M0-34h40L36 0H4z" />
+          <path fill={ink.red[0]} d="M9-34h31L36 0H12z" />
+        </g>
+      </>
+    )
+  }
+  {
+    kind === 'study' && (
+      <>
+        {/* the market: what sells, for how much, next to whom */}
+        <g transform={put(0, 350)}>
+          <path fill={ink.mint[1]} d="M0-300h350V0H0z" />
+          <path fill={ink.mint[0]} d="M12-300h338V0H12z" />
+          <path fill="#7fb3a4" d="M12-44h338V0H12z" />
+          <path fill={ink.red[1]} d="M-8-300h366v12H-8z" />
+          <path fill={ink.red[0]} d="M-8-310h366v14H-8z" />
+          <path fill={ink.teal[1]} d="M62-310h6v-30h-6zM112-310h6v-30h-6z" />
+          <path fill="#fff" d="M46-376h88q10 18 0 38H46q-12-20 0-38z" />
+          <path fill={ink.white[1]} d="M46-376h14q-10 18 0 38H46q-12-20 0-38z" />
+        </g>
+        <g transform={put(58, 220, 146)}>
+          {/* chalked up on the wall: bars that climb */}
+          <path fill={ink.mint[1]} d="M-12-118h220V12H-12z" />
+          <path fill={woodD} d="M0-128h220V0H0z" />
+          <path fill={wood} d="M7-128h213v121H7z" />
+          <path fill={ink.deep[0]} d="M14-121h199V-14H14z" />
+          <path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" d="M32-106v78h162" />
+          <path fill={ink.yellow[0]} d="M48-56h20v24H48z" />
+          <path fill="#fff" d="M80-68h20v36H80z" />
+          <path fill={ink.yellow[0]} d="M112-60h20v28h-20z" />
+          <path fill={ink.orange[0]} d="M144-90h20v58h-20z" />
+          <path fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9" d="M56-78l34-12 32 6 44-24" />
+        </g>
+        <g transform={put(330, 190)}>
+          <path fill={woodD} d="M6-228h9V0H6zM176-228h9V0h-9z" />
+          <path fill={woodD} d="M0-72h190v72H0z" />
+          <path fill={wood} d="M12-72h178v72H12z" />
+          <path fill={ink.teal[0]} d="M12-60h178v44H12z" />
+          <path fill={ink.yellow[0]} d="M12-40h178v5H12z" />
+          <Crate x={14} y={-72} w={78} h={34} fruit="red" />
+          <Crate x={100} y={-72} w={80} h={34} fruit="orange" leaves />
+          <Crate x={52} y={-122} w={84} h={32} fruit="green" />
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => (
+            <>
+              <path fill={i % 2 ? '#fff' : ink.red[0]} d={`M${8 + i * 24.900}-250h24.900L${-14 + (i + 1) * 31.200}-206h-31.200z`} />
+              <path fill={i % 2 ? ink.white[1] : ink.red[1]} d={`M${-14 + i * 31.200}-206h31.200v8a15.600 12 0 0 1-31.200 0z`} />
+            </>
+          ))}
+        </g>
+      </>
+    )
+  }
+  {
+    kind === 'training' && (
+      <>
+        {/* a workshop: every tool has a place */}
+        <g transform={put(0, 500)}>
+          <path fill={ink.yellow[1]} d="M0-312h500V0H0z" />
+          <path fill={ink.yellow[0]} d="M13-312h487V0H13z" />
+          <path fill="#fff" d="M-8-322h516v13H-8z" />
+          <path fill={ink.white[1]} d="M-8-312h516v7H-8z" />
+          <path fill={ink.teal[1]} d="M430-322h9v-52h-9z" />
+          <path fill={ink.teal[0]} d="M418-388q16-10 32 0v16h-32z" />
+        </g>
+        {/* half the wall has had its new coat */}
+        <g transform={put(20, 270)}>
+          <path fill="#fff" d="M0-296h270v92l-14 0v16h-24v-22h-22v40h-26v-28h-20v18h-28v-26h-24v44h-26v-30H62v14H36v-26H18v18H0z" opacity="0.92" />
+        </g>
+        {[46, 172].map((x) => (
+          <g transform={put(x, 82, 214)}>
+            <path fill={ink.teal[0]} d="M0-70h82V0H0z" />
+            <path fill={ink.teal[1]} d="M0-70h8V0H0z" />
+            <path fill={tealL} d="M14-62h27v54H14zM47-62h27v54H47z" />
+            <path fill={ink.mint[0]} d="M18-62h9L20-8h-6v-20zM55-62h7L52-8h-5v-14z" />
+            <path fill={ink.white[1]} d="M-6 0h94v7H-6z" />
+          </g>
+        ))}
+        <g transform={put(312, 174)}>
+          <path fill={ink.red[1]} d="M-8-216h190V0H-8z" />
+          <path fill={ink.red[0]} d="M4-216h178V0H4z" />
+          <path fill={ink.deep[0]} d="M10-206h162V0H10z" />
+          <path fill={ink.teal[0]} d="M20-196h142v96H20z" />
+          {/* hammer, spanner, saw, square */}
+          <path fill={wood} d="M36-166h7v50h-7z" />
+          <path fill={ink.white[1]} d="M28-182h26v16H30q-6-2-2-16z" />
+          <path fill="#fff" d="M68-184l6 8 8 0 5-8q8 10-4 20v44h-9v-44q-12-8-6-20z" />
+          <path fill={ink.orange[0]} d="M98-184h16v22H98z" />
+          <path fill="#fff" d="M98-162h16l-4 46h-8z" />
+          <path fill={ink.yellow[0]} d="M124-184h8v48h24v8h-32z" />
+          <path fill={woodD} d="M10-66h162v8H10z" />
+          <path fill={wood} d="M10-74h162v9H10z" />
+          <path fill={woodD} d="M24-58h10V0H24zM148-58h10V0h-10z" />
+          {/* vice and a tin of brushes */}
+          <path fill={ink.red[0]} d="M112-94h34v10h-6v10h-20v-10h-8z" />
+          <path fill={ink.white[1]} d="M146-91h10v4h-10z" />
+          <path fill={ink.yellow[0]} d="M48-96h22v22H48z" />
+          <path fill="#fff" d="M51-114h4v18h-4zM58-118h4v22h-4zM65-112h4v16h-4z" />
+          <path fill={ink.red[0]} d="M49-122h8v9h-8zM56-126h8v9h-8zM63-120h8v9h-8z" />
+          <Stock kind="stool" x={56} y={0} />
+        </g>
+        <g transform={put(290, 34)}>
+          <path fill={woodD} d="M2-250h6L-2 0h-7zM30-250h6L46 0h-7z" />
+          {[0, 1, 2, 3, 4, 5, 6].map((i) => <path fill={wood} d={`M${1 - i * 1.300} ${-226 + i * 34}h${36 + i * 2.600}v6h${-36 - i * 2.600}z`} />)}
+        </g>
+      </>
+    )
+  }
+  {
+    kind === 'papers' && (
+      <>
+        {/* an accountant's office on the ground floor */}
+        <g transform={put(6, 494)}>
+          <path fill={ink.deep[0]} d="M0-344h494V0H0z" />
+          <path fill={tealL} d="M14-344h480V0H14z" />
+          <path fill={ink.teal[0]} d="M14-52h480V0H14zM14-242h480v8H14z" />
+          <path fill={ink.white[1]} d="M-8-344h510v14H-8z" />
+          <path fill="#fff" d="M-8-354h510v13H-8z" />
+        </g>
+        {[44, 146, 248].map((x, i) => (
+          <g transform={put(x, 66, 262)}>
+            <path fill="#fff" d="M-5-66h76V4H-5z" />
+            <path fill={i === 1 ? ink.yellow[0] : ink.deep[0]} d="M2-60h62V-2H2z" />
+            <path fill={i === 1 ? '#ffd566' : ink.teal[0]} d="M12-60h20L22-2H4z" />
+            <path fill="#fff" d="M31-60h4V-2h-4z" />
+          </g>
+        ))}
+        <g transform={put(334, 144, 94)}>
+          <path fill={ink.teal[1]} d="M-12-132h156V10H-12z" />
+          <path fill="#fff" d="M0-140h144V0H0z" />
+          <path fill={ink.yellow[0]} d="M9-131h126V-8H9z" />
+          <path fill={woodD} d="M9-76h126v6H9z" />
+          {([ink.red, ink.red, ink.white, ink.teal, ink.teal, ink.orange, ink.white] as const).map((c, i) => (
+            <>
+              <path fill={c[0]} d={`M${18 + i * 16}-116h14v40h-14z`} />
+              <path fill={c[1]} d={`M${18 + i * 16}-116h4v40h-4z`} />
+              <circle cx={`${27 + i * 16}`} cy="-86" r="3" fill={i === 2 || i === 6 ? ink.red[0] : '#fff'} />
+            </>
+          ))}
+          {/* lamp and a tidy pile on the desk */}
+          <path fill={ink.deep[0]} d="M34-14h26v6H34zM45-46h4v32h-4z" />
+          <path fill={ink.green[0]} d="M30-46h34l-6-14H36z" />
+          <path fill={ink.green[1]} d="M30-46h8l4-14h-6z" />
+          <path fill="#fff" d="M82-38h40v30H82z" />
+          <path fill={ink.white[1]} d="M82-31h40v2H82zM82-24h40v2H82zM82-17h40v2H82z" />
+          <path fill={ink.red[0]} d="M88-44h30v6H88z" />
+          <path fill={ink.white[1]} d="M-8 0h160v8H-8z" />
+        </g>
+        <g transform={put(344, 124)}>
+          {/* a trough of plants under the window */}
+          <path fill={ink.green[1]} d="M4-48q-8-20 8-30 14 8 10 30zM56-46q-6-28 10-36 12 12 6 36zM98-46q-2-22 14-28 8 14 0 28z" />
+          <path fill={ink.green[0]} d="M24-46q-4-30 12-38 12 14 4 38zM76-46q-2-26 12-34 10 14 4 34z" />
+          <path fill={ink.orange[1]} d="M0-46h124v40H0z" />
+          <path fill={ink.orange[0]} d="M12-46h112v40H12z" />
+          <path fill={ink.deep[0]} d="M8-6h14v6H8zM102-6h14v6h-14z" />
+        </g>
+      </>
+    )
+  }
+  {
+    kind === 'shop' && (
+      <>
+        <g transform={`translate(0 ${H})`}>
+          <path fill={ink.mint[1]} d="M-14-430h548V0H-14z" />
+          <path fill={ink.mint[0]} d="M0-430h534V0H0z" />
+          <path fill="#7fb3a4" d="M0-48h534V0H0z" />
+          <path fill={ink.white[1]} d="M-22-430h564v14H-22z" />
+          <path fill="#fff" d="M-22-440h564v13H-22z" />
+          {/* inside */}
+          <path fill={ink.yellow[0]} d="M30-290h460V0H30z" />
+          <path fill="#ffd566" d="M150-290h220l84 290H66z" />
+          <path fill={ink.orange[0]} d="M30-20h460V0H30z" />
+          <Shelf x={40} y={-205} w={440} goods={[['jar', 'white', 'red'], ['can', 'teal'], ['bottle', 'red'], ['gap', 'red'], ['gap', 'red'], ['gap', 'red'], ['gap', 'red'], ['gap', 'red'], ['jar', 'white', 'teal'], ['box', 'teal', 'yellow'], ['can', 'red']]} />
+          <Shelf x={40} y={-128} w={440} goods={[['box', 'red'], ['jar', 'mint', 'red'], ['gap', 'red'], ['gap', 'red'], ['gap', 'red'], ['gap', 'red'], ['gap', 'red'], ['gap', 'red'], ['glasses'], ['bottle', 'teal']]} />
+          <g class="landed">
+            <Stock kind="kettle" x={186} y={-205} />
+            <Stock kind="spools" x={262} y={-205} />
+            <Stock kind="soap" x={180} y={-128} />
+            <Stock kind="eggs" x={250} y={-128} />
+          </g>
+          {/* counter */}
+          <path fill={ink.red[1]} d="M58-44h404V-6H58z" />
+          <path fill={ink.red[0]} d="M72-44h390V-6H72z" />
+          {[0, 1, 2, 3].map((i) => <path fill="#d94a30" d={`M${84 + i * 94}-36h84v24h-84z`} />)}
+          <path fill="#fff" d="M46-52h428v7H46z" />
+          <path fill={ink.white[1]} d="M46-45h428v4H46z" />
+        </g>
+        <g class="landed" transform={put(344, 104, 52)}><Stock kind="slate" x={0} y={0} /></g>
+      </>
+    )
+  }
+  {
+    kind === 'trees' && (
+      <>
+        {/* ficus, cut square as every pavement tree is */}
+        {[16, 136].map((x, i) => (
+          <g transform={put(x, 90)}>
+            <path fill={woodD} d="M38-90h7V0h-7z" />
+            <path fill={wood} d="M44-90h7V0h-7z" />
+            <path fill={ink.green[1]} d={i ? 'M0-176h90v92H0z' : 'M0-206h90v122H0z'} />
+            <path fill={ink.green[0]} d={i ? 'M18-176h72v92H18z' : 'M18-206h72v122H18z'} />
+            <path fill={ink.green[1]} d="M34-150h14v14H34zM60-128h14v14H60zM36-112h14v14H36zM62-164h12v12H62z" />
+            <path fill="#fff" d="M38-46h13V0H38z" />
+          </g>
+        ))}
+      </>
+    )
+  }
+  {
+    kind === 'pole' && (
+      <>
+        <g transform={put(20, 90)}>
+          <path fill={ink.red[1]} d="M0-128h90V0H0z" />
+          <path fill={ink.red[0]} d="M12-128h78V0H12z" />
+          <path fill="#fff" d="M-5-136h100v10H-5z" />
+          <path fill={ink.deep[0]} d="M28-104h46V0H28z" />
+          <path fill={ink.teal[0]} d="M34-98h40V0H34z" />
+          <path fill={ink.yellow[0]} d="M38-56h5v12h-5z" />
+        </g>
+        <g transform={put(150, 40)}>
+          <path fill={ink.white[1]} d="M14-392h16L34 0H10z" />
+          <path fill="#fff" d="M20-392h10L34 0H20z" />
+          <path fill={ink.deep[0]} d="M-14-366h72v7h-72zM-6-340h56v6H-6z" />
+          <path fill={ink.teal[0]} d="M-14-378h7v12h-7zM19-404h7v12h-7zM51-378h7v12h-7zM-6-352h6v12h-6zM44-352h6v12h-6z" />
+          <path fill={ink.yellow[0]} d="M12-150h21v26H12z" />
+          <path fill={ink.deep[0]} d="M24-147l-8 12h6l-3 9 9-12h-6z" />
+        </g>
+      </>
+    )
+  }
+  {
+    kind === 'narrow' && (
+      <g transform={put(18, 200)}>
+        <path fill={ink.red[1]} d="M0-392h200V0H0z" />
+        <path fill={ink.red[0]} d="M13-392h187V0H13z" />
+        <path fill="#fff" d="M-6-402h212v13H-6z" />
+        <path fill={ink.white[1]} d="M-6-391h212v7H-6z" />
+        {/* balcony with the washing out */}
+        <path fill={ink.deep[0]} d="M56-352h90v96H56z" />
+        <path fill={ink.yellow[0]} d="M64-344h36v88H64zM104-344h34v88h-34z" />
+        <path fill={ink.orange[0]} d="M64-344h12q6 40 0 88H64zM126-344h12v88h-12q-6-48 0-88z" />
+        <path fill={ink.white[1]} d="M24-252h152v10H24z" />
+        <path fill="#fff" d="M24-262h152v11H24z" />
+        <path fill="#fff" d={[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((i) => `M${28 + i * 14}-302h4v42h-4z`).join('')} />
+        <path fill="#fff" d="M22-306h156v6H22z" />
+        <path fill={ink.yellow[0]} d="M36-304h34v52H36z" />
+        <path fill={ink.yellow[1]} d="M36-304h8v52h-8z" />
+        <path fill={ink.mint[0]} d="M78-304h26v40H78z" />
+        <path fill={ink.mint[1]} d="M78-304h7v40h-7z" />
+        {[34, 118].map((x) => (
+          <>
+            <path fill="#fff" d={`M${x}-208h54v76h-54z`} />
+            <path fill={ink.teal[0]} d={`M${x + 6}-202h42v64h-42z`} />
+            <path fill={tealL} d={`M${x + 6}-202h19v64h-19z`} />
+          </>
+        ))}
+        <path fill={ink.deep[0]} d="M30-104h146V0H30z" />
+        {[0, 1, 2, 3, 4, 5, 6].map((i) => <path fill={i % 2 ? ink.teal[0] : tealL} d={`M34 ${-100 + i * 14}h138v13H34z`} />)}
+      </g>
+    )
+  }
+  {
+    kind === 'balcony' && (
+      <g transform={put(14, 212)}>
+        <path fill={ink.white[1]} d="M0-350h212V0H0z" />
+        <path fill="#fff" d="M13-350h199V0H13z" />
+        <path fill={ink.teal[0]} d="M13-60h199V0H13z" />
+        <path fill={ink.teal[1]} d="M-6-350h224v10H-6z" />
+        <path fill={tealL} d="M-6-360h224v12H-6z" />
+        {[34, 124].map((x, i) => (
+          <>
+            <path fill={ink.mint[1]} d={`M${x}-316h62v82h-62z`} />
+            <path fill={i ? ink.deep[0] : ink.yellow[0]} d={`M${x + 8}-316h46v82h-46z`} />
+            <path fill={i ? ink.teal[0] : '#ffd566'} d={`M${x + 14}-316h16l-8 82h-14v-40z`} />
+            <path fill={ink.white[1]} d={`M${x - 6}-234h74v8h-74z`} />
+          </>
+        ))}
+        <path fill={ink.orange[1]} d="M50-176h112V0H50z" />
+        <path fill={ink.orange[0]} d="M60-176h102V0H60z" />
+        <path fill={ink.orange[1]} d="M70-164h38v70H70zM114-164h38v70h-38zM70-84h38v70H70zM114-84h38v70h-38z" />
+        <path fill={ink.yellow[0]} d="M50-206h112v30H50z" />
+        <path fill={ink.yellow[1]} d="M50-206h10v30H50z" />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .street-art {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    overflow: visible;
+  }
+</style>

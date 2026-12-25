@@ -1,0 +1,54 @@
+---
+/** What lies beside an open book on a table, seen from above: a glass of tea, spectacles, a pencil. */
+interface Props {
+  kind: 'tea' | 'glasses' | 'pencil';
+  class?: string;
+}
+const { kind, class: className } = Astro.props;
+const box = { tea: '0 0 170 160', glasses: '0 0 260 130', pencil: '0 0 280 70' }[kind];
+---
+
+<svg class={className} viewBox={box} aria-hidden="true" focusable="false">
+  {
+    kind === 'tea' && (
+      <>
+        <ellipse cx="74" cy="90" rx="70" ry="68" fill="#c9792b" />
+        <circle cx="86" cy="76" r="70" fill="#d3e6df" />
+        <circle cx="87" cy="75" r="62" fill="#fff" />
+        <circle cx="87" cy="75" r="44" fill="#aed3c5" />
+        <circle cx="87" cy="75" r="37" fill="#c8371f" />
+        <circle cx="87" cy="75" r="30" fill="#8f2210" />
+        <path fill="#3f9b45" d="M72 64q14-14 26 0-12 12-26 0zM88 78q14-6 18 8-14 4-18-8z" />
+        <path stroke="#7fb3a4" stroke-width="7" stroke-linecap="round" d="M128 106l24 32" />
+        <ellipse cx="122" cy="98" rx="10" ry="14" transform="rotate(-38 122 98)" fill="#7fb3a4" />
+      </>
+    )
+  }
+  {
+    kind === 'glasses' && (
+      <>
+        <path fill="none" stroke="#c9792b" stroke-width="11" stroke-linejoin="round" d="M22 116L8 40 30 24M206 118l34-70-16-20" />
+        <path fill="none" stroke="#08292c" stroke-width="10" stroke-linejoin="round" d="M32 104L18 30l22-14M218 104l30-72-18-16" />
+        <circle cx="72" cy="78" r="42" fill="#fff" opacity="0.35" />
+        <circle cx="178" cy="78" r="42" fill="#fff" opacity="0.35" />
+        <path fill="#fff" opacity="0.6" d="M88 46l14 10-38 56-14-10zM194 46l14 10-38 56-14-10z" />
+        <circle cx="72" cy="78" r="42" fill="none" stroke="#08292c" stroke-width="11" />
+        <circle cx="178" cy="78" r="42" fill="none" stroke="#08292c" stroke-width="11" />
+        <path fill="none" stroke="#08292c" stroke-width="10" d="M112 68q13-12 26 0" />
+      </>
+    )
+  }
+  {
+    kind === 'pencil' && (
+      <g transform="rotate(-6 140 35)">
+        <path fill="#c9792b" d="M12 30h212l34 10-34 14H12z" />
+        <path fill="#8f2210" d="M10 22h214v20H10z" />
+        <path fill="#c8371f" d="M10 18h214v12H10z" />
+        <path fill="#fbe0a8" d="M224 18l38 12-38 12z" />
+        <path fill="#08292c" d="M250 26l12 4-12 4z" />
+        <path fill="#aed3c5" d="M22 18h14v24H22z" />
+        <path fill="#ffc533" d="M4 18h18v24H4z" />
+      </g>
+    )
+  }
+</svg>

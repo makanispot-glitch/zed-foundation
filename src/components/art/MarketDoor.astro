@@ -1,0 +1,72 @@
+---
+/**
+ * The two doors at the end of the market. `gate`: the double door of a workshop, one leaf open, light on.
+ * `mail`: a street door with a brass letter box and a letter half way in ([data-letter]).
+ * Both stand on the bottom edge.
+ */
+import { ink } from './palette';
+interface Props {
+  kind: 'gate' | 'mail';
+  class?: string;
+}
+const { kind, class: className } = Astro.props;
+const [wood, woodD] = ink.wood;
+---
+
+{
+  kind === 'gate' ? (
+    <svg class={className} viewBox="0 0 330 360" aria-hidden="true" focusable="false">
+      <path fill="#fff" d="M52 24h226v336H52z" />
+      <path fill={ink.white[1]} d="M52 24h14v336H52zM44 12h242v14H44z" />
+      <path fill="#fff" d="M44 8h242v12H44z" />
+      <path fill={ink.yellow[0]} d="M70 42h190v318H70z" />
+      <path fill="#ffd566" d="M132 42h92l36 318H96z" />
+      <path fill={ink.orange[0]} d="M70 336h190v24H70z" />
+      {/* a workbench with something under way */}
+      <path fill={woodD} d="M150 236h110v12H150zM162 248h11v90h-11z" />
+      <path fill={wood} d="M150 236h110v7H150zM167 248h6v90h-6z" />
+      <path fill={ink.red[0]} d="M184 206h50v30h-50z" />
+      <path fill={ink.red[1]} d="M184 206h10v30h-10zM184 214h50v4h-50z" />
+      <path fill={ink.deep[0]} d="M204 198h12v9h-12zM163 42h3v62h-3z" />
+      <path fill={ink.teal[0]} d="M142 122q2-20 22-20t24 20z" />
+      <path fill="#fff" d="M156 122a9 8 0 0 0 18 0z" />
+      {/* the open leaf, folded back against the wall */}
+      <g data-leaf>
+        <path fill={ink.orange[1]} d="M4 54l66-12v318L4 346z" />
+        <path fill={ink.orange[0]} d="M12 54l58-10v314L12 346z" />
+        <path fill={ink.orange[1]} d="M22 74l38-7v104l-38 3zM22 200l38-1v120l-38-7z" />
+        <path fill={ink.deep[0]} d="M54 182h7v26h-7z" />
+      </g>
+      {/* and the one that is shut */}
+      <path fill={ink.orange[1]} d="M224 42h36v318h-36z" />
+      <path fill={ink.orange[0]} d="M230 42h30v318h-30z" />
+      <path fill={ink.orange[1]} d="M236 66h18v106h-18zM236 198h18v122h-18z" />
+      <path fill={ink.white[1]} d="M42 352h246v8H42z" />
+    </svg>
+  ) : (
+    <svg class={className} viewBox="0 0 330 360" aria-hidden="true" focusable="false">
+      <path fill={ink.red[1]} d="M42 360V152Q46 36 154 28l20 14-90 90v228z" />
+      <path fill={ink.white[1]} d="M62 360V146C62 74 108 24 170 24s108 50 108 122v214z" />
+      <path fill="#fff" d="M74 360V146c0-66 40-112 100-112s104 46 104 112v214z" />
+      <path fill={ink.teal[1]} d="M88 360V146c0-58 36-96 82-96s82 38 82 96v214z" />
+      <path fill={ink.teal[0]} d="M100 360V146c0-54 30-92 72-96 46 0 80 38 80 96v214z" />
+      <path fill="#ffd566" d="M112 132c4-40 26-66 58-66s54 26 58 66z" />
+      <path fill="none" stroke="#fff" stroke-width="6" d="M170 66v66M170 132l-38-42M170 132l38-42M110 134h122" />
+      <path fill={ink.teal[1]} d="M116 156h48v44h-48zM178 156h48v44h-48zM116 268h110v70H116z" />
+      <path fill="#17707a" d="M122 156h42v38h-42zM184 156h42v38h-42zM122 268h104v62H122z" />
+      {/* the letter box */}
+      <path fill={ink.yellow[1]} d="M112 212h118v42H112z" />
+      <path fill={ink.yellow[0]} d="M118 212h112v37H118z" />
+      <path fill={ink.deep[1]} d="M128 226h90v12h-90z" />
+      <g data-letter>
+        <path fill={ink.white[1]} d="M136 232h74v50h-74z" />
+        <path fill="#fff" d="M142 232h68v46h-68z" />
+        <path fill={ink.white[1]} d="M142 232h68l-34 24z" />
+        <path fill={ink.red[0]} d="M190 262h12v10h-12z" />
+      </g>
+      <path fill={ink.yellow[0]} d="M118 212h112v14H118z" />
+      <path fill={ink.yellow[1]} d="M124 222h100v4H124z" />
+      <path fill={ink.white[1]} d="M52 350h236v10H52z" />
+    </svg>
+  )
+}

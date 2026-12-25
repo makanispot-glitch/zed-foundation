@@ -1,0 +1,47 @@
+---
+import Article from '~/components/news/Article.astro';
+import { newsShape } from '~/components/news/shape';
+import OutLinks from '~/components/site/OutLinks.astro';
+import { asset, locales, type Locale } from '~/i18n';
+import Base from '~/layouts/Base.astro';
+import { getBody, getNews, getPage, site, type Item } from '~/lib/content';
+
+/** There may be no news at all: then there are no pages here. */
+export async function getStaticPaths() {
+  /** The three nearest stories, newer and older, in the order of the list: a reader can walk back through all of them. */
+  const beside = (items: Item<'news'>[], at: number) => {
+    const from = Math.min(Math.max(at - 1, 0), Math.max(items.length - 4, 0));
+    return items.slice(from, from + 4).filter((_, i) => from + i !== at);
+  };
+  const lists = await Promise.all(locales.map(async (locale) => ({ locale, items: await getNews(locale) })));
+  return lists.flatMap(({ locale, items }) =>
+    items.map((item, at) => ({
+      params: { locale, slug: item.slug },
+      props: { locale, item, others: beside(items, at) },
+    })),
+  );
+}
+interface Props {
+  locale: Locale;
+  item: Item<'news'>;
+  others: Item<'news'>[];
+}
+const { locale, item, others } = Astro.props;
+const copy = await getPage('news', locale, newsShape);
+const { Content } = await getBody('news', item.id);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'NewsArticle',
+  headline: item.title,
+  description: item.summary,
+  inLanguage: locale,
+  datePublished: item.publishDate.toISOString(),
+  ...(item.updatedDate && { dateModified: item.updatedDate.toISOString() }),
+  ...(item.cover && { image: [new URL(asset(item.cover.src), Astro.site).href] }),
+  publisher: { '@type': 'NGO', name: site.name[locale] },
+};
+---
+
+<Base locale={locale} title={item.seo?.title ?? item.title} description={item.seo?.description ?? item.summary} sky="#17707a" dark jsonLd={jsonLd}>
+  <Article copy={copy} locale={locale} item={item} others={others}><Content /><OutLinks links={item.links} locale={locale} /></Article>
+</Base>

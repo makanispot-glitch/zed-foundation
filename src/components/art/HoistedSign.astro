@@ -1,0 +1,87 @@
+---
+/**
+ * One sign, two ropes, one level. The teams wind one rope and the volunteers pull the other;
+ * the long spirit level on top (the board's) shows whether it goes up straight.
+ * `data-lift` tilts, `data-bubble` runs to the higher side.
+ */
+import { ink } from './palette';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const [wood, woodD] = ink.wood;
+const gloves = [
+  [956, 480, -14, ink.yellow], [1000, 474, 8, ink.orange], [1042, 482, 18, ink.mint],
+] as const;
+---
+
+<svg class={className} viewBox="0 0 1200 560" aria-hidden="true" focusable="false">
+  <!-- the beam across the street, with its two wheels -->
+  <path fill="#041719" d="M60 18h1080v30H60z"></path>
+  <path fill="#17707a" d="M60 18h1080v9H60z"></path>
+  <path fill="#041719" d="M74 0h26v70H74zM1100 0h26v70h-26z"></path><path fill="#17707a" d="M90 0h10v70H90zM1116 0h10v70h-10z"></path>
+
+  <!-- the ropes: from the winch, over the wheels, to the corners of the sign -->
+  <path fill="none" stroke={woodD} stroke-width="9" d="M172 452V84M1010 470V84"></path>
+  <path fill="none" stroke="#ffe0a3" stroke-width="4" d="M174 452V84M1012 470V84"></path>
+  <path fill="none" stroke={woodD} stroke-width="9" d="M172 84Q172 60 200 60H400q24 0 24 24v198M1010 84q0-24-26-24H800q-24 0-24 24v198"></path>
+  <path fill="none" stroke="#ffe0a3" stroke-width="4" d="M174 84Q174 58 202 58H402q24 0 24 26v198M1012 84q0-26-26-26H802q-24 0-24 26v198"></path>
+  {[[198, 'a'], [400, 'b'], [800, 'c'], [986, 'd']].map(([x]) => (
+    <>
+      <path fill="#041719" d={`M${Number(x) - 6} 40h12v26h-12z`} />
+      <circle cx={x} cy="84" r="30" fill={ink.orange[1]} /><circle cx={Number(x) + 3} cy="82" r="24" fill={ink.orange[0]} />
+      <path stroke={ink.orange[1]} stroke-width="5" d={`M${x} 62v44M${Number(x) - 22} 84h44`} /><circle cx={x} cy="84" r="8" fill="#041719" />
+    </>
+  ))}
+
+  <g transform="translate(0 110)"><g data-lift>
+    <path fill="#041719" d="M404 160h40v12h-40zM756 160h40v12h-40z"></path>
+    <!-- the level -->
+    <path fill={ink.yellow[1]} d="M372 172h456v46H372z"></path>
+    <path fill={ink.yellow[0]} d="M384 172h444v36H384z"></path>
+    <path fill="#041719" d="M372 172h16v46h-16zM812 172h16v46h-16z"></path>
+    <path fill="#041719" d="M528 178h144v28H528z"></path>
+    <path fill="#7fd6a0" d="M534 183h132v18H534z"></path><path fill="#d9f0e6" d="M534 183h132v5H534z"></path>
+    <path fill="#041719" d="M576 180h3v24h-3zM622 180h3v24h-3z"></path>
+    <rect data-bubble x="582" y="184" width="36" height="15" rx="7.500" fill="#fff"></rect>
+    <!-- the sign they are all lifting -->
+    <path fill="#041719" d="M380 226h416v196H380z"></path>
+    <path fill={ink.red[1]} d="M392 218h416v196H392z"></path>
+    <path fill={ink.red[0]} d="M406 218h402v184H406z"></path>
+    <path fill="none" stroke="#ffc533" stroke-width="6" d="M422 234h370v152H422z"></path>
+    <path fill="#ffc533" d="M520 380a87 87 0 0 1 174 0z"></path>
+    <path fill={ink.orange[0]} d="M550 380a57 57 0 0 1 114 0z"></path>
+    <g fill="#ffc533">{[-72, -48, -24, 0, 24, 48, 72].map((a) => <path d="M600 262h14l-7-20z" transform={`rotate(${a} 607 380)`} />)}</g>
+    <path fill="#fff" d="M462 310l16-16 16 16-16 16zM720 310l16-16 16 16-16 16z"></path>
+  </g></g>
+
+  <!-- the winch of the teams -->
+  <g>
+    <path fill="#041719" opacity="0.5" d="M54 540h260l-12 16H36z"></path>
+    <path fill={ink.teal[1]} d="M96 400h26l20 140H76zM232 400h26l22 140h-66z"></path>
+    <path fill="#17707a" d="M112 400h10l20 140h-26zM248 400h10l22 140h-26z"></path>
+    <path fill={woodD} d="M112 430h132v56H112z"></path><path fill={wood} d="M112 430h132v34H112z"></path>
+    <path stroke="#ffe0a3" stroke-width="8" d="M150 428v60M162 428v60M174 428v60M186 428v60"></path>
+    <path stroke={woodD} stroke-width="3" d="M156 428v60M168 428v60M180 428v60M192 428v60"></path>
+    <g data-crank>
+      <circle cx="262" cy="458" r="34" fill={ink.red[1]}></circle><circle cx="264" cy="456" r="28" fill={ink.red[0]}></circle><circle cx="263" cy="457" r="13" fill="#041719"></circle>
+      <path fill="#d3e6df" d="M258 452h70v11h-70z"></path><path fill={ink.orange[0]} d="M318 440h15v36h-15z"></path>
+    </g>
+    <path fill={ink.red[1]} d="M10 498h70v44H10z"></path><path fill={ink.red[0]} d="M24 498h56v44H24z"></path><path fill="none" stroke="#041719" stroke-width="7" d="M28 498v-16h34v16"></path><path fill="#fff" d="M10 512h70v6H10z"></path>
+  </g>
+  <!-- the rope of the volunteers: a cleat on a post, their gloves, a glass of tea -->
+  <g>
+    <path fill="#041719" opacity="0.5" d="M900 540h250l-12 16H882z"></path>
+    <path fill={woodD} d="M916 500h210v40H916z"></path><path fill={wood} d="M930 500h196v26H930z"></path><path fill="#ffe0a3" d="M916 496h210v8H916z"></path>
+    <path fill="#041719" d="M998 456h28v12h-28z"></path>
+    <path fill="none" stroke="#ffe0a3" stroke-width="8" d="M1012 462q-22 14 0 24t0 14"></path>
+    {gloves.map(([x, y, a, c]) => (
+      <g transform={`translate(${x} ${y}) rotate(${a})`}>
+        <path fill={c[1]} d="M-15 18V-4q-9-8-6-13 5-4 11 5l1-22q5-5 9 0l1 14 2-17q5-5 9 0v18l3-11q5-3 8 2l-3 28z" />
+        <path fill={c[0]} d="M-8 18V-2l3-32q3 0 5 2l1 14 2-17q5-5 9 0v18l3-11q5-3 8 2l-3 28z" />
+        <path fill="#fff" d="M-17 14h32v9h-32z" />
+      </g>
+    ))}
+    <path fill="#fff" d="M1084 466h26l-4 30h-18z"></path><path fill={ink.red[1]} d="M1085.500 474h23l-3 19h-17z"></path>
+  </g>
+</svg>

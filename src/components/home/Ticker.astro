@@ -1,0 +1,249 @@
+---
+/**
+ * The lit board at the edge of the road: the newest headlines pass by, one after the other.
+ * This is a row that scrolls by hand. Where motion is allowed, ticker.ts makes it run and shows its switch.
+ */
+import { path, useUi, type Locale } from '~/i18n';
+import type { Item } from '~/lib/content';
+
+interface Props {
+  locale: Locale;
+  items: Item<'news'>[];
+}
+const { locale, items } = Astro.props;
+const t = useUi(locale);
+const rays = [0, 45, 90, 135, 180, 225, 270, 315];
+---
+
+<section class="ticker" data-ticker aria-label={t.ticker.label}>
+  <a class="label" href={path(locale, '/news/')} data-label><span>{t.ticker.label}</span></a>
+  <div class="screen" data-screen>
+    <div class="track" data-track>
+      <ul data-run>
+        {items.map((n) => (
+          <li data-sample={n.sample ? '' : undefined}>
+            <a href={path(locale, `/news/${n.slug}/`)}>
+              <span class="title">{n.title}</span>
+              {n.sample && <span class="stamp">{t.sample}</span>}
+            </a>
+            <svg class="sun" viewBox="-14 -14 28 28" aria-hidden="true" focusable="false">
+              {rays.map((a) => <path fill="#ffc533" transform={`rotate(${a})`} d="M-1.700-13.500h3.400v4.500h-3.400z" />)}
+              <circle r="7" fill="#d85c08" />
+              <path fill="#ff7a1a" d="M-3.500-6A7 7 0 1 1 3.500 6 9 9 0 0 1-3.500-6z" />
+            </svg>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+  <button class="switch" type="button" data-switch aria-label={t.ticker.pause} data-pause={t.ticker.pause} data-play={t.ticker.play}>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path class="bars" d="M7 5h3.800v14H7zM13.200 5H17v14h-3.800z" />
+      <path class="tri" d="M8 4.500 19 12 8 19.500z" />
+    </svg>
+  </button>
+</section>
+
+<script>
+  import './ticker';
+</script>
+
+<style>
+  .ticker {
+    --tall: 2.75rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    /* The box of the board: light on its upper edge, dark below, then its thickness. */
+    background: linear-gradient(#2b848d 0 4px, var(--teal) 4px calc(100% - 4px), var(--teal-d) calc(100% - 4px));
+    box-shadow:
+      0 5px 0 var(--deep-d),
+      -5px 5px 0 var(--deep-d);
+    color: var(--glow);
+  }
+
+  /* A small enamel plate, bolted on where the reading starts. It is taller than the board. */
+  .label {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    margin-block: -6px -3px;
+    padding-inline: 0.85rem;
+    background: var(--red);
+    box-shadow:
+      0 5px 0 var(--red-d),
+      -4px 5px 0 var(--red-d);
+    color: #fff;
+    font: 400 1.3rem/1.2 var(--font-sign);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .label::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    border: 2px solid var(--yellow);
+    border-radius: 2px;
+  }
+  /* The sign letters sit high in their line. */
+  .label span,
+  .title {
+    padding-block-start: 0.12em;
+  }
+  .label:lang(en) span,
+  .title:lang(en) {
+    padding-block-start: 0.2em;
+  }
+  .label:hover span {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--yellow);
+  }
+
+  /* The screen: rows of lamps that are off, and words that are on. */
+  .screen {
+    position: relative;
+    overflow: auto hidden;
+    scrollbar-width: thin;
+    scrollbar-color: var(--mint-x) var(--deep-d);
+    background:
+      linear-gradient(#2b848d 0 4px, transparent 4px calc(100% - 4px), var(--teal-d) calc(100% - 4px)),
+      radial-gradient(circle, #0d3d43 1.300px, transparent 1.400px) 0 0 / 5px 5px,
+      var(--deep-d);
+  }
+  .track {
+    position: relative;
+    inline-size: max-content;
+  }
+  ul {
+    display: flex;
+    inline-size: max-content;
+  }
+  li {
+    display: flex;
+    flex: none;
+    align-items: center;
+  }
+  .track a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    block-size: var(--tall);
+    padding-inline: 1.1rem;
+    font: 400 1.3rem/1 var(--font-sign);
+    white-space: nowrap;
+    text-decoration: none;
+  }
+  .track a:hover .title {
+    color: #fff;
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--orange);
+  }
+  .stamp {
+    margin-inline: 3px;
+    padding: 0.05rem 0.45rem 0.1rem;
+    border: 2px solid var(--mint-x);
+    outline: 1px solid var(--mint-x);
+    outline-offset: 2px;
+    color: var(--mint);
+    font: 700 1rem/1.15 var(--font-text);
+    transform: rotate(-3deg);
+  }
+  .sun {
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  /* The board is at the edge of the screen: reaching it by keyboard must not start the walk. */
+  .label,
+  .track a,
+  .switch {
+    scroll-margin-block: 0;
+  }
+  .label:focus-visible,
+  .track a:focus-visible,
+  .switch:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: -6px;
+    box-shadow: inset 0 0 0 11px var(--deep);
+  }
+
+  .label:focus-visible::before {
+    border-color: transparent;
+  }
+
+  .switch {
+    display: none;
+    position: relative;
+    z-index: 2;
+    place-items: center;
+    inline-size: var(--tall);
+    block-size: var(--tall);
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+  .switch svg {
+    inline-size: 1.8rem;
+    block-size: 1.8rem;
+    padding: 0.3rem;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 3px 0 var(--orange-d);
+    fill: var(--deep);
+    transform: translateY(-1px);
+  }
+  @media (hover: hover) {
+    .switch:hover svg {
+      background: var(--yellow);
+      box-shadow: 0 3px 0 var(--yellow-d);
+    }
+  }
+  .switch:active svg,
+  .switch[data-off] svg {
+    box-shadow: 0 1px 0 var(--orange-d);
+    transform: translateY(1px);
+  }
+  .tri,
+  .switch[data-off] .bars {
+    display: none;
+  }
+  .switch[data-off] .tri {
+    display: inline;
+  }
+
+  @media (min-width: 40rem) {
+    .ticker {
+      --tall: 3rem;
+    }
+    .label {
+      padding-inline: 1.3rem;
+      font-size: 1.6rem;
+    }
+    .track a {
+      padding-inline: 1.5rem;
+      font-size: 1.45rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .screen {
+      overflow: clip;
+    }
+    :global(.js) .switch {
+      display: grid;
+    }
+    /* The copies that ticker.ts lays out on both sides of the real row. */
+    .track :global(ul[inert]) {
+      position: absolute;
+      inset-block-start: 0;
+    }
+  }
+</style>

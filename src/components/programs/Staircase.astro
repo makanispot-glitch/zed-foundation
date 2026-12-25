@@ -1,0 +1,183 @@
+---
+/**
+ * Words painted on the steps of a street staircase, as neighbours paint theirs. Every word and its
+ * meaning can always be read; the shoe is the toy: it climbs to the step you touch.
+ * Wide screens see the stairs from the side, going up. A phone sees them going down.
+ */
+import Sneaker from '~/components/art/Sneaker.astro';
+
+interface Props {
+  title: string;
+  words: { term: string; meaning: string }[];
+}
+const { title, words } = Astro.props;
+const FLIGHT = 4;
+const flights = Array.from({ length: Math.ceil(words.length / FLIGHT) }, (_, f) => words.slice(f * FLIGHT, (f + 1) * FLIGHT));
+---
+
+<div class="stairs" data-stairs style={`--n:${Math.min(words.length, FLIGHT)}`}>
+  <h2>{title}</h2>
+  {
+    flights.map((flight, f) => (
+      <ol class="flight" style={`--n:${flight.length}`}>
+        {flight.map((w, i) => (
+          <li class={`step c${(f * FLIGHT + i) % 4}`} style={`--i:${i}`} data-step>
+            <h3>{w.term}</h3>
+            <p>{w.meaning}</p>
+            {f === flights.length - 1 && i === flight.length - 1 && (
+              <div class="shoe" data-shoe>
+                <Sneaker />
+              </div>
+            )}
+          </li>
+        ))}
+      </ol>
+    ))
+  }
+</div>
+
+<script>
+  import './stairs';
+</script>
+
+<style>
+  .stairs {
+    --rise: 0rem;
+    position: relative;
+  }
+  h2 {
+    padding-inline: var(--edge);
+    font-size: var(--t-sign-s);
+  }
+  .step {
+    --face: var(--teal);
+    --side: var(--teal-d);
+    --lip: var(--teal-l);
+    --word: var(--yellow);
+    --ink: var(--white);
+    position: relative;
+    padding: 1.7rem var(--edge) 1.9rem;
+    /* Tread, its shadow on the riser, the shaded end. */
+    background:
+      linear-gradient(var(--lip) 0 0.7rem, var(--side) 0.7rem 1.05rem, transparent 1.05rem),
+      linear-gradient(90deg, var(--side) 0 0.7rem, transparent 0.7rem),
+      var(--face);
+    color: var(--ink);
+  }
+  .c1 {
+    --face: var(--white);
+    --side: var(--white-d);
+    --lip: var(--mint);
+    --word: var(--red);
+    --ink: var(--deep);
+  }
+  .c2 {
+    --face: var(--red);
+    --side: var(--red-d);
+    --lip: var(--red-l);
+    --word: var(--white);
+  }
+  .c3 {
+    --face: var(--yellow);
+    --side: var(--yellow-d);
+    --lip: var(--glow);
+    --word: var(--deep);
+    --ink: var(--deep);
+  }
+  h3 {
+    color: var(--word);
+    font-size: clamp(2.2rem, 10.4vw, 3.4rem);
+    line-height: 1.2;
+  }
+  h3:lang(en) {
+    font-size: clamp(1.9rem, 8.6vw, 3rem);
+    line-height: 1.05;
+  }
+  .step p {
+    max-inline-size: 26rem;
+    margin-block-start: 0.35rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.12);
+  }
+  .shoe {
+    position: absolute;
+    z-index: 2;
+    inset-block-end: calc(100% - 0.35rem);
+    inset-inline-end: 0.6rem;
+    inline-size: 5.6rem;
+    pointer-events: none;
+  }
+  .shoe :global(svg) {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+  /* It walks the way the page is read. */
+  .shoe:lang(en) {
+    transform: scaleX(-1);
+  }
+
+  @media (max-width: 59.99rem) {
+    .flight {
+      --out: min(3.9rem, 8rem / (var(--n) - 0.99));
+    }
+    .step {
+      margin-inline-end: calc((var(--n) - 1 - var(--i)) * var(--out));
+      min-block-size: 9.4rem;
+    }
+    /* The shoe stands between the words and the first step. */
+    h2 {
+      margin-block-end: 3.7rem;
+    }
+    .step:last-child {
+      padding-block-end: 2.4rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .stairs {
+      --rise: clamp(5.4rem, 8vw, 7.4rem);
+    }
+    /* Over the lowest step, at its back edge. */
+    h2 {
+      position: absolute;
+      inset-block-end: calc(100% - var(--rise) * (var(--n) - 1) + 0.9rem);
+      inset-inline-start: 0;
+      padding-inline-start: max(var(--edge), (100vw - 94rem) / 2 + var(--edge));
+    }
+    /* Two short lines leave the tread to the shoe. */
+    h2:lang(en) {
+      max-inline-size: calc(max(var(--edge), (100vw - 94rem) / 2 + var(--edge)) + 9em);
+    }
+    .flight {
+      display: grid;
+      grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+      align-items: end;
+    }
+    .step {
+      /* A row of tiles at the foot. */
+      background:
+        linear-gradient(var(--lip) 0 0.7rem, var(--side) 0.7rem 1.05rem, transparent 1.05rem),
+        linear-gradient(90deg, var(--side) 0 0.7rem, transparent 0.7rem),
+        radial-gradient(circle at 50% 100%, var(--side) 0 1.7rem, var(--face) 1.75rem 2.3rem, var(--side) 2.35rem 2.6rem, transparent 2.65rem) 50% 100% / 6rem 3rem repeat-x,
+        var(--face);
+      min-block-size: calc(14.5rem + var(--i) * var(--rise));
+      padding: 2.1rem clamp(1.4rem, 2.2vw, 2.4rem) 2rem;
+
+    }
+    .step:first-child {
+      padding-inline-start: max(var(--edge), (100vw - 94rem) / 2 + var(--edge));
+    }
+    h3,
+    h3:lang(en) {
+      font-size: clamp(2.2rem, 3.7vw, 3.7rem);
+    }
+    .step p {
+      font-size: clamp(1.125rem, 1.4vw, 1.3125rem);
+    }
+    .shoe {
+      inset-inline-end: 7%;
+      inline-size: clamp(9rem, 14vw, 14rem);
+    }
+  }
+</style>

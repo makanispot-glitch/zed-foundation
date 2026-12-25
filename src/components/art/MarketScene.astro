@@ -1,0 +1,418 @@
+---
+/**
+ * Inside of a market shop, one per trade, drawn after the work is done: that is the resting state.
+ * Parts that move are tagged with data-m; the script of the market plays them once.
+ * 360 by 260 units, floor at 236. The middle 250 units survive every crop.
+ */
+import Shelf from './Shelf.astro';
+import Stock from './Stock.astro';
+import { ink } from './palette';
+
+export type Trade = 'food' | 'sewing' | 'crafts' | 'services' | 'trade' | 'farming';
+interface Props {
+  trade: Trade;
+  /** Spoken description. Without it the picture is decoration. */
+  label?: string | undefined;
+}
+const { trade, label } = Astro.props;
+const [wood, woodD] = ink.wood;
+const tealL = '#17707a';
+const redL = '#e2563d';
+/** A water jar and its smaller neighbours, standing on 0. */
+const pots = {
+  jar: 'M-13-50h26v7q-6 3-6 9 14 6 15 20Q22 0 9 0H-9Q-22 0-22-14q1-14 15-20 0-6-6-9z',
+  bowl: 'M-24-20h48q-2 16-14 20h-20q-12-4-14-20z',
+  vase: 'M-9-44H9v5q-4 3-3 8 11 7 11 18Q17 0 7 0H-7q-10 0-10-13 0-11 11-18 1-5-3-8z',
+} as const;
+const shade = {
+  jar: 'M-13-50h8v7q-6 3-6 9-8 8-7 20 0 14 9 14Q-22 0-22-14q1-14 15-20 0-6-6-9z',
+  bowl: 'M-24-20h12q0 14 6 20h-4q-12-4-14-20z',
+  vase: 'M-9-44h6v5q-4 3-3 8-6 9-6 18 0 13 5 13-10 0-10-13 0-11 11-18 1-5-3-8z',
+} as const;
+type Pot = readonly [kind: keyof typeof pots, x: number, y: number, face: string, dark: string, band: string];
+const shelfPots: readonly Pot[] = [
+  ['jar', 62, 86, ink.red[0], ink.red[1], ink.yellow[0]],
+  ['bowl', 116, 86, ink.teal[0], ink.teal[1], '#fff'],
+  ['vase', 58, 156, ink.white[0], ink.white[1], ink.teal[0]],
+  ['bowl', 104, 156, ink.red[0], ink.red[1], ink.yellow[0]],
+];
+const lattice = Array.from({ length: 5 }, (_, i) => i);
+/** Two tiers of tubs: x, base, colour. */
+const tubs = [
+  { x: 48, y: 160, c: ink.white, crop: 'leaf' },
+  { x: 134, y: 160, c: ink.yellow, crop: 'tomato' },
+  { x: 220, y: 160, c: ink.white, crop: 'leaf' },
+  { x: 72, y: 236, c: ink.red, crop: 'tomato' },
+  { x: 166, y: 236, c: ink.teal, crop: 'leaf' },
+] as const;
+---
+
+<svg class="scene" data-scene={trade} viewBox="0 0 360 260" preserveAspectRatio="xMidYMax slice" focusable="false" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'}>
+  {
+    trade === 'food' && (
+      <>
+        <path fill={ink.orange[0]} d="M-80-80h520v420H-80z" />
+        <path fill="#fff" d="M-80 112h520v72H-80z" />
+        <path fill={ink.mint[1]} d="M-80 135h520v2H-80zM-80 159h520v2H-80zM-14 112h2v72h-2zM26 112h2v72h-2zM66 112h2v72h-2zM106 112h2v72h-2zM246 112h2v72h-2zM286 112h2v72h-2zM326 112h2v72h-2z" />
+        <path fill={ink.yellow[0]} d="M-80 236h520v80H-80z" />
+        <path fill={ink.yellow[1]} d="M-80 236h520v5H-80z" />
+        <Shelf x={-30} y={66} w={132} goods={[['gap', 'red'], ['jar', 'red'], ['jar', 'teal', 'yellow']]} board="wood" />
+        <Shelf x={236} y={66} w={170} goods={[['glasses'], ['jar', 'white', 'orange'], ['tin', 'teal', 'yellow']]} board="wood" />
+        {/* hood and a rail of ladles */}
+        <path fill={ink.teal[1]} d="M150-40h40v62l34 34H116l34-34z" />
+        <path fill={ink.teal[0]} d="M160-40h30v62l34 34h-84l20-34z" />
+        <path fill={tealL} d="M116 56h108v8H116z" />
+        <path fill={ink.deep[0]} d="M22 92h82v4H22zM34 94h3v22h-3zM56 94h3v18h-3zM80 94h3v24h-3z" />
+        <path fill={ink.white[1]} d="M26 114h19q-1 13-10 13t-9-13zM49 111h17v17H49z" />
+        <path fill={ink.red[0]} d="M70 117h23v5H70zM72 122h19l-3 9H75z" />
+        {/* cooker */}
+        <path fill={ink.white[1]} d="M108 176h124v60H108z" />
+        <path fill="#fff" d="M120 176h112v60H120z" />
+        <path fill={ink.deep[0]} d="M104 170h132v8H104zM138 196h78v32h-78z" />
+        <path fill={ink.orange[0]} d="M146 203h62v18h-62z" />
+        <path fill={ink.yellow[0]} d="M178 203h30v18h-46z" />
+        <g fill={ink.red[0]}><circle cx="142" cy="187" r="4" /><circle cx="156" cy="187" r="4" /><circle cx="198" cy="187" r="4" /><circle cx="212" cy="187" r="4" /></g>
+        <g data-m="flame">
+          <path fill={ink.orange[0]} d="M132 170q-2-9 5-14 1 6 5 7 2-6 7-9 1 7 6 9 3-5 7-9 2 6 6 9 3-5 7-7 5 7 1 14z" />
+          <path fill={ink.yellow[0]} d="M140 170q0-5 4-7 3 4 6 1 3 3 6 1 3 2 6-1 4 2 3 6z" />
+        </g>
+        <g transform="translate(26.7 25.3) scale(0.84)">
+        {/* the pot */}
+        <path fill={ink.red[1]} d="M116 128h12v10h-12zM196 128h12v10h-12z" />
+        <path fill={ink.red[0]} d="M124 116h76v32q0 10-10 10h-56q-10 0-10-10z" />
+        <path fill={ink.red[1]} d="M124 116h16q-3 22 4 42h-10q-10 0-10-10z" />
+        <path fill="#fff" d="M124 122h76v5h-76z" />
+        <g data-m="lid">
+          <path fill={ink.red[1]} d="M120 111q6-15 42-15t42 15v5h-84z" />
+          <path fill={redL} d="M136 110q8-12 34-13 28 2 33 14z" />
+          <path fill={ink.deep[0]} d="M155 88h14q2 5-3 9h-8q-5-4-3-9z" />
+        </g>
+        <g data-m="steam" fill="#fff">
+          <path d="M136 84q-12-10-2-20t0-20q14 8 6 20t-4 20z" />
+          <path d="M162 76q-14-12-2-24t0-26q18 11 8 26t-6 24z" />
+          <path d="M190 84q-12-10-2-20t0-20q14 8 6 20t-4 20z" />
+        </g>
+        </g>
+        {/* the table: bread on one side, boxed orders on the other */}
+        <path fill={woodD} d="M238 184h150v11H238zM250 195h10v41h-10z" />
+        <path fill={wood} d="M238 184h150v6H238zM254 195h6v41h-6z" />
+        {([[242, 184, 0], [285, 184, 1], [263, 158, 2]] as const).map(([x, y, i]) => (
+          <g data-m="order">
+            <path fill={ink.white[1]} d={`M${x} ${y - 25}h40v25h-40z`} />
+            <path fill="#fff" d={`M${x + 8} ${y - 25}h32v25h-32z`} />
+            <path fill={i === 1 ? ink.teal[0] : ink.red[0]} d={`M${x + 20} ${y - 25}h7v25h-7zM${x} ${y - 15}h40v5h-40z`} />
+          </g>
+        ))}
+        <path fill={woodD} d="M-60 200h152v8H-60zM76 208h9v28h-9z" />
+        <path fill={wood} d="M-60 200h152v4H-60z" />
+        {[0, 1, 2].map((i) => (
+          <>
+            <ellipse cx={54 - i * 2} cy={194 - i * 9} rx="30" ry="9" fill={woodD} />
+            <ellipse cx={54 - i * 2} cy={191 - i * 9} rx="30" ry="9" fill="#fbe0a8" />
+            <path fill="#e6a451" d={`M${36 - i * 2} ${190 - i * 9}q8-5 16-1-6 5-16 1zM${58 - i * 2} ${187 - i * 9}q7-3 13 1-6 4-13-1z`} />
+          </>
+        ))}
+      </>
+    )
+  }
+  {
+    trade === 'sewing' && (
+      <>
+        <path fill={ink.mint[0]} d="M-80-80h520v420H-80z" />
+        <path fill="#fff" d="M-80-80h44v316h-44zM8-80h44v316H8zM96-80h44v316H96zM184-80h44v316h-44zM272-80h44v316h-44zM360-80h44v316h-44z" />
+        <path fill={woodD} d="M-80 236h520v80H-80z" />
+        <path fill="#9a5a1c" d="M-80 236h520v5H-80z" />
+        {/* bolts of cloth */}
+        <path fill={woodD} d="M214 70h170v9H214zM214 20h170v8H214z" />
+        <path fill={wood} d="M214 70h170v5H214zM214 20h170v4H214z" />
+        {[
+          { x: 236, c: ink.red }, { x: 264, c: ink.yellow }, { x: 292, c: ink.teal }, { x: 320, c: ink.orange },
+        ].map(({ x, c }) => (
+          <>
+            <circle cx={x} cy="56" r="14" fill={c[1]} />
+            <circle cx={x + 1.5} cy="55" r="11.500" fill={c[0]} />
+            <circle cx={x + 1} cy="55.500" r="5" fill="#fbe0a8" />
+          </>
+        ))}
+        <Stock kind="spools" x={234} y={20} />
+        {/* a finished galabeya on the wall */}
+        <path fill="none" stroke={ink.deep[0]} stroke-width="3" stroke-linecap="round" d="M72 14q0-9 7-7t1 11L50 32M80 18l30 14" />
+        <path fill={ink.orange[0]} d="M66 26q14 8 28 0l24 12 16 36-17 8-7-14 14 82H36l14-82-7 14-17-8 16-36z" />
+        <path fill={ink.orange[1]} d="M66 26l-24 12-16 36 17 8 7-14-14 82h18l10-96z" />
+        <path fill={ink.yellow[0]} d="M66 26q14 8 28 0l-9 30H75zM38 140h84l2 10H36z" />
+        <path fill={ink.orange[1]} d="M79 38h2v14h-2z" />
+        {/* table on treadle legs */}
+        <path fill={ink.deep[0]} d="M118 192h8l14 44h-9zM262 192h-8l-14 44h9zM128 214h126v5H128z" />
+        <path fill={ink.deep[0]} d="M160 222h54l6 9h-66z" />
+        <path fill={woodD} d="M92 180h210v14H92z" />
+        <path fill={wood} d="M92 180h210v8H92z" />
+        {/* the cloth under the needle */}
+        <g data-m="cloth">
+          <path fill={ink.red[1]} d="M64 176h40l-6 48q-18 6-40 2z" />
+          <path fill={ink.red[0]} d="M74 172q50-6 184 2v8H104q-8 2-10 14l-3 32q-12 2-22 0 2-34 5-56z" />
+          <path fill="none" stroke="#fff" stroke-width="2.500" stroke-dasharray="8 5" d="M86 220q2-42 14-44 70-2 78 0" />
+        </g>
+        {/* machine */}
+        <path fill={ink.deep[0]} d="M142 172h126q6 0 6 6v4H136v-4q0-6 6-6z" />
+        <path fill={ink.deep[0]} d="M262 174v-54q0-22-22-22h-82q-18 0-18 18v32h30v-10q0-9 9-9h36q13 0 13 13v32z" />
+        <path fill={tealL} d="M262 174h-8v-54q0-15-14-15h-82q-10 0-10 9h-8q1-16 18-16h82q22 0 22 22z" />
+        <path fill="none" stroke={ink.yellow[0]} stroke-width="3.500" stroke-linecap="round" d="M174 113h54M154 124v16" />
+        <circle cx="244" cy="146" r="7" fill={ink.yellow[0]} />
+        <path fill={ink.deep[0]} d="M206 74h3v26h-3z" />
+        <path fill={ink.red[0]} d="M200 77h16v17h-16zM198 74h20v4h-20zM198 93h20v4h-20z" />
+        <path fill="none" stroke={ink.red[0]} stroke-width="2" d="M201 86l-46 18v46" />
+        <g data-m="needle">
+          <path fill={ink.white[1]} d="M151 144h7v20h-7z" />
+          <path fill={ink.deep[0]} d="M153.500 162h2.500v13h-2.500z" />
+        </g>
+        <path fill={ink.white[1]} d="M144 166h9v3h-9zM158 166h9v3h-9z" />
+        <g data-m="wheel">
+          <circle cx="272" cy="126" r="24" fill={ink.deep[0]} />
+          <circle cx="272" cy="126" r="16" fill={ink.yellow[0]} />
+          <path stroke={ink.deep[0]} stroke-width="6" d="M272 108v36M256 117l32 18M256 135l32-18" />
+          <circle cx="272" cy="126" r="6" fill={ink.white[1]} />
+        </g>
+      </>
+    )
+  }
+  {
+    trade === 'crafts' && (
+      <>
+        <path fill={ink.yellow[0]} d="M-80-80h520v420H-80z" />
+        <path fill="#ffd566" d="M200-80h240v316H120z" />
+        <path fill={woodD} d="M-80 236h520v80H-80z" />
+        <path fill="#9a5a1c" d="M-80 236h520v5H-80z" />
+        <path fill={woodD} d="M20 86h124v9H20zM20 156h112v9H20z" />
+        <path fill={wood} d="M20 86h124v5H20zM20 156h112v5H20z" />
+        {shelfPots.map(([kind, x, y, face, dark, band]) => (
+          <g transform={`translate(${x} ${y})`}>
+            <path fill={face} d={pots[kind]} />
+            <path fill={dark} d={shade[kind]} />
+            <path fill={band} d={kind === 'bowl' ? 'M-23.300-15h46.600l-1 5h-44.600z' : 'M-15-17h33v4h-34z'} />
+          </g>
+        ))}
+        {/* turned-wood screen, half finished */}
+        <path fill={woodD} d="M250 24h86v112h-86z" />
+        <path fill={ink.deep[0]} d="M258 32h70v96h-70z" />
+        <g fill={wood}>
+          {lattice.flatMap((r) => [0, 1, 2, 3].map((c) => <circle cx={266 + c * 18} cy={41 + r * 19.500} r="5.500" />))}
+          {lattice.map((r) => <path d={`M258 ${39.5 + r * 19.5}h70v3h-70z`} />)}
+          {[0, 1, 2, 3].map((c) => <path d={`M${264.5 + c * 18} 32h3v96h-3z`} />)}
+        </g>
+        <path fill={wood} d="M250 24h86v8h-86zM328 24h8v112h-8zM250 128h86v8h-86z" />
+        {/* wheel */}
+        <path fill={ink.teal[1]} d="M146 196h100l10 40H136z" />
+        <path fill={ink.teal[0]} d="M164 196h82l10 40h-92z" />
+        <path fill={ink.deep[0]} d="M190 178h14v20h-14z" />
+        <ellipse cx="197" cy="180" rx="60" ry="11" fill={woodD} />
+        <ellipse cx="197" cy="176" rx="60" ry="11" fill="#fbe0a8" />
+        <ellipse data-m="disc" cx="197" cy="176" rx="47" ry="7.500" fill="none" stroke={woodD} stroke-width="3" stroke-dasharray="34 12" />
+        <g data-m="pot">
+          <path fill={ink.red[0]} d="M170 96h54v9q-10 5-10 14 28 10 28 34 0 26-24 26h-42q-24 0-24-26 0-24 28-34 0-9-10-14z" />
+          <path fill={ink.red[1]} d="M170 96h16v9q-10 5-9 14-13 10-13 34 0 26 16 26h-4q-24 0-24-26 0-24 28-34 0-9-10-14z" />
+          <path fill={redL} d="M214 96h10v9q-10 5-10 14l-8-3q-1-7 8-11z" />
+        </g>
+        <g data-m="stripe">
+          <path fill="#fff" d="M154 146h86l1.500 6h-89z" />
+          <path fill={ink.yellow[0]} d="M153 156h89v5h-89z" />
+        </g>
+        {/* a bucket of slip and a stool with a mallet */}
+        <path fill={ink.white[1]} d="M102 206h34l-5 30h-24z" />
+        <path fill="#fff" d="M112 206h24l-5 30h-16z" />
+        <path fill={ink.red[0]} d="M100 202h38v6h-38zM112 208h6v11q-3 4-6 0z" />
+        <path fill={woodD} d="M276 196h58v9h-58zM282 205h8l-3 31h-8zM320 205h8l3 31h-8z" />
+        <path fill={wood} d="M276 196h58v5h-58z" />
+        <path fill={wood} d="M312 184l24-10 3 6-24 10z" />
+        <path fill={ink.red[0]} d="M296 170h22v26h-22z" />
+        <path fill={ink.red[1]} d="M296 170h7v26h-7z" />
+      </>
+    )
+  }
+  {
+    trade === 'services' && (
+      <>
+        <path fill="#ffd566" d="M-80-80h520v420H-80z" />
+        <path fill={ink.deep[0]} d="M-80 236h520v80H-80z" />
+        {/* pegboard */}
+        <path fill={ink.teal[1]} d="M20 8h196v112H20z" />
+        <path fill={ink.teal[0]} d="M28 8h188v104H28z" />
+        <g fill={tealL}>{[0, 1, 2, 3, 4, 5, 6].flatMap((c) => [0, 1, 2, 3].map((r) => <circle cx={44 + c * 26} cy={22 + r * 25} r="2.500" />))}</g>
+        <path fill={wood} d="M52 44h9v56h-9z" />
+        <path fill={ink.white[1]} d="M38 28h32q8 0 8 10h-10v6H46V34h-8z" />
+        <path fill="#fff" d="M100 24q-9 6-5 17l7 6-2 50q3 6 9 0l1-50 8-6q4-11-5-17v14l-6 4-7-4z" />
+        <path fill={ink.white[1]} d="M100 47h5l-2 53q-3-1-3-3z" />
+        <path fill={ink.red[0]} d="M136 24h14l2 34h-18z" />
+        <path fill={ink.white[1]} d="M141 58h4v40l-2 6-2-6z" />
+        <path fill={ink.orange[0]} d="M172 62h8l2 40h-10zM188 62h8l0 40h-10z" />
+        <path fill={ink.white[1]} d="M174 62l4-14-2-16 6-8 1 18h2l1-18 6 8-2 16 4 14h-7l-3-10-3 10z" />
+        {/* a lamp on an arm */}
+        <path fill={ink.deep[0]} d="M262-40h4v66h-4z" />
+        <path fill={ink.red[1]} d="M234 46q2-24 26-26h8q26 2 28 26z" />
+        <path fill={ink.red[0]} d="M248 46q0-22 16-26h4q26 2 28 26z" />
+        <path fill="#fff" d="M252 46h26a13 9 0 0 1-26 0z" />
+        {/* bench */}
+        <path fill={woodD} d="M-20 184h400v14H-20zM36 198h14v38H36zM306 198h14v38h-14z" />
+        <path fill={wood} d="M-20 184h400v8H-20zM42 198h8v38h-8zM312 198h8v38h-8z" />
+        {/* the fan that would not turn */}
+        <path fill={ink.white[1]} d="M160 176h60v8h-60zM184 146h12v32h-12z" />
+        <path fill="#fff" d="M172 176h48v8h-48zM189 146h7v32h-7z" />
+        <circle cx="190" cy="112" r="47" fill={ink.white[1]} />
+        <circle cx="190" cy="112" r="41" fill={ink.teal[1]} />
+        <g data-m="blades">
+          <circle cx="190" cy="112" r="40" fill="none" />
+          {[0, 90, 180, 270].map((a) => (
+            <g transform={`rotate(${a} 190 112)`}>
+              <path fill={ink.orange[0]} d="M190 112q-20-8-18-28 4-11 18-10 10 14 0 38z" />
+              <path fill={ink.orange[1]} d="M190 112q-20-8-18-28-1 16 18 28z" />
+            </g>
+          ))}
+        </g>
+        <path fill="none" stroke="#fff" stroke-width="2.500" d="M190 68v88M146 112h88M159 81l62 62M221 81l-62 62" />
+        <circle cx="190" cy="112" r="25" fill="none" stroke="#fff" stroke-width="2.500" />
+        <circle cx="190" cy="112" r="9" fill={ink.red[0]} />
+        <g data-m="ribbon"><path fill={ink.yellow[1]} d="M228 100q18-8 32 0t28-2l2 8q-14 8-30 2t-30 2z" /></g>
+        <g data-m="ribbon"><path fill={ink.red[0]} d="M230 118q16 6 28 0t24 2l0 8q-12 6-24 0t-28 0z" /></g>
+        {/* radio, talking again */}
+        <path fill={ink.deep[0]} d="M66 118l30-22 2 3-28 21z" />
+        <path fill={ink.red[1]} d="M50 130h86v54H50z" />
+        <path fill={ink.red[0]} d="M60 130h76v54H60z" />
+        <circle cx="82" cy="158" r="17" fill={ink.deep[0]} />
+        <circle cx="82" cy="158" r="9" fill={ink.red[1]} />
+        <path data-m="dial" fill={ink.yellow[0]} d="M106 142h24v14h-24z" />
+        <path fill={ink.deep[0]} d="M114 142h2v14h-2z" />
+        <circle cx="112" cy="169" r="5" fill="#fff" /><circle cx="125" cy="169" r="5" fill="#fff" />
+        {/* toolbox */}
+        <path fill="none" stroke={ink.deep[0]} stroke-width="5" d="M264 156v-14h32v14" />
+        <path fill={ink.teal[1]} d="M238 154h84v30h-84z" />
+        <path fill={ink.teal[0]} d="M248 154h74v30h-74z" />
+        <path fill={tealL} d="M238 154h84v7h-84z" />
+        <path fill={ink.yellow[0]} d="M274 158h12v10h-12z" />
+      </>
+    )
+  }
+  {
+    trade === 'trade' && (
+      <>
+        <path fill={ink.yellow[0]} d="M-80-80h520v420H-80z" />
+        <path fill={ink.orange[0]} d="M-80 236h520v80H-80z" />
+        <path fill={ink.orange[1]} d="M-80 236h520v5H-80z" />
+        <Shelf x={-14} y={40} w={390} goods={[['gap', 'red'], ['soap'], ['jar', 'red'], ['can', 'teal'], ['can', 'teal'], ['box', 'orange'], ['gap', 'red'], ['tin', 'red', 'yellow'], ['bottle', 'mint', 'red']]} />
+        <Shelf x={-14} y={106} w={390} goods={[['gap', 'red'], ['bottle', 'teal'], ['bottle', 'red'], ['gap', 'red']]} />
+        {([[104, ink.red, '#fff'], [138, ink.white, ink.teal[0]], [214, ink.teal, ink.yellow[0]], [248, ink.white, ink.red[0]], [290, ink.red, ink.yellow[0]]] as const).map(([x, c, l]) => (
+          <g data-m="goods">
+            <path fill={c[0]} d={`M${x} 64h30v42h-30z`} />
+            <path fill={c[1]} d={`M${x} 64h7v42h-7z`} />
+            <path fill={l} d={`M${x} 77h30v15h-30z`} />
+          </g>
+        ))}
+        {/* counter */}
+        <path fill={ink.teal[1]} d="M10 180h340v56H10z" />
+        <path fill={ink.teal[0]} d="M24 180h326v56H24z" />
+        {[0, 1, 2, 3].map((i) => <path fill={tealL} d={`M${36 + i * 79} 192h66v34h-66z`} />)}
+        <path fill={ink.white[1]} d="M0 170h360v12H0z" />
+        <path fill="#fff" d="M0 168h360v9H0z" />
+        {/* jars of sweets */}
+        {([[42, ink.red[0]], [78, ink.green[0]]] as const).map(([x, c]) => (
+          <>
+            <path fill={ink.mint[0]} d={`M${x} 134h30v34h-30z`} />
+            <path fill={c} d={`M${x + 3} 146h24v19h-24z`} />
+            <path fill={ink.mint[1]} d={`M${x} 134h6v34h-6z`} />
+            <path fill={ink.red[1]} d={`M${x + 2} 127h26v8h-26z`} />
+          </>
+        ))}
+        {/* the old brass scales */}
+        <path fill={ink.deep[0]} d="M156 162h52v6h-52zM178 110h8v54h-8z" />
+        <path fill={ink.yellow[1]} d="M174 102h16v14h-16z" />
+        <g data-m="beam">
+          <path fill={ink.red[0]} d="M126 105h112v7H126z" />
+          <path fill={ink.red[1]} d="M126 109h112v3H126z" />
+          <circle cx="182" cy="108" r="7" fill="#ffd566" />
+          <g data-m="pan">
+            <path fill="none" stroke={ink.deep[0]} stroke-width="2" d="M130 110l-18 30M130 110l18 30" />
+            <circle cx="122" cy="134" r="8" fill={ink.orange[1]} /><circle cx="137" cy="134" r="8" fill={ink.red[0]} />
+            <path fill={ink.white[1]} d="M108 139h44q-4 13-16 13h-12q-12 0-16-13z" />
+            <path fill="#fff" d="M120 139h32q-4 13-16 13h-8q-8-4-8-13z" />
+          </g>
+          <g data-m="pan">
+            <path fill="none" stroke={ink.deep[0]} stroke-width="2" d="M234 110l-18 30M234 110l18 30" />
+            <path fill={ink.teal[1]} d="M226 126h16v13h-16zM230 121h8v6h-8z" />
+            <path fill={ink.white[1]} d="M212 139h44q-4 13-16 13h-12q-12 0-16-13z" />
+            <path fill="#fff" d="M224 139h32q-4 13-16 13h-8q-8-4-8-13z" />
+          </g>
+        </g>
+        {/* till */}
+        <path fill={ink.red[1]} d="M276 136h58v32h-58z" />
+        <path fill={ink.red[0]} d="M286 136h48v32h-48z" />
+        <path fill={ink.deep[0]} d="M288 118h34v18h-34z" />
+        <path fill="#ffd566" d="M293 123h24v8h-24z" />
+        <path fill="#fff" d="M292 143h7v6h-7zM303 143h7v6h-7zM314 143h7v6h-7z" />
+        <g data-m="drawer"><path fill={ink.red[1]} d="M270 154h64v14h-64z" /><path fill={ink.yellow[0]} d="M296 159h16v4h-16z" /></g>
+      </>
+    )
+  }
+  {
+    trade === 'farming' && (
+      <>
+        <path fill={ink.mint[0]} d="M-80-80h520v420H-80z" />
+        <g data-m="sun"><circle cx="272" cy="58" r="46" fill="#ffd566" /><circle cx="272" cy="58" r="34" fill={ink.orange[0]} /></g>
+        <path fill={ink.mint[1]} d="M-40 128h60v-30h44v-22h38v36h52V88h36v40h70v-20h50v20h140v110H-40z" />
+        <path fill={woodD} d="M-80 236h520v80H-80z" />
+        <path fill="#9a5a1c" d="M-80 236h520v5H-80z" />
+        {/* polytunnel ribs */}
+        <path fill="none" stroke="#fff" stroke-width="6" d="M8 240V90Q20-6 180-6t172 96v150" />
+        <path fill={woodD} d="M20 160h268v10H20zM36 170h9v66h-9zM262 170h9v66h-9z" />
+        <path fill={wood} d="M20 160h268v5H20zM40 170h5v66h-5zM266 170h5v66h-5z" />
+        {tubs.map((t, i) => (
+          <>
+            <g data-m="sprout" transform={`translate(${t.x + 32} ${t.y - 24})`}>
+              {/* the inner group is the one that grows */}
+              <g data-grow>
+                {t.crop === 'tomato' ? (
+                  <>
+                    <path fill={woodD} d="M-2-66h4V4h-4z" />
+                    <path fill={ink.green[1]} d="M0-18q-24 4-26-14 16-8 26 14zM0-40q-22 2-22-14 15-6 22 14z" />
+                    <path fill={ink.green[0]} d="M0-8q24 4 26-14-16-8-26 14zM0-30q24 2 24-16-17-6-24 16zM0-52q-12-4-10-18 14 2 10 18zM0-50q14-2 12-18-14 2-12 18z" />
+                  </>
+                ) : (
+                  <>
+                    <path fill={ink.green[1]} d="M-4 2q-28-10-24-38 22 4 24 38zM4 2Q2-32-10-46-22-24-4 2z" />
+                    <path fill={ink.green[0]} d="M0 2q-8-36 6-52 12 22-6 52zM4 2q4-34 26-38 4 28-26 38z" />
+                  </>
+                )}
+              </g>
+              {t.crop === 'tomato' && (
+                <g>
+                  {([[-16, -18], [15, -10], [15, -34], [-10, -42]] as const).map(([x, y], k) => <circle data-m="fruit" cx={x} cy={y} r="7.500" fill={k % 3 === 1 ? ink.orange[0] : ink.red[0]} />)}
+                </g>
+              )}
+            </g>
+            <path fill={t.c[1]} d={`M${t.x} ${t.y - 26}h64l-6 26h-52z`} />
+            <path fill={t.c[0]} d={`M${t.x + 14} ${t.y - 26}h50l-6 26h-40z`} />
+            <path fill={ink.deep[0]} opacity="0.2" d={`M${t.x} ${t.y - 26}h64l-1 5h-62z`} />
+            {i > 2 && <path fill="#fff" d={`M${t.x + 18} ${t.y - 15}h28v7h-28z`} />}
+          </>
+        ))}
+        {/* watering can */}
+        <g data-m="can">
+          <path fill="none" stroke={ink.red[1]} stroke-width="6" d="M312 190q26-4 24 20t-24 20" />
+          <path fill={ink.red[1]} d="M272 204l-20-22 5-4 24 18zM246 178l14-8 4 8-13 7z" />
+          <path fill={ink.red[1]} d="M270 190h44v46h-44z" />
+          <path fill={ink.red[0]} d="M282 190h32v46h-32z" />
+          <path fill="#fff" d="M270 204h44v5h-44z" />
+        </g>
+        <g fill={tealL}><path data-m="drop" d="M242 186q5 7 0 11-6-4 0-11z" /><path data-m="drop" d="M234 194q5 7 0 11-6-4 0-11z" /><path data-m="drop" d="M248 200q5 7 0 11-6-4 0-11z" /></g>
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .scene {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    /* The light faces the right in both languages. */
+    direction: ltr;
+  }
+</style>

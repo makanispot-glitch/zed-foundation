@@ -1,0 +1,51 @@
+---
+import CityPlan from '~/components/what-we-do/CityPlan.astro';
+import Doormat from '~/components/what-we-do/Doormat.astro';
+import Jump from '~/components/what-we-do/Jump.astro';
+import Ledger from '~/components/what-we-do/Ledger.astro';
+import Market from '~/components/what-we-do/Market.astro';
+import TrainingTable from '~/components/what-we-do/TrainingTable.astro';
+import VegetablePatch from '~/components/what-we-do/VegetablePatch.astro';
+import { workShape } from '~/components/what-we-do/copy';
+import { localePaths, type Locale } from '~/i18n';
+import Base from '~/layouts/Base.astro';
+import { getPage } from '~/lib/content';
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = await getPage('what-we-do', locale, workShape);
+const { areas } = copy;
+---
+
+<Base locale={locale} title={copy.seo.title} description={copy.seo.description} sky="#d9f0e6">
+  <Market copy={copy} />
+  <div class="fields" data-fields>
+    <Jump label={copy.title} areas={areas} />
+    <div class="all">
+      <TrainingTable copy={areas.empowerment} />
+      <Ledger copy={areas.business} />
+      <CityPlan copy={areas.research} />
+      <VegetablePatch copy={areas.sustainability} />
+    </div>
+  </div>
+  <Doormat copy={copy.next} locale={locale} />
+</Base>
+
+<style>
+  /* The rail and the fields share one cell, so it can stick to the bottom and still come first for the keyboard. */
+  .fields {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fields > :global(*) {
+    grid-area: 1 / 1;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:has([data-fields])) {
+      scroll-behavior: smooth;
+    }
+  }
+</style>

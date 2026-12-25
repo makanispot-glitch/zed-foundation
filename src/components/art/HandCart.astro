@@ -1,0 +1,248 @@
+---
+/**
+ * A street vendor's handcart (عربية يد), seen from the side, in the five states of a business being born.
+ * `state` draws one finished state. `live` draws every part, tagged with data-part, for a script to bring in,
+ * and leaves the wheels out: they are separate elements there, so turning them costs nothing.
+ * The handles are the only part with a direction: they trail behind. Light stays on the right.
+ */
+import Crate from './Crate.astro';
+import CartWheel from './CartWheel.astro';
+import { ink } from './palette';
+
+interface Props {
+  state?: 1 | 2 | 3 | 4 | 5;
+  live?: boolean;
+  /** Which way it rolls. */
+  heads: 'left' | 'right';
+}
+const { state = 4, live = false, heads } = Astro.props;
+const [wood, woodD] = ink.wood;
+const show = (...states: number[]) => live || states.includes(state);
+const n = 9;
+const stripes = Array.from({ length: n }, (_, i) => i);
+const at = (v: number, inset: number) => (180 - (166 - inset) + ((2 * (166 - inset)) / n) * v).toFixed(1);
+---
+
+<svg class="cart" viewBox="0 0 360 400" aria-hidden="true" focusable="false">
+  <!-- handles: they stick out behind -->
+  <g transform={heads === 'right' ? 'translate(360 0) scale(-1 1)' : undefined}>
+    <path fill={woodD} d="M300 268l58-34 6 9-60 38z"></path>
+    <path fill={wood} d="M300 262l58-34 5 9-60 36z"></path>
+    <path fill={ink.red[0]} d="M340 237l20-12q5-1 7 3 1 5-2 8l-19 11z"></path>
+    <path fill={woodD} d="M296 312h10v64h-10z"></path>
+  </g>
+
+  {
+    show(3, 4) && (
+      <g data-part="rack">
+        {/* two posts and a shelf */}
+        <path fill={woodD} d="M44 92h11v158H44zM305 92h11v158h-11z" />
+        <path fill={wood} d="M48 92h7v158h-7zM309 92h7v158h-7z" />
+        <path fill={woodD} d="M40 160h280v11H40z" />
+        <path fill={wood} d="M40 160h280v6H40z" />
+      </g>
+    )
+  }
+  {
+    show(3, 4) && (
+      <g data-part="jars">
+        {([ink.red, ink.teal] as const).map((c, i) => (
+          <g transform={`translate(${64 + i * 43} 110)`}>
+            <path fill={c[0]} d="M4 10h28q4 3 4 9v27q0 4-4 4H4q-4 0-4-4V19q0-6 4-9z" />
+            <path fill={c[1]} d="M4 10h6v40H4q-4 0-4-4V19q0-6 4-9z" />
+            <path fill="#fff" d="M0 25h36v14H0z" />
+            <path fill={ink.deep[0]} d="M3 2h30v8H3z" />
+          </g>
+        ))}
+      </g>
+    )
+  }
+  {
+    show(4) && (
+      <g data-part="frame">
+        {/* one plain framed sheet */}
+        <path fill={ink.deep[0]} d="M160 100h62v60h-62z" />
+        <path fill={ink.yellow[0]} d="M165 100h57v55h-57z" />
+        <path fill="#fff" d="M171 106h45v43h-45z" />
+        <path fill={ink.mint[1]} d="M177 113h33v4h-33zM177 122h33v4h-33zM177 131h20v4h-20z" />
+      </g>
+    )
+  }
+  {
+    show(4) && (
+      <g data-part="ledgers">
+        {/* the books, in order */}
+        {([ink.teal, ink.orange, ink.teal, ink.white] as const).map((c, i) => (
+          <>
+            <path fill={c[0]} d={`M${236 + i * 16} 112h15v48h-15z`} />
+            <path fill={c[1]} d={`M${236 + i * 16} 112h4v48h-4z`} />
+            <path fill={i === 3 ? ink.red[0] : '#fff'} d={`M${242 + i * 16} 120h6v12h-6z`} />
+          </>
+        ))}
+      </g>
+    )
+  }
+  {
+    show(1, 2) && (
+      <g data-part="note">
+        {/* a notebook open on a first sketch: a door with an awning */}
+        <path fill={ink.red[1]} d="M50 190l58 7 58-7v54l-58 4-58-4z" />
+        <path fill="#fff" d="M54 184q28-3 54 9 26-12 54-9v54q-28-2-54 8-26-10-54-8z" />
+        <path fill={ink.white[1]} d="M108 193q-14-7-24-8v54q13 2 24 7z" />
+        <path fill="none" stroke={ink.teal[0]} stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M120 211l3-11 28-4 4 11zM124 211v20M151 208v20M133 230v-12l9-1v12" />
+        <path fill="none" stroke="#7fb3a4" stroke-width="3" stroke-linecap="round" d="M62 198l20 2M62 208l26 3M62 218l14 2" />
+      </g>
+    )
+  }
+  {
+    show(1, 2) && (
+      <g data-part="pencil" transform="translate(-133 0) rotate(13 176 246)">
+        <path fill={ink.yellow[0]} d="M170 176h13v56h-13z" />
+        <path fill={ink.yellow[1]} d="M170 176h5v56h-5z" />
+        <path fill="#fff" d="M170 232h13l-5 12h-3z" />
+        <path fill={ink.deep[0]} d="M174 240h5l-2 5h-1z" />
+        <path fill={ink.white[1]} d="M170 170h13v7h-13z" />
+        <path fill={ink.red[0]} d="M170 162q6-4 13 0v9h-13z" />
+      </g>
+    )
+  }
+  {
+    show(2, 3, 4) && (
+      <g data-part="scale">
+        {/* shop scale with a dial, no figures */}
+        <path fill={ink.white[1]} d="M200 178h58l-8 10h-42z" />
+        <path fill="#fff" d="M200 174h58v6h-58z" />
+        <path fill={ink.orange[1]} d="M210 188h38l8 58h-54z" />
+        <path fill={ink.orange[0]} d="M218 188h30l8 58h-44z" />
+        <circle cx="231" cy="216" r="17" fill="#fff" />
+        <path stroke={ink.deep[0]} stroke-width="2.500" d="M231 202v5M231 225v5M217 216h5M240 216h5" />
+        <path stroke={ink.red[0]} stroke-width="3" stroke-linecap="round" d="M231 216l7-9" />
+      </g>
+    )
+  }
+  {
+    show(2, 3, 4) && (
+      <g data-part="slate">
+        {/* sums on a slate: strokes, not figures */}
+        <path fill={woodD} d="M264 186h54v60h-54z" />
+        <path fill={wood} d="M268 186h50v56h-50z" />
+        <path fill={ink.deep[0]} d="M273 191h40v46h-40z" />
+        <path fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" d="M279 199h15M279 207h22M279 215h10" />
+        <path fill="none" stroke={ink.yellow[0]} stroke-width="3" stroke-linecap="round" d="M279 224h28M295 230h12" />
+      </g>
+    )
+  }
+  {
+    show(2, 3, 4) && (
+      <g data-part="coins">
+        {[{ x: 176, h: 3 }].map(({ x, h }) =>
+          Array.from({ length: h }, (_, i) => (
+            <>
+              <rect x={x} y={239 - i * 7} width="22" height="7" rx="2" fill={ink.yellow[1]} />
+              <rect x={x + 5} y={239 - i * 7} width="17" height="4" rx="2" fill={ink.yellow[0]} />
+            </>
+          )),
+        )}
+      </g>
+    )
+  }
+  {
+    show(3, 4) && (
+      <g data-part="tools">
+        {/* a crate of tools */}
+        <path fill={woodD} d="M88 184h9v40h-9z" />
+        <path fill={ink.deep[0]} d="M74 178h36q4 0 4 4v10H74q-8 0-8-7 0-7 8-7z" />
+        <path fill={ink.red[0]} d="M126 176h10q2 0 2 3l-2 45h-9l-3-45q0-3 2-3z" />
+        <path fill={ink.white[1]} d="M128 170h7v7h-7z" />
+        <path fill={ink.teal[0]} d="M146 200h10v24h-10z" />
+        <path fill={ink.yellow[0]} d="M142 176h18v18h-18z" />
+        <path fill={ink.yellow[1]} d="M142 176h5v18h-5z" />
+        <path fill={ink.white[1]} d="M143 192h16v9h-16z" />
+        <path fill={ink.teal[1]} d="M62 212h106v34H62z" />
+        <path fill="#17707a" d="M72 212h96v34H72z" />
+        <path fill={ink.teal[0]} d="M72 224h96v5H72z" />
+        <path fill={ink.yellow[0]} d="M112 220h16v13h-16z" />
+      </g>
+    )
+  }
+
+  <!-- the body, bare timber -->
+  <g>
+    <path fill={woodD} d="M40 252h280v64H40z"></path>
+    <path fill={wood} d="M54 252h266v64H54z"></path>
+    <path fill={woodD} d="M40 272h280v3H40zM40 294h280v3H40z"></path>
+    <path fill={woodD} d="M64 262a2.500 2.500 0 1 0 .1 0zM64 283a2.500 2.500 0 1 0 .1 0zM64 304a2.500 2.500 0 1 0 .1 0zM306 262a2.500 2.500 0 1 0 .1 0zM306 283a2.500 2.500 0 1 0 .1 0zM306 304a2.500 2.500 0 1 0 .1 0z"></path>
+  </g>
+  {
+    show(3, 4, 5) && (
+      <g data-part="paint" clip-path={live ? 'url(#cart-wipe)' : undefined}>
+        {/* a fresh coat: red, with the painter's suns and diamonds */}
+        {live && <clipPath id="cart-wipe"><rect x="38" y="250" width="284" height="68" data-wipe /></clipPath>}
+        <path fill={ink.red[1]} d="M40 252h280v64H40z" />
+        <path fill={ink.red[0]} d="M52 252h268v64H52z" />
+        <path fill="none" stroke={ink.yellow[0]} stroke-width="4" d="M58 260h254v48H58z" />
+        {[180, 88, 272].map((cx) => (
+          <>
+            <path fill={ink.yellow[0]} d={`M${cx - 26} 306a26 26 0 0 1 52 0z`} />
+            <path fill={ink.orange[0]} d={`M${cx - 15} 306a15 15 0 0 1 30 0z`} />
+          </>
+        ))}
+        {[134, 226].map((cx) => (
+          <>
+            <path fill="#fff" d={`M${cx} 266l13 18-13 18-13-18z`} />
+            <path fill={ink.teal[0]} d={`M${cx} 275l7 9-7 9-7-9z`} />
+          </>
+        ))}
+      </g>
+    )
+  }
+  <path fill={woodD} d="M30 244h300v13H30z"></path>
+  <path fill="#ffc97c" d="M30 244h300v7H30z"></path>
+  {
+    show(3) && (
+      <g data-part="pot">
+        {/* the paint it was done with, still dripping */}
+        <path fill="none" stroke={ink.deep[0]} stroke-width="3" d="M160 266q20-26 40 0" />
+        <path fill={ink.white[1]} d="M158 266h44l-3 36h-38z" />
+        <path fill="#fff" d="M168 266h34l-3 36h-29z" />
+        <path fill={ink.red[0]} d="M156 262h48v8l-6 1v12q-4 5-7 0v-11l-10 1v7q-3 4-6 0v-7l-19-2z" />
+      </g>
+    )
+  }
+  {
+    show(5) && (
+      <g data-part="fruit">
+        <Crate x={48} y={246} w={126} h={46} fruit="orange" leaves />
+        <Crate x={188} y={246} w={122} h={46} fruit="green" />
+      </g>
+    )
+  }
+  {
+    show(4) && (
+      <g data-part="canopy">
+        {stripes.map((i) => (
+          <>
+            <path fill={i % 2 ? '#ff7a1a' : '#fff'} d={`M${at(i, 22)} 34L${at(i + 1, 22)} 34L${at(i + 1, 0)} 82L${at(i, 0)} 82z`} />
+            <path fill={i % 2 ? '#d85c08' : '#d3e6df'} d={`M${at(i, 0)} 82h36.900v11a18.450 14 0 0 1-36.900 0z`} />
+          </>
+        ))}
+      </g>
+    )
+  }
+  {
+    !live && (
+      <>
+        <CartWheel cx={105} cy={350} />
+        <CartWheel cx={255} cy={350} />
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .cart {
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+</style>

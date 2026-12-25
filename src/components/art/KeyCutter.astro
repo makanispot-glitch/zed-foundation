@@ -1,0 +1,23 @@
+---
+/** A locksmith's key, big as a shop sign. Its bow is the painted sun and its teeth are cut to the outline of a street. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 520 190" aria-hidden="true" focusable="false">
+  <g data-key>
+    <!-- shaded edge, then the face -->
+    <path fill="#041719" d="M85 10a78 78 0 0 1 74 54h330l22 24-14 20h-26v26h-34v-18h-30v34h-40v-34h-26v22h-30v-30H159a78 78 0 1 1-74-98z" transform="translate(-6 9)"></path>
+    <path fill="#0c4f55" d="M85 10a78 78 0 0 1 74 54h330l22 24-14 20h-26v26h-34v-18h-30v34h-40v-34h-26v22h-30v-30H159a78 78 0 1 1-74-98z"></path>
+    <path fill="#17707a" d="M85 10a78 78 0 0 1 74 54h330l10 11H150Q134 24 85 20z"></path>
+    <path fill="#083b40" d="M160 88h322v7H160z"></path>
+    <circle cx="85" cy="88" r="56" fill="#ffc533"></circle>
+    <circle cx="85" cy="88" r="38" fill="#ff7a1a"></circle>
+    {Array.from({ length: 12 }, (_, i) => <path fill="#083b40" d="M82 34h6v11h-6z" transform={`rotate(${i * 30} 85 88)`} />)}
+    <!-- a small open door in the last tooth -->
+    <path fill="#ffd566" d="M370 122h16v28h-16z"></path>
+    <path fill="#ff7a1a" d="M370 122h9l-4 4v24h-5z"></path>
+  </g>
+</svg>

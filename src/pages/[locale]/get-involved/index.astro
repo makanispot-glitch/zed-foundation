@@ -1,0 +1,30 @@
+---
+import Bench from '~/components/get-involved/Bench.astro';
+import BigDoor from '~/components/get-involved/BigDoor.astro';
+import Board from '~/components/get-involved/Board.astro';
+import Hall from '~/components/get-involved/Hall.astro';
+import YourApron from '~/components/get-involved/YourApron.astro';
+import { joinShape } from '~/components/get-involved/shape';
+import { localePaths, type Locale } from '~/i18n';
+import Base from '~/layouts/Base.astro';
+import { getJobs, getOpportunities, getPage } from '~/lib/content';
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const [copy, roles, jobs] = await Promise.all([getPage('get-involved', locale, joinShape), getOpportunities(locale), getJobs(locale)]);
+const partner = roles.find((r) => r.category === 'partner');
+const volunteer = roles.filter((r) => r.category !== 'partner');
+/** The home page links to every opportunity by its slug, the partnership included. */
+const partnerId = partner?.slug ?? 'partnership';
+---
+
+<Base locale={locale} title={copy.seo.title} description={copy.seo.description} sky="#ff7a1a">
+  <Hall copy={copy} locale={locale} partnerId={partnerId} />
+  <Bench copy={copy.volunteer} roles={volunteer} />
+  <YourApron copy={copy.volunteer} locale={locale} />
+  <Board copy={copy.careers} categories={copy.categories} jobs={jobs} locale={locale} />
+  <BigDoor copy={copy.partner} id={partnerId} />
+</Base>

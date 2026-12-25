@@ -1,0 +1,229 @@
+---
+/** Empowerment: one round table, four different seats, each with its own things already on the table. */
+import ParasolTop from '~/components/art/ParasolTop.astro';
+import SeatFromAbove from '~/components/art/SeatFromAbove.astro';
+import type { AreaCopy } from './copy';
+
+interface Props {
+  copy: AreaCopy;
+}
+const { copy } = Astro.props;
+---
+
+<section class="round" id="empowerment" data-area aria-labelledby="empowerment-title">
+  <ParasolTop area="empowerment" class="over" />
+  <div class="set">
+    <div class="disc">
+      <h2 id="empowerment-title">{copy.title}</h2>
+      <p>{copy.lead}</p>
+    </div>
+    <ul>
+      {
+        copy.points.map((p, i) => (
+          <li>
+            <div class="seat"><SeatFromAbove who={i as 0 | 1 | 2 | 3} /></div>
+            <div class="words">
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .round {
+    position: relative;
+    overflow: clip;
+    padding: 5.5rem var(--edge) 4rem;
+    background: linear-gradient(var(--deep) 0 0.5rem, var(--yellow-d) 0.5rem 1.1rem, transparent 1.1rem), var(--yellow);
+  }
+  .round :global(.over) {
+    position: absolute;
+    inset-block-start: -5.5rem;
+    inset-inline-end: -4.5rem;
+    inline-size: 13rem;
+    block-size: 13rem;
+    border-radius: 50%;
+    box-shadow: -1rem 1.4rem 0 var(--yellow-d);
+  }
+  .set {
+    display: grid;
+    gap: 2.2rem;
+  }
+  .disc {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    aspect-ratio: 1;
+    inline-size: min(100%, 24rem);
+    justify-self: center;
+    margin-block-start: 1.6rem;
+    padding: 12%;
+    border-radius: 50%;
+    /* A wooden table with a white cloth on it. */
+    background: radial-gradient(circle closest-side, var(--white) 0 80%, var(--red) 80.3% 83%, var(--white) 83.3% 86%, var(--wood) 86.3% 98.6%, #ffe0a3 99%);
+    box-shadow: -0.9rem 1.2rem 0 var(--yellow-d);
+    text-align: center;
+  }
+  h2 {
+    font-size: clamp(2.3rem, 11vw, 3rem);
+  }
+  :lang(en) h2 {
+    font-size: clamp(1.9rem, 8.9vw, 2.5rem);
+  }
+  .disc p {
+    margin-block-start: 0.5rem;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  ul {
+    display: grid;
+    gap: 1.8rem;
+  }
+  li {
+    display: grid;
+    grid-template-columns: 7.4rem minmax(0, 1fr);
+    gap: 1.1rem;
+    align-items: center;
+  }
+  li:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr) 7.4rem;
+  }
+  li:nth-child(even) .seat {
+    order: 1;
+  }
+  .seat {
+    background: radial-gradient(circle at 50% 22%, var(--wood) 0 3.3rem, var(--wood-d) 3.3rem 3.55rem, transparent 3.6rem);
+  }
+  .seat :global(svg) {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+  h3 {
+    font-size: 2rem;
+  }
+  .words p {
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.08);
+  }
+
+  @media (min-width: 60rem) {
+    .round {
+      padding-block: 5rem 5.5rem;
+    }
+    .round :global(.over) {
+      inset-block-start: -11rem;
+      inset-inline-end: -8rem;
+      inline-size: 24rem;
+      block-size: 24rem;
+      box-shadow: -1.8rem 2.6rem 0 var(--yellow-d);
+    }
+    .set {
+      --half: clamp(17rem, 23.5vw, 24rem);
+      grid-template: var(--half) var(--half) / minmax(0, 1fr) var(--half) var(--half) minmax(0, 1fr);
+      gap: 0;
+      max-inline-size: calc(var(--wide) + 8rem);
+      margin-inline: auto;
+    }
+    .disc {
+      grid-area: 1 / 2 / span 2 / span 2;
+      inline-size: 100%;
+      margin: 0;
+      padding: 19%;
+    }
+    h2 {
+      font-size: clamp(3.4rem, 5vw, 5rem);
+    }
+    :lang(en) h2 {
+      font-size: clamp(2.8rem, 3.8vw, 3.8rem);
+    }
+    .disc p {
+      font-size: clamp(1.25rem, 1.6vw, 1.55rem);
+    }
+    ul,
+    li {
+      display: contents;
+    }
+    .seat {
+      z-index: 1;
+      inline-size: calc(var(--half) * 0.62);
+      margin: -3%;
+      background: none;
+      rotate: var(--face);
+    }
+    .words {
+      padding: 0.4rem 1.6rem;
+    }
+    h3 {
+      font-size: clamp(2.2rem, 3.1vw, 3.1rem);
+    }
+    .words p {
+      font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+    }
+    /* The seat always turns its back to the outside. */
+    li:nth-child(1) .seat {
+      grid-area: 1 / 2;
+      justify-self: start;
+      align-self: start;
+      --face: 135deg;
+    }
+    li:nth-child(2) .seat {
+      grid-area: 1 / 3;
+      justify-self: end;
+      align-self: start;
+      --face: 225deg;
+    }
+    li:nth-child(3) .seat {
+      grid-area: 2 / 2;
+      justify-self: start;
+      align-self: end;
+      --face: 45deg;
+    }
+    li:nth-child(4) .seat {
+      grid-area: 2 / 3;
+      justify-self: end;
+      align-self: end;
+      --face: -45deg;
+    }
+    :lang(ar) li:nth-child(1) .seat {
+      --face: 225deg;
+    }
+    :lang(ar) li:nth-child(2) .seat {
+      --face: 135deg;
+    }
+    :lang(ar) li:nth-child(3) .seat {
+      --face: -45deg;
+    }
+    :lang(ar) li:nth-child(4) .seat {
+      --face: 45deg;
+    }
+    li:nth-child(1) .words {
+      grid-area: 1 / 1;
+      padding-block-start: 5.4rem;
+      padding-inline-start: 0;
+    }
+    li:nth-child(2) .words {
+      grid-area: 1 / 4;
+      padding-block-start: calc(var(--half) * 0.52);
+      padding-inline-end: 0;
+    }
+    li:nth-child(3) .words {
+      grid-area: 2 / 1;
+      align-self: end;
+      padding-inline-start: 0;
+      padding-block-end: 3rem;
+    }
+    li:nth-child(4) .words {
+      grid-area: 2 / 4;
+      align-self: end;
+      padding-inline-end: 0;
+      padding-block-end: 3rem;
+    }
+  }
+</style>

@@ -1,0 +1,97 @@
+---
+/** Small drawings that belong to the six signs on the workshop wall. */
+import { ink } from './palette';
+interface Props {
+  kind: 'fanlight' | 'circuit' | 'plugged' | 'graph' | 'reuse' | 'keyring';
+  class?: string;
+}
+const { kind, class: className } = Astro.props;
+const box = { fanlight: '0 0 320 160', circuit: '0 0 420 150', plugged: '0 0 420 230', graph: '0 0 300 120', reuse: '0 0 330 130', keyring: '0 0 120 170' }[kind];
+---
+
+<svg class:list={[kind, className]} viewBox={box} aria-hidden="true" focusable="false">
+  {
+    kind === 'fanlight' && (
+      <>
+        <path fill="#041719" d="M0 160a160 160 0 0 1 320 0z" />
+        <path fill={ink.teal[0]} d="M12 160a148 148 0 0 1 296 0z" />
+        <path fill="#ffd566" d="M32 160a128 128 0 0 1 256 0z" />
+        <path fill={ink.orange[0]} d="M108 160a52 52 0 0 1 104 0z" />
+        {[-60, -30, 0, 30, 60].map((a) => <path fill={ink.teal[0]} d="M155 34h10v74h-10z" transform={`rotate(${a} 160 160)`} />)}
+        <path fill="none" stroke={ink.teal[0]} stroke-width="10" d="M103 160a57 57 0 0 1 114 0" />
+      </>
+    )
+  }
+  {
+    kind === 'circuit' && (
+      /* three tubes of light: a chip, a bank card, a leaf, on one line */
+      <g fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">
+        <g stroke={ink.orange[0]} data-tube>
+          <path d="M34 42h64v64H34zM52 60h28v28H52zM46 42V24M66 42V24M86 42V24M46 124v-18M66 124v-18M86 124v-18M34 58H16M34 90H16" />
+          <path d="M98 74h54" />
+        </g>
+        <g stroke="#ffd566" data-tube>
+          <path d="M160 40h76q8 0 8 8v52q0 8-8 8h-76q-8 0-8-8V48q0-8 8-8zM152 60h92M168 90h26M214 84q8 6 0 14M224 78q14 12 0 26" />
+          <path d="M244 74h42" />
+        </g>
+        <g stroke="#7fd6a0" data-tube>
+          <path d="M304 118q-14-82 92-92 6 88-70 92-12 0-22 0zM304 118q26-44 58-62M330 92v-24M346 76h-22" />
+        </g>
+      </g>
+    )
+  }
+  {
+    kind === 'plugged' && (
+      <>
+        {/* the cable comes in from the street, and the gap is closed */}
+        <path fill="none" stroke="#041719" stroke-width="11" stroke-linecap="round" d="M-20 34q70-26 96 14t72 38" />
+        <path fill="none" stroke={ink.orange[0]} stroke-width="5" stroke-linecap="round" d="M-20 32q70-26 97 14t72 38" />
+        <path fill={ink.orange[1]} d="M142 70h34v32h-34z" /><path fill={ink.orange[0]} d="M142 70h34v20h-34z" />
+        <path fill="#041719" d="M176 76h12v6h-12zM176 90h12v6h-12z" />
+        <path fill="#aed3c5" d="M184 60h30v52h-30z" /><path fill="#fff" d="M190 60h24v52h-24z" />
+        <path fill="none" stroke="#041719" stroke-width="8" d="M214 86h20q14 0 14 14v90" />
+        {/* a laptop on a crate */}
+        <path fill="#041719" d="M220 62h176v116H220z" /><path fill="#d9f0e6" d="M230 72h156v96H230z" />
+        <path fill={ink.teal[0]} d="M230 72h156v16H230z" /><path fill="#fff" d="M236 77h6v6h-6zM246 77h6v6h-6z" />
+        <path fill={ink.red[0]} d="M246 104h52v44h-52z" /><path fill={ink.yellow[0]} d="M252 122h40v26h-40z" /><path fill="#fff" d="M242 98h60v12h-60z" /><path fill={ink.orange[0]} d="M242 98h15v12h-15zM272 98h15v12h-15z" />
+        <path fill={ink.orange[0]} d="M316 132h12v16h-12z" /><path fill={ink.yellow[1]} d="M334 118h12v30h-12z" /><path fill={ink.teal[0]} d="M352 102h12v46h-12z" />
+        <path fill="#7fb3a4" d="M206 178h204l-10 12H216z" /><path fill="#fff" d="M206 176h204v6H206z" />
+        <path fill={ink.wood[1]} d="M216 190h184v40H216z" /><path fill={ink.wood[0]} d="M226 190h174v11H226zM226 208h174v11H226z" />
+      </>
+    )
+  }
+  {
+    kind === 'graph' && (
+      <>
+        <path stroke="#d9f0e6" stroke-width="2" d="M0 20h300M0 46h300M0 72h300M0 98h300M26 0v120M66 0v120M106 0v120M146 0v120M186 0v120M226 0v120M266 0v120" />
+        <path fill={ink.teal[0]} d="M40 74h26v46H40zM86 58h26v62H86z" /><path fill={ink.orange[0]} d="M132 66h26v54h-26z" /><path fill={ink.teal[0]} d="M178 42h26v78h-26z" /><path fill={ink.red[0]} d="M224 22h26v98h-26z" />
+      </>
+    )
+  }
+  {
+    kind === 'reuse' && (
+      <>
+        {/* old tins, new pots */}
+        <path fill={ink.green[1]} d="M46 82Q10 70 14 30q34 6 32 52zM50 82Q46 34 82 14q14 40-32 68z" /><path fill={ink.green[0]} d="M48 82Q22 44 44 4q28 34 4 78z" />
+        <path fill={ink.teal[1]} d="M18 78h62v52H18z" /><path fill={ink.teal[0]} d="M34 78h46v52H34z" /><path fill="#fff" d="M18 94h62v18H18z" /><path fill="#d9f0e6" d="M15 74h68v8H15z" />
+        <path fill="none" stroke={ink.green[1]} stroke-width="5" d="M160 92V40" /><path fill={ink.green[0]} d="M160 66q-34 4-38-26 34-4 38 26zM160 52q30 0 34-30-32 0-34 30z" /><circle cx="160" cy="30" r="13" fill={ink.red[0]} /><circle cx="181" cy="60" r="10" fill={ink.red[0]} /><circle cx="140" cy="68" r="9" fill="#e2563d" />
+        <path fill={ink.orange[1]} d="M130 88h60v42h-60z" /><path fill="#fff" d="M145 88h45v42h-45z" /><path fill={ink.yellow[0]} d="M145 100h45v16h-45z" /><path fill="#d9f0e6" d="M127 84h66v8h-66z" />
+        <path fill={ink.green[0]} d="M268 92Q232 86 228 56q36-2 40 36zM270 92q-6-46 20-72 24 34-20 72zM272 92q14-34 46-32-4 34-46 32z" /><path fill={ink.green[1]} d="M270 92Q250 60 262 34q18 24 8 58z" />
+        <path fill={ink.yellow[1]} d="M238 88h66l-6 42h-54z" /><path fill={ink.red[0]} d="M252 88h52l-6 42h-44z" /><path fill="#d9f0e6" d="M234 84h74v8h-74z" />
+      </>
+    )
+  }
+  {
+    kind === 'keyring' && (
+      <>
+        <path fill="#041719" d="M56 0h8v22h-8z" /><circle cx="60" cy="44" r="23" fill="none" stroke="#d3e6df" stroke-width="8" />
+        {([[34, ink.yellow, ink.yellow], [4, ink.orange, ink.orange], [-30, ink.mint, ink.mint]] as const).map(([a, [c], [, d]]) => (
+          <g transform={`rotate(${a} 60 52)`}>
+            <circle cx="60" cy="84" r="18" fill={d} /><circle cx="62" cy="83" r="15" fill={c} /><circle cx="61" cy="80" r="6" fill={ink.red[1]} />
+            <path fill={c} d="M56 98h11v58h-11z" /><path fill={d} d="M56 98h4v58h-4zM67 130h10v8H67zM67 144h13v8H67z" />
+          </g>
+        ))}
+      </>
+    )
+  }
+</svg>

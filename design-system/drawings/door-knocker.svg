@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="196" viewBox="0 0 170 196">
+  <title>Brass ring on an eight-pointed plate</title>
+  <path fill="#d85c08" d="M4 40h108l-8 128H4z" opacity="0.55"/>
+  <path fill="#083b40" d="M26 20h110v110H26z"/>
+  <path fill="#083b40" d="M81-3l78 78-78 78L3 75z"/>
+  <path fill="#0c4f55" d="M36 20h100v100H36z"/>
+  <path fill="#0c4f55" d="M86-1l74 76-74 74-74-74z"/>
+  <path fill="none" stroke="#ffc533" stroke-width="4" d="M43 28h86v86H43zM86 11l62 64-62 62-62-62z"/>
+  <g fill="#ffc533">
+    <circle cx="86" cy="16" r="4"/>
+    <circle cx="144" cy="75" r="4"/>
+    <circle cx="28" cy="75" r="4"/>
+  </g>
+  <ellipse cx="85" cy="172" rx="24" ry="13" fill="#e79d16"/>
+  <ellipse cx="88" cy="168" rx="21" ry="11" fill="#ffd566"/>
+  <g>
+    <path fill="#e79d16" d="M85 56a54 54 0 1 1 0 108 54 54 0 1 1 0-108zm0 19a35 35 0 1 0 0 70 35 35 0 1 0 0-70z"/>
+    <path fill="#ffc533" d="M85 56a54 54 0 0 1 0 108q-14-2-14-10 0-7 14-9a35 35 0 0 0 0-70z"/>
+    <path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" d="M108 70a44 44 0 0 1 18 25"/>
+    <path fill="#e79d16" d="M66 150h38v16H66z"/>
+    <path fill="#ffd566" d="M78 150h26v16H78z"/>
+  </g>
+  <circle cx="85" cy="64" r="21" fill="#e79d16"/>
+  <path fill="#ffc533" d="M85 43a21 21 0 0 1 0 42q-16-21 0-42z"/>
+  <circle cx="93" cy="57" r="6" fill="#fff"/>
+</svg>

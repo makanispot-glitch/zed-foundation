@@ -1,0 +1,60 @@
+---
+/**
+ * One row of a vegetable patch seen from above, each row further on than the last:
+ * pots made from old tins, sunflowers, tomatoes that several hands planted, and seedlings that have spread by themselves.
+ */
+import { ink } from './palette';
+interface Props {
+  crop: 0 | 1 | 2 | 3;
+  class?: string;
+}
+const { crop, class: className } = Astro.props;
+const [leaf, leafD] = ink.green;
+const tins = [ink.red, ink.yellow, ink.teal, ink.white, ink.orange, ink.red];
+const at = Array.from({ length: 6 }, (_, i) => 70 + i * 128);
+const petals = (n: number) => Array.from({ length: n }, (_, i) => (i * 360) / n);
+/** Seedlings: near the edge of the row they stand closer together. */
+const sown = Array.from({ length: 26 }, (_, i) => [28 + ((i * 97) % 720), 30 + ((i * 53) % 92), 0.55 + ((i * 7) % 5) / 9, (i * 47) % 360] as const);
+---
+
+<svg class={className} viewBox="0 0 780 150" preserveAspectRatio="xMinYMid slice" aria-hidden="true" focusable="false">
+  <path fill="#08292c" d="M-1200 10h3200v130H-1200z"></path>
+  <path fill="#0e3b3f" d="M-1200 10h3200v26H-1200zM-1200 64h3200v18H-1200zM-1200 108h3200v14H-1200z"></path>
+  {
+    crop === 0 && at.map((x, i) => {
+      const [c, d] = tins[i] ?? ink.red;
+      return (
+        <g transform={`translate(${x} 75)`}>
+          <circle cx="-6" cy="8" r="50" fill="#041719" opacity="0.35" /><circle r="50" fill={d} /><circle cx="2" cy="-2" r="45" fill={c} /><circle r="37" fill="#08292c" />
+          {petals(i % 2 ? 5 : 7).map((a, k) => <path fill={k % 2 ? leaf : leafD} d="M0 0Q-17-20 0-48 17-20 0 0z" transform={`rotate(${a + i * 23})`} />)}
+          <circle r="5" fill="#d9f0e6" />
+        </g>
+      );
+    })
+  }
+  {
+    crop === 1 && at.map((x, i) => (
+      <g transform={`translate(${x} ${75 + (i % 2 ? 6 : -6)}) scale(${i % 3 === 1 ? 1.08 : 0.94})`}>
+        {[40, 160, 280].map((a) => <path fill={leafD} d="M0 0Q-26-30 0-66 26-30 0 0z" transform={`rotate(${a + i * 31})`} />)}
+        {petals(14).map((a) => <path fill={a % 2 ? ink.yellow[0] : ink.yellow[1]} d="M0-18Q-11-32 0-50 11-32 0-18z" transform={`rotate(${a})`} />)}
+        {petals(14).map((a) => <path fill={ink.yellow[0]} d="M0-14Q-10-28 0-44 10-28 0-14z" transform={`rotate(${a + 13})`} />)}
+        <circle r="21" fill="#08292c" /><circle cx="2" cy="-2" r="14" fill={ink.orange[1]} />
+      </g>
+    ))
+  }
+  {
+    crop === 2 && at.map((x, i) => (
+      <g transform={`translate(${x} 75) rotate(${i * 40})`}>
+        {petals(6).map((a, k) => <path fill={k % 2 ? leaf : leafD} d="M0 0l-12-16-14-4 4-14-10-10 14-6 4-14 14 10 14-10 4 14 14 6-10 10 4 14-14 4z" transform={`rotate(${a}) translate(0 -12) scale(0.86)`} />)}
+        {[20, 130, 215, 300].map((a, k) => <g transform={`rotate(${a}) translate(0 -34)`}><circle r="13" fill={ink.red[1]} /><circle cx="1.500" cy="-1.500" r="10.500" fill={(i + k) % 4 === 0 ? ink.orange[0] : '#e2563d'} /></g>)}
+      </g>
+    ))
+  }
+  {
+    crop === 3 && sown.map(([x, y, s, a]) => (
+      <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`}>
+        <path fill={leaf} d="M0 0Q-34-6-36-32-6-32 0 0z" /><path fill="#7fd6a0" d="M0 0Q34-6 36-32 6-32 0 0z" />
+      </g>
+    ))
+  }
+</svg>

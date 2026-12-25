@@ -1,0 +1,99 @@
+---
+/** A short rail with four small umbrellas that stays under the thumb while you walk between the four areas. */
+import ParasolTop from '~/components/art/ParasolTop.astro';
+import { areaKeys, type WorkCopy } from './copy';
+
+interface Props {
+  label: string;
+  areas: WorkCopy['areas'];
+}
+const { label, areas } = Astro.props;
+---
+
+<nav class="jump" data-jump aria-label={label}>
+  <ul>
+    {
+      areaKeys.map((key) => (
+        <li>
+          <a href={`#${key}`} data-to={key}>
+            <ParasolTop area={key} class="mini" />
+            <span>{areas[key].title}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .jump {
+    position: sticky;
+    inset-block-end: max(0.7rem, env(safe-area-inset-bottom));
+    z-index: 10;
+    align-self: end;
+    justify-self: center;
+    margin-block-end: 0.7rem;
+    max-inline-size: calc(100% - 1.4rem);
+    padding: 0.3rem;
+    border-radius: 0.7rem;
+    background: var(--deep);
+    box-shadow: 0 5px 0 var(--deep-d), 0 0 0 3px var(--white);
+    color: var(--white);
+  }
+  ul {
+    display: flex;
+    gap: 0.15rem;
+  }
+  a {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    min-inline-size: 3rem;
+    min-block-size: 3rem;
+    padding: 0.2rem 0.45rem;
+    border-radius: 0.5rem;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+  a :global(.mini) {
+    flex: none;
+    inline-size: 2.1rem;
+    block-size: 2.1rem;
+  }
+  a:hover {
+    background: var(--teal-l);
+  }
+  a[aria-current] {
+    background: var(--yellow);
+    color: var(--deep);
+  }
+  a:focus-visible {
+    outline-color: var(--yellow);
+    outline-offset: -4px;
+  }
+  /* On a phone only the place you are at says its name; the others keep it for screen readers.
+     Without JavaScript nobody can say where you are, so the rail shows the four umbrellas, as in the opening. */
+  @media (max-width: 59.99rem) {
+    a:not([aria-current]) span {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+    }
+  }
+  @media (max-width: 22.49rem) {
+    a {
+      min-inline-size: 2.75rem;
+    }
+    :global(.js) a[aria-current] :global(.mini) {
+      display: none;
+    }
+  }
+  @media (min-width: 60rem) {
+    a {
+      padding-inline: 0.5rem 0.9rem;
+    }
+  }
+</style>

@@ -1,0 +1,408 @@
+<!doctype html>
+<!-- The design system on one page. Written by hand; works by double click, without a network.
+     Every hex with a data-token is compared with tokens.css by "npm run design -- --check". -->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ارفع الباب | الهوية البصرية لمؤسسة زد</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--deep-d); -webkit-text-size-adjust: 100%; }
+  body { margin: 0; overflow-x: clip; color: var(--deep); font: 500 var(--t-body) / 1.75 var(--font-text); }
+  h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+  h1, h2 { font-family: var(--font-sign); font-weight: 400; line-height: 1.25; text-wrap: balance; }
+  h2 { font-size: var(--t-sign-l); }
+  p { text-wrap: pretty; }
+  ul, ol { list-style: none; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  [lang='en'] { line-height: 1.6; }
+  .ltr { direction: ltr; unicode-bidi: isolate; }
+  :where(a, button):focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; box-shadow: 0 0 0 7px var(--white); }
+  .in { max-inline-size: calc(var(--wide) + 2 * var(--edge)); margin-inline: auto; padding-inline: var(--edge); }
+  section { position: relative; }
+  /* Title on one side, the rule in both languages on the other. */
+  .say { display: grid; gap: 0.75rem 3rem; padding-block-end: var(--s4); }
+  .say p { max-inline-size: 34rem; }
+  .say [lang='en'] { justify-self: end; }
+  .kerb { display: block; block-size: 3.2rem; background:
+    repeating-linear-gradient(to left, var(--white) 0 3.2rem, var(--teal-d) 3.2rem 6.4rem) 0 100% / 100% 0.9rem no-repeat,
+    linear-gradient(var(--mint-x) 0 4px, var(--mint-d) 4px); }
+
+  /* 1. The paint shop */
+  .shop { background: var(--mint); padding-block-start: clamp(1rem, 2.5vw, 2rem); }
+  .fascia { position: relative; z-index: 2; margin-inline: calc(var(--edge) * 0.6); padding: 0.9rem 1rem 1.4rem; container-type: inline-size; background: var(--red); color: var(--white); text-align: center;
+    box-shadow: 0 8px 0 var(--red-d), -8px 16px 0 var(--mint-d); }
+  .fascia::before { content: ''; position: absolute; inset: 7px; border: 3px solid var(--yellow); border-radius: 3px; }
+  .fascia h1 { font-size: min(21cqi, 13rem); line-height: 1.2; text-shadow: -0.022em 0.022em 0 var(--red-d), -0.044em 0.044em 0 var(--red-d); }
+  .fascia p { position: relative; font-size: var(--t-lead); font-weight: 700; line-height: 1.5; }
+  .fascia span { display: block; font-weight: 600; font-size: var(--t-body); }
+  .front { margin-inline: calc(var(--edge) * 1.1); }
+  .box { position: relative; z-index: 2; display: block; block-size: clamp(2.2rem, 4vw, 3.4rem); margin: 7px -0.5rem 0; background: linear-gradient(#2b848d 0 9%, #0c4f55 9% 70%, #083b40 70%); box-shadow: 0 5px 0 var(--deep-d); }
+  .room { position: relative; overflow: hidden; border-inline: clamp(0.6rem, 1.2vw, 1.1rem) solid var(--deep); background: linear-gradient(transparent calc(100% - 4.5rem), var(--orange) 0), var(--yellow); }
+  .steel { position: absolute; inset: 0; z-index: 3; transform: translateY(calc(-100% + 5.4rem)); pointer-events: none;
+    background: repeating-linear-gradient(to top, #041719 0 0.3rem, #083b40 0.3rem 0.8rem, #0c4f55 0.8rem 1.7rem, #17707a 1.7rem 2rem); }
+  .steel::after { content: ''; position: absolute; inset: auto 0 0; block-size: 1.3rem; background: linear-gradient(#2b848d 0 18%, #17707a 18% 66%, #083b40 66% 88%, #041719 88%); }
+  .stock { padding: 7.5rem clamp(0.75rem, 3vw, 3rem) clamp(7rem, 11vw, 9.5rem); }
+  .stock .say { padding-block-end: 1.2rem; }
+  .tins { --gap: clamp(0.8rem, 2vw, 2rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem var(--gap); }
+  .tin { position: relative; padding: 1.7rem 0 1.25rem; }
+  /* The board under each tin meets its neighbour's. */
+  .tin::after { content: ''; position: absolute; inset: auto calc(var(--gap) / -2) 0; block-size: 1.25rem; background: linear-gradient(var(--wood) 0 62%, var(--wood-d) 62%); }
+  .tin::before { content: ''; position: absolute; inset: 0.9rem -0.35rem auto; block-size: 0.8rem; background: linear-gradient(90deg, var(--white-d) 0 22%, var(--white) 22%); }
+  .tin h3, .tin dl { background: linear-gradient(90deg, var(--white-d) 0 22%, var(--white) 22%); padding-inline: 24% 0.5rem; }
+  .tin[style] { background: linear-gradient(90deg, var(--d) 0 22%, var(--c) 22%) 0 1.7rem / 100% calc(100% - 2.95rem) no-repeat; }
+  .tin h3 { display: grid; margin-block-start: clamp(4.5rem, 9vw, 7.5rem); padding-block-start: 0.5rem; padding-inline: 0.6rem 24%; font: 800 1.0625rem / 1.45 var(--font-text); }
+  .tin h3 span { font-size: 1rem; font-weight: 600; text-align: right; }
+  .tin dl { padding: 0.15rem 0.6rem 0.6rem 24%; text-align: right; margin-block-end: 1.1rem; font-size: 1rem; line-height: 1.5; font-weight: 600; }
+  .tin dt { position: absolute; clip-path: inset(50%); }
+  .tin dd { font-weight: 700; }
+
+  .stock ~ .cat, .stock ~ .paste { position: absolute; inset-inline-end: 4%; inset-block-end: 0.8rem; inline-size: clamp(5.5rem, 10vw, 8.6rem); }
+  .stock ~ .paste { inset-inline: 6% auto; inline-size: clamp(6.5rem, 12vw, 10.5rem); }
+
+  /* 2. Signs on a tin wall */
+  .pairs { padding-block: var(--s5); color: var(--white);
+    background: repeating-linear-gradient(90deg, transparent 0 calc(5rem - 3px), var(--teal) calc(5rem - 3px) 5rem), var(--teal-l); }
+  .signs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem 1.6rem; }
+  .sign { position: relative; display: grid; align-content: center; justify-items: center; min-block-size: 8rem; padding: 0.9rem 0.6rem 0.8rem; text-align: center; box-shadow: 0 8px 0 var(--e), -8px 16px 0 var(--teal-d); }
+  .sign.w2 { grid-column: span 2; }
+  .sign b { font: 400 clamp(1.6rem, 6.4vw, 2.6rem) / 1.25 var(--font-sign); }
+  .sign.w2 b { font-size: clamp(2.4rem, 11vw, 4.6rem); }
+  .sign span { font-size: 1rem; font-weight: 600; }
+  .bad { display: grid; gap: 1.6rem; }
+  .bad li { position: relative; display: grid; align-items: center; min-block-size: 4.6rem; padding: 0.5rem 4.4rem 0.5rem 1rem; font: 400 1.6rem / 1.3 var(--font-sign); box-shadow: -8px 9px 0 var(--teal-d); }
+  /* A scrap of paper with a painted cross. */
+  .bad li::after { content: ''; position: absolute; inset-block-start: 0.7rem; right: 0.8rem; inline-size: 2.9rem; block-size: 2.9rem; transform: rotate(-5deg);
+    background: linear-gradient(45deg, transparent 45%, var(--red) 45% 55%, transparent 55%) 50% / 70% 70% no-repeat, linear-gradient(-45deg, transparent 45%, var(--red) 45% 55%, transparent 55%) 50% / 70% 70% no-repeat, var(--white); }
+  .bad-note { margin-block: 3.4rem 1rem; font-weight: 700; }
+
+  /* 3. Two boards of lettering */
+  .type { padding-block: var(--s5); background: var(--orange); }
+  .boards { display: grid; gap: 2.4rem 2rem; }
+  .board { padding: 1.4rem clamp(1.1rem, 3vw, 2.6rem) 1.8rem; background: var(--white); box-shadow: 0 8px 0 var(--mint-x), -8px 16px 0 var(--orange-m); overflow: hidden; }
+  .board.night { background: var(--deep); color: var(--yellow); box-shadow: 0 8px 0 var(--deep-d), -8px 16px 0 var(--orange-m); }
+  .board li { padding-block: 0.35rem 0.7rem; }
+  .board b { display: block; font-weight: 400; font-family: var(--font-sign); line-height: 1.25; }
+  .board [lang='en'] b, .board[lang='en'] b { line-height: 1.06; }
+  .board .read { font-family: var(--font-text); font-weight: 500; line-height: 1.75; }
+  .board.night .read { color: var(--white); line-height: 1.6; }
+  .board small { font: 600 1rem / 1.5 var(--font-text); color: var(--teal); }
+  .board.night small { color: var(--mint-d); }
+
+  /* 4. Drawing */
+  .draw { background: linear-gradient(transparent 60%, var(--mint-x) 60%) 0 0 / 0 0, var(--mint); padding-block-start: var(--s5); }
+  .steps { display: grid; gap: 0; background: var(--mint); }
+  .step { background: linear-gradient(var(--mint) 0 var(--ground, 17.75rem), var(--mint-x) 0); overflow: hidden; }
+  .step i { display: block; block-size: 18.4rem; background: url('examples/steps.svg') calc(var(--n) * -17.5rem) 0 / 70rem auto no-repeat; inline-size: 17.5rem; margin-inline: auto; }
+  .step p { padding: 0.2rem 1.4rem 1.6rem; font-weight: 700; text-align: center; }
+  .two { display: grid; gap: 1.4rem; padding-block: var(--s5); }
+  .judge { display: grid; grid-template-columns: minmax(0, 11rem) 1fr; align-items: center; gap: 1.2rem; }
+  .judge img { inline-size: 100%; }
+  .judge h3 { font: 400 var(--t-sign-m) / 1.25 var(--font-sign); }
+  .judge.no h3 { color: var(--red-d); }
+
+  /* 5. The bench: light, thickness, buttons */
+  .bench { padding-block: var(--s5); background: repeating-linear-gradient(var(--wood) 0 calc(7rem - 3px), #e0993c calc(7rem - 3px) 7rem); }
+  .light { position: relative; display: grid; gap: 4.5rem; padding-block: 1rem 5rem; }
+  .big { --u: clamp(2px, 0.55vw, 4px); position: relative; justify-self: center; padding: calc(var(--u) * 9) calc(var(--u) * 26); background: var(--teal); color: var(--white); font: 400 clamp(2.8rem, 11vw, 6.5rem) / 1.25 var(--font-sign); box-shadow: 0 calc(var(--u) * 8) 0 var(--deep-d), calc(var(--u) * -8) calc(var(--u) * 16) 0 var(--wood-d); }
+  .notes { display: grid; gap: 0.6rem; align-content: center; }
+  .notes li { padding-inline-start: 1.4rem; border-inline-start: 0.6rem solid var(--k); font-weight: 600; }
+  .trays { display: grid; gap: 1.2rem; }
+  .tray { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem; padding: 1.5rem 1.4rem 1.7rem; background: var(--f); box-shadow: -6px 7px 0 var(--wood-d); }
+  .plate { --face: var(--orange); --side: var(--orange-d); --ink: var(--deep); display: inline-grid; place-items: center; min-block-size: 3.2rem; padding: 0.35rem 1.4rem 0.45rem; border: 0; border-radius: var(--r); background: var(--face); color: var(--ink); box-shadow: 0 5px 0 var(--side); font: 800 1.0625rem / 1.5 var(--font-text); cursor: pointer; transition: transform var(--d1), box-shadow var(--d1); }
+  .plate:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--side); }
+  .plate:active { transform: translateY(5px); box-shadow: 0 0 0 var(--side); }
+  .pale { --face: var(--white); --side: var(--mint-x); }
+  .sun { --face: var(--yellow); --side: var(--red-d); }
+  .teal { --face: var(--teal); --side: var(--deep-d); --ink: var(--white); }
+  .line { display: inline-flex; align-items: center; min-block-size: 2.75rem; font-weight: 700; text-decoration: underline 3px var(--orange); text-underline-offset: 0.4em; }
+  .line:hover { text-decoration-thickness: 6px; }
+
+  /* 6. Goods on the shelves */
+  .goods { padding-block: var(--s5) 0; background: var(--teal); color: var(--white); }
+  .row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-around; column-gap: 1.5rem; }
+  .row li { flex: 0 1 auto; display: grid; justify-items: center; align-self: end; margin-block-end: 1.6rem; }
+  .row img { inline-size: min(var(--w), 38vw); height: auto; }
+  .row span { position: relative; z-index: 1; margin-block-start: 0.55rem; padding: 0 0.6rem; background: var(--yellow); color: var(--deep); font-size: 1rem; font-weight: 700; line-height: 1.6; box-shadow: 0 3px 0 var(--yellow-d); }
+  .row li { position: relative; }
+  .row li::before { content: ''; position: absolute; inset-inline: -50vw; inset-block-end: 1.45rem; block-size: 1rem; background: linear-gradient(var(--wood) 0 62%, var(--wood-d) 62%); }
+  .row { overflow: hidden; }
+
+  /* 7. The slate */
+  .slate { padding-block: var(--s5); background: var(--deep); color: var(--white); }
+  .slate h2 { color: var(--yellow); }
+  .never { display: grid; gap: 0.2rem 3rem; font-weight: 600; }
+  .never li { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; border-block-end: 3px solid var(--teal); }
+  .files { display: flex; flex-wrap: wrap; gap: 0 1.8rem; padding-block-start: var(--s4); }
+
+  @media (min-width: 40rem) {
+    .tins { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .signs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .bad { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .never { grid-template-columns: 1fr 1fr; }
+    .trays { grid-template-columns: 1fr 1fr; }
+  }
+  @media (min-width: 48rem) {
+    .row { flex-wrap: nowrap; column-gap: 0.5rem; white-space: nowrap; }
+    .row img { inline-size: calc(var(--w) * min(1, (100vw - 9rem) / 62rem)); }
+  }
+  @media (min-width: 60rem) {
+    .say { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1fr); align-items: end; }
+    .tins { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .signs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 3rem 2rem; }
+    .sign { min-block-size: 10rem; }
+    .boards { grid-template-columns: 1fr 1fr; }
+    .steps { grid-template-columns: repeat(4, 1fr); }
+    .two { grid-template-columns: 1fr 1fr; gap: 3rem; }
+    .judge { grid-template-columns: 17.5rem 1fr; }
+    .light { grid-template-columns: 1.3fr 1fr; align-items: center; gap: 4rem; padding-block: 1.5rem 6rem; }
+    .never { grid-template-columns: repeat(3, 1fr); }
+    .trays { grid-template-columns: 1.3fr 1fr 1fr 1fr; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* It sticks once, then runs. */
+    .steel { animation: up 1.5s 0.3s both; }
+    @keyframes up {
+      0% { transform: translateY(0); }
+      10% { transform: translateY(-3%); }
+      28% { transform: translateY(-2.4%); animation-timing-function: cubic-bezier(0.45, 0, 0.3, 1); }
+      90% { transform: translateY(calc(-100% + 4.6rem)); }
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <section class="shop">
+    <div class="fascia">
+      <h1>ارفع الباب</h1>
+      <p>الهوية البصرية لمؤسسة زد <span lang="en" dir="ltr">Open Shutter: the design system of Zed Foundation.</span></p>
+    </div>
+    <div class="front">
+      <i class="box" aria-hidden="true"></i>
+      <div class="room">
+        <i class="steel" aria-hidden="true"></i>
+        <div class="stock">
+          <div class="say">
+            <h2>محل البويات</h2>
+            <p>كل لون دهان على حاجة حقيقية، وليه درجة أغمق للناحية الشمال، لأن النور عندنا دايمًا جاي من فوق على اليمين.</p>
+            <p lang="en" dir="ltr">Every colour is paint on a real thing. The second value is its shaded left side.</p>
+          </div>
+          <ul class="tins">
+          <li class="tin" style="--c: var(--teal); --d: var(--teal-d)">
+            <h3>بترولي <span lang="en" dir="ltr">Teal</span></h3>
+            <dl><dt>الوش</dt><dd class="ltr" data-token="teal">#0c4f55</dd><dt>الشمال</dt><dd class="ltr" data-token="teal-d">#083b40</dd></dl>
+          </li>
+          <li class="tin" style="--c: var(--orange); --d: var(--orange-m)">
+            <h3>برتقالي <span lang="en" dir="ltr">Orange</span></h3>
+            <dl><dt>الوش</dt><dd class="ltr" data-token="orange">#ff7a1a</dd><dt>الشمال</dt><dd class="ltr" data-token="orange-m">#d85c08</dd></dl>
+          </li>
+          <li class="tin" style="--c: var(--yellow); --d: var(--yellow-d)">
+            <h3>أصفر <span lang="en" dir="ltr">Yellow</span></h3>
+            <dl><dt>الوش</dt><dd class="ltr" data-token="yellow">#ffc533</dd><dt>الشمال</dt><dd class="ltr" data-token="yellow-d">#e79d16</dd></dl>
+          </li>
+          <li class="tin" style="--c: var(--red); --d: var(--red-d)">
+            <h3>أحمر <span lang="en" dir="ltr">Red</span></h3>
+            <dl><dt>الوش</dt><dd class="ltr" data-token="red">#c8371f</dd><dt>الشمال</dt><dd class="ltr" data-token="red-d">#8f2210</dd></dl>
+          </li>
+          <li class="tin" style="--c: var(--mint); --d: var(--mint-d)">
+            <h3>نعناعي <span lang="en" dir="ltr">Mint</span></h3>
+            <dl><dt>الوش</dt><dd class="ltr" data-token="mint">#d9f0e6</dd><dt>الشمال</dt><dd class="ltr" data-token="mint-d">#aed3c5</dd></dl>
+          </li>
+          <li class="tin" style="--c: var(--deep); --d: var(--deep-d)">
+            <h3>الغامق <span lang="en" dir="ltr">Deep</span></h3>
+            <dl><dt>الوش</dt><dd class="ltr" data-token="deep">#08292c</dd><dt>الشمال</dt><dd class="ltr" data-token="deep-d">#041719</dd></dl>
+          </li>
+          <li class="tin" style="--c: var(--teal-l); --d: var(--teal)">
+            <h3>بترولي فاتح <span lang="en" dir="ltr">Light teal</span></h3>
+            <dl><dt>الوش</dt><dd class="ltr" data-token="teal-l">#17707a</dd><dt>الشمال</dt><dd class="ltr" data-token="teal">#0c4f55</dd></dl>
+          </li>
+          <li class="tin" style="--c: var(--glow); --d: var(--yellow)">
+            <h3>نور <span lang="en" dir="ltr">Glow</span></h3>
+            <dl><dt>الوش</dt><dd class="ltr" data-token="glow">#ffd566</dd><dt>الشمال</dt><dd class="ltr" data-token="yellow">#ffc533</dd></dl>
+          </li>
+          <li class="tin" style="--c: var(--white); --d: var(--white-d)">
+            <h3>أبيض <span lang="en" dir="ltr">White</span></h3>
+            <dl><dt>الوش</dt><dd class="ltr" data-token="white">#ffffff</dd><dt>الشمال</dt><dd class="ltr" data-token="white-d">#d3e6df</dd></dl>
+          </li>
+          <li class="tin" style="--c: var(--wood); --d: var(--wood-d)">
+            <h3>خشب <span lang="en" dir="ltr">Wood</span></h3>
+            <dl><dt>الوش</dt><dd class="ltr" data-token="wood">#f3b155</dd><dt>الشمال</dt><dd class="ltr" data-token="wood-d">#c9792b</dd></dl>
+          </li>
+          <li class="tin" style="--c: var(--mint-x); --d: #5d9383">
+            <h3>نعناعي غامق <span lang="en" dir="ltr">Dark mint</span></h3>
+            <dl><dt>الوش</dt><dd class="ltr" data-token="mint-x">#7fb3a4</dd><dt>الشمال</dt><dd class="ltr">#5d9383</dd></dl>
+          </li>
+          <li class="tin" style="--c: var(--green); --d: var(--green-d)">
+            <h3>أخضر <span lang="en" dir="ltr">Green</span></h3>
+            <dl><dt>الوش</dt><dd class="ltr" data-token="green">#3f9b45</dd><dt>الشمال</dt><dd class="ltr" data-token="green-d">#2d7633</dd></dl>
+          </li>
+          </ul>
+        </div>
+        <img class="paste" src="drawings/paste-bucket.svg" alt=""><img class="cat" src="drawings/cat-on-crate.svg" alt="">
+      </div>
+    </div>
+    <i class="kerb" aria-hidden="true"></i>
+  </section>
+
+  <section class="pairs">
+    <div class="in">
+      <div class="say">
+        <h2>كلام يتقري</h2>
+        <p>دي الألوان المسموح نكتب بيها فوق بعض، ومعاها درجة التباين. أقل رقم مسموح للكلام العادي 4.5.</p>
+        <p lang="en" dir="ltr">Text colour, field colour and contrast ratio. Reading text needs 4.5 or more.</p>
+      </div>
+      <ul class="signs">
+        <li class="sign w2" style="background: var(--orange); color: var(--deep); --e: var(--orange-d)"><b>اختار بابك</b><span dir="ltr" lang="en">deep / orange 5.9</span></li>
+        <li class="sign " style="background: var(--red); color: var(--white); --e: var(--red-d)"><b>محل</b><span dir="ltr" lang="en">white / red 5.2</span></li>
+        <li class="sign " style="background: var(--yellow); color: var(--deep); --e: var(--yellow-d)"><b>مفتوح</b><span dir="ltr" lang="en">deep / yellow 9.7</span></li>
+        <li class="sign w2" style="background: var(--deep); color: var(--yellow); --e: var(--deep-d)"><b>من كشك زد</b><span dir="ltr" lang="en">yellow / deep 9.7</span></li>
+        <li class="sign " style="background: var(--teal); color: var(--white); --e: var(--teal-d)"><b>ورشة</b><span dir="ltr" lang="en">white / teal 9.3</span></li>
+        <li class="sign " style="background: var(--mint); color: var(--deep); --e: var(--mint-x)"><b>صباح الخير</b><span dir="ltr" lang="en">deep / mint 12.9</span></li>
+        <li class="sign " style="background: var(--yellow); color: var(--red-d); --e: var(--yellow-d)"><b>المواعيد</b><span dir="ltr" lang="en">red-d / yellow 5.5</span></li>
+        <li class="sign " style="background: var(--teal); color: var(--yellow); --e: var(--teal-d)"><b>كلّمنا</b><span dir="ltr" lang="en">yellow / teal 5.9</span></li>
+        <li class="sign " style="background: var(--red-d); color: var(--white); --e: #5f1509"><b>انصح</b><span dir="ltr" lang="en">white / red-d 8.7</span></li>
+        <li class="sign " style="background: var(--white); color: var(--red); --e: var(--mint-x)"><b>جديد</b><span dir="ltr" lang="en">red / white 5.2</span></li>
+      </ul>
+      <p class="bad-note">ودي ممنوعة، <span lang="en" dir="ltr">and never these</span></p>
+      <ul class="bad">
+        <li style="background: var(--orange); color: var(--white)">أبيض على برتقالي</li>
+        <li style="background: var(--mint); color: var(--orange)">برتقالي على نعناعي</li>
+        <li style="background: var(--teal); color: var(--red)">أحمر على بترولي</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="type">
+    <div class="in">
+      <div class="say">
+        <h2>خط اليُفط وخط القراية</h2>
+        <p>Lalezar لليُفط والعناوين بس، وما بيصغرش عن 20 بكسل. Vazirmatn لكل حاجة بتتقري. وممنوع نباعد بين الحروف العربي.</p>
+        <p lang="en" dir="ltr">Lalezar paints the signs, Vazirmatn does the reading. Sizes grow with the screen between the two numbers.</p>
+      </div>
+      <div class="boards">
+        <ol class="board">
+          <li><b style="font-size: var(--t-sign-xl)">بابك</b><small dir="ltr" lang="en">--t-sign-xl 50 to 128 px</small></li>
+          <li><b style="font-size: var(--t-sign-l)">تلات أبواب</b><small dir="ltr" lang="en">--t-sign-l 42 to 84 px</small></li>
+          <li><b style="font-size: var(--t-sign-m)">اتعلّم قبل ما تفتح</b><small dir="ltr" lang="en">--t-sign-m 32 to 48 px</small></li>
+          <li><b style="font-size: var(--t-sign-s)">من فكرة لمحل بابه مفتوح</b><small dir="ltr" lang="en">--t-sign-s 24 to 32 px</small></li>
+          <li><b class="read" style="font-size: var(--t-lead); font-weight: 600">مش لازم تكون جاهز. اختار الحالة الأقرب ليك، ونبدأ منها.</b><small dir="ltr" lang="en">--t-lead 19 to 24 px, weight 600</small></li>
+          <li><b class="read" style="font-size: var(--t-body)">نقابلك ونعرف مهاراتك، نقترح أفكار تناسبك وتناسب سوقك، ونجهّز معاك دراسة جدوى.</b><small dir="ltr" lang="en">--t-body 17 to 19 px, weight 500</small></li>
+        </ol>
+        <ol class="board night" lang="en" dir="ltr">
+          <li><b style="font-size: var(--t-sign-xl)">Yours</b><small>--lh-sign 1.06</small></li>
+          <li><b style="font-size: var(--t-sign-l)">Three doors</b><small>Sentence case, never capitals</small></li>
+          <li><b style="font-size: var(--t-sign-m)">Learn before you open</b><small>400 only, never bold</small></li>
+          <li><b style="font-size: var(--t-sign-s)">From an idea to an open shop</b><small>Never below 20 px</small></li>
+          <li><b class="read" style="font-size: var(--t-lead); font-weight: 600">You don’t have to be ready. Pick the one closest to you and we’ll start there.</b><small>--lh-text 1.6</small></li>
+          <li><b class="read" style="font-size: var(--t-body)">We meet you, learn what you’re good at, suggest ideas that suit you and your market, and prepare a feasibility study with you.</b><small>Nothing below 16 px</small></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="draw">
+    <div class="in">
+      <div class="say">
+        <h2>كنكة في أربع خطوات</h2>
+        <p>أي رسمة عندنا بتتعمل بنفس الترتيب. لو ما عرفتش الحاجة من أول خطوة، عدّل شكلها قبل ما تلوّنها.</p>
+        <p lang="en" dir="ltr">Every drawing is made in this order. If the first step is not clear, fix the shape before you paint it.</p>
+      </div>
+    </div>
+    <ol class="steps">
+      <li class="step" style="--n: 0"><i></i><p>الشكل كله بلون واحد<br><span lang="en" dir="ltr">Silhouette</span></p></li>
+      <li class="step" style="--n: 1"><i></i><p>لون لكل جزء<br><span lang="en" dir="ltr">Face colours</span></p></li>
+      <li class="step" style="--n: 2"><i></i><p>درجة أغمق على الشمال<br><span lang="en" dir="ltr">Darker left side, 15 to 25%</span></p></li>
+      <li class="step" style="--n: 3"><i></i><p>ضل على الأرض، وتفصيلتين تلاتة<br><span lang="en" dir="ltr">Weight, then two or three details</span></p></li>
+    </ol>
+    <div class="in two">
+      <div class="judge yes"><img src="examples/do.svg" alt=""><div><h3>كده</h3><p>ألوان مليانة، ونور من اليمين، وضل بحد واضح.</p><p lang="en" dir="ltr">Solid paint, light from the right, a flat shadow.</p></div></div>
+      <div class="judge no"><img src="examples/dont.svg" alt=""><div><h3>مش كده</h3><p>خطوط سودا، وتدريج، وضل ناعم، ونجوم مالهاش لازمة.</p><p lang="en" dir="ltr">Outlines, gradients, blur, faded colours, sparkles.</p></div></div>
+    </div>
+  </section>
+
+  <section class="bench">
+    <div class="in">
+      <div class="say">
+        <h2>التخانة مش ضل ناعم</h2>
+        <p>اليافطة ليها حرف من تحت، وضلها بيقع على الحيطة شمال وتحت. الاتنين لون مليان.</p>
+        <p lang="en" dir="ltr">Depth is solid colour, moved. The edge goes straight down, the cast shadow down and to the left.</p>
+      </div>
+      <div class="light">
+        <div class="big">يافطة</div>
+        <ul class="notes">
+          <li style="--k: var(--teal)">الوش: لونه الأساسي <span lang="en" dir="ltr">Face</span></li>
+          <li style="--k: var(--deep-d)">الحرف: 8 بكسل لتحت، بالدرجة الأغمق <span class="ltr" lang="en">0 8px 0</span></li>
+          <li style="--k: var(--wood-d)">الضل: 8 شمال و16 تحت، بدرجة الحيطة الأغمق <span class="ltr" lang="en">-8px 16px 0</span></li>
+        </ul>
+      </div>
+      <div class="trays">
+        <div class="tray" style="--f: var(--mint)"><button class="plate" type="button">اختار بابك</button><button class="plate pale" type="button">كلّمنا على واتساب</button></div>
+        <div class="tray" style="--f: var(--yellow)"><button class="plate teal" type="button">اطلب دعم</button></div>
+        <div class="tray" style="--f: var(--red)"><button class="plate sun" type="button">كلّمنا عن الشراكة</button></div>
+        <div class="tray" style="--f: var(--white)"><a class="line" href="components.md">شوف كل القطع</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="goods">
+    <div class="in">
+      <div class="say">
+        <h2>بضاعة الشارع</h2>
+        <p>رسومات من الموقع، كل واحدة ملف لوحدها في فولدر drawings. ابعت القريب من طلبك لأي حد هيرسم.</p>
+        <p lang="en" dir="ltr">Drawings from the site, one SVG file each. Send the closest ones with your request.</p>
+      </div>
+    </div>
+    <ul class="row">
+        <li style="--w: 11rem"><img src="drawings/cat-on-crate.svg" alt=""><span dir="ltr" lang="en">cat-on-crate</span></li>
+        <li style="--w: 12rem"><img src="drawings/telephone.svg" alt=""><span dir="ltr" lang="en">telephone</span></li>
+        <li style="--w: 6.4rem"><img src="drawings/tin-planter.svg" alt=""><span dir="ltr" lang="en">tin-planter</span></li>
+        <li style="--w: 12rem"><img src="drawings/sneaker.svg" alt=""><span dir="ltr" lang="en">sneaker</span></li>
+        <li style="--w: 8.5rem"><img src="drawings/door-knocker.svg" alt=""><span dir="ltr" lang="en">door-knocker</span></li>
+    </ul>
+    <ul class="row">
+        <li style="--w: 19rem"><img src="drawings/typewriter.svg" alt=""><span dir="ltr" lang="en">typewriter</span></li>
+        <li style="--w: 7rem"><img src="drawings/lock-and-key.svg" alt=""><span dir="ltr" lang="en">lock-and-key</span></li>
+        <li style="--w: 8rem"><img src="drawings/washing-machine.svg" alt=""><span dir="ltr" lang="en">washing-machine</span></li>
+        <li style="--w: 5.6rem"><img src="drawings/tailors-dummy.svg" alt=""><span dir="ltr" lang="en">tailors-dummy</span></li>
+        <li style="--w: 11rem"><img src="drawings/paste-bucket.svg" alt=""><span dir="ltr" lang="en">paste-bucket</span></li>
+    </ul>
+    <ul class="row">
+        <li style="--w: 15rem"><img src="drawings/ready-shop.svg" alt=""><span dir="ltr" lang="en">ready-shop</span></li>
+        <li style="--w: 8rem"><img src="drawings/letter-box.svg" alt=""><span dir="ltr" lang="en">letter-box</span></li>
+        <li style="--w: 13rem"><img src="drawings/sewing-window.svg" alt=""><span dir="ltr" lang="en">sewing-window</span></li>
+        <li style="--w: 10rem"><img src="drawings/parasol-from-above.svg" alt=""><span dir="ltr" lang="en">parasol-from-above</span></li>
+        <li style="--w: 7rem"><img src="drawings/calculator-from-above.svg" alt=""><span dir="ltr" lang="en">calculator-from-above</span></li>
+    </ul>
+    <i class="kerb" aria-hidden="true"></i>
+  </section>
+
+  <section class="slate">
+    <div class="in">
+      <div class="say">
+        <h2>ممنوع عندنا</h2>
+        <p>لو لقيت واحدة من دول في أي شغل، رجّعه.</p>
+        <p lang="en" dir="ltr">One of these is enough to send the work back.</p>
+      </div>
+      <ul class="never">
+        <li>تدريج ألوان أو لمعة <span lang="en" dir="ltr">Gradients, glow</span></li>
+        <li>ضل ناعم أو زجاج <span lang="en" dir="ltr">Soft shadows, glass</span></li>
+        <li>خط أسود حوالين الشكل <span lang="en" dir="ltr">Outlines</span></li>
+        <li>حروف عربي متباعدة <span lang="en" dir="ltr">Spaced Arabic</span></li>
+        <li>تلات كروت شبه بعض <span lang="en" dir="ltr">Three equal cards</span></li>
+        <li>إيموجي وأسهم <span lang="en" dir="ltr">Emoji, arrows</span></li>
+        <li>صور جاهزة أو مولّدة <span lang="en" dir="ltr">Stock or generated photos</span></li>
+        <li>شفقة على الناس <span lang="en" dir="ltr">Pity</span></li>
+        <li>رقم أو اسم من عندنا <span lang="en" dir="ltr">Invented facts</span></li>
+      </ul>
+      <p class="files" lang="en" dir="ltr"><a class="line" href="README.md">README.md</a><a class="line" href="style.md">style.md</a><a class="line" href="PROMPT.md">PROMPT.md</a><a class="line" href="logo-brief.md">logo-brief.md</a><a class="line" href="START-HERE.ar.md">START-HERE.ar.md</a></p>
+    </div>
+  </section>
+</main>
+</body>
+</html>

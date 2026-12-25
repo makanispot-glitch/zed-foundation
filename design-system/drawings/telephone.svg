@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="330" height="262" viewBox="0 0 330 262">
+  <title>Red telephone with a dial</title>
+  <path fill="none" stroke="#041719" stroke-width="7" stroke-linecap="round" d="M44 92q-26 10-20 26 8 14 20 4 8-14-10-12-16 8-10 24 8 14 20 4 8-14-10-12-16 8-10 24 8 14 20 4 8-14-10-12-16 8-10 24 8 12 30 12"/>
+  <path fill="#8f2210" d="M44 248l30-128q8-26 34-30h90l-30 158z"/>
+  <path fill="#8f2210" d="M36 236h232q8 0 8 8v10H28v-10q0-8 8-8z"/>
+  <path fill="#c8371f" d="M62 248l34-126q8-28 34-32h74q28 4 36 30l30 128z"/>
+  <path fill="#c8371f" d="M58 238h208q8 0 8 8v8H50v-8q0-8 8-8z"/>
+  <path fill="#e2563d" d="M208 92q24 6 32 28l30 118h-14l-34-116q-6-20-20-24z"/>
+  <path fill="#041719" d="M52 254h26v6H52zM226 254h26v6h-26z"/>
+  <path fill="#041719" d="M108 66h16v30h-16zM188 66h16v30h-16z"/>
+  <path fill="#8f2210" d="M100 88h114v10H100z"/>
+  <g>
+    <path fill="#8f2210" d="M22 74q0-52 70-60h122q70 8 70 60 0 10-10 10h-42q-10 0-12-10-2-20-20-22H106q-18 2-20 22-2 10-12 10H32q-10 0-10-10z"/>
+    <path fill="#c8371f" d="M34 70q2-46 62-54h118q70 8 70 58 0 10-10 10h-42q-10 0-12-10-2-24-22-26H108q-16 0-24 14-6 8-16 8z"/>
+    <path fill="#e2563d" d="M112 20h104q44 6 56 34-22-20-56-22H112z"/>
+    <path fill="#041719" d="M28 84h50v8H28zM226 84h50v8h-50z"/>
+  </g>
+  <circle cx="150" cy="172" r="62" fill="#8f2210"/>
+  <circle cx="153" cy="170" r="58" fill="#d3e6df"/>
+  <circle cx="154" cy="169" r="55" fill="#fff"/>
+  <g transform="translate(153 170)">
+    <circle cx="-31.4" cy="-26.4" r="9.5" fill="#0c4f55"/>
+    <circle cx="-14.7" cy="-38.3" r="9.5" fill="#0c4f55"/>
+    <circle cx="5.7" cy="-40.6" r="9.5" fill="#0c4f55"/>
+    <circle cx="24.7" cy="-32.7" r="9.5" fill="#0c4f55"/>
+    <circle cx="37.5" cy="-16.7" r="9.5" fill="#0c4f55"/>
+    <circle cx="40.8" cy="3.6" r="9.5" fill="#0c4f55"/>
+    <circle cx="34" cy="22.9" r="9.5" fill="#0c4f55"/>
+    <circle cx="18.6" cy="36.5" r="9.5" fill="#0c4f55"/>
+    <circle cx="-1.4" cy="41" r="9.5" fill="#0c4f55"/>
+    <circle cx="-21.1" cy="35.1" r="9.5" fill="#0c4f55"/>
+    <circle r="22" fill="#e79d16"/>
+    <circle cx="2" cy="-2" r="19" fill="#ffc533"/>
+    <path fill="#c8371f" d="M-10 6a12 12 0 0 1 24 0z"/>
+  </g>
+  <path fill="#041719" d="M196 206l18 10-4 7-19-11z"/>
+</svg>

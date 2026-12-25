@@ -1,0 +1,41 @@
+{
+  "seo": {
+    "title": "Transparency",
+    "description": "Zed Foundation’s registration details and official address, and where reports and accounts will be published."
+  },
+  "title": "Everything in the open",
+  "lead": "You have a right to know who we are before you deal with us. Here are our details.",
+  "registration": {
+    "title": "Registration details",
+    "name": "Official name",
+    "number": "Registration number",
+    "year": "Year of registration",
+    "type": "Type",
+    "typeValue": "Nonprofit foundation",
+    "country": "Country",
+    "countryValue": "Egypt"
+  },
+  "drawers": {
+    "title": "The filing cabinet",
+    "text": "Each document goes here once it is ready to publish.",
+    "board": {
+      "title": "Board of trustees",
+      "text": "Sets the foundation’s direction and oversees the work."
+    },
+    "reports": {
+      "title": "Annual reports",
+      "text": "Each year’s report will be published here when it is ready."
+    },
+    "funding": {
+      "title": "Funding",
+      "text": "Sources of funding and how it is spent will be published here when ready."
+    },
+    "pending": "Not published yet"
+  },
+  "ask": {
+    "title": "Looking for a particular document?",
+    "text": "Ask us, and we’ll reply with what we can share.",
+    "action": "Ask about a document",
+    "subject": "Question about the foundation’s details"
+  }
+}

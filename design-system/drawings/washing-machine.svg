@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="116" height="132" viewBox="-4 -128 116 132">
+  <title>A washing machine with the repairman’s tag</title>
+  <path fill="#08292c" d="M8-6h14v6H8zM86-6h14v6H86z"/>
+  <path fill="#d3e6df" d="M0-120h108V-5H0z"/>
+  <path fill="#fff" d="M14-120h94V-5H14z"/>
+  <path fill="#aed3c5" d="M0-98h108v4H0z"/>
+  <circle cx="28" cy="-109" r="5" fill="#c8371f"/>
+  <path fill="#08292c" d="M66-114h32v9H66z"/>
+  <circle cx="58" cy="-49" r="35" fill="#d3e6df"/>
+  <circle cx="58" cy="-49" r="28" fill="#08292c"/>
+  <path fill="#17707a" d="M32-44q12-8 26 0t26 0a27 27 0 0 1-52 0z"/>
+  <path fill="none" stroke="#d3e6df" stroke-width="4" d="M44-62q6-9 16-9"/>
+  <path fill="#ffc533" d="M80-92l22 5-7 28-22-5z"/>
+  <path fill="#e79d16" d="M80-92l5 1-7 28-5-1z"/>
+  <path fill="#08292c" d="M86-81l10 2-1 3-10-2zM84-74l8 2-1 3-8-2z"/>
+</svg>

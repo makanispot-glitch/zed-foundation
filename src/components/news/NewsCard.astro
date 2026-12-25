@@ -1,0 +1,387 @@
+---
+/**
+ * One story on one sheet of paper, pegged to the line. New stories drop into this stencil:
+ * picture, kind, date, title, summary. Each kind is printed on its own paper, as notices are in the street.
+ * On a phone the sheet is small and lies on its side, except the lead.
+ */
+import NewsCover from '~/components/art/NewsCover.astro';
+import { onDate } from '~/components/publications/date';
+import { asset, path, type Locale } from '~/i18n';
+import type { Item } from '~/lib/content';
+import SampleStamp from './SampleStamp.astro';
+import { drawingOf } from './cover';
+import type { Place } from './layout';
+import { day, kindOf } from './meta';
+
+interface Props {
+  item: Item<'news'>;
+  locale: Locale;
+  place: Place;
+  /** Level of the title. */
+  level?: 2 | 3;
+  /** The first story of the page: bigger on a phone too, and its photo loads at once. */
+  lead?: boolean;
+}
+const { item, locale, place, level = 2, lead = false } = Astro.props;
+const no = await drawingOf(item);
+const Title = `h${level}` as const;
+---
+
+<li class:list={['card', item.category, `w-${place.wide}`, `m-${place.mid}`, { first: lead }]}>
+  <svg class="string" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path fill="none" stroke="#041719" stroke-width="3" vector-effect="non-scaling-stroke" d="M0 3Q150 40 300 3"></path>
+  </svg>
+  <div class="hang" data-hang>
+    <i class="cast" aria-hidden="true"></i>
+    <div class="paper">
+      <div class="pic">
+        {item.cover ? <img src={asset(item.cover.src)} alt={item.cover.alt} loading={lead ? 'eager' : 'lazy'} fetchpriority={lead ? 'high' : undefined} /> : <NewsCover slug={item.slug} kind={item.category} no={no} />}
+      </div>
+      <div class="words">
+        <p class="meta"><span class="kind">{kindOf(item.category, locale)}</span> <time datetime={day(item.publishDate)}>{onDate(item.publishDate, locale)}</time></p>
+        <Title class="title"><a href={path(locale, `/news/${item.slug}/`)}>{item.title}</a></Title>
+        <div class="end">
+          <p class="sum">{item.summary}</p>
+          {item.sample && <SampleStamp locale={locale} />}
+        </div>
+      </div>
+      <i class="fold" aria-hidden="true"></i>
+    </div>
+    {['a', 'b'].map((side) => (
+      <svg class={`peg ${side}`} data-peg viewBox="0 0 16 40" aria-hidden="true" focusable="false">
+        <path fill="#c9792b" d="M2 0h5v40H4L2 34z" />
+        <path fill="#fbe0a8" d="M7 0h7v34l-2 6H7z" />
+        <path fill="#083b40" d="M1 13h14v4H1z" />
+      </svg>
+    ))}
+  </div>
+</li>
+
+<style>
+  .card {
+    --paper: var(--white);
+    --ink: var(--deep);
+    --back: var(--mint-d);
+    --under: var(--teal);
+    position: relative;
+    display: grid;
+    min-inline-size: 0;
+    padding-block-start: 0.85rem;
+    color: var(--ink);
+  }
+  .announcement {
+    --paper: var(--yellow);
+    --back: var(--yellow-d);
+    --under: var(--red-d);
+  }
+  .event {
+    --paper: var(--mint);
+    --back: var(--mint-x);
+  }
+  .story {
+    --paper: var(--deep);
+    --ink: var(--white);
+    --back: var(--teal-l);
+    --under: var(--orange);
+    --title: var(--yellow);
+    --stamp: var(--glow);
+  }
+  /* The line runs from nail to nail, half a gap past the paper on both sides. */
+  .string {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: calc(var(--gap) / -2);
+    inline-size: calc(100% + var(--gap));
+    max-inline-size: none;
+    block-size: 2.4rem;
+  }
+  .hang {
+    position: relative;
+    display: grid;
+  }
+  .cast {
+    position: absolute;
+    inset: 0;
+    background: var(--shade, var(--teal-d));
+    transform: translate(-0.55rem, 0.6rem);
+  }
+  .paper {
+    position: relative;
+    display: grid;
+    gap: 0.7rem 0.9rem;
+    padding: 0.7rem;
+    background: var(--paper);
+  }
+  .peg {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: -1rem;
+    left: 9%;
+    inline-size: 0.85rem;
+  }
+  .peg.b {
+    left: auto;
+    right: 9%;
+  }
+  .pic {
+    position: relative;
+    overflow: hidden;
+    background: var(--back);
+  }
+  .pic :global(svg),
+  .pic img {
+    position: absolute;
+    /* A pixel past the frame, so that no seam shows at odd sizes. */
+    inset: -1px;
+    inline-size: calc(100% + 2px);
+    block-size: calc(100% + 2px);
+    max-inline-size: none;
+    object-fit: cover;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  .kind {
+    padding: 0.02rem 0.65rem 0.12rem;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 700;
+    transform: rotate(-1.5deg);
+  }
+  .title {
+    color: var(--title, inherit);
+    font-size: 1.3125rem;
+    line-height: 1.32;
+    overflow-wrap: anywhere;
+  }
+  .title:lang(en) {
+    line-height: 1.12;
+  }
+  .end {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 0.5rem 1rem;
+  }
+  .sum {
+    overflow-wrap: anywhere;
+    flex: 1 1 11rem;
+    align-self: start;
+    font-size: 1.0625rem;
+    line-height: calc(var(--lh-text) - 0.12);
+  }
+
+  /* The whole sheet is the link. */
+  .title a {
+    text-decoration: none;
+  }
+  .title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .title a:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .title a:focus-visible::after {
+    outline: 3px solid var(--deep);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 7px var(--white);
+  }
+  .card:focus-within {
+    z-index: 2;
+  }
+  .hang:is(:hover, :focus-within) .title a {
+    text-decoration: underline;
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--under);
+  }
+  /* A finger under the corner: its back shows, and the shadow behind it. */
+  .fold {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    inline-size: 2.2rem;
+    block-size: 2.2rem;
+    background: linear-gradient(to top right, var(--shade, var(--teal-d)) 50%, var(--back) 50%);
+    transform: scale(0);
+    transform-origin: 0 100%;
+    transition: transform var(--d2) var(--ease-steel);
+    pointer-events: none;
+  }
+  .hang:is(:hover, :focus-within) .fold {
+    transform: none;
+  }
+
+  /* In Arabic the stamp shares that corner: it keeps clear of it. */
+  :global([dir='rtl']) .end {
+    padding-left: 1rem;
+  }
+
+  @media (max-width: 39.99rem) {
+    .card:not(.first) .paper {
+      grid-template: 'pic meta' auto 'pic title' 1fr 'end end' auto / 38% minmax(0, 1fr);
+      row-gap: 0.35rem;
+      /* Room for the pegs above the date. */
+      padding-block-start: 1.45rem;
+    }
+    .card:not(.first) :is(.words) {
+      display: contents;
+    }
+    .card:not(.first) .pic {
+      grid-area: pic;
+      align-self: start;
+      aspect-ratio: 1;
+    }
+    .card:not(.first) .meta {
+      grid-area: meta;
+      align-self: start;
+    }
+    .card:not(.first) .title {
+      grid-area: title;
+    }
+    .card:not(.first) .end {
+      grid-area: end;
+      padding: 0.3rem 0.3rem 0.35rem;
+    }
+    .first .pic {
+      aspect-ratio: 16 / 11;
+    }
+    .first .words {
+      padding: 0 0.3rem 0.5rem;
+    }
+    .first .title {
+      margin-block: 0.4rem 0.3rem;
+      font-size: clamp(1.8rem, 8.6vw, 2.6rem);
+      line-height: 1.25;
+    }
+    .first .title:lang(en) {
+      line-height: 1.05;
+    }
+  }
+
+  /* Upright: picture above. In a row of unequal texts the pictures take the extra room, not the paper. */
+  @media (min-width: 40rem) {
+    .paper {
+      grid-template-rows: minmax(min-content, 1fr) auto;
+      gap: 0.9rem 1.5rem;
+      padding: 0.8rem;
+    }
+    .pic {
+      min-block-size: 14.5rem;
+    }
+    .words {
+      padding: 0 0.4rem 0.5rem;
+    }
+    .title {
+      margin-block: 0.45rem 0.35rem;
+      font-size: 1.625rem;
+    }
+    .first .title {
+      font-size: 2.7rem;
+      line-height: 1.22;
+    }
+    .first .title:lang(en) {
+      font-size: 2.5rem;
+      line-height: 1.04;
+    }
+    .first .sum {
+      font-size: var(--t-lead);
+    }
+  }
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .m-both {
+      grid-column: 1 / -1;
+    }
+    .first .pic {
+      min-block-size: 24rem;
+    }
+    .m-both:not(.first) .paper {
+      grid-template: auto / 44% minmax(0, 1fr);
+    }
+    .m-both:not(.first) .words {
+      align-self: center;
+      padding-block: 0.8rem;
+    }
+    .m-both:not(.first) .title {
+      font-size: 2rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .w-third {
+      grid-column: span 2;
+    }
+    .w-half {
+      grid-column: span 3;
+    }
+    .w-lead {
+      grid-column: span 4;
+    }
+    .w-lead:not(:nth-last-child(2)) {
+      grid-row: span 2;
+    }
+    .w-lead .pic {
+      min-block-size: 23rem;
+    }
+    .w-across {
+      grid-column: 1 / -1;
+    }
+    :is(.w-half, .w-across) .paper {
+      grid-template: auto / 46% minmax(0, 1fr);
+    }
+    :is(.w-half, .w-across) .words {
+      align-self: center;
+      padding-block: 0.8rem;
+    }
+    .w-half .title {
+      font-size: 1.875rem;
+    }
+    .w-lead .words,
+    .w-across .words {
+      padding-inline: 0.8rem;
+    }
+    .w-lead .title {
+      font-size: clamp(2.4rem, 3.7vw, 3.7rem);
+    }
+    .w-lead .title:lang(en) {
+      font-size: clamp(2.2rem, 3.3vw, 3.3rem);
+    }
+    .w-across .paper {
+      grid-template-columns: 56% minmax(0, 1fr);
+    }
+    .w-across .pic {
+      min-block-size: 29rem;
+    }
+    .w-across .title,
+    .w-across .title:lang(en) {
+      font-size: clamp(2.4rem, 3.7vw, 3.7rem);
+    }
+    /* A tall frame would crop the drawing: here the words take the spare height. */
+    @media (max-width: 78rem) {
+      .w-lead .paper {
+        grid-template-rows: auto 1fr;
+      }
+      .w-lead .pic {
+        min-block-size: 0;
+        aspect-ratio: 1;
+      }
+      .w-lead .words {
+        align-self: center;
+      }
+      .w-lead .title,
+      .w-lead .title:lang(en) {
+        margin-block: 0.8rem 0.7rem;
+        font-size: 3.1rem;
+      }
+    }
+  }
+</style>

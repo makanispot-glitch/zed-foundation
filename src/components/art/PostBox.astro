@@ -1,0 +1,21 @@
+---
+/** A red pillar box of the Egyptian street, its mouth lit from the right. */
+import { ink } from './palette';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 240 430" aria-hidden="true" focusable="false">
+  <path fill="#7fb3a4" d="M-26 408h238l-18 20H-48z"></path>
+  <path fill="#041719" d="M34 372h172v44H34z"></path><path fill="#17707a" d="M60 372h146v12H60z"></path>
+  <path fill={ink.red[1]} d="M42 92h156v284H42z"></path><path fill={ink.red[0]} d="M74 92h124v284H74z"></path><path fill="#e2563d" d="M172 92h16v284h-16z"></path>
+  <path fill={ink.red[1]} d="M26 92Q30 20 120 14t94 78z"></path><path fill={ink.red[0]} d="M60 92Q62 26 126 14q84 8 88 78z"></path>
+  <path fill={ink.red[1]} d="M22 84h196v22H22z"></path><path fill={ink.red[0]} d="M58 84h160v14H58z"></path>
+  <path fill={ink.red[1]} d="M112 2h18v16h-18z"></path>
+  <path fill="#041719" d="M66 128h110v32H66z"></path><path fill="#aed3c5" d="M60 118h122v14H60z"></path><path fill="#fff" d="M84 118h98v8H84z"></path>
+  <path fill={ink.yellow[1]} d="M72 188h98v66H72z"></path><path fill={ink.yellow[0]} d="M84 188h86v58H84z"></path>
+  <path fill={ink.red[0]} d="M100 236a26 26 0 0 1 52 0z"></path><path fill={ink.red[1]} d="M94 238h66v4H94z"></path>
+  <path fill={ink.red[1]} d="M72 274h98v84H72z"></path><path fill="#d63f26" d="M80 274h90v78H80z"></path><circle cx="92" cy="314" r="7" fill="#041719"></circle>
+</svg>

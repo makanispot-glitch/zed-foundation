@@ -1,0 +1,29 @@
+---
+/** Every list of publications: `/publications/`, `/publications/page/2/`, `/publications/type/guide/`. */
+import Bookcase from '~/components/publications/Bookcase.astro';
+import { publicationsShape } from '~/components/publications/shape';
+import { locales, useUi, type Locale } from '~/i18n';
+import Base from '~/layouts/Base.astro';
+import { getPage, getPublicationPages, publicationsPath, titleOf, type PublicationsPage } from '~/lib/content';
+
+export async function getStaticPaths() {
+  const lists = await Promise.all(locales.map(async (locale) => ({ locale, views: await getPublicationPages(locale) })));
+  return lists.flatMap(({ locale, views }) =>
+    views.map((view) => ({
+      params: { locale, view: publicationsPath(view.page, view.kind).replace(/^\/publications\/|\/$/g, '') || undefined },
+      props: { locale, view },
+    })),
+  );
+}
+interface Props {
+  locale: Locale;
+  view: PublicationsPage;
+}
+const { locale, view } = Astro.props;
+const copy = await getPage('publications', locale, publicationsShape);
+const kind = view.kind && useUi(locale).categories[view.kind];
+---
+
+<Base locale={locale} title={titleOf(locale, copy.seo.title, view.page, kind)} description={titleOf(locale, copy.seo.description, view.page, kind)} sky="#c8371f" dark>
+  <Bookcase copy={copy} locale={locale} view={view} />
+</Base>

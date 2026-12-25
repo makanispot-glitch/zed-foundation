@@ -1,0 +1,134 @@
+---
+/**
+ * Steel shutter of a market shop, painted by its owner. Same parts as Shutter.astro, so the
+ * Shutter class in shutter.ts moves it. Fills its positioned parent; `--rest` is where CSS leaves it.
+ */
+import type { Trade } from './MarketScene.astro';
+interface Props {
+  rows: number;
+  trade: Trade;
+}
+const { rows, trade } = Astro.props;
+const EXTRA = 3;
+const total = rows + EXTRA;
+
+/** Steel, its band, and a picture laid on in one or two flat coats. */
+const coat: Record<Trade, { steel: string; band: string; picture: string }> = {
+  food: {
+    steel: '#c8371f',
+    band: '#8f2210',
+    picture:
+      "<g fill='#ffc533'><path d='M52 92h96v34q0 20-20 20H72q-20 0-20-20zM40 98h14v11H40zM146 98h14v11h-14zM50 84q8-20 50-20t50 20zM92 54h16v12H92z'/></g><path fill='none' stroke='#ffc533' stroke-width='7' stroke-linecap='round' d='M78 44q-9-9 0-18t0-18M122 44q-9-9 0-18t0-18'/>",
+  },
+  sewing: {
+    steel: '#17707a',
+    band: '#0c4f55',
+    picture:
+      "<path fill='#fff' d='M74 28h52v12H74zM74 104h52v12H74z'/><path fill='#ff7a1a' d='M79 40h42v64H79z'/><path fill='#d85c08' d='M79 50h42v5H79zM79 64h42v5H79zM79 78h42v5H79zM79 92h42v5H79z'/><path fill='none' stroke='#ff7a1a' stroke-width='5' d='M121 96q50 10 28 40T40 132'/><path fill='#fff' d='M20 126l30 2v8l-30-4z'/>",
+  },
+  crafts: {
+    steel: '#0c4f55',
+    band: '#083b40',
+    picture:
+      "<path fill='#ffd566' d='M74 20h52v14q-12 5-12 16 34 14 34 48 0 40-30 48H82q-30-8-30-48 0-34 34-48 0-11-12-16z'/><path fill='#c8371f' d='M53 84h94v9H53zM53 108h94v9H53zM60 92l10 15 10-15 10 15 10-15 10 15 10-15 10 15 10-15v3l-10 15-10-15-10 15-10-15-10 15-10-15-10 15-10-15z'/>",
+  },
+  services: {
+    steel: '#d3e6df',
+    band: '#aed3c5',
+    picture:
+      "<path fill='#c8371f' d='M64 14q-20 12-10 38l18 13v72q8 14 16 0V65l18-13q10-26-10-38v30l-10 8h-12l-10-8z'/><path fill='#0c4f55' d='M116 20h34v52h-34zM128 72h10v56l-5 14-5-14z'/>",
+  },
+  trade: {
+    steel: '#3f9b45',
+    band: '#2d7633',
+    picture:
+      "<g fill='#fff'><path d='M96 20h8v110h-8zM70 130h60v10H70zM30 38h140v8H30zM14 90h52q-4 20-26 20T14 90zM134 90h52q-4 20-26 20t-26-20z'/></g><path fill='none' stroke='#fff' stroke-width='4' d='M40 44L18 90M40 44l22 46M160 44l-22 46M160 44l22 46'/><circle cx='100' cy='20' r='10' fill='#ffc533'/>",
+  },
+  farming: {
+    steel: '#ffc533',
+    band: '#e79d16',
+    picture:
+      "<g fill='#2d7633'><path d='M96 60h9v84h-9z'/><path d='M98 92Q40 96 34 40q58-6 64 52zM103 74q0-52 60-54 0 54-60 54z'/></g><path fill='#c8371f' d='M50 138h100v10H50z'/>",
+  },
+};
+const { steel, band, picture } = coat[trade];
+const uri = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='-20 -44 240 212'>${picture}</svg>`)}")`;
+---
+
+<div class="shutter" data-shutter style={`--rows:${rows};--total:${total};--steel:${steel};--band:${band}`}>
+  <div class="curtain" data-curtain style={`--art:${uri}`}>
+    {
+      Array.from({ length: total }, (_, i) => (
+        <i class="slat" data-slat style={`--i:${i - EXTRA}`}>
+          <i style={`--p:${((i / (total - 1)) * 100).toFixed(3)}%`} />
+        </i>
+      ))
+    }
+    <div class="bar" data-bar><i class="handle"></i><i class="handle"></i></div>
+  </div>
+  <i class="lip"></i>
+</div>
+
+<style>
+  .shutter {
+    --bar: 1.15rem;
+    --slat: calc((100% - var(--bar)) / var(--rows));
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+  }
+  .curtain {
+    position: absolute;
+    inset: 0;
+    transform: translateY(calc(var(--rest, 0) * -1 * (100% - var(--bar))));
+  }
+  .slat {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: calc(var(--slat) * var(--i));
+    block-size: calc(var(--slat) + 0.6px);
+    transform-origin: 50% 0;
+  }
+  .slat i {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgb(255 255 255 / 0.22) 0 16%, rgb(255 255 255 / 0) 16% 60%, rgb(4 23 25 / 0.2) 60% 86%, rgb(4 23 25 / 0.6) 86%),
+      var(--art),
+      linear-gradient(var(--band) 0 24%, var(--steel) 24% 88%, var(--band) 88%);
+    background-size:
+      100% 100%,
+      100% calc(var(--total) * 100%),
+      100% calc(var(--total) * 100%);
+    background-position:
+      0 0,
+      0 var(--p),
+      0 var(--p);
+  }
+  .bar {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: var(--bar);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-inline: 16%;
+    background: linear-gradient(#2b848d 0 18%, #17707a 18% 66%, #083b40 66% 88%, #041719 88%);
+  }
+  .handle {
+    inline-size: 2.4rem;
+    block-size: var(--bar);
+    margin-block-end: calc(var(--bar) * 0.9);
+    border: 5px solid #08292c;
+    border-block-end-width: 0;
+    border-radius: 6px 6px 0 0;
+  }
+  .lip {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-start: 0;
+    block-size: calc(var(--slat) * 0.9);
+    background: linear-gradient(rgb(4 23 25 / 0.5) 0 50%, rgb(4 23 25 / 0.24) 50%);
+  }
+</style>

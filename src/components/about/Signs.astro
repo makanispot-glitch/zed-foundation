@@ -1,0 +1,181 @@
+---
+/** Two finished signs with two characters: the vision is a night panorama, the mission hangs from a locksmith's key. */
+import KeyCutter from '~/components/art/KeyCutter.astro';
+import StreetUnderLamp from '~/components/art/StreetUnderLamp.astro';
+import type { AboutCopy } from './copy';
+
+interface Props {
+  vision: AboutCopy['vision'];
+  mission: AboutCopy['mission'];
+}
+const { vision, mission } = Astro.props;
+---
+
+<div class="signs">
+  <section class="vision" aria-labelledby="vision-title">
+    <div class="words">
+      <h2 id="vision-title">{vision.title}</h2>
+      <p>{vision.text}</p>
+    </div>
+    <StreetUnderLamp class="street" />
+  </section>
+
+  <section class="mission" aria-labelledby="mission-title">
+    <KeyCutter class="key" />
+    <div class="hang">
+      <i class="strap" aria-hidden="true"></i><i class="strap" aria-hidden="true"></i>
+      <div class="plank">
+        <h2 id="mission-title">{mission.title}</h2>
+        <p>{mission.text}</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import './signs';
+</script>
+
+<style>
+  .signs {
+    position: relative;
+    display: grid;
+    gap: 2.6rem;
+    padding: 2.6rem var(--edge) 4rem;
+    overflow: clip;
+    background: var(--yellow);
+  }
+  /* 1. The panorama, on its own steel legs. */
+  .vision {
+    position: relative;
+    display: grid;
+    align-content: space-between;
+    margin-inline: calc(var(--edge) * -0.5);
+    border: 0.6rem solid var(--white);
+    border-left-color: var(--white-d);
+    border-block-end-color: var(--white-d);
+    background: var(--deep);
+    box-shadow: -0.7rem 0.9rem 0 var(--yellow-d);
+    color: var(--white);
+  }
+  .vision .words {
+    padding: 1.3rem 1.2rem 0;
+  }
+  .vision h2 {
+    font-size: clamp(3.2rem, 17vw, 5rem);
+    color: var(--yellow);
+  }
+  .vision p {
+    margin-block-start: 0.5rem;
+    font: 400 clamp(1.7rem, 7.6vw, 2.6rem) / 1.35 var(--font-sign);
+    text-wrap: balance;
+  }
+  .vision :global(.street) {
+    inline-size: 100%;
+    block-size: 13rem;
+  }
+
+  /* 2. The locksmith's sign, always a little crooked. */
+  .mission {
+    position: relative;
+    container-type: inline-size;
+  }
+  .mission :global(.key) {
+    position: relative;
+    z-index: 1;
+    inline-size: 100%;
+    max-inline-size: 27rem;
+    block-size: auto;
+    margin-inline: auto;
+    overflow: visible;
+  }
+  .hang {
+    position: relative;
+    margin-block-start: -0.9rem;
+    padding-block-start: 2.6rem;
+    transform-origin: 50% 0;
+  }
+  /* Two iron straps, hooked over the blade of the key and bolted to the board. */
+  .strap {
+    position: absolute;
+    z-index: 2;
+    inset-block: calc(var(--up, 13cqi) * -1) auto;
+    left: 38%;
+    inline-size: 1rem;
+    block-size: calc(var(--up, 13cqi) + 4.2rem);
+    border-radius: 0.5rem 0.5rem 0.2rem 0.2rem;
+    background:
+      radial-gradient(circle, var(--white-d) 0.18rem, transparent 0.21rem) 50% calc(100% - 0.25rem) / 0.9rem 0.9rem no-repeat,
+      linear-gradient(90deg, var(--deep-d) 45%, var(--teal-l) 45%);
+  }
+  .strap + .strap {
+    left: 78%;
+  }
+  .plank {
+    padding: 1.6rem 1.5rem 1.9rem;
+    border-radius: var(--r);
+    background: var(--red);
+    outline: 4px solid var(--yellow);
+    outline-offset: -0.85rem;
+    box-shadow: 0 0.5rem 0 var(--red-d), -0.7rem 1.3rem 0 var(--yellow-d);
+    color: var(--white);
+    transform: rotate(-1.2deg);
+  }
+  .plank h2 {
+    font-size: clamp(2.8rem, 14vw, 4rem);
+    text-shadow: -0.05em 0.05em 0 var(--red-d);
+  }
+  .plank p {
+    margin-block-start: 0.4rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.05);
+  }
+
+  @media (min-width: 60rem) {
+    .signs {
+      grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+      gap: 0;
+      padding: 5.5rem max(var(--edge), (100vw - var(--wide) - 8rem) / 2) 6rem;
+    }
+    .vision {
+      margin: 0;
+      border-width: 0.9rem;
+      min-block-size: clamp(34rem, 46vw, 46rem);
+      box-shadow: -1.1rem 1.4rem 0 var(--yellow-d);
+    }
+    .vision .words {
+      padding: clamp(1.6rem, 2.6vw, 2.8rem) clamp(1.8rem, 3vw, 3.4rem) 0;
+    }
+    .vision h2 {
+      font-size: min(10.4vw, 11rem);
+      line-height: 1.12;
+    }
+    .vision p {
+      max-inline-size: 24em;
+      font-size: clamp(2rem, 2.9vw, 3.1rem);
+    }
+    .vision :global(.street) {
+      block-size: clamp(16rem, 24.5vw, 26rem);
+    }
+    /* It hangs in front of the panorama, nearer to the reader. */
+    .mission {
+      z-index: 1;
+      align-self: end;
+      margin-inline-start: -3.4rem;
+      margin-block-end: -2rem;
+    }
+    .mission :global(.key) {
+      max-inline-size: none;
+    }
+    .plank {
+      padding: 2.2rem 2.4rem 2.6rem;
+    }
+    .plank h2 {
+      font-size: clamp(3.6rem, 5.4vw, 5.6rem);
+    }
+    .plank p {
+      font-size: clamp(1.25rem, 1.55vw, 1.5rem);
+    }
+  }
+</style>

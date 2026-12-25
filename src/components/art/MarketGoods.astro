@@ -1,0 +1,115 @@
+---
+/** What a market shop leaves on the pavement. Stands on the bottom edge of the picture. */
+import Crate from './Crate.astro';
+import type { Trade } from './MarketScene.astro';
+import Stock from './Stock.astro';
+import { ink } from './palette';
+interface Props {
+  trade: Trade;
+  class?: string;
+}
+const { trade, class: className } = Astro.props;
+const [wood, woodD] = ink.wood;
+const box: Record<Trade, string> = {
+  food: '-4 -132 160 136',
+  sewing: '-4 -200 104 204',
+  crafts: '-4 -128 158 132',
+  services: '-4 -128 116 132',
+  trade: '-6 -136 152 140',
+  farming: '-6 -110 206 114',
+};
+---
+
+<svg class={className} viewBox={box[trade]} aria-hidden="true" focusable="false">
+  {
+    trade === 'food' && (
+      <>
+        <Stock kind="cylinder" x={0} y={0} />
+        <Stock kind="stool" x={74} y={0} />
+      </>
+    )
+  }
+  {
+    trade === 'sewing' && (
+      <>
+        {/* a dressmaker's dummy, half pinned */}
+        <path fill={ink.deep[0]} d="M45-74h8v60h-8zM18-6l28-16h6l28 16v6H18z" />
+        <path fill={ink.red[1]} d="M34-164q-22 4-24 18 6 26 12 40-6 14-8 34h70q-2-20-8-34 8-16 12-40-4-14-24-18z" />
+        <path fill={ink.red[0]} d="M42-164q-10 8-10 22 0 26 4 38-4 16-4 32h52q-2-20-8-34 8-16 12-40-4-14-24-18z" />
+        <path fill={ink.white[0]} d="M36-72h48q8 22 6 40-30 10-58 0z" />
+        <path fill={ink.white[1]} d="M14-72h24q-4 24-2 44-14-2-24-8 0-18 2-36z" />
+        <path fill={woodD} d="M40-182h18v20H40z" />
+        <path fill={wood} d="M45-182h13v20H45zM42-190h14v10H42z" />
+        <path fill="none" stroke={ink.yellow[0]} stroke-width="6" stroke-linecap="round" d="M36-160q12 16 28 0M35-160q-5 34 0 52M66-159q4 20 0 38" />
+        <g fill="#fff"><circle cx="74" cy="-120" r="2.500" /><circle cx="72" cy="-106" r="2.500" /><circle cx="74" cy="-92" r="2.500" /></g>
+      </>
+    )
+  }
+  {
+    trade === 'crafts' && (
+      <>
+        <g transform="translate(48 0)">
+          <path fill={ink.red[0]} d="M-20-122h40v11q-8 4-8 13 34 14 34 52Q46 0 20 0h-40q-26 0-26-46 0-38 34-52 0-9-8-13z" />
+          <path fill={ink.red[1]} d="M-20-122h12v11q-8 4-7 13-20 16-20 52 0 46 20 46h-5q-26 0-26-46 0-38 34-52 0-9-8-13z" />
+          <path fill="#fff" d="M-45-54h90l1 6h-92z" />
+          <path fill="none" stroke={ink.yellow[0]} stroke-width="5" d="M-45-26l11-12 11 12 12-12 11 12 11-12 11 12 12-12 11 12" />
+        </g>
+        <g transform="translate(122 0)">
+          <path fill={ink.white[0]} d="M-11-64h22v7q-6 4-5 11 20 8 20 26Q26 0 12 0h-24q-14 0-14-20 0-18 20-26 1-7-5-11z" />
+          <path fill={ink.white[1]} d="M-11-64h8v7q-6 4-5 11-9 10-9 26 0 20 8 20h-3q-14 0-14-20 0-18 20-26 1-7-5-11z" />
+          <path fill={ink.teal[0]} d="M-25-26h50l1 7h-52z" />
+        </g>
+      </>
+    )
+  }
+  {
+    trade === 'services' && (
+      <>
+        {/* a washing machine waiting for its turn, with a ticket */}
+        <path fill={ink.deep[0]} d="M8-6h14v6H8zM86-6h14v6H86z" />
+        <path fill={ink.white[1]} d="M0-120h108V-5H0z" />
+        <path fill="#fff" d="M14-120h94V-5H14z" />
+        <path fill={ink.mint[1]} d="M0-98h108v4H0z" />
+        <circle cx="28" cy="-109" r="5" fill={ink.red[0]} />
+        <path fill={ink.deep[0]} d="M66-114h32v9H66z" />
+        <circle cx="58" cy="-49" r="35" fill={ink.white[1]} />
+        <circle cx="58" cy="-49" r="28" fill={ink.deep[0]} />
+        <path fill="#17707a" d="M32-44q12-8 26 0t26 0a27 27 0 0 1-52 0z" />
+        <path fill="none" stroke={ink.white[1]} stroke-width="4" d="M44-62q6-9 16-9" />
+        <path fill={ink.yellow[0]} d="M80-92l22 5-7 28-22-5z" />
+        <path fill={ink.yellow[1]} d="M80-92l5 1-7 28-5-1z" />
+        <path fill={ink.deep[0]} d="M86-81l10 2-1 3-10-2zM84-74l8 2-1 3-8-2z" />
+      </>
+    )
+  }
+  {
+    trade === 'trade' && (
+      <>
+        <Crate x={2} y={0} w={136} h={56} fruit="orange" leaves />
+        <Crate x={12} y={-70} w={96} h={42} fruit="green" />
+      </>
+    )
+  }
+  {
+    trade === 'farming' && (
+      <>
+        {/* a wheelbarrow of seedlings, going home with somebody */}
+        <path fill={woodD} d="M106-46h84l4 7h-90zM150-40h9l8 40h-9z" />
+        <path fill={wood} d="M106-46h84l2 3h-86z" />
+        <path fill={ink.red[0]} d="M178-49h20v9h-20z" />
+        {[34, 68, 102].map((x, i) => (
+          <g transform={`translate(${x} -68)`}>
+            <path fill={ink.green[1]} d={i === 1 ? 'M0 2q-22-6-20-36 18 6 20 32z' : 'M0 2q-18-4-18-24 16 2 18 22z'} />
+            <path fill={ink.green[0]} d={i === 1 ? 'M0 2q-4-30 18-40 8 26-18 40z' : 'M0 2q-2-24 16-30 6 22-16 30z'} />
+          </g>
+        ))}
+        <path fill={ink.teal[1]} d="M4-70h136l-18 40H34z" />
+        <path fill={ink.teal[0]} d="M22-70h118l-18 40H46z" />
+        <path fill="#17707a" d="M4-70h136l-3 7H7z" />
+        <circle cx="38" cy="-20" r="20" fill={ink.deep[0]} />
+        <circle cx="38" cy="-20" r="11" fill={ink.white[1]} />
+        <circle cx="38" cy="-20" r="4" fill={ink.red[0]} />
+      </>
+    )
+  }
+</svg>

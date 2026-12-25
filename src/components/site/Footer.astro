@@ -1,0 +1,599 @@
+---
+/**
+ * Closing time. A striped awning across the whole width says "the page ends here", and under it
+ * the only sunset of the site: the foundation's own wall with its hours board, and three shops
+ * whose shutters are nearly down. Every slat is a link.
+ */
+import Chain from '~/components/art/Chain.astro';
+import Crate from '~/components/art/Crate.astro';
+import Rooftop from '~/components/art/Rooftop.astro';
+import Stock from '~/components/art/Stock.astro';
+import TinPlanter from '~/components/art/TinPlanter.astro';
+import { path, useUi, type Locale, type Route } from '~/i18n';
+import { mailto, mapHref, phoneHref, site } from '~/lib/content';
+import { settle } from './place';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const t = useUi(locale);
+const here = Astro.url.pathname;
+const year = new Date().getFullYear();
+type Links = [Route, string][];
+const shops: { key: 'pages' | 'part' | 'house'; links: Links }[] = [
+  {
+    key: 'pages',
+    links: [
+      ['/about/', t.nav.about],
+      ['/what-we-do/', t.nav.work],
+      ['/programs/', t.nav.programmes],
+      ['/publications/', t.nav.publications],
+      ['/news/', t.nav.news],
+    ],
+  },
+  {
+    key: 'part',
+    links: [
+      ['/back-a-project/', t.nav.back],
+      ['/get-involved/', t.nav.involved],
+      ['/get-support/', t.nav.support],
+    ],
+  },
+  {
+    key: 'house',
+    links: [
+      ['/transparency/', t.nav.transparency],
+      ['/contact/', t.nav.contact],
+      ['/privacy/', t.nav.privacy],
+    ],
+  },
+];
+---
+
+<footer class="end" data-footer>
+  <i class="canopy" aria-hidden="true"></i>
+  <div class="dusk" aria-hidden="true">
+    <svg class="sun" data-setting viewBox="-32 -32 64 64" focusable="false">
+      <circle r="17" fill="#fff"></circle>
+      <circle r="12" fill="#ffd566"></circle>
+      {Array.from({ length: 12 }, (_, i) => <path fill="#fff" d="M-3.400-20 0-31.500 3.400-20z" transform={`rotate(${i * 30})`} />)}
+    </svg>
+  </div>
+
+  <div class="street">
+    <div class="wall talk">
+      <i class="roof" aria-hidden="true"></i>
+      <div class="words">
+        <h2>{t.shops.talk}</h2>
+        <a class="plate" href={site.whatsapp}>{t.whatsapp}</a>
+        <ul class="ways">
+          <li><a class="line" href={phoneHref}><span class="visually-hidden">{t.phone}:</span> <span class="ltr">{site.phone}</span></a></li>
+          <li><a class="line" href={mailto()}><span class="visually-hidden">{t.email}:</span> <span class="ltr">{site.email}</span></a></li>
+        </ul>
+        <address>
+          <p>{site.address[locale]}</p>
+          <a class="line" href={mapHref}>{t.map}</a>
+        </address>
+      </div>
+      <div class="hung">
+        <i class="arm" aria-hidden="true"></i>
+        <div class="board" data-board>
+          <Chain links={2} class="a" />
+          <Chain links={2} class="b" />
+          <h3>{t.hours}</h3>
+          <p>{t.hoursValue[0]} <strong><span class="ltr">{t.hoursValue[1]}</span> {t.hoursValue[2]} <span class="ltr">{t.hoursValue[3]}</span></strong></p>
+        </div>
+        <ul class="social">
+          <li><a href={site.social.facebook}>{t.facebook}</a></li>
+          <li><a href={site.social.linkedin}>{t.linkedin}</a></li>
+        </ul>
+      </div>
+      <i class="plinth" aria-hidden="true"></i>
+      <TinPlanter class="plant" />
+    </div>
+
+    <nav class="shops" aria-label={t.footerNav}>
+      {
+        shops.map((s) => (
+          <div class:list={['wall', 'shop', s.key]} data-shop>
+            <i class="roof" aria-hidden="true">
+              {s.key === 'pages' && <Rooftop kind="tank" />}
+              {s.key === 'house' && <Rooftop kind="pigeons" />}
+            </i>
+            <h2 id={`foot-${s.key}`}>{t.shops[s.key]}</h2>
+            <i class="box" aria-hidden="true"></i>
+            <div class="hole">
+              <svg class="floor" viewBox="0 0 300 200" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+                <path fill="#ffc533" d="M-300-300h900v600h-900z"></path>
+                <path fill="#ff7a1a" d="M-300 186h900v30h-900z"></path>
+                {s.key === 'pages' && (
+                  <>
+                    <Stock kind="stool" x={24} y={196} />
+                    <Stock kind="cylinder" x={112} y={196} />
+                    <Crate x={186} y={197} w={100} h={54} fruit="red" />
+                  </>
+                )}
+                {s.key === 'part' && (
+                  <>
+                    <Crate x={28} y={197} w={128} h={62} fruit="orange" />
+                    <Stock kind="broom" x={222} y={196} />
+                  </>
+                )}
+              </svg>
+              <div class="steel" data-steel>
+                <ul aria-labelledby={`foot-${s.key}`}>
+                  {s.links.map(([r, label]) => (
+                    <li>
+                      <a href={path(locale, r)} aria-current={here === path(locale, r) ? 'page' : undefined}><span>{label}</span></a>
+                    </li>
+                  ))}
+                </ul>
+                <i class="blank" aria-hidden="true"></i>
+                <i class="bar" aria-hidden="true"><i></i><i></i></i>
+              </div>
+            </div>
+            <i class="light" data-light aria-hidden="true"></i>
+          </div>
+        ))
+      }
+    </nav>
+  </div>
+
+  <i class="pavement" aria-hidden="true"></i>
+  <div class="road">
+    <p>{site.name[locale]}</p>
+    <p class="rights"><span class="ltr">© {year}</span> {site.shortName[locale]}. {t.rights}.</p>
+    <p>{t.registered[0]} <span class="ltr">{site.registration.number}</span> {t.registered[1]} <span class="ltr">{site.registration.year}</span></p>
+  </div>
+</footer>
+<script is:inline set:html={settle} />
+<script>
+  import './footer';
+</script>
+
+<style>
+  .end {
+    position: relative;
+    z-index: 3;
+    overflow: clip;
+    background: #ffab3d;
+    color: var(--white);
+  }
+  /* The end of the page: canvas over the whole street, striped like no other field of the site. */
+  .canopy {
+    --w: clamp(2.6rem, 5vw, 4.4rem);
+    --fold: round(clamp(1.7rem, 2.6vw, 2.5rem), 1px);
+    --hem: round(clamp(1rem, 1.6vw, 1.5rem), 1px);
+    position: relative;
+    z-index: 2;
+    display: block;
+    block-size: calc(var(--fold) + var(--hem) * 1.7);
+    margin-block-end: calc(var(--hem) * -1.7);
+    background:
+      linear-gradient(var(--deep) 0 0) 0 0 / 100% 6px no-repeat,
+      linear-gradient(90deg, var(--red) 50%, var(--white) 50%) 50% 0 / calc(var(--w) * 2) var(--fold) repeat-x,
+      linear-gradient(90deg, #9c2813 50%, var(--white-d) 50%) 50% calc(var(--fold) - 1px) / calc(var(--w) * 2) calc(var(--hem) * 0.7 + 1px) repeat-x;
+  }
+  /* Scallops, one colour at a time. */
+  .canopy::before {
+    content: '';
+    position: absolute;
+    inset: calc(var(--fold) + var(--hem) * 0.68) 0 auto;
+    block-size: var(--hem);
+    background:
+      radial-gradient(50% 100% at 50% 0, #9c2813 97%, transparent) calc(50% - var(--w) / 2) 0 / calc(var(--w) * 2) 100%,
+      radial-gradient(50% 100% at 50% 0, var(--white-d) 97%, transparent) calc(50% + var(--w) / 2) 0 / calc(var(--w) * 2) 100%;
+  }
+  /* Last light over the roofs: hard steps, no blend. */
+  .dusk {
+    position: relative;
+    block-size: clamp(8rem, 15vw, 12rem);
+    background: linear-gradient(var(--orange-m) 0 34%, var(--orange) 34% 62%, #ff9229 62% 84%, #ffab3d 84%);
+  }
+  .sun {
+    position: absolute;
+    inline-size: clamp(7.5rem, 13vw, 11.5rem);
+    inset-block-start: 27%;
+    inset-inline-end: 9%;
+  }
+
+  .street {
+    position: relative;
+    display: grid;
+  }
+  .wall {
+    position: relative;
+    background:
+      linear-gradient(to right, var(--shade) 0 10px, transparent 10px),
+      var(--paint);
+  }
+  .roof {
+    position: absolute;
+    inset-inline: -6px;
+    inset-block-end: 100%;
+    block-size: 14px;
+    background: linear-gradient(var(--slab) 0 9px, var(--shade) 9px);
+  }
+
+  /* The foundation's own wall. */
+  .talk {
+    --paint: var(--teal);
+    --shade: #06343a;
+    --slab: var(--teal-l);
+    padding: 1.4rem var(--edge) 4.4rem;
+    margin-block-start: -1.5rem;
+  }
+  .talk h2 {
+    font-size: var(--t-sign-m);
+    line-height: 1.25;
+  }
+  .words .plate {
+    margin-block: 0.7rem 0.6rem;
+    padding-inline: 2rem;
+    font-size: 1.1875rem;
+  }
+  .ways .line {
+    font-size: 1.1875rem;
+    font-weight: 700;
+  }
+  .ways li:nth-child(2) .line {
+    font-size: clamp(1rem, 4.6vw, 1.125rem);
+  }
+  address {
+    margin-block-start: 0.6rem;
+    font-style: normal;
+    font-size: 1.0625rem;
+    line-height: 1.7;
+  }
+  address p {
+    max-inline-size: 22rem;
+  }
+  .line:hover {
+    color: var(--yellow);
+  }
+  /* The hours are painted on a board that hangs from an iron arm. */
+  .hung {
+    position: relative;
+    margin-block-start: 1.6rem;
+  }
+  .arm {
+    display: block;
+    block-size: 9px;
+    background: linear-gradient(var(--mint-x) 0 4px, #06343a 4px);
+  }
+  .board {
+    position: relative;
+    container-type: inline-size;
+    margin: 1.55rem 0.7rem 0;
+    padding: 0.55rem 1rem 0.8rem;
+    background: var(--yellow);
+    color: var(--deep);
+    text-align: center;
+    box-shadow:
+      inset 0 0 0 5px var(--yellow),
+      inset 0 0 0 8px var(--red),
+      0 6px 0 var(--yellow-d),
+      -8px 13px 0 #06343a;
+    transform-origin: 50% -1.6rem;
+  }
+  .board :global(.chain) {
+    position: absolute;
+    inset-block-end: calc(100% - 5px);
+  }
+  .board :global(.a) {
+    inset-inline-start: 1.2rem;
+  }
+  .board :global(.b) {
+    inset-inline-end: 1.2rem;
+  }
+  .board h3 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+  .board p {
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  .board strong {
+    display: block;
+    font: 400 min(2.75rem, 14.6cqi) / 1.25 var(--font-sign);
+    white-space: nowrap;
+    color: var(--red-d);
+  }
+  .social {
+    display: flex;
+    gap: 0.8rem;
+    margin: 1.7rem 0.7rem 0;
+  }
+  .social li {
+    flex: 1;
+  }
+  .social a {
+    display: grid;
+    place-items: center;
+    min-block-size: 2.75rem;
+    border-radius: var(--r);
+    background: var(--deep);
+    box-shadow: 0 4px 0 var(--deep-d);
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .social a:hover {
+    background: var(--white);
+    color: var(--deep);
+  }
+
+  /* Three shops, three paints. */
+  .shops {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    padding-block-start: 5.2rem;
+  }
+  .shop {
+    --in: clamp(0.7rem, 1.4vw, 1.4rem);
+    --gap: 2.6rem;
+    padding: 0.6rem var(--in) 0;
+  }
+  .shop h2 {
+    padding-block: 0.1rem 0.4rem;
+    font-size: clamp(1.4rem, 5.6vw, 1.9rem);
+    line-height: 1.3;
+  }
+  .pages {
+    --paint: var(--red-d);
+    --shade: #64170b;
+    --slab: var(--red);
+    --steel: var(--teal);
+    --lit: var(--teal-l);
+    --low: var(--teal-d);
+    grid-column: 1 / -1;
+    margin-inline-end: 2.2rem;
+  }
+  /* On a phone the first shop has its own piece of pavement. */
+  .pages::after {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    inset-inline-end: -2.2rem;
+    block-size: 2.3rem;
+    background:
+      repeating-linear-gradient(to left, var(--mint-d) 0 3.2rem, var(--teal) 3.2rem 6.4rem) 0 100% / 100% 0.6rem no-repeat,
+      linear-gradient(var(--mint-x) 0 4px, #2c666b 4px);
+  }
+  .part {
+    --paint: var(--teal-l);
+    --shade: #0f535b;
+    --slab: var(--mint-x);
+    --steel: var(--orange);
+    --lit: #ff9a4f;
+    --low: var(--orange-m);
+    --ink: var(--deep);
+    --gap: 1.6rem;
+  }
+  .house {
+    --paint: var(--mint);
+    --shade: var(--mint-d);
+    --slab: var(--white);
+    --steel: var(--yellow);
+    --lit: #ffe59a;
+    --low: var(--yellow-d);
+    --ink: var(--deep);
+    --gap: 0px;
+    color: var(--deep);
+  }
+  .part,
+  .house {
+    margin-block-start: 5.4rem;
+  }
+  /* Two links to a slat, so the street stays short on a phone. */
+  @media (max-width: 39.99rem) {
+    .pages ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .pages li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+  @media (max-width: 24rem) {
+    .shops:lang(en) {
+      grid-template-columns: 1.16fr 1fr;
+    }
+    .shop:lang(en) {
+      --in: 0.5rem;
+    }
+    .steel a:lang(en) {
+      padding-inline: 0.5rem;
+      font-size: 1.0625rem;
+    }
+  }
+  .box {
+    position: relative;
+    z-index: 2;
+    display: block;
+    block-size: 1.5rem;
+    margin-inline: -5px;
+    background: linear-gradient(#2b848d 0 9%, #0c4f55 9% 70%, #083b40 70%);
+    box-shadow: 0 4px 0 var(--deep-d);
+  }
+  .hole {
+    position: relative;
+    overflow: hidden;
+    padding-block-end: var(--gap);
+    border-inline: 7px solid var(--deep);
+    background: var(--deep);
+  }
+  .floor {
+    position: absolute;
+    inset: auto 0 0;
+    inline-size: 100%;
+    max-inline-size: none;
+    block-size: auto;
+    overflow: visible;
+  }
+  .steel {
+    position: relative;
+  }
+  .steel a {
+    display: flex;
+    align-items: center;
+    min-block-size: 2.8rem;
+    padding: 0.05rem 0.8rem;
+    background: linear-gradient(var(--lit) 0 9%, var(--steel) 9% 76%, var(--low) 76% 93%, var(--deep-d) 93%);
+    color: var(--ink, var(--white));
+    font: 400 clamp(1.25rem, 1.15rem + 0.35vw, 1.4rem) / 1.15 var(--font-sign);
+    text-decoration: none;
+  }
+  .steel span {
+    padding-block-end: 0.2em;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.18em;
+  }
+  .steel a:hover span,
+  .steel a[aria-current] span {
+    text-decoration-line: underline;
+  }
+  .steel a:focus-visible {
+    outline-color: var(--ink, var(--white));
+    outline-offset: -6px;
+    box-shadow: none;
+  }
+  /* One slat without a word, behind the handles. */
+  .blank {
+    display: block;
+    block-size: 1.35rem;
+    background: linear-gradient(var(--lit) 0 16%, var(--steel) 16% 70%, var(--low) 70% 88%, var(--deep-d) 88%);
+  }
+  .bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    block-size: 1.15rem;
+    padding-inline: 16%;
+    background: linear-gradient(#2b848d 0 18%, #17707a 18% 66%, #083b40 66% 88%, #041719 88%);
+  }
+  .bar i {
+    inline-size: 2.1rem;
+    block-size: 0.95rem;
+    margin-block-start: -0.8rem;
+    border: 4px solid var(--white-d);
+    border-block-end: 0;
+    border-radius: 5px 5px 0 0;
+  }
+  .light {
+    position: absolute;
+    inset: 100% 2% auto;
+    z-index: 1;
+    block-size: 1.7rem;
+    background: rgb(255 197 51 / 0.75);
+    clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+  }
+  .house .light {
+    display: none;
+  }
+  /* Tiled foot of the wall, and what the neighbours water in the morning. */
+  .plinth {
+    position: absolute;
+    inset: auto 0 0;
+    block-size: 2.4rem;
+    background:
+      repeating-linear-gradient(to left, transparent 0 calc(4rem - 2px), var(--teal) calc(4rem - 2px) 4rem),
+      linear-gradient(var(--mint-x) 0 5px, var(--teal-d) 5px 9px, #2c666b 9px);
+  }
+  .talk :global(.plant) {
+    position: absolute;
+    display: none;
+    inset-block-end: -0.35rem;
+    inset-inline-end: calc(var(--edge) + 0.5rem);
+    inline-size: 4.6rem;
+    block-size: auto;
+  }
+
+  .pavement {
+    display: block;
+    block-size: 3.2rem;
+    background:
+      repeating-linear-gradient(to left, var(--mint-d) 0 3.2rem, var(--teal) 3.2rem 6.4rem) 0 100% / 100% 0.8rem no-repeat,
+      linear-gradient(var(--mint-x) 0 4px, #2c666b 4px);
+  }
+  .road {
+    display: grid;
+    gap: 0.2rem;
+    padding: 1.3rem var(--edge) calc(1.6rem + env(safe-area-inset-bottom));
+    background: var(--deep-d);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+
+  @media (min-width: 40rem) {
+    .talk {
+      display: grid;
+      grid-template-columns: 1fr minmax(15rem, 0.8fr);
+      gap: 2.5rem;
+    }
+    .hung {
+      margin: 0;
+    }
+    .talk :global(.plant) {
+      display: block;
+    }
+    .shops {
+      grid-template-columns: 1.15fr 1fr 0.95fr;
+    }
+    .pages {
+      grid-column: auto;
+      margin: 0;
+    }
+    .pages::after {
+      display: none;
+    }
+    .part,
+    .house {
+      margin-block-start: 0;
+    }
+    .road {
+      grid-template-columns: 1fr auto 1fr;
+      gap: 2rem;
+    }
+    .road p:last-child {
+      text-align: end;
+    }
+  }
+  @media (min-width: 76rem) {
+    .street {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.28fr);
+      align-items: end;
+    }
+    .dusk {
+      block-size: clamp(7.4rem, 10vw, 10.5rem);
+    }
+    .sun {
+      inset-block-start: 104%;
+      inset-inline-end: 3.5%;
+    }
+    .talk {
+      align-self: stretch;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
+      gap: clamp(1rem, 2vw, 2.4rem);
+      margin-block-start: -3rem;
+      padding-block: 1.6rem 5rem;
+    }
+    .board {
+      padding-block: 1rem 1.3rem;
+    }
+    .board h3 {
+      font-size: 1.75rem;
+    }
+
+    .shops {
+      padding: 0;
+      background: none;
+    }
+    .shops .wall {
+      margin: 0;
+    }
+  }
+</style>

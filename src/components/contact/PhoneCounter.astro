@@ -1,0 +1,514 @@
+---
+/**
+ * The counter of the neighbourhood telephone shop. Three ways to talk, three ages of machine:
+ * a smartphone as tall as a person for WhatsApp, a telephone with a dial, and a letter box.
+ * The numbers are text, so they can be selected; the buttons beside them do the work.
+ */
+import CatOnCrate from '~/components/art/CatOnCrate.astro';
+import CornerPostbox from '~/components/art/CornerPostbox.astro';
+import DialPhone from '~/components/art/DialPhone.astro';
+import { mailto, phoneHref, site } from '~/lib/content';
+import type { ContactCopy } from './shape';
+
+interface Props {
+  copy: ContactCopy;
+}
+const { copy } = Astro.props;
+/** On a narrow screen the address breaks before the @, and nowhere else. */
+const [user, host] = site.email.split('@');
+---
+
+<section class="shop" data-shop aria-labelledby="shop-title">
+  <div class="words">
+    <h1 id="shop-title">{copy.title}</h1>
+    <p>{copy.lead}</p>
+  </div>
+
+  <div class="waves" aria-hidden="true"><i class="wave" data-wave></i><i class="wave b" data-wave></i></div>
+  <div class="mobile" data-mobile>
+    <i class="side" aria-hidden="true"></i>
+    <div class="screen">
+      <div class="bar">
+        <svg viewBox="0 0 60 60" aria-hidden="true" focusable="false">
+          <!-- A speech bubble with a handset in it. -->
+          <path fill="#fff" d="M31 4a25 25 0 1 1-13 46L5 54l4-13A25 25 0 0 1 31 4z"></path>
+          <path fill="#2d7633" d="M20 18q3-4 6-2l4 8q0 3-3 5 3 6 9 9 3-4 5-3l8 4q2 2-2 6-6 5-16 0-14-7-15-19 0-5 4-8z"></path>
+        </svg>
+        <h2>{copy.whatsapp.title}</h2>
+      </div>
+      <div class="chat">
+        <CatOnCrate class="sticker" />
+        <p class="bubble" data-bubble>{copy.whatsapp.text}</p>
+        <p class="bubble number" data-bubble><span class="ltr digits">{site.phone}</span></p>
+        <span class="bubble dots" data-bubble aria-hidden="true"><i data-dot></i><i data-dot></i><i data-dot></i></span>
+      </div>
+      <a class="plate green" href={site.whatsapp}>{copy.whatsapp.action}</a>
+    </div>
+  </div>
+
+  <div class="counter" aria-hidden="true"></div>
+  <div class="case" aria-hidden="true">
+    <svg viewBox="0 0 330 190" focusable="false">
+      <!-- The glass case with what is for sale: covers, chargers, cards. -->
+      <path fill="#8f3a04" d="M0 0h330v190H0z"></path><path fill="#083b40" d="M10 10h310v170H10z"></path>
+      <path fill="#0c4f55" d="M30 10h290v170H30z"></path>
+      <path fill="#d3e6df" d="M10 92h310v7H10z"></path>
+      <g><path fill="#9c2813" d="M44 32h34v60H44z"></path><path fill="#c8371f" d="M52 32h26v60H52z"></path><circle cx="68" cy="44" r="5" fill="#041719"></circle></g>
+      <g><path fill="#aed3c5" d="M94 26h36v66H94z"></path><path fill="#fff" d="M102 26h28v66h-28z"></path><circle cx="120" cy="38" r="5" fill="#041719"></circle><path fill="#ffc533" d="M104 80a12 12 0 0 1 24 0z"></path></g>
+      <g><path fill="#e79d16" d="M148 36h32v56h-32z"></path><path fill="#ffc533" d="M156 36h24v56h-24z"></path><circle cx="170" cy="47" r="4.500" fill="#041719"></circle></g>
+      <g fill="none" stroke-width="5" stroke-linecap="round"><path stroke="#fff" d="M214 92V66q0-16 14-16t14 16v8q0 10 10 10t10-10V40"></path></g>
+      <path fill="#fff" d="M254 26h16v18h-16z"></path><path fill="#aed3c5" d="M206 78h16v14h-16z"></path>
+      <path fill="#ff7a1a" d="M284 30h22v62h-22z"></path><path fill="#d85c08" d="M284 30h7v62h-7z"></path><path fill="#fff" d="M294 40h8v20h-8z"></path>
+      <g><path fill="#d3e6df" d="M40 128h50v34H40z"></path><path fill="#fff" d="M48 128h42v34H48z"></path><path fill="#ffc533" d="M54 138h14v12H54z"></path></g>
+      <g><path fill="#9c2813" d="M100 122h50v40h-50z"></path><path fill="#c8371f" d="M108 122h42v40h-42z"></path><path fill="#ffd566" d="M114 132h14v12h-14z"></path></g>
+      <g><path fill="#2d7633" d="M162 130h50v32h-50z"></path><path fill="#3f9b45" d="M170 130h42v32h-42z"></path><path fill="#fff" d="M176 138h14v10h-14z"></path></g>
+      <g><circle cx="256" cy="142" r="20" fill="#041719"></circle><circle cx="258" cy="140" r="14" fill="#17707a"></circle><path fill="none" stroke="#041719" stroke-width="7" d="M250 122q18-24 40 4v34"></path><circle cx="290" cy="154" r="9" fill="#c8371f"></circle></g>
+      <path fill="#fff" opacity="0.14" d="M206 10h54L150 180H96z"></path>
+    </svg>
+  </div>
+
+  <div class="way call" data-call>
+    <div class="art"><DialPhone /></div>
+    <div class="front">
+      <h2>{copy.phone.title}</h2>
+      <p class="digits ltr">{site.phone}</p>
+      <a class="plate pale" href={phoneHref}>{copy.phone.action}</a>
+    </div>
+  </div>
+
+  <div class="way post" data-post>
+    <div class="art"><CornerPostbox /></div>
+    <div class="front">
+      <h2>{copy.email.title}</h2>
+      <p class="mail ltr">{user}<wbr />@{host}</p>
+      <a class="plate pale" href={mailto()}>{copy.email.action}</a>
+    </div>
+  </div>
+  <div class="kerb" aria-hidden="true"></div>
+</section>
+
+<script>
+  import './counter';
+</script>
+
+<style>
+  .shop {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(var(--head) + 0.4rem) var(--edge) 0;
+    background: var(--teal);
+    color: var(--white);
+  }
+  .words {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: 1rem;
+  }
+  h1 {
+    font-size: clamp(3rem, 16.5vw, 6rem);
+    line-height: 1.25;
+    color: var(--yellow);
+  }
+  :lang(en) h1 {
+    max-inline-size: 3.2em;
+    font-size: clamp(2.6rem, 13.5vw, 6rem);
+    line-height: 0.98;
+  }
+  .words p {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  h2 {
+    font-size: var(--t-sign-m);
+    line-height: 1.2;
+  }
+
+  /* As tall as a person: nobody can miss which one comes first. */
+  .mobile {
+    --round: 2.2rem;
+    grid-area: 2 / 1;
+    position: relative;
+    z-index: 2;
+    inline-size: min(100%, 21rem);
+    margin: 0.9rem auto 0;
+    padding: 0.7rem;
+    border-radius: var(--round);
+    background: linear-gradient(90deg, var(--deep-d) 0 0.9rem, var(--deep) 0.9rem);
+    box-shadow: 0 0.7rem 0 var(--deep-d);
+    transform-origin: 50% 100%;
+  }
+  .side {
+    position: absolute;
+    inset-block: 5rem auto;
+    right: -0.3rem;
+    inline-size: 0.35rem;
+    block-size: 3.4rem;
+    border-radius: 0 0.2rem 0.2rem 0;
+    background: var(--teal-l);
+    box-shadow: 0 -2.6rem 0 -0.02rem var(--teal-l);
+  }
+  /* What rings, seen from the street. Rings of paint, not light. */
+  .waves {
+    grid-area: 2 / 1;
+    position: relative;
+    z-index: -1;
+  }
+  .wave {
+    position: absolute;
+    left: 50%;
+    inset-block-start: 40%;
+    inline-size: 34rem;
+    aspect-ratio: 1;
+    margin: -17rem 0 0 -17rem;
+    border: 2.4rem solid var(--teal-l);
+    border-radius: 50%;
+  }
+  .wave.b {
+    inline-size: 50rem;
+    margin: -25rem 0 0 -25rem;
+    border-width: 1.6rem;
+  }
+  .screen {
+    position: relative;
+    display: grid;
+    overflow: clip;
+    border-radius: calc(var(--round) - 0.7rem);
+    background: var(--mint);
+    color: var(--deep);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.7rem 1.1rem 0.6rem;
+    background: var(--green-d);
+    color: var(--white);
+  }
+  .bar svg {
+    flex: none;
+    inline-size: 3rem;
+    block-size: 3rem;
+  }
+  .bar h2 {
+    font-size: 2.3rem;
+  }
+  .chat {
+    display: grid;
+    align-content: end;
+    gap: 0.75rem;
+    padding: 1rem 0.9rem;
+    /* The wallpaper: little shutters and suns would be too loud, so only dots. */
+    background: radial-gradient(circle, var(--mint-d) 3px, transparent 3.5px) 0 0 / 1.7rem 1.7rem;
+  }
+  .chat :global(.sticker) {
+    display: none;
+  }
+  .bubble {
+    position: relative;
+    inline-size: fit-content;
+    max-inline-size: 88%;
+    padding: 0.55rem 1rem 0.65rem;
+    border-radius: 1rem;
+    border-start-start-radius: 0;
+    background: var(--white);
+    box-shadow: 0 3px 0 var(--mint-d);
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.55;
+    transform-origin: 100% 100%;
+  }
+  .number {
+    justify-self: end;
+    border-start-start-radius: 1rem;
+    border-end-end-radius: 0;
+    background: #c4e6b8;
+    box-shadow: 0 3px 0 #8fc37f;
+  }
+  .digits {
+    font: 400 min(1.75rem, 7.3vw)/1.3 var(--font-sign);
+    white-space: nowrap;
+    word-spacing: 0.12em;
+    user-select: all;
+  }
+  .dots {
+    display: flex;
+    gap: 0.35rem;
+    padding: 0.95rem 1rem;
+  }
+  .dots i {
+    inline-size: 0.6rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--teal-l);
+  }
+  .dots i:nth-child(2) {
+    background: var(--mint-x);
+  }
+  .dots i:nth-child(3) {
+    background: var(--mint-d);
+  }
+  .plate.green {
+    --face: var(--green-d);
+    --side: #174a1c;
+    --ink: var(--white);
+    margin: 0 0.8rem 1.3rem;
+    min-block-size: 3.6rem;
+    font-size: 1.3125rem;
+  }
+
+  /* The counter. The phone stands in front of it, the other two stand on it. */
+  .counter,
+  .case {
+    display: none;
+  }
+  .way {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: 1rem;
+    margin-inline: calc(var(--edge) * -1);
+    padding: 2.2rem var(--edge) 1.5rem;
+  }
+  .way::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    block-size: 1.5rem;
+    background: linear-gradient(var(--white) 0 0.7rem, var(--mint-x) 0.7rem 1rem, var(--teal-d) 1rem);
+  }
+  .art {
+    display: grid;
+    justify-items: center;
+  }
+  .art :global(svg) {
+    inline-size: 100%;
+    max-inline-size: 15rem;
+    block-size: auto;
+    overflow: visible;
+  }
+  .post .art :global(svg) {
+    max-inline-size: 9.4rem;
+  }
+  .front {
+    display: grid;
+    justify-items: start;
+    padding-block-end: 1rem;
+  }
+  .call .digits {
+    margin-block: 0.1rem 0.7rem;
+    font-size: min(1.45rem, 6.3vw);
+  }
+  .mail {
+    margin-block: 0.2rem 0.8rem;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    line-height: 1.5;
+    user-select: all;
+  }
+  :lang(ar) .mail {
+    text-align: right;
+  }
+  /* The address is longer than half a phone: the box goes on top of it. */
+  .post {
+    grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+  }
+  .kerb {
+    margin-inline: calc(var(--edge) * -1);
+    block-size: 1.1rem;
+    background: repeating-linear-gradient(90deg, var(--white) 0 2.6rem, var(--deep) 2.6rem 5.2rem);
+  }
+
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .shop {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: 2rem;
+    }
+    .words {
+      display: block;
+      align-self: center;
+    }
+    .waves,
+    .mobile {
+      grid-area: 1 / 2;
+    }
+    .words p {
+      font-size: var(--t-lead);
+    }
+    .kerb {
+      grid-column: 1 / -1;
+    }
+    .way.call {
+      margin-inline-end: 0;
+      padding-inline-end: 0;
+    }
+    .way.post {
+      margin-inline-start: -2rem;
+    }
+    .way {
+      grid-template-columns: minmax(0, 1fr);
+      row-gap: 0;
+      align-content: end;
+    }
+    .way .art {
+      order: 2;
+    }
+  }
+
+  /* Tall enough for a sticker above the words. */
+  @media (min-width: 60rem) and (min-height: 50rem) {
+    .chat :global(.sticker) {
+      display: block;
+      inline-size: 9rem;
+      block-size: auto;
+      margin-block-end: 0.4rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .shop {
+      --bench: clamp(13rem, 32svh, 17.5rem);
+      --floor: 2.6rem;
+      grid-template: minmax(0, 1fr) var(--bench) var(--floor) / minmax(0, 1.12fr) minmax(0, 1.12fr) minmax(0, 1fr) minmax(0, 1fr);
+      column-gap: clamp(1rem, 2.2vw, 2.4rem);
+      min-block-size: clamp(38rem, 100svh, 60rem);
+      padding-block-start: var(--head);
+      padding-inline: max(var(--edge), calc((100% - var(--wide)) / 2));
+    }
+    .words {
+      grid-area: 1 / 1;
+      display: block;
+      align-self: end;
+      padding-block-end: clamp(2rem, 7svh, 5rem);
+    }
+    h1 {
+      font-size: min(10vw, 10rem, 23svh);
+      margin-inline-end: -1rem;
+    }
+    :lang(en) h1 {
+      font-size: min(7.8vw, 8rem, 18svh);
+    }
+    .words p {
+      max-inline-size: 19rem;
+      margin-block-start: 0.4rem;
+      font-size: var(--t-lead);
+    }
+    .waves {
+      grid-area: 1 / 2 / span 2;
+    }
+    .mobile {
+      grid-area: 1 / 2 / span 2;
+      align-self: end;
+      display: grid;
+      block-size: calc(100% - 1rem);
+      max-block-size: 41rem;
+      inline-size: min(100%, 20.5rem);
+      margin: 0 auto -0.9rem;
+    }
+    .screen {
+      grid-template-rows: auto 1fr auto;
+    }
+    .bubble {
+      font-size: 1.25rem;
+    }
+    .digits {
+      font-size: clamp(1.25rem, 1.9vw, 1.95rem);
+    }
+    .wave {
+      inline-size: 44rem;
+      margin: -22rem 0 0 -22rem;
+      border-width: 3.4rem;
+    }
+    .wave.b {
+      inline-size: 68rem;
+      margin: -34rem 0 0 -34rem;
+      border-width: 2.4rem;
+    }
+    /* Orange front, white marble top. */
+    .counter {
+      grid-area: 2 / 1 / auto / -1;
+      display: block;
+      margin-inline: -50vw;
+      background:
+        linear-gradient(var(--white) 0 1.1rem, var(--mint-x) 1.1rem 1.5rem, var(--orange-d) 1.5rem 2.1rem, transparent 2.1rem),
+        repeating-linear-gradient(90deg, transparent 0 calc(3rem - 3px), var(--orange-m) calc(3rem - 3px) 3rem),
+        var(--orange);
+    }
+    .case {
+      grid-area: 2 / 1;
+      display: block;
+      align-self: end;
+      margin-block-end: 1.5rem;
+    }
+    .case svg {
+      inline-size: 100%;
+      block-size: auto;
+      max-block-size: calc(var(--bench) - 5rem);
+    }
+    .way,
+    .way.post {
+      grid-row: 1 / span 2;
+      grid-template: minmax(0, 1fr) var(--bench) / minmax(0, 1fr);
+      margin: 0;
+      padding: 0;
+    }
+    .call {
+      grid-column: 3;
+    }
+    .post {
+      grid-column: 4;
+    }
+    .way::before {
+      display: none;
+    }
+    .art {
+      align-self: end;
+      margin-block-end: -0.3rem;
+    }
+    .call .art :global(svg) {
+      max-inline-size: 21rem;
+    }
+    .post .art :global(svg) {
+      inline-size: auto;
+      max-inline-size: 78%;
+      max-block-size: min(22rem, 42svh);
+    }
+    .front {
+      align-self: start;
+      justify-items: center;
+      padding: 2.7rem 0 0;
+      color: var(--deep);
+      text-align: center;
+    }
+    .front h2 {
+      font-size: clamp(2rem, 3vw, 2.9rem);
+    }
+    .call .digits {
+      margin-block: 0 0.7rem;
+      font-size: clamp(1.25rem, 1.95vw, 2rem);
+    }
+    .mail,
+    :lang(ar) .mail {
+      margin-block: 0.4rem 0.95rem;
+      font-size: clamp(1rem, 1.28vw, 1.25rem);
+      font-weight: 800;
+      text-align: center;
+    }
+    .kerb {
+      grid-area: 3 / 1 / auto / -1;
+      z-index: -1;
+      margin-inline: -50vw;
+      block-size: auto;
+      background:
+        linear-gradient(var(--mint-x) 0 1.5rem, transparent 1.5rem),
+        repeating-linear-gradient(90deg, var(--white) 0 4rem, var(--deep) 4rem 8rem);
+    }
+  }
+</style>

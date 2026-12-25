@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="176" viewBox="0 0 230 176">
+  <title>The street cat on top of a board</title>
+  <g>
+    <path fill="none" stroke="#d85c08" stroke-width="14" stroke-linecap="round" d="M34 70Q8 92 20 122T22 162"/>
+    <path fill="none" stroke="#ff7a1a" stroke-width="8" stroke-linecap="round" d="M36 70Q11 92 23 121T25 160"/>
+    <path fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round" d="M23.5 156l-1.5 6"/>
+  </g>
+  <path fill="#d85c08" d="M20 80C6 44 40 14 94 12c44-2 70 16 78 42l-6 26z"/>
+  <path fill="#ff7a1a" d="M36 80C18 48 50 16 102 14c40 0 62 16 70 40l-8 26z"/>
+  <path fill="#d85c08" d="M82 16l14-2 6 26q-10 5-14-3zM108 14l14 2 1 24q-9 5-13-2zM60 26l12-7 9 23q-9 6-13-2z"/>
+  <path fill="none" stroke="#d85c08" stroke-width="4" stroke-linecap="round" d="M84 78C92 52 70 40 50 50"/>
+  <path fill="#d85c08" d="M112 70h22v44q0 11-11 11t-11-11z"/>
+  <path fill="#ff7a1a" d="M118 70h17v44q0 11-9 11t-8-11z"/>
+  <path fill="#fff" d="M112 106h23v8q0 11-11.5 11T112 114z"/>
+  <path fill="#d3e6df" d="M119 116h2.5v7H119zM126 116h2.5v7H126z"/>
+  <path fill="#d85c08" d="M146 38l2-24 19 15zM184 29l19-14 1 25z"/>
+  <path fill="#ff7a1a" d="M151 36l3-16 15 12zM183 32l15-11v16z"/>
+  <path fill="#ff7a1a" d="M142 56c0-19 14-31 33-31s33 12 33 30c0 17-14 27-33 27s-33-10-33-26z"/>
+  <path fill="#fff" d="M157 67c0-10 8-13 18-13s18 3 18 13-8 14-18 14-18-4-18-14z"/>
+  <path fill="#d85c08" d="M169 26h11l-2 14h-7z"/>
+  <path fill="none" stroke="#08292c" stroke-width="3" stroke-linecap="round" d="M152 53q6 6 12 0M186 53q6 6 12 0"/>
+  <path fill="#08292c" d="M170 59h10l-5 6z"/>
+</svg>

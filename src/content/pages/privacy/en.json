@@ -1,0 +1,36 @@
+{
+  "seo": {
+    "title": "Privacy",
+    "description": "How the Zed Foundation website handles your data."
+  },
+  "title": "Privacy",
+  "draft": "Draft for legal review before launch.",
+  "lead": "In short: this site doesn’t track you and doesn’t keep anything about you.",
+  "sections": [
+    {
+      "title": "The site itself",
+      "paragraphs": [
+        "There are no cookies, analytics or adverts. When you switch language or browse, your browser may remember your place on the page until you close it. That never leaves your device.",
+        "The company that hosts the site may log technical data, such as your IP address, to protect and run it."
+      ]
+    },
+    {
+      "title": "Forms",
+      "paragraphs": [
+        "Our contact, support and volunteer forms are hosted by Google. What you write in them reaches us through Google, and Google’s privacy policy applies to it too."
+      ]
+    },
+    {
+      "title": "When you contact us",
+      "paragraphs": [
+        "If you reach us by WhatsApp, phone or email, we use your details to reply and to follow up on your request."
+      ]
+    },
+    {
+      "title": "Your rights",
+      "paragraphs": [
+        "You can ask to see the data we hold about you, correct it or have it deleted. Send us an email."
+      ]
+    }
+  ]
+}

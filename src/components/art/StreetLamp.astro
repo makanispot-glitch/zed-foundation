@@ -1,0 +1,32 @@
+---
+/** An enamel street lamp on an iron arm from the right-hand edge. `data-lamp` marks the parts that glow. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 220 190" aria-hidden="true" focusable="false">
+  <!-- arm, its shadow side, and the scroll that braces it -->
+  <path fill="none" stroke="#041719" stroke-width="11" d="M222 104h-30q-38 0-38-42 0-38-34-38-26 0-28 24"></path>
+  <path fill="none" stroke="#17707a" stroke-width="4" d="M222 101h-30q-35 0-35-39 0-41-37-41-22 0-28 16"></path>
+  <path fill="none" stroke="#041719" stroke-width="7" stroke-linecap="round" d="M222 148q-34 0-34-24 0-14 12-14 10 0 10 10"></path>
+  <path fill="#041719" d="M208 84h12v82h-12z"></path>
+  <path fill="#aed3c5" d="M212 90h5v5h-5zM212 154h5v5h-5z"></path>
+  <g transform="rotate(12 92 60)">
+    <path fill="#041719" d="M78 42h28v16H78z"></path>
+    <path fill="#083b40" d="M32 122q2-60 44-68h32q42 8 44 68z"></path>
+    <path fill="#0c4f55" d="M54 122q2-60 34-68h20q42 8 44 68z"></path>
+    <path fill="#17707a" d="M112 54q36 10 40 68h-16q0-50-32-68z"></path>
+    <ellipse cx="92" cy="122" rx="62" ry="13" fill="#d3e6df"></ellipse>
+    <ellipse cx="92" cy="123" rx="54" ry="9" fill="#aed3c5"></ellipse>
+    <path fill="#d3e6df" d="M72 124q0 26 20 26t20-26z"></path>
+    <g data-lamp>
+      <ellipse cx="92" cy="123" rx="54" ry="9" fill="#ffd566"></ellipse>
+      <path fill="#fff" d="M72 123q0 27 20 27t20-27z"></path>
+    </g>
+    <!-- a chip in the rim -->
+    <path fill="#8f2210" d="M36 104l10-3 5 9-4 10-14 2z"></path>
+    <path fill="#041719" d="M35 109l8-3 3 8-6 7-7 1z"></path>
+  </g>
+</svg>

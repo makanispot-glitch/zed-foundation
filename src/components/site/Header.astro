@@ -1,0 +1,461 @@
+---
+/**
+ * The site's sign. It sits on the first field of the page and leaves with it; when the reader
+ * scrolls back up it returns as the steel box of a shop, and on phones the menu is the shutter
+ * that rolls out of that box. Without JavaScript it stays at the top and the menu still opens.
+ */
+import LangPlate from '~/components/site/LangPlate.astro';
+import Logo from './Logo.astro';
+import { path, useUi, type Locale, type Route } from '~/i18n';
+import { getNews, site } from '~/lib/content';
+
+interface Props {
+  locale: Locale;
+  /** The first field of the page is dark: start with white letters. */
+  dark?: boolean;
+  /** Colour of that field: the logo changes its paint where its own orange would be lost. */
+  sky?: string;
+}
+const { locale, dark = false, sky = '' } = Astro.props;
+const ground = { '#ff7a1a': 'on-orange', '#ffc533': 'on-yellow', '#f3b155': 'on-yellow', '#c8371f': 'on-red' }[sky];
+const t = useUi(locale);
+const news = (await getNews(locale)).length > 0;
+const links: [Route, string][] = [
+  ['/about/', t.nav.about],
+  ['/programs/', t.nav.programmes],
+  ['/publications/', t.nav.publications],
+  // An empty newspaper is not worth a place in the menu.
+  ...(news ? [['/news/', t.nav.news] satisfies [Route, string]] : []),
+  ['/back-a-project/', t.nav.back],
+  ['/get-involved/', t.nav.involved],
+  ['/contact/', t.nav.contact],
+];
+const here = Astro.url.pathname;
+const current = (href: string) => (here === href ? ('page' as const) : here.startsWith(href) ? ('true' as const) : undefined);
+const items = links.map(([r, label]) => {
+  const href = path(locale, r);
+  return { href, label, current: current(href) };
+});
+const home = path(locale);
+const support = path(locale, '/get-support/');
+// Fetch a page of this site when the pointer rests on its link, so the change is quick.
+const rules = { prefetch: [{ where: { href_matches: [`${path('ar')}*`, `${path('en')}*`] }, eagerness: 'moderate' }] };
+---
+
+<header class:list={['top', ground, { dark }]} data-header>
+  <a class="brand" href={home} aria-current={here === home ? 'page' : undefined}><Logo small /><span>{site.shortName[locale]}</span></a>
+  <nav class="wide" aria-label={t.mainNav}>
+    <ul>
+      {items.map((l) => <li class={l.href.endsWith('/news/') ? 'news' : undefined}><a href={l.href} aria-current={l.current}>{l.label}</a></li>)}
+    </ul>
+  </nav>
+  <LangPlate locale={locale} />
+  <a class="plate teal help" href={support} aria-current={current(support)}>{t.nav.support}</a>
+  <details class="menu" data-menu>
+    <summary>
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path class="bars" fill="currentColor" d="M2 4h20v3.500H2zM2 10.200h20v3.500H2zM2 16.500h20V20H2z"></path><path class="cross" fill="currentColor" d="M5.700 3.200 12 9.500l6.300-6.300 2.500 2.500L14.500 12l6.300 6.300-2.500 2.500L12 14.500l-6.300 6.300-2.500-2.500L9.500 12 3.200 5.700z"></path></svg>
+      <span class="visually-hidden">{t.menu}</span>
+    </summary>
+    <i class="scrim" data-scrim></i>
+    <div class="roll">
+      <div class="curtain">
+        <nav aria-label={t.mainNav}>
+          <ul>
+            {items.map((l) => <li><a href={l.href} aria-current={l.current}><span>{l.label}</span></a></li>)}
+          </ul>
+        </nav>
+        <div class="rail">
+          <i class="handle"></i>
+          <a class="plate" href={support} aria-current={current(support)}>{t.nav.support}</a>
+          <i class="handle"></i>
+        </div>
+      </div>
+    </div>
+  </details>
+</header>
+<script is:inline type="speculationrules" set:html={JSON.stringify(rules)} />
+<script>
+  import './shell';
+</script>
+
+<style is:global>
+  /* The bar that comes back must not cover what the keyboard reaches. */
+  :where(main, footer) :where(a, button, summary, input, select, textarea, [tabindex]) {
+    scroll-margin-block: 5.5rem 2rem;
+  }
+</style>
+<style>
+  .top {
+    --bar: 3.5rem;
+    --mark: var(--red);
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    block-size: var(--head);
+    padding-inline: var(--edge);
+    font-weight: 600;
+    color: var(--deep);
+  }
+  /* The steel box of a shutter: lit lip, face, belly, and its hard lower edge. Two bolts at each end. */
+  .top::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      radial-gradient(circle at 50% 30%, var(--white-d) 2.5px, transparent 3px) 0 0 / 0.95rem 100% no-repeat,
+      radial-gradient(circle at 50% 72%, var(--white-d) 2.5px, transparent 3px) 0 0 / 0.95rem 100% no-repeat,
+      radial-gradient(circle at 50% 30%, var(--white-d) 2.5px, transparent 3px) 100% 0 / 0.95rem 100% no-repeat,
+      radial-gradient(circle at 50% 72%, var(--white-d) 2.5px, transparent 3px) 100% 0 / 0.95rem 100% no-repeat,
+      linear-gradient(#2b848d 0 4px, var(--teal) 4px calc(100% - 9px), var(--teal-d) calc(100% - 9px));
+    box-shadow: 0 5px 0 var(--deep-d);
+    opacity: 0;
+    transition: opacity var(--d1);
+  }
+  .top.dark,
+  .top:global(.fixed),
+  .top:has(.menu[open]) {
+    --mark: var(--yellow);
+    color: var(--white);
+  }
+  .top:global(.fixed)::before,
+  .top:has(.menu[open])::before {
+    opacity: 1;
+  }
+  .top:global(.fixed) {
+    position: fixed;
+    block-size: var(--bar);
+    transform: translateY(calc(-100% - 12px));
+  }
+  .top:global(.fixed.ready) {
+    transition: transform var(--d2) var(--ease-steel);
+  }
+  .top:global(.fixed.shown) {
+    transform: none;
+  }
+
+  a {
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-block-size: 44px;
+    margin-inline-end: auto;
+    font: 400 1.6rem/1.3 var(--font-sign);
+  }
+  .brand :global(svg) {
+    flex: none;
+    inline-size: auto;
+    block-size: 3.3rem;
+  }
+  .on-orange {
+    --logo: var(--deep);
+    --logo-leaf: var(--white);
+  }
+  .on-yellow {
+    --logo: var(--deep);
+    --logo-leaf: var(--green-d);
+  }
+  .dark {
+    --logo-leaf: var(--mint);
+  }
+  .dark.on-red {
+    --logo: var(--white);
+    --logo-leaf: var(--white);
+  }
+  /* On the steel box, whatever the page. */
+  .top:global(.fixed),
+  .top:has(.menu[open]) {
+    --logo: var(--orange);
+    --logo-leaf: var(--mint);
+  }
+  .wide {
+    display: none;
+  }
+  .help {
+    display: none;
+    min-block-size: 44px;
+    padding: 0.2rem 1rem 0.3rem;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+  .top.dark .help,
+  .top:global(.fixed) .help,
+  .top:has(.menu[open]) .help {
+    --face: var(--orange);
+    --side: var(--orange-d);
+    --ink: var(--deep);
+  }
+
+  /* A brush stroke, laid under the page you are on. */
+  .wide a,
+  .menu nav span {
+    position: relative;
+  }
+  .wide a::after,
+  .menu nav span::after {
+    --brush: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 10' preserveAspectRatio='none'%3E%3Cpath d='M1 5.500C18 1.500 46 1 71 2.200l27-1.400c2 .4 2 1.900 0 2.300l-9 1.100 6 .9c1.500.6 1 1.700-1 1.800C70 7 41 6.600 17 9.300 9 10.200 1 9.500 0 7.500z'/%3E%3C/svg%3E");
+    content: '';
+    position: absolute;
+    inset-inline: 0.35rem;
+    inset-block-end: 0.3rem;
+    block-size: 0.5rem;
+    background: var(--mark);
+    -webkit-mask: var(--brush) 0 0 / 100% 100% no-repeat;
+    mask: var(--brush) 0 0 / 100% 100% no-repeat;
+    transform: scaleX(0);
+    transform-origin: 0 50%;
+    transition: transform var(--d2) var(--ease-steel);
+  }
+  .wide a:dir(rtl)::after,
+  .menu nav span:dir(rtl)::after {
+    transform-origin: 100% 50%;
+  }
+  .wide a:hover::after,
+  .wide a:focus-visible::after,
+  .wide a[aria-current]::after,
+  .menu nav a[aria-current] span::after {
+    transform: none;
+  }
+  .wide a[aria-current] {
+    font-weight: 800;
+  }
+
+  summary {
+    display: grid;
+    place-items: center;
+    inline-size: 44px;
+    block-size: 44px;
+    margin-inline-end: -8px;
+    border-radius: var(--r);
+    cursor: pointer;
+    list-style: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu:not([open]) .cross,
+  .menu[open] .bars {
+    display: none;
+  }
+  .scrim {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -2;
+    block-size: 130lvh;
+    background: rgb(4 23 25 / 0.72);
+  }
+  .roll {
+    position: absolute;
+    inset: calc(100% + 5px) 0 auto;
+    overflow: hidden;
+    padding-block-end: 8px;
+  }
+  .curtain {
+    --s: min(37vw, 13rem);
+    --far: 100%;
+    max-block-size: calc(100dvh - var(--head) - 2.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 8px 0 var(--deep-d);
+    /* The painted sun, low in the far corner. */
+    background:
+      radial-gradient(
+        circle at var(--far) calc(100% - 5.4rem),
+        var(--orange) calc(var(--s) * 0.7),
+        var(--yellow) calc(var(--s) * 0.7 + 0.7px) var(--s),
+        var(--teal-d) calc(var(--s) + 0.7px) calc(var(--s) * 1.16),
+        transparent calc(var(--s) * 1.16 + 0.7px)
+      ),
+      var(--teal);
+  }
+  .curtain:dir(rtl) {
+    --far: 0%;
+  }
+  /* Each link is a slat. */
+  .menu nav a {
+    display: flex;
+    align-items: center;
+    min-block-size: clamp(3.1rem, 8.6svh, 4.1rem);
+    padding-inline: calc(var(--edge) + 0.25rem);
+    font: 400 1.9rem/1.3 var(--font-sign);
+    color: var(--white);
+    background: linear-gradient(rgb(255 255 255 / 0.2) 0 9%, transparent 9% 78%, rgb(4 23 25 / 0.26) 78% 93%, rgb(4 23 25 / 0.75) 93%);
+  }
+  .menu nav a:hover,
+  .menu nav a:focus-visible {
+    color: var(--yellow);
+  }
+  .menu nav a:focus-visible {
+    outline-color: var(--yellow);
+    outline-offset: -5px;
+    box-shadow: none;
+  }
+  .menu nav span::after {
+    inset-inline: -0.2rem;
+    inset-block-end: -0.35rem;
+    block-size: 0.6rem;
+  }
+  /* The heavy bottom rail, with its two handles. */
+  .rail {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    block-size: 5.4rem;
+    padding-inline: var(--edge);
+    background: linear-gradient(#2b848d 0 6px, var(--teal-l) 6px calc(100% - 12px), var(--teal-d) calc(100% - 12px));
+  }
+  .rail .plate {
+    flex: 0 1 15rem;
+    font-size: 1.1875rem;
+  }
+  .handle {
+    flex: none;
+    inline-size: 2.6rem;
+    block-size: 1.2rem;
+    border: 5px solid var(--white-d);
+    border-block-end: 0;
+    border-radius: 6px 6px 0 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .menu[open] .curtain {
+      animation: roll-down 0.52s;
+    }
+    .menu[open] .scrim {
+      animation: dim 0.3s;
+    }
+    .menu:global(.shutting) .curtain {
+      animation: roll-up 0.24s cubic-bezier(0.5, 0, 0.9, 0.6) forwards;
+    }
+    .menu:global(.shutting) .scrim {
+      animation: undim 0.24s forwards;
+    }
+    /* It sticks once, then runs. */
+    @keyframes roll-down {
+      0% {
+        transform: translateY(-100%);
+      }
+      16% {
+        transform: translateY(-86%);
+      }
+      28% {
+        transform: translateY(-88%);
+        animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1);
+      }
+      86% {
+        transform: translateY(0);
+      }
+      93% {
+        transform: translateY(-1.4%);
+      }
+      100% {
+        transform: none;
+      }
+    }
+    @keyframes roll-up {
+      to {
+        transform: translateY(-103%);
+      }
+    }
+    @keyframes dim {
+      from {
+        opacity: 0;
+      }
+    }
+    @keyframes undim {
+      to {
+        opacity: 0;
+      }
+    }
+  }
+
+  @media (max-width: 24rem) {
+    .top {
+      gap: 0.35rem;
+    }
+    .brand {
+      gap: 0.35rem;
+      font-size: 1.4rem;
+    }
+    .brand:lang(en) {
+      font-size: clamp(1.1rem, 5.6vw, 1.4rem);
+    }
+    .brand :global(svg) {
+      block-size: 2.9rem;
+    }
+  }
+  @media (min-width: 34rem) {
+    .top {
+      gap: 1rem;
+    }
+    .help {
+      display: inline-grid;
+    }
+  }
+  @media (min-width: 60rem) {
+    .top {
+      --bar: 3.75rem;
+      gap: clamp(0.6rem, 1.4vw, 1.5rem);
+    }
+    .menu {
+      display: none;
+    }
+    .brand {
+      margin-inline-end: 0;
+      font-size: clamp(1.35rem, 1.75vw, 1.7rem);
+    }
+    .wide {
+      display: block;
+      margin-inline: auto;
+    }
+    .wide ul {
+      display: flex;
+      gap: clamp(0rem, calc(2.4vw - 1.7rem), 1.1rem);
+    }
+    .wide a {
+      display: flex;
+      align-items: center;
+      min-block-size: 44px;
+      padding-inline: clamp(0.2rem, calc(1.6vw - 0.8rem), 0.5rem);
+    }
+    .wide a::after {
+      inset-inline: 0.1rem;
+    }
+    .help {
+      padding-inline: clamp(0.55rem, calc(3vw - 1.3rem), 1.25rem);
+    }
+  }
+  /* Six English words and a long name: the name is set in two lines, like a lockup. */
+  @media (min-width: 60rem) and (max-width: 70rem) {
+    .top {
+      gap: 0.5rem;
+    }
+    .brand:lang(en) span {
+      inline-size: min-content;
+      white-space: normal;
+      line-height: 0.95;
+      font-size: 1.3rem;
+    }
+    .wide:lang(en) a {
+      font-weight: 500;
+    }
+    .wide:lang(ar) ul {
+      gap: 0.35rem;
+    }
+  }
+  /* Seven English links need more room; until then the news is reached from the footer and the home page. */
+  @media (min-width: 60rem) and (max-width: 74rem) {
+    .wide:lang(en) .news {
+      display: none;
+    }
+  }
+</style>

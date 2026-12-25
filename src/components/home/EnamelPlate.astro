@@ -1,0 +1,146 @@
+---
+/**
+ * A vitreous enamel plate screwed to a wall. The dome of the face is three hard steps of one colour,
+ * brightest at the upper right; the chip shows iron and rust.
+ */
+interface Props {
+  tone: 'teal' | 'red' | 'white' | 'mint';
+  /** Where the screws are. `one` hangs: everything but the first screw is gone. */
+  screws?: 'four' | 'two' | 'one';
+  chip?: 'top-left' | 'bottom-left' | 'bottom-right' | undefined;
+  class?: string | undefined;
+}
+const { tone, screws = 'four', chip, class: className } = Astro.props;
+---
+
+<div class:list={['enamel', tone, screws, className]} data-plate={screws}>
+  {
+    chip && (
+      <svg class:list={['chip', chip]} viewBox="0 0 74 58" aria-hidden="true" focusable="false">
+        <path fill="var(--white-d)" d="M0 0h70q-4 9-15 9-3 9-14 9-2 12-15 13-3 13-13 14-3 11-13 12z" />
+        <path fill="var(--red-d)" d="M0 0h63q-5 5-13 5-3 9-14 9-2 12-15 13-3 12-12 13-3 9-9 10z" />
+        <path fill="var(--deep-d)" d="M0 0h48q-4 4-9 4-4 8-13 8-3 11-13 11-3 10-9 11-2 5-4 5z" />
+      </svg>
+    )
+  }
+  <i class="screw a" aria-hidden="true"></i><i class="screw b" aria-hidden="true"></i>
+  <i class="screw c" aria-hidden="true"></i><i class="screw d" aria-hidden="true"></i>
+  <div class="face"><slot /></div>
+</div>
+
+<style>
+  .enamel {
+    --lit: var(--teal-l);
+    --base: var(--teal);
+    --edge-c: var(--deep-d);
+    --rim: var(--white);
+    --round: 0.7rem;
+    position: relative;
+    border-radius: var(--round);
+    background: radial-gradient(130% 150% at 82% -22%, var(--lit) 0 42%, var(--base) 42% 88%, var(--dim, var(--base)) 88%);
+    /* Pressed steel: a bright bevel to the light, a dark one away from it, the edge, then its shadow on the wall. */
+    box-shadow:
+      inset -3px 3px 0 var(--bevel, var(--lit)),
+      inset 4px -4px 0 var(--dim, var(--edge-c)),
+      0 4px 0 var(--edge-c),
+      -9px 14px 0 var(--cast, var(--wood-d));
+    color: var(--white);
+  }
+  .teal {
+    --dim: var(--teal-d);
+    --bevel: #2b848d;
+  }
+  .red {
+    --lit: #d2452c;
+    --base: var(--red);
+    --dim: #a82c17;
+    --bevel: var(--red-l);
+    --edge-c: #5f1509;
+  }
+  .white {
+    --lit: var(--white);
+    --base: #f0f8f4;
+    --dim: var(--white-d);
+    --edge-c: var(--teal-d);
+    --rim: var(--teal);
+    color: var(--deep);
+  }
+  .mint {
+    --lit: #e6f6ef;
+    --base: var(--mint);
+    --dim: var(--mint-d);
+    --bevel: #fff;
+    --edge-c: var(--teal-d);
+    --rim: var(--teal);
+    color: var(--deep);
+  }
+  /* The painted line that runs inside the edge of every street plate. */
+  .face {
+    position: relative;
+    block-size: 100%;
+    margin: 0;
+    border: var(--line, 3px) solid transparent;
+    padding: var(--pad, 1rem 1.6rem);
+  }
+  .face::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: var(--line, 3px) solid var(--rim);
+    border-radius: calc(var(--round) * 0.6);
+    pointer-events: none;
+  }
+  .screw {
+    position: absolute;
+    z-index: 2;
+    inline-size: 13px;
+    block-size: 13px;
+    border-radius: 50%;
+    background:
+      linear-gradient(var(--turn, 35deg), transparent 40%, var(--deep-d) 40% 60%, transparent 60%),
+      linear-gradient(90deg, #7fb3a4 0 34%, var(--white-d) 34%);
+    box-shadow: -2px 2px 0 var(--edge-c);
+  }
+  .a { inset-block-start: var(--at, 17px); right: var(--at, 17px); }
+  .b { --turn: 100deg; inset-block-start: var(--at, 17px); left: var(--at, 17px); }
+  .c { --turn: 160deg; inset-block-end: var(--at, 17px); right: var(--at, 17px); }
+  .d { --turn: 60deg; inset-block-end: var(--at, 17px); left: var(--at, 17px); }
+  .two .c,
+  .two .d {
+    display: none;
+  }
+  .two .screw {
+    inset-block-start: calc(50% - 6px);
+  }
+  /* The other three left their holes behind. */
+  .one .b,
+  .one .c,
+  .one .d {
+    background: var(--deep-d);
+    box-shadow: none;
+    scale: 0.7;
+  }
+  .chip {
+    position: absolute;
+    z-index: 1;
+    inline-size: clamp(2.6rem, 4.4vw, 4rem);
+    block-size: auto;
+  }
+  .chip.top-left {
+    inset-block-start: 0;
+    left: 0;
+    border-top-left-radius: var(--round);
+  }
+  .chip.bottom-left {
+    inset-block-end: 0;
+    left: 0;
+    transform: scaleY(-1);
+    border-top-left-radius: var(--round);
+  }
+  .chip.bottom-right {
+    inset-block-end: 0;
+    right: 0;
+    transform: scale(-1);
+    border-top-left-radius: var(--round);
+  }
+</style>

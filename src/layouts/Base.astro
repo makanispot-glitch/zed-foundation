@@ -1,0 +1,72 @@
+---
+import '@fontsource/lalezar/400.css';
+import '@fontsource-variable/vazirmatn/index.css';
+import '~/styles/base.css';
+import signAr from '@fontsource/lalezar/files/lalezar-arabic-400-normal.woff2?url';
+import signEn from '@fontsource/lalezar/files/lalezar-latin-400-normal.woff2?url';
+import textAr from '@fontsource-variable/vazirmatn/files/vazirmatn-arabic-wght-normal.woff2?url';
+import textEn from '@fontsource-variable/vazirmatn/files/vazirmatn-latin-wght-normal.woff2?url';
+import Footer from '~/components/site/Footer.astro';
+import Header from '~/components/site/Header.astro';
+import PageTurn from '~/components/site/PageTurn.astro';
+import { asset, dir, locales, other, swap, useUi, type Locale } from '~/i18n';
+import { samplesShown, site } from '~/lib/content';
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Colour of the first field of the page: the phone's status bar and the header sit on it. */
+  sky?: string;
+  /** Set when the first field is dark, so the header turns white. */
+  dark?: boolean;
+  noindex?: boolean;
+  image?: string;
+  jsonLd?: Record<string, unknown>;
+}
+const { locale, title, description, sky = '#d9f0e6', dark = false, noindex = false, image, jsonLd } = Astro.props;
+const t = useUi(locale);
+const url = (l: Locale) => new URL(swap(Astro.url.pathname, l), Astro.site).href;
+const full = title.includes(site.shortName[locale]) ? title : `${title} | ${site.shortName[locale]}`;
+const og = new URL(asset(image ?? `/og/${locale}.png`), Astro.site).href;
+---
+
+<!doctype html>
+<html lang={locale} dir={dir(locale)} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <PageTurn />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content={sky} />
+    {(noindex || samplesShown) && <meta name="robots" content="noindex, follow" />}
+    <link rel="canonical" href={url(locale)} />
+    {locales.map((l) => <link rel="alternate" hreflang={l} href={url(l)} />)}
+    <link rel="alternate" hreflang="x-default" href={url('ar')} />
+    <link rel="icon" type="image/svg+xml" href={asset('/favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.shortName[locale]} />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url(locale)} />
+    <meta property="og:image" content={og} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={locale === 'ar' ? 'ar_EG' : 'en_GB'} />
+    <meta property="og:locale:alternate" content={other(locale) === 'ar' ? 'ar_EG' : 'en_GB'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" as="font" type="font/woff2" href={locale === 'ar' ? signAr : signEn} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={locale === 'ar' ? textAr : textEn} crossorigin />
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+    </script>
+    {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />}
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <Header locale={locale} sky={sky} dark={dark} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer locale={locale} />
+  </body>
+</html>

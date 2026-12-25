@@ -1,0 +1,40 @@
+{
+  "seo": {
+    "title": "Contact",
+    "description": "Reach Zed Foundation on WhatsApp, by phone or by email, or visit us in Ezbet El Nakhl, Cairo."
+  },
+  "title": "Talk to us",
+  "lead": "WhatsApp is quickest. Our door is open Sunday to Thursday.",
+  "whatsapp": {
+    "title": "WhatsApp",
+    "text": "Send your question or tell us your problem.",
+    "action": "Open the chat"
+  },
+  "phone": {
+    "title": "Phone",
+    "action": "Call"
+  },
+  "email": {
+    "title": "Email",
+    "action": "Send an email"
+  },
+  "form": {
+    "title": "Prefer to write at your own pace?",
+    "text": "There’s a contact form you can fill in at any time.",
+    "action": "Open the contact form",
+    "load": "Show the form here",
+    "privacy": "If you show it here, your browser will connect to Google.",
+    "loading": "The form is opening",
+    "frame": "Contact form"
+  },
+  "visit": {
+    "title": "Come and see us",
+    "action": "Open the map",
+    "open": "Open now",
+    "closed": "Closed now"
+  },
+  "official": {
+    "title": "Our official channels",
+    "text": "These are our only channels. If someone contacts you in Zed’s name from another number, site or account, don’t send details or money. Ask us here first."
+  }
+}

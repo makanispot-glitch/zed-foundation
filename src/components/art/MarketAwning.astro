@@ -1,0 +1,39 @@
+---
+/** A canvas awning in the shop's own colours. Stretches to the width it is given. */
+import { ink, type Ink } from './palette';
+interface Props {
+  a: Ink;
+  b: Ink;
+  /** Number of stripes. */
+  n?: number;
+  /** Round scallops, or points like a pennant. */
+  edge?: 'round' | 'point';
+}
+const { a, b, n = 11, edge = 'round' } = Astro.props;
+const w = 400 / n;
+const lw = 428 / n;
+const top = (v: number) => (16 + (v / 400) * 368).toFixed(1);
+const low = (v: number) => (-14 + (v / 400) * 428).toFixed(1);
+---
+
+<svg viewBox="-14 0 428 92" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  {
+    Array.from({ length: n }, (_, i) => {
+      const [face, dark] = ink[i % 2 ? b : a];
+      const x = i * w;
+      return (
+        <>
+          <path fill={face} d={`M${top(x)} 0L${top(x + w)} 0L${low(x + w)} 60L${low(x)} 60z`} />
+          <path
+            fill={dark}
+            d={
+              edge === 'round'
+                ? `M${low(x)} 60h${lw.toFixed(2)}v13a${(lw / 2).toFixed(2)} 17 0 0 1-${lw.toFixed(2)} 0z`
+                : `M${low(x)} 60h${lw.toFixed(2)}v8l-${(lw / 2).toFixed(2)} 22l-${(lw / 2).toFixed(2)}-22z`
+            }
+          />
+        </>
+      );
+    })
+  }
+</svg>

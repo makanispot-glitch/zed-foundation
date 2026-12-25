@@ -1,0 +1,86 @@
+---
+/** For `announcement`: a megaphone over the roofs, a freshly painted hanging sign, or a poster whose paste is still wet. */
+import CafeThing from './CafeThing.astro';
+import PasteBucket from './PasteBucket.astro';
+import type { Paint } from './news-paints';
+interface Props {
+  scene: number;
+  paint: Paint;
+  turned: boolean;
+}
+const { scene, paint, turned } = Astro.props;
+const { wall, steel, floor, pop } = paint;
+const bricks = [[22, 40], [58, 58], [300, 150], [336, 168], [322, 132], [44, 176], [80, 194], [352, 60]] as const;
+/** A red megaphone needs another sky than red. */
+const sky = wall[0] === '#c8371f' ? ['#ff7a1a', '#d85c08'] : wall;
+const rays = [-66, -44, -22, 0, 22, 44, 66];
+---
+
+{
+  scene === 0 && (
+    <>
+      <path fill={sky[0]} d="M0 0h400v250H0z" />
+      {/* the shout, in hard wedges */}
+      <g transform={turned ? 'translate(400 0) scale(-1 1)' : undefined}>
+        <path fill={sky[1]} d="M226 108L400-40v52zM226 112L400 58v44zM226 116l174 42v48zM226 120l130 130h60v-20z" />
+      </g>
+      {/* roofs behind, then the parapet */}
+      <path fill={steel[1]} d="M0 176h74v74H0zM300 160h100v90H300z" /><path fill={steel[2]} d="M0 176h10v74H0zM300 160h12v90h-12z" />
+      <path fill="#ffc533" d="M34 196h14v18H34zM330 182h14v18h-14zM362 182h14v18h-14z" />
+      <path fill="none" stroke={steel[2]} stroke-width="3" d="M52 176v-40M38 144h28M42 152h20" />
+      <path fill={floor[1]} d="M84 206h232v44H84z" /><path fill={floor[0]} d="M100 206h216v44H100z" />
+      <path fill="#d3e6df" d="M76 196h248v12H76z" /><path fill="#fff" d="M92 196h232v7H92z" />
+      {/* a box to stand on */}
+      <path fill="#c9792b" d="M152 162h96v34h-96z" /><path fill="#f3b155" d="M168 162h80v34h-80z" /><path fill="#c9792b" d="M168 176h80v4h-80z" /><path fill="#ffe0a3" d="M150 158h100v6H150z" />
+      <g transform="translate(200 162) scale(1.6)"><CafeThing kind="megaphone" x={0} y={0} face={turned ? -1 : 1} /></g>
+    </>
+  )
+}
+{
+  scene === 1 && (
+    <>
+      <path fill={wall[0]} d="M0 0h400v250H0z" />
+      {bricks.map(([x, y]) => <path fill={wall[1]} d={`M${x} ${y}h32v14h-32z`} />)}
+      {/* iron arm, chains, and the shadow of the board on the wall */}
+      <path fill={wall[1]} d="M74 74h232v148H74z" />
+      <path fill="#041719" d="M78 18h262v11H78z" /><path fill="#17707a" d="M78 18h262v4H78z" /><path fill="#041719" d="M334 0h14v62h-14z" /><path fill="none" stroke="#041719" stroke-width="6" d="M338 58q-46 0-54-32" />
+      <path fill="none" stroke="#041719" stroke-width="5" stroke-dasharray="9 4" d="M122 28v36M282 28v36" />
+      <g transform={`rotate(${turned ? 2.2 : -2.2} 200 24)`}>
+        <path fill="#041719" d="M88 62h228v150H88z" />
+        <path fill={pop[1]} d="M92 58h228v146H92z" /><path fill={pop[0]} d="M104 58h216v138H104z" />
+        <path fill="none" stroke="#fff" stroke-width="5" d="M118 71h188v112H118z" />
+        {/* the sun of every shop: rays, a disc, and two strokes where the words go */}
+        <g transform="translate(212 150)">
+          {rays.map((a) => <path fill="#fff" transform={`rotate(${a})`} d="M-7-52L0-72 7-52z" />)}
+          <path fill="#ffd566" d="M-44 0a44 44 0 0 1 88 0z" /><path fill="#fff" d="M-22 0a22 22 0 0 1 44 0z" />
+        </g>
+        <path fill="#fff" d="M136 156h152v7H136zM164 169h96v6h-96z" />
+        {/* wet paint */}
+        <path fill={pop[0]} d="M146 195h12v16q0 6-6 6t-6-6zM166 195h8v6q0 4-4 4t-4-4z" />
+      </g>
+    </>
+  )
+}
+{
+  scene === 2 && (
+    <>
+      <path fill={wall[0]} d="M0 0h400v250H0z" />
+      {/* what is left of older posters */}
+      <path fill={wall[1]} d="M14 28l74 6-8 40 10 58-34-10-42 12zM318 34l70-8v96l-30-12-36 8z" />
+      <path fill={floor[0]} d="M0 218h400v32H0z" /><path fill={floor[1]} d="M0 218h400v6H0z" />
+      <g transform={`translate(200 112) rotate(${turned ? 2.5 : -2.5})`}>
+        <path fill={wall[1]} d="M-88-88H72V104H-88z" />
+        <path fill="#d3e6df" d="M-78-98H82V94H-78z" /><path fill="#fff" d="M-68-98H82V94H-68z" />
+        <path fill={pop[1]} d="M-66-86H70V6H-66z" /><path fill={pop[0]} d="M-50-86H70V6H-50z" />
+        {/* a door that opens */}
+        <path fill="#ffd566" d="M-12-68h52V6h-52z" /><path fill="#fff" d="M12-68h28V6H12z" /><path fill="#041719" d="M-18-74h64v7h-64zM-18-68h7V6h-7zM40-68h6V6h-6z" />
+        <path fill="#c24f04" d="M-34-60l22-8V6l-22 10z" /><circle cx="-18" cy="-26" r="3" fill="#ffd566" />
+        <path fill="#08292c" d="M-52 20H66v15H-52z" /><path fill="#7fb3a4" d="M-52 44H66v6H-52zM-52 57H66v6H-52zM-52 70H20v6h-72z" />
+        {/* the corner that did not stick, with its back showing */}
+        <path fill={wall[1]} d="M82 52v42H34z" /><path fill="#aed3c5" d="M82 52L34 94q2-34 14-44z" />
+      </g>
+      <svg x="250" y="128" width="150" height="104" viewBox="0 0 230 150"><PasteBucket /></svg>
+      <path fill={steel[1]} d="M36 206l74-10 2 9-74 10z" /><path fill="#ffe0a3" d="M20 204l18-3 3 20-18 3z" />
+    </>
+  )
+}

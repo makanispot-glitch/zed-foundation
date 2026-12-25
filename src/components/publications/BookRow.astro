@@ -1,0 +1,298 @@
+---
+/**
+ * Books standing on the shelves of a bookcase, each with its label hanging from the edge of the board.
+ * With `lead` the first one is the book of the month: it gets twice the room.
+ * Every row of the grid is two rows: what stands on the board, and what hangs under it.
+ */
+import ShelfFiller from '~/components/art/ShelfFiller.astro';
+import Cover from '~/components/art/covers/Cover.astro';
+import { path, useUi, type Locale } from '~/i18n';
+import type { Item } from '~/lib/content';
+import { onDate } from './date';
+import { ornament } from './shape';
+
+interface Props {
+  items: Item<'publications'>[];
+  locale: Locale;
+  lead?: boolean;
+  /** Headings under the title of the section that holds the shelf. */
+  level?: 2 | 3;
+}
+const { items, locale, lead = false, level = 2 } = Astro.props;
+const t = useUi(locale);
+const H = level === 3 ? 'h3' : 'h2';
+---
+
+<ul class="books">
+  {
+    items.map((p, i) => (
+      <li class:list={['book', p.category, { lead: lead && i === 0 }]}>
+        <div class="stand" aria-hidden="true">
+          <div class="copy">
+            <Cover item={p} />
+          </div>
+          {lead && <ShelfFiller kind="side" class="beside" />}
+        </div>
+        <div class="label">
+          <p class="kind">
+            {t.categories[p.category]}
+            {p.publishDate && <time datetime={p.publishDate.toISOString().slice(0, 10)}>{onDate(p.publishDate, locale)}</time>}
+          </p>
+          <H class="name"><a href={path(locale, `/publications/${p.slug}/`)}>{p.title}</a></H>
+          <p class="sum">{p.summary}</p>
+        </div>
+      </li>
+    ))
+  }
+  {
+    ([0, 1, 2] as const).map((k) => (
+      <li class:list={['gap', ornament(k, items.length, lead)]} aria-hidden="true">
+        <div class="stand"><ShelfFiller kind={k} class="thing" /></div>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .books {
+    --board: 1rem;
+    --col: 1.1rem;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--col);
+    overflow: clip;
+    padding-inline: 0.9rem;
+    /* The back of the case, dark on the side away from the light. */
+    background: linear-gradient(90deg, var(--deep-d) 0 0.8rem, transparent 0.8rem), var(--deep);
+  }
+  .book,
+  .gap {
+    position: relative;
+    grid-row: span 2;
+    display: grid;
+    grid-template-rows: subgrid;
+    min-inline-size: 0;
+  }
+  .stand {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    padding-block: 1.5rem var(--board);
+  }
+  /* Every place draws the whole board; the case cuts it. */
+  .stand::after {
+    content: '';
+    position: absolute;
+    inset: auto -100vw 0;
+    block-size: var(--board);
+    background: linear-gradient(var(--glow) 0 0.3rem, var(--wood) 0.3rem 0.72rem, var(--wood-d) 0.72rem);
+  }
+  .copy {
+    position: relative;
+    z-index: 1;
+    inline-size: 88%;
+    filter: none;
+    box-shadow: -9px 0 0 var(--deep-d);
+    transition: translate var(--d3) var(--ease-steel);
+  }
+  .books :global(.thing) {
+    position: relative;
+    z-index: 1;
+    inline-size: 88%;
+    block-size: auto;
+  }
+  .gap {
+    display: none;
+  }
+  .books :global(.beside) {
+    display: none;
+  }
+  .label {
+    --paper: var(--white);
+    align-self: start;
+    margin: -0.35rem 0 1.4rem;
+    padding: 0.6rem 0.75rem 0.8rem;
+    background: var(--paper);
+    box-shadow: -5px 6px 0 var(--deep-d);
+    color: var(--deep);
+    transform-origin: 50% 0;
+  }
+  /* The narrowest phones: a long word has to fit on the label. */
+  @media (max-width: 22rem) {
+    .label {
+      margin-inline: -0.3rem;
+      padding-inline: 0.45rem;
+    }
+  }
+  .guide .label {
+    --paper: var(--yellow);
+  }
+  .research .label {
+    --paper: var(--mint);
+  }
+  .policy .label {
+    --paper: var(--orange);
+  }
+  .report .label {
+    --paper: var(--glow);
+  }
+  .booklet .label {
+    --paper: var(--mint-d);
+  }
+  .kind {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    column-gap: 0.8rem;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .kind time {
+    color: var(--deep);
+    font-weight: 600;
+  }
+  .reading .kind {
+    color: var(--red);
+  }
+  .research .kind {
+    color: var(--teal);
+  }
+  /* The name of a small book is reading, not sign painting. */
+  .name {
+    margin-block-start: 0.15rem;
+    font: 800 1.0625rem/1.5 var(--font-text);
+    overflow-wrap: anywhere;
+    text-wrap: pretty;
+  }
+  .name:lang(en) {
+    line-height: 1.35;
+  }
+  .name a {
+    text-decoration: none;
+  }
+  .sum {
+    display: none;
+    margin-block-start: 0.4rem;
+    line-height: 1.6;
+  }
+  /* The whole place leads to the book. */
+  .name a::after {
+    content: '';
+    position: absolute;
+    z-index: 3;
+    inset: 0;
+  }
+  .name a:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .name a:focus-visible::after {
+    inset: 0.7rem -0.35rem 0.5rem;
+    outline: 3px solid var(--white);
+    box-shadow: 0 0 0 3px var(--deep);
+    border-radius: var(--r);
+  }
+  .book:is(:hover, :focus-within) .name a {
+    text-decoration: underline;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: var(--red);
+  }
+  /* Pulled half out of the row, it opens a little. */
+  .book:is(:hover, :focus-within) .copy {
+    translate: 0 -0.7rem;
+  }
+  .book:is(:hover, :focus-within) :global(.cover) {
+    --open: 1;
+  }
+
+  /* The first book. */
+  .lead {
+    grid-column: span 2;
+  }
+  .lead .stand {
+    justify-content: flex-start;
+    gap: 7%;
+    padding-block-start: 1.7rem;
+  }
+  .lead .copy {
+    inline-size: 54%;
+    margin-inline-start: 4%;
+  }
+  .lead :global(.beside) {
+    display: block;
+    position: relative;
+    z-index: 1;
+    inline-size: 27%;
+    block-size: auto;
+  }
+  .lead .label {
+    padding: 0.8rem 1rem 1rem;
+  }
+  .lead .name {
+    font: 400 1.75rem/1.3 var(--font-sign);
+    text-wrap: balance;
+  }
+  .lead .name:lang(en) {
+    font-size: 1.5rem;
+    line-height: 1.1;
+  }
+  .lead .sum {
+    display: block;
+    font-weight: 600;
+  }
+
+  @media (max-width: 39.99rem) {
+    .m2 {
+      display: grid;
+    }
+  }
+  @media (min-width: 40rem) {
+    .books {
+      --board: 1.2rem;
+      --col: clamp(1.4rem, 2.4vw, 2.4rem);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      padding-inline: clamp(1.2rem, 2.2vw, 2.4rem);
+    }
+    .copy {
+      inline-size: 84%;
+    }
+    .label {
+      margin-block-end: 2rem;
+      padding: 0.8rem 1rem 1rem;
+    }
+    .name {
+      font-size: 1.125rem;
+    }
+  }
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .m3 {
+      display: grid;
+    }
+  }
+  @media (min-width: 60rem) {
+    .books {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .m4 {
+      display: grid;
+    }
+    .lead .copy {
+      inline-size: 50%;
+    }
+    .lead .label {
+      padding: 1.1rem 1.5rem 1.4rem;
+    }
+    .lead .name {
+      font-size: clamp(1.75rem, 2.3vw, 2.4rem);
+    }
+    .lead .name:lang(en) {
+      font-size: clamp(1.6rem, 2.1vw, 2.1rem);
+    }
+    .lead .sum {
+      font-size: 1.1875rem;
+    }
+  }
+</style>

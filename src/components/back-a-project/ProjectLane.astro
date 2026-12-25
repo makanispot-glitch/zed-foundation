@@ -1,0 +1,248 @@
+---
+/**
+ * The lane once real owners are in it: one shop front for each approved project. Renders nothing without any.
+ * One project gets the whole street; more stand shoulder to shoulder and go down in terraces.
+ */
+import MarketAwning from '~/components/art/MarketAwning.astro';
+import MarketScene, { type Trade } from '~/components/art/MarketScene.astro';
+import MarketShutter from '~/components/art/MarketShutter.astro';
+import type { Ink } from '~/components/art/palette';
+import { asset } from '~/i18n';
+import { mailto, type Item } from '~/lib/content';
+import type { MarketCopy } from './shape';
+
+interface Props {
+  items: Item<'projects'>[];
+  copy: MarketCopy;
+}
+const { items, copy } = Astro.props;
+type Kind = Item<'projects'>['category'];
+/** Which drawn interior stands in for a missing photo, and the colours of the front. */
+const fronts: Record<Kind, { trade: Trade; paint: string; canvas: readonly [Ink, Ink] }> = {
+  food: { trade: 'food', paint: 'white', canvas: ['red', 'white'] },
+  sewing: { trade: 'sewing', paint: 'yellow', canvas: ['teal', 'white'] },
+  crafts: { trade: 'crafts', paint: 'orange', canvas: ['yellow', 'red'] },
+  services: { trade: 'services', paint: 'red', canvas: ['white', 'teal'] },
+  technology: { trade: 'services', paint: 'mint', canvas: ['orange', 'white'] },
+  trade: { trade: 'trade', paint: 'mint', canvas: ['green', 'white'] },
+  farming: { trade: 'farming', paint: 'white', canvas: ['green', 'yellow'] },
+};
+---
+
+{
+  items.length > 0 && (
+    <ul class="projects">
+      {items.map((p) => {
+        const front = fronts[p.category];
+        const who = [p.owner, p.area].filter(Boolean);
+        return (
+          <li class={front.paint} data-stage={p.stage}>
+            <article class="house">
+              <div class="sign"><h2>{p.title}</h2></div>
+              <div class="awning" aria-hidden="true"><MarketAwning a={front.canvas[0]} b={front.canvas[1]} edge={p.stage === 'backed' ? 'point' : 'round'} /></div>
+              <div class="window">
+                {p.cover ? <img src={asset(p.cover.src)} alt={p.cover.alt} loading="lazy" decoding="async" /> : <MarketScene trade={front.trade} />}
+                <MarketShutter trade={front.trade} rows={11} />
+                <p class="stage">{copy.stages[p.stage]}</p>
+              </div>
+              <div class="story">
+                {who.length > 0 && <p class="who">{who.map((w) => <span>{w}</span>)}</p>}
+                <p>{p.summary}</p>
+                {p.needs.length > 0 && (
+                  <div class="slate">
+                    <h3>{copy.needsTitle}</h3>
+                    <ul>{p.needs.map((n) => <li>{n}</li>)}</ul>
+                  </div>
+                )}
+              </div>
+            </article>
+            <div class="foot">
+              {p.stage === 'open' && <a class="plate" href={mailto(`${copy.backAction}: ${p.title}`)}>{copy.backAction}<span class="visually-hidden">: {p.title}</span></a>}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  )
+}
+
+<style>
+  .projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+    background: var(--teal-d);
+  }
+  .projects > li {
+    --wall: var(--white);
+    --shade: var(--white-d);
+    --board: var(--red);
+    --paint: var(--white);
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    padding-block-start: 1.6rem;
+    color: var(--deep);
+  }
+  .projects > li:nth-child(3n + 2) {
+    padding-block-start: 3.4rem;
+  }
+  .yellow {
+    --wall: var(--yellow) !important;
+    --shade: var(--yellow-d) !important;
+    --board: var(--teal) !important;
+  }
+  .orange {
+    --wall: var(--orange) !important;
+    --shade: var(--orange-m) !important;
+    --board: var(--deep) !important;
+    --paint: var(--yellow) !important;
+  }
+  .mint {
+    --wall: var(--mint) !important;
+    --shade: var(--mint-d) !important;
+    --board: var(--yellow) !important;
+    --paint: var(--deep) !important;
+  }
+  li.red {
+    --wall: var(--red) !important;
+    --shade: var(--red-d) !important;
+    --board: var(--deep) !important;
+    --paint: var(--yellow) !important;
+  }
+  .red .story {
+    color: var(--white);
+  }
+  .house {
+    flex: 1;
+    display: grid;
+    grid-template-rows: auto auto auto 1fr;
+    margin-inline: 0.5rem;
+    padding: 1.6rem 1.1rem 1.4rem;
+    background:
+      linear-gradient(var(--white) 0 9px, var(--mint-x) 9px 14px, transparent 14px),
+      linear-gradient(to right, var(--shade) 0 10px, transparent 10px),
+      var(--wall);
+  }
+  .sign {
+    display: grid;
+    align-items: center;
+    min-block-size: 5.4rem;
+    padding: 0.4rem 0.9rem 0.55rem;
+    background: var(--board);
+    box-shadow: -6px 7px 0 var(--shade);
+    color: var(--paint);
+  }
+  h2 {
+    font-size: clamp(1.7rem, 8.4cqi, 3rem);
+    overflow-wrap: anywhere;
+  }
+  .awning {
+    position: relative;
+    z-index: 2;
+    margin: 0.7rem -0.8rem -1.1rem;
+  }
+  .awning :global(svg) {
+    inline-size: 100%;
+    block-size: 3.4rem;
+  }
+  .window {
+    --rest: 0.82;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 7px solid var(--deep);
+    border-block-end: 0;
+    background: var(--yellow);
+  }
+  [data-stage='backed'] .window {
+    --rest: 0.96;
+  }
+  .window img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .stage {
+    position: absolute;
+    inset-block-end: 0.8rem;
+    inset-inline-start: 0.8rem;
+    padding: 0.1rem 0.8rem 0.2rem;
+    background: var(--yellow);
+    box-shadow: -4px 4px 0 var(--deep);
+    color: var(--deep);
+    font-weight: 800;
+  }
+  [data-stage='backed'] .stage {
+    background: var(--green-d);
+    color: var(--white);
+  }
+  .story {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding-block-start: 1rem;
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.12);
+  }
+  .who {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.4rem;
+    font-size: 1.1875rem;
+    font-weight: 800;
+  }
+  .slate {
+    margin: auto 4px 0;
+    padding: 0.7rem 1rem 0.9rem;
+    background: var(--deep);
+    box-shadow:
+      0 0 0 5px var(--wood),
+      -5px 8px 0 4px var(--shade);
+    color: var(--white);
+  }
+  h3 {
+    color: var(--yellow);
+    font-size: 1.5rem;
+  }
+  .slate li {
+    padding-block: 0.3rem;
+  }
+  .slate li + li {
+    border-block-start: 2px dashed var(--teal-l);
+  }
+  .foot {
+    display: grid;
+    place-items: center;
+    min-block-size: 6rem;
+    padding: 0.6rem 1rem 1.4rem;
+    background:
+      repeating-linear-gradient(to left, var(--white) 0 2.6rem, var(--teal) 2.6rem 5.2rem) 0 100% / 100% 0.85rem no-repeat,
+      linear-gradient(var(--mint-x) 0 4px, var(--mint-d) 4px);
+  }
+  /* The first shop to open has the street to itself. */
+  @media (min-width: 60rem) {
+    .projects > li:only-child .house {
+      inline-size: min(70rem, 100% - 2 * var(--edge));
+      margin-inline: auto;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      column-gap: 2.4rem;
+      padding-inline: 2.4rem;
+    }
+    li:only-child :is(.sign, .awning) {
+      grid-column: 1 / -1;
+    }
+    li:only-child h2 {
+      font-size: 4rem;
+    }
+    li:only-child .story {
+      padding-block-start: 2.2rem;
+      font-size: 1.25rem;
+    }
+    li:only-child .window {
+      margin-block-end: -1.4rem;
+    }
+  }
+</style>

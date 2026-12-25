@@ -1,0 +1,32 @@
+---
+import HowWeWork from '~/components/about/HowWeWork.astro';
+import NextStop from '~/components/about/NextStop.astro';
+import Objectives from '~/components/about/Objectives.astro';
+import Opening from '~/components/about/Opening.astro';
+import PartnerPlates from '~/components/about/PartnerPlates.astro';
+import PeopleBoard from '~/components/about/PeopleBoard.astro';
+import Signs from '~/components/about/Signs.astro';
+import Story from '~/components/about/Story.astro';
+import { aboutShape } from '~/components/about/copy';
+import { localePaths, type Locale } from '~/i18n';
+import Base from '~/layouts/Base.astro';
+import { getPage, getPartners, getTeam } from '~/lib/content';
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const [copy, people, partners] = await Promise.all([getPage('about', locale, aboutShape), getTeam(locale), getPartners(locale)]);
+---
+
+<Base locale={locale} title={copy.seo.title} description={copy.seo.description} sky="#0c4f55" dark>
+  <Opening copy={copy} />
+  <Story copy={copy.story} />
+  <Signs vision={copy.vision} mission={copy.mission} />
+  <Objectives copy={copy.objectives} />
+  <HowWeWork copy={copy.governance} locale={locale} />
+  <PeopleBoard title={copy.team} people={people} />
+  <PartnerPlates title={copy.partners} partners={partners} />
+  <NextStop copy={copy.next} locale={locale} />
+</Base>

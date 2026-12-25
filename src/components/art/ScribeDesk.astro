@@ -1,0 +1,58 @@
+---
+/**
+ * The desk of a street scribe: his typewriter, a stamp and a glass of tea. The sheet itself is HTML and
+ * comes out from behind `data-carriage`. The drawing starts at the roller.
+ */
+import { ink } from './palette';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const [wood, woodD] = ink.wood;
+const rows = [
+  { y: 196, x: 226, n: 10, s: 31 }, { y: 224, x: 212, n: 11, s: 31.4 }, { y: 252, x: 200, n: 11, s: 33.6 },
+];
+---
+
+<svg class={className} viewBox="0 0 760 470" aria-hidden="true" focusable="false">
+  <!-- desk -->
+  <path fill="#7fb3a4" d="M20 452h690l-26 18H-10z"></path>
+  <path fill={woodD} d="M52 326h30v134H52zM664 326h30v134h-30z"></path><path fill={wood} d="M66 326h16v134H66zM678 326h16v134h-16z"></path>
+  <path fill={woodD} d="M52 330h642v52H52z"></path><path fill={wood} d="M66 330h628v40H66z"></path>
+  <path fill={woodD} d="M300 338h160v26H300z"></path><path fill="#ffe0a3" d="M306 338h154v20H306z"></path><circle cx="382" cy="350" r="6" fill="#041719"></circle>
+  <path fill="#ffe0a3" d="M16 306h728v12H16z"></path><path fill={wood} d="M16 316h728v10H16z"></path><path fill={woodD} d="M16 324h728v10H16z"></path>
+
+  <!-- body of the machine -->
+  <path fill="#041719" opacity="0.28" d="M128 300h470l-10 10H112z"></path>
+  <path fill={ink.red[1]} d="M206 92h352l22 78 26 120q2 14-12 14H168q-14 0-12-14l28-120z"></path>
+  <path fill={ink.red[0]} d="M232 92h326l22 78 26 120q2 14-12 14H196q-10 0-8-14l24-120z"></path>
+  <path fill="#e2563d" d="M232 92h326l7 26H224z"></path>
+  <path fill="#041719" d="M250 118h266l10 34H242z"></path>
+  <g fill="#7fb3a4">{Array.from({ length: 17 }, (_, i) => <path d={`M${258 + i * 15} 124h3l${(i - 8) * -0.9} 26h-4z`} />)}</g>
+  <path fill="#ffc533" d="M322 158h122v16H322z"></path><path fill={ink.red[1]} d="M330 163h106v5H330z"></path>
+  <!-- keys, some of them painted -->
+  <path fill="#041719" d="M196 184h374l22 92H176z"></path>
+  <g data-keys>
+    {rows.map((r, k) => Array.from({ length: r.n }, (_, i) => {
+      const c = (i + k * 4) % 9 === 0 ? ink.orange[0] : (i + k * 3) % 11 === 5 ? ink.yellow[0] : '#fff';
+      return <g><circle cx={r.x + i * r.s + 11} cy={r.y + 3} r="11.500" fill="#7fb3a4" /><circle cx={r.x + i * r.s + 12} cy={r.y} r="10.500" fill={c} /></g>;
+    }))}
+  </g>
+  <path fill="#7fb3a4" d="M262 268h250v9H262z"></path><path fill="#fff" d="M264 264h250v9H264z"></path>
+
+  <!-- carriage: roller, knobs, the lever that starts a new line -->
+  <g data-carriage>
+    <path fill="#041719" d="M96 40h568v40H96z"></path><path fill="#17707a" d="M96 40h568v12H96z"></path><path fill="#083b40" d="M96 66h568v14H96z"></path>
+    <path fill="#aed3c5" d="M140 58h480v7H140z"></path>
+    <path fill={ink.red[1]} d="M62 32h34v56H62zM664 32h34v56h-34z"></path><path fill={ink.red[0]} d="M74 32h22v56H74zM676 32h22v56h-22z"></path>
+    <path stroke={ink.red[1]} stroke-width="3" d="M62 44h34M62 56h34M62 68h34M664 44h34M664 56h34M664 68h34"></path>
+    <path fill="none" stroke="#d3e6df" stroke-width="8" stroke-linecap="round" d="M112 40V16L58 2"></path><circle cx="56" cy="2" r="9" fill="#041719"></circle>
+    <path fill="#7fb3a4" d="M214 34h26v14h-26zM520 34h26v14h-26z"></path>
+    <path fill={ink.red[1]} d="M196 80h368v16H196z"></path>
+  </g>
+
+  <!-- the stamp on its pad, and tea -->
+  <path fill="#083b40" d="M24 290h84v16H24z"></path><path fill="#17707a" d="M36 290h72v7H36z"></path>
+  <path fill={woodD} d="M34 276h62v15H34zM56 236h18v42H56z"></path><path fill={wood} d="M46 276h50v10H46zM62 236h12v42H62z"></path><circle cx="65" cy="232" r="15" fill={woodD}></circle><circle cx="68" cy="230" r="11" fill={wood}></circle>
+  <path fill="#d3e6df" d="M648 299h62v7h-62z"></path><path fill="#fff" d="M658 250h42l-7 50h-28z"></path><path fill={ink.red[1]} d="M660 264h38l-5 32h-28z"></path><path fill="#e2563d" d="M688 264h8l-5 28h-6z"></path>
+</svg>

@@ -1,0 +1,75 @@
+---
+/** For `story`: a place where people tell stories. Tea on the sill, the radio on the café table, or a chair in a lit doorway. */
+import CafeChair from './CafeChair.astro';
+import CafeThing from './CafeThing.astro';
+import type { Paint } from './news-paints';
+interface Props {
+  scene: number;
+  paint: Paint;
+  turned: boolean;
+}
+const { scene, paint, turned } = Astro.props;
+const { wall, steel, floor, pop, night } = paint;
+const louvres = Array.from({ length: 11 }, (_, i) => 14 + i * 15);
+const tiles = Array.from({ length: 11 }, (_, i) => i * 40 - 20);
+---
+
+{
+  scene === 0 && (
+    <>
+      <path fill={wall[0]} d="M0 0h400v250H0z" /><path fill={wall[1]} d="M0 52h48v3H0zM24 110h24v3H24zM0 168h48v3H0zM352 80h48v3h-48zM352 138h30v3h-30z" />
+      {/* window: frame, the lamp inside, one leaf shut and one half open */}
+      <path fill="#d3e6df" d="M56 0h288v196H56z" /><path fill="#fff" d="M66 0h278v196H66z" />
+      <path fill="#041719" d="M80 0h250v196H80z" /><path fill="#ffc533" d="M88 0h234v196H88z" />
+      <path fill="#ffd566" d="M230 0h92v196H150z" />
+      <path fill={pop[1]} d="M196 0h20v62h-20z" /><path fill="#041719" d="M203 0h5v34h-5z" /><path fill={pop[1]} d="M176 60q4-26 30-26t30 26z" /><path fill={pop[0]} d="M190 60q4-26 20-26 24 2 26 26z" /><path fill="#fff" d="M196 60h22a11 11 0 0 1-22 0z" />
+      <path fill={steel[1]} d="M88 0h82v196H88z" /><path fill={steel[0]} d="M95 0h75v196H95z" />
+      {louvres.map((y) => (<><path fill={steel[2]} d={`M104 ${y}h56v11h-56z`} /><path fill={steel[1]} d={`M104 ${y + 5}h56v6h-56z`} /></>))}
+      <path fill={steel[2]} d="M322 0l-40 10v196l40-10z" /><path fill={steel[1]} d="M316 8l-28 7v178l28-7z" />
+      {louvres.slice(0, 11).map((y) => <path fill={steel[2]} d={`M312 ${y + 8}l-20 5v5l20-5z`} />)}
+      {/* sill, and the glass */}
+      <path fill={wall[1]} d="M34 216h318l-10 14H22z" /><path fill="#d3e6df" d="M44 196h312v22H44z" /><path fill="#fff" d="M60 196h296v13H60z" />
+      <g transform="translate(224 206) scale(3.3)"><CafeThing kind="tea" x={0} y={0} /></g>
+      <path fill="#c8371f" d="M170 196h20l-3 8h-14z" /><path fill="#fff" d="M173 188h6v6h-6zM181 186h7v7h-7zM177 181h6v6h-6z" />
+      {turned && <path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" d="M218 100q-10-12 0-24t0-24M234 96q-9-10 0-20" />}
+    </>
+  )
+}
+{
+  scene === 1 && (
+    <>
+      <path fill={wall[0]} d="M0 0h400v250H0z" />
+      <path fill={wall[1]} d="M0 150h400v5H0z" />
+      {tiles.map((x, i) => <path fill={i % 2 ? wall[1] : steel[0]} d={`M${x} 158h40v40h-40z`} />)}
+      {/* a round window on the night, and a hook */}
+      <path fill="#d3e6df" d="M46 92a56 56 0 1 1 112 0 56 56 0 1 1-112 0z" /><circle cx="104" cy="90" r="53" fill="#fff" /><circle cx="103" cy="91" r="44" fill={night[1]} />
+      <path fill="#ffd566" d="M112 62a27 27 0 1 0 22 42 30 30 0 0 1-22-42z" /><path fill="#fff" d="M80 66l3 7 7 3-7 3-3 7-3-7-7-3 7-3z" />
+      <path fill={wall[1]} d="M252 20h86v72h-86z" /><path fill={pop[1]} d="M260 14h86v72h-86z" /><path fill={pop[0]} d="M268 14h78v66h-78z" /><path fill="#fff" d="M276 22h62v50h-62z" />
+      <path fill="#17707a" d="M276 50h62v22h-62z" /><path fill="#ffc533" d="M294 50a14 14 0 0 1 28 0z" />
+      <path fill={floor[0]} d="M0 198h400v52H0z" /><path fill={floor[1]} d="M0 198h400v5H0z" />
+      {/* marble top, the radio, the backgammon and a glass */}
+      <path fill="#041719" d="M118 206h12v44h-12zM270 206h12v44h-12z" /><path fill="#17707a" d="M124 206h6v44h-6zM276 206h6v44h-6z" />
+      <path fill="#aed3c5" d="M62 194h276v14H62z" /><path fill="#fff" d="M62 188h276v12H62z" /><path fill="#d3e6df" d="M62 188h60v12H62zM170 192h40v3h-40zM270 194h44v3h-44z" />
+      <g transform={`translate(${turned ? 246 : 154} 190) scale(1.62)`}><CafeThing kind="radio" x={0} y={0} /></g>
+      <g transform={`translate(${turned ? 138 : 262} 190) scale(1.3)`}><CafeThing kind="tawla" x={0} y={0} /></g>
+      <g transform="translate(200 194) scale(1.5)"><CafeThing kind="tea" x={0} y={0} /></g>
+    </>
+  )
+}
+{
+  scene === 2 && (
+    <>
+      <path fill={wall[0]} d="M0 0h400v250H0z" /><path fill={wall[1]} d="M10 60h34v14H10zM26 78h34v14H26zM340 118h34v14h-34zM356 136h34v14h-34z" />
+      <path fill="#d3e6df" d="M92 0h216v198H92z" /><path fill="#fff" d="M104 0h204v198H104z" />
+      <path fill="#ffc533" d="M118 0h176v198H118z" /><path fill="#ffd566" d="M200 0h94v198H150z" />
+      {/* inside: shelf with what he sells */}
+      <path fill="#e79d16" d="M118 62h176v6H118z" /><path fill="#d85c08" d="M134 32h20v30h-20z" /><path fill="#ff7a1a" d="M140 32h14v30h-14z" /><path fill="#0c4f55" d="M162 40h24v22h-24z" /><path fill="#17707a" d="M170 40h16v22h-16z" /><path fill="#fff" d="M196 28h16v34h-16z" /><path fill="#c8371f" d="M196 40h16v12h-16zM222 44h28v18h-28z" /><path fill="#8f2210" d="M222 44h9v18h-9z" />
+      {/* the door, folded back */}
+      <path fill={steel[2]} d="M294 0l46 14v196l-46-12z" /><path fill={steel[0]} d="M300 8l34 11v180l-34-9z" /><path fill={steel[1]} d="M307 30l20 6v58l-20-5zM307 106l20 5v66l-20-5z" />
+      <path fill={floor[0]} d="M0 198h400v52H0z" /><path fill={floor[1]} d="M0 198h400v5H0z" />
+      <path fill="#ffd566" d="M118 203h176l44 47H64z" />
+      <g transform={`translate(${turned ? 244 : 166} 236) scale(0.96)`}><CafeChair kind="cane" x={0} y={0} color="red" /></g>
+      <g transform={`translate(${turned ? 158 : 246} 240) scale(0.86)`}><CafeThing kind="cat" x={0} y={0} /></g>
+    </>
+  )
+}

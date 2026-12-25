@@ -1,0 +1,150 @@
+---
+/**
+ * The old wooden school desk (تختة) as a shop: its book shelf has a steel shutter and a light inside.
+ * [data-lid] is the steel, drawn open. 74 units lower it is shut.
+ * [data-clock] is the alarm clock. The floor is the bottom edge of the viewBox.
+ */
+const SLATS = 9;
+const H = 11.4;
+const slats = Array.from({ length: SLATS }, (_, i) => i);
+const shelfBooks = [
+  { x: 176, w: 15, h: 62, c: '#0c4f55', d: '#083b40' },
+  { x: 192, w: 11, h: 54, c: '#c8371f', d: '#9c2813' },
+  { x: 204, w: 18, h: 66, c: '#ffffff', d: '#d3e6df' },
+  { x: 223, w: 12, h: 58, c: '#3f9b45', d: '#2d7633' },
+];
+---
+
+<svg viewBox="0 0 800 440" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="desk-shelf"><path d="M150 262h500v88H150z"></path></clipPath>
+  </defs>
+
+  <!-- legs behind the bench -->
+  <path fill="#9a5a1c" d="M112 262h38v170h-38zM650 262h38v170h-38z"></path>
+  <path fill="#c9792b" d="M124 262h26v170h-26zM662 262h26v170h-26z"></path>
+
+  <!-- the shelf under the desk top, lit from inside -->
+  <path fill="#ffc533" d="M150 262h500v90H150z"></path>
+  <path fill="#ff7a1a" d="M150 338h500v14H150z"></path>
+  {shelfBooks.map((b) => (
+    <>
+      <path fill={b.c} d={`M${b.x} ${342 - b.h}h${b.w}v${b.h}h-${b.w}z`} />
+      <path fill={b.d} d={`M${b.x} ${342 - b.h}h4v${b.h}h-4z`} />
+    </>
+  ))}
+  <g transform="rotate(14 250 342)"><path fill="#ff7a1a" d="M240 284h14v58h-14z"></path><path fill="#d85c08" d="M240 284h4v58h-4z"></path></g>
+  <!-- exercise books and a globe -->
+  <path fill="#d3e6df" d="M306 326h96v6h-96zM312 334h96v7h-96z"></path>
+  <path fill="#0c4f55" d="M306 320h96v7h-96z"></path>
+  <path fill="#c8371f" d="M312 330h96v6h-96z"></path>
+  <circle cx="470" cy="306" r="24" fill="#17707a"></circle>
+  <path fill="#d9f0e6" d="M456 290q10-10 20-4-2 10-12 10-2 8-10 6-2-6 2-12zM474 304q12-4 16 4-4 14-12 16-6-8-4-20z"></path>
+  <path fill="none" stroke="#08292c" stroke-width="4" stroke-linecap="round" d="M482 278a31 31 0 0 1-12 59"></path>
+  <path fill="#08292c" d="M454 336h32v6h-32z"></path>
+  <!-- pencils in a tin -->
+  <path fill="#c8371f" d="M560 296l5-8 5 8v24h-10z"></path>
+  <path fill="#0c4f55" d="M574 290l5-8 5 8v30h-10z"></path>
+  <path fill="#ff7a1a" d="M587 298l5-8 5 8v22h-10z"></path>
+  <path fill="#d9f0e6" d="M554 310h48v32h-48z"></path>
+  <path fill="#aed3c5" d="M554 310h9v32h-9z"></path>
+
+  <g clip-path="url(#desk-shelf)">
+    <g data-lid>
+      <g transform={`translate(0 164)`}>
+        {slats.map((i) => (
+          <>
+            <path fill={i % 4 === 3 ? '#ffc533' : '#c8371f'} d={`M150 ${i * H}h500v${H + 0.3}H150z`} />
+            <path fill={i % 4 === 3 ? '#ffd566' : '#e2563d'} d={`M150 ${i * H}h500v2.400H150z`} />
+            <path fill={i % 4 === 3 ? '#c9792b' : '#8f2210'} d={`M150 ${(i * H + H - 3.4).toFixed(1)}h500v3.400H150z`} />
+          </>
+        ))}
+        <path fill="none" stroke="#d3e6df" stroke-width="5" d={`M250 ${SLATS * H - 2}v-14h40v14M510 ${SLATS * H - 2}v-14h40v14`} />
+        <path fill="#17707a" d={`M150 ${SLATS * H - 4}h500v15H150z`} />
+        <path fill="#083b40" d={`M150 ${SLATS * H + 5}h500v6H150z`} />
+      </g>
+    </g>
+    <path fill="#041719" opacity="0.35" d="M150 262h500v7H150z"></path>
+  </g>
+  <path fill="#9a5a1c" d="M150 262h8v90h-8z"></path>
+  <path fill="#f3b155" d="M642 262h8v90h-8z"></path>
+
+  <!-- desk top: sloping towards the reader -->
+  <path fill="#f3b155" d="M160 190h480l64 52H96z"></path>
+  <path fill="#e0993c" d="M152 197h498l5 4H147zM128 216h546l6 4H122zM107 233h588l4 4H102z"></path>
+  <path fill="#c9792b" d="M96 242h608v20H96z"></path>
+  <path fill="#9a5a1c" d="M96 254h608v8H96zM96 242h16v20H96z"></path>
+  <!-- inkwell and pencil groove -->
+  <ellipse cx="612" cy="205" rx="17" ry="6" fill="#9a5a1c"></ellipse>
+  <ellipse cx="613" cy="206" rx="13" ry="4.500" fill="#08292c"></ellipse>
+  <path fill="#9a5a1c" d="M282 198h230l1 5H281z"></path>
+
+  <!-- alarm clock -->
+  <path fill="#c9792b" d="M150 214h108l-8 9H140z"></path>
+  <g data-clock>
+    <path fill="none" stroke="#08292c" stroke-width="9" stroke-linecap="round" d="M176 204l-13 15M236 204l13 15"></path>
+    <path fill="none" stroke="#08292c" stroke-width="6" d="M190 74q16-20 32 0"></path>
+    <path fill="#7fb3a4" d="M145 107a33 33 0 0 1 48-34z"></path>
+    <path fill="#d9f0e6" d="M151 104a33 33 0 0 1 42-31zM267 107a33 33 0 0 0-48-34z"></path>
+    <circle cx="206" cy="146" r="68" fill="#9c2813"></circle>
+    <path fill="#c8371f" d="M206 78a68 68 0 0 1 0 136 71 71 0 0 1-34-9 68 68 0 0 1 0-118 71 71 0 0 1 34-9z"></path>
+    <circle cx="206" cy="146" r="52" fill="#fff"></circle>
+    <path fill="#d3e6df" d="M206 94a52 52 0 0 0 0 104 60 60 0 0 1 0-104z"></path>
+    <path fill="#08292c" d="M203 98h6v12h-6zM203 182h6v12h-6zM158 143h12v6h-12zM242 143h12v6h-12z"></path>
+    <path fill="none" stroke="#08292c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M184 128l22 18 6-36"></path>
+    <circle cx="206" cy="146" r="6" fill="#ff7a1a"></circle>
+  </g>
+
+  <!-- laptop, a small shop open on its screen -->
+  <path fill="#c9792b" d="M292 224h220l14 8H286z"></path>
+  <path fill="#041719" d="M296 74h208v136H296z"></path>
+  <path fill="#08292c" d="M304 74h200v136H304z"></path>
+  <path fill="#d9f0e6" d="M313 83h182v116H313z"></path>
+  <circle cx="454" cy="112" r="16" fill="#ff7a1a"></circle>
+  <path fill="#0c4f55" d="M344 118h88v81h-88z"></path>
+  <path fill="#083b40" d="M344 118h9v81h-9z"></path>
+  <path fill="#ffc533" d="M362 146h26v53h-26zM398 146h26v28h-26z"></path>
+  <path fill="#ff7a1a" d="M362 146h26v14h-26z"></path>
+  {[0, 1, 2, 3, 4].map((i) => (
+    <path fill={i % 2 ? '#fff' : '#c8371f'} d={`M${336 + i * 20.8} 112h20.800v18a10.400 9 0 0 1-20.800 0z`} />
+  ))}
+  <path fill="#aed3c5" d="M313 192h182v7H313z"></path>
+  <path fill="#fff" d="M282 210h236l12 12H270z"></path>
+  <path fill="#aed3c5" d="M270 222h260v5H270zM370 210h60l3 5h-66z"></path>
+
+  <!-- books, with pencils and a ruler standing in a glass -->
+  <path fill="#c9792b" d="M536 216h126l10 8H526z"></path>
+  <path fill="#e79d16" d="M548 200l8-6h102v22H548z"></path>
+  <path fill="#ffc533" d="M556 194h104v22H556z"></path>
+  <path fill="#fff" d="M640 198h20v14h-20z"></path>
+  <path fill="#083b40" d="M540 172h12v22h-12z"></path>
+  <path fill="#0c4f55" d="M550 172h98v22h-98z"></path>
+  <path fill="#fff" d="M628 176h20v14h-20z"></path>
+  <path fill="#9c2813" d="M556 148h12v24h-12z"></path>
+  <path fill="#e2563d" d="M566 148h92v24h-92z"></path>
+  <path fill="#fff" d="M638 152h20v16h-20z"></path>
+  <g>
+    <g transform="rotate(-13 596 140)"><path fill="#f3b155" d="M582 34h15v106h-15z"></path><path fill="#d85c08" d="M582 34h5v106h-5z"></path><path fill="#ff7a1a" d="M587 34h10v106h-10z"></path><path fill="#fbe0a8" d="M582 34l7.500-20 7.500 20z"></path><path fill="#08292c" d="M587 21l2.500-7 2.500 7z"></path></g>
+    <g transform="rotate(10 618 140)"><path fill="#d9f0e6" d="M612 10h20v130h-20z"></path><path fill="#7fb3a4" d="M612 20h9v3h-9zM612 32h6v3h-6zM612 44h9v3h-9zM612 56h6v3h-6zM612 68h9v3h-9zM612 80h6v3h-6z"></path></g>
+    <path fill="#2d7633" d="M601 48h5v92h-5z"></path><path fill="#3f9b45" d="M606 48h10v92h-10z"></path><path fill="#fbe0a8" d="M601 48l7.500-20 7.500 20z"></path><path fill="#08292c" d="M606 35l2.500-7 2.500 7z"></path>
+    <path fill="#17707a" d="M584 100h52l-5 48h-42z"></path>
+    <path fill="#2b848d" d="M596 100h40l-5 48h-32z"></path>
+    <path fill="#d9f0e6" d="M585 112h50l-1 10h-48z"></path>
+  </g>
+
+  <!-- the bench -->
+  <path fill="#f3b155" d="M112 352h576l34 26H78z"></path>
+  <path fill="#e0993c" d="M100 362h600l6 4H94z"></path>
+  <path fill="#c9792b" d="M78 378h644v18H78z"></path>
+  <path fill="#9a5a1c" d="M78 389h644v7H78zM78 378h14v18H78z"></path>
+  <path fill="#9a5a1c" d="M104 396h40l6 44H90zM656 396h40l14 44h-60z"></path>
+  <path fill="#f3b155" d="M118 396h26l6 44h-36zM670 396h26l14 44h-36z"></path>
+</svg>
+
+<style>
+  svg {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+</style>

@@ -1,0 +1,61 @@
+---
+/** Strings across a street at night: bulbs, or the coloured paper of a holiday. One picture, 1440 wide. */
+interface Props {
+  kind: 'bulbs' | 'paper';
+  class?: string;
+}
+const { kind, class: className } = Astro.props;
+/** Hooks on the ledge; each span hangs as deep as it is long. */
+const hooks = kind === 'bulbs' ? [-60, 250, 640, 1010, 1500] : [-120, 420, 880, 1540];
+const spans = hooks.slice(1).map((b, i) => {
+  const a = hooks[i] ?? 0;
+  return { a, b, sag: (b - a) * (kind === 'bulbs' ? 0.2 : 0.25), start: kind === 'bulbs' ? 12 : 4 };
+});
+const at = (s: (typeof spans)[number], t: number) => ({ x: s.a + (s.b - s.a) * t, y: s.start + 4 * s.sag * t * (1 - t), lean: Math.atan2(4 * s.sag * (1 - 2 * t), s.b - s.a) * (180 / Math.PI) });
+const every = kind === 'bulbs' ? 62 : 44;
+const points = spans.flatMap((s) => {
+  const n = Math.round((s.b - s.a) / every);
+  return Array.from({ length: n - 1 }, (_, i) => at(s, (i + 1) / n));
+});
+const paints = [['#c8371f', '#8f2210'], ['#ffc533', '#e79d16'], ['#17707a', '#0c4f55'], ['#ff7a1a', '#d85c08'], ['#d9f0e6', '#aed3c5'], ['#3f9b45', '#2d7633'], ['#ffc533', '#e79d16']] as const;
+---
+
+<svg class={className} viewBox="0 0 1440 190" aria-hidden="true" focusable="false">
+  {spans.map((s) => <path fill="none" stroke={kind === 'bulbs' ? '#0c4f55' : '#17707a'} stroke-width={kind === 'bulbs' ? 4 : 2.5} d={`M${s.a} ${s.start}Q${(s.a + s.b) / 2} ${s.start + s.sag * 2} ${s.b} ${s.start}`} />)}
+  {
+    kind === 'paper' && points.map((p, i) => {
+      const [c, d] = paints[(i * 3) % paints.length] ?? paints[0];
+      return (
+        <g transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) rotate(${(p.lean * 0.8).toFixed(1)})`}>
+          {i % 5 === 2 ? (
+            // a paper lantern
+            <>
+              <path fill={d} d="M-5 0H5v5H-5zM-12 12L-5 5H5l7 7-4 26H-8z" />
+              <path fill={c} d="M-4 5h9l7 7-4 26H-2z" />
+              <path fill="#ffd566" d="M-4 15H6L4 32h-6z" />
+              <path fill={d} d="M-10 38h20v4h-20zM-1 42h2v8h-2z" />
+            </>
+          ) : i % 3 === 1 ? (
+            // a fringed square
+            <><path fill={d} d="M-15 0h30v24l-5 9-5-9-5 9-5-9-5 9-5-9z" /><path fill={c} d="M-6 0h21v24l-5 9-5-9-5 9-6-9z" /></>
+          ) : (
+            <><path fill={d} d="M-16 0h32L0 34z" /><path fill={c} d="M-7 0h23L0 34z" /></>
+          )}
+        </g>
+      );
+    })
+  }
+  {
+    kind === 'bulbs' && points.map((p) => (
+      <g transform={`translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})`}>
+        <path fill="#aed3c5" d="M-8 15q0-9 8-9t8 9q0 11-8 15-8-4-8-15z" />
+        <g data-bulb>
+          <circle cy="16" r="20" fill="#ffc533" opacity="0.2" />
+          <path fill="#ffd566" d="M-9 16q0-10 9-10t9 10q0 12-9 16-9-4-9-16z" />
+          <path fill="#fff" d="M-3 15q0-6 5-6 5 1 5 7 0 7-6 10-4-4-4-11z" />
+        </g>
+        <path fill="#041719" d="M-5-2H5V9H-5z" />
+      </g>
+    ))
+  }
+</svg>

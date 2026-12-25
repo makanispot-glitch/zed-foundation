@@ -1,0 +1,78 @@
+---
+/** The working day starts again: a clock rises like the sun behind a skyline of old and new tools. */
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const ticks = [-90, -60, -30, 0, 30, 60, 90];
+---
+
+<svg class="art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMax slice" focusable="false">
+  <path fill="#ff7a1a" d="M0-200h300v600H0z"></path>
+  <!-- the clock -->
+  <circle cx="150" cy="300" r="146" fill="#ff9142"></circle>
+  <circle cx="150" cy="300" r="122" fill="#ffc533"></circle>
+  <circle cx="150" cy="300" r="106" fill="#fff"></circle>
+  {ticks.map((a) => <path fill="#08292c" transform={`rotate(${a} 150 300)`} d={a % 90 === 0 ? 'M146 200h8v18h-8z' : 'M147.500 200h5v11h-5z'} />)}
+  <path fill="none" stroke="#08292c" stroke-width="8" stroke-linecap="round" d="M150 300l-31-50"></path>
+  <path fill="none" stroke="#c8371f" stroke-width="6" stroke-linecap="round" d="M150 300l22-76"></path>
+  <!-- old trades: hammer, scissors, plane -->
+  <g>
+    <path fill="#c9792b" d="M20 246h12v78H20z"></path>
+    <path fill="#f3b155" d="M24 246h9v78h-9z"></path>
+    <path fill="#08292c" d="M8 220h30l12 6v12l-12 6H8z"></path>
+    <path fill="#17707a" d="M12 220h26l12 6v5H12z"></path>
+  </g>
+  <g transform="translate(72 324)">
+    <path fill="#17707a" d="M-16-112q12 34 24 76l-9 6q-18-40-15-82z"></path>
+    <path fill="#0c4f55" d="M20-112q-12 34-24 76l9 6q18-40 15-82z"></path>
+    <path fill="none" stroke="#9c2813" stroke-width="8" d="M-13-28a9 11 0 1 0 .1 0zM15-28a9 11 0 1 0 .1 0z" transform="translate(0 2)"></path>
+    <path fill="none" stroke="#c8371f" stroke-width="8" d="M-12-29a9 11 0 1 0 .1 0zM16-29a9 11 0 1 0 .1 0z" transform="translate(0 2)"></path>
+    <circle cx="2" cy="-42" r="3.500" fill="#ffc533"></circle>
+  </g>
+  <!-- new trades: laptop, robot arm -->
+  <g>
+    <path fill="#08292c" d="M156 272h62v44h-62z"></path>
+    <path fill="#17707a" d="M162 278h50v32h-50z"></path>
+    <path fill="none" stroke="#ffc533" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" d="M178 287l-7 7 7 7M196 287l7 7-7 7"></path>
+    <path fill="#d3e6df" d="M148 314h78v10h-78z"></path>
+  </g>
+  <g transform="translate(262 324)">
+    <path fill="#041719" d="M-24-16h44v16h-44z"></path>
+    <path fill="#08292c" d="M-16-26h34v12h-34z"></path>
+    <path fill="none" stroke="#9c2813" stroke-width="16" stroke-linecap="round" d="M0-28l10-48"></path>
+    <path fill="none" stroke="#c8371f" stroke-width="11" stroke-linecap="round" d="M1-28l10-48"></path>
+    <path fill="none" stroke="#9c2813" stroke-width="13" stroke-linecap="round" d="M10-78l-36-22"></path>
+    <path fill="none" stroke="#c8371f" stroke-width="9" stroke-linecap="round" d="M11-79l-36-22"></path>
+    <circle cx="10" cy="-77" r="10" fill="#08292c"></circle>
+    <circle cx="10" cy="-77" r="4" fill="#ffc533"></circle>
+    <circle cx="1" cy="-27" r="8" fill="#ffc533"></circle>
+    <path fill="none" stroke="#08292c" stroke-width="6" stroke-linejoin="round" d="M-28-100l-14 6v14M-28-100l-4 14 6 9"></path>
+  </g>
+  <!-- the ground: soil on one side, circuit on the other -->
+  <path fill="#08292c" d="M0 322h300v80H0z"></path>
+  <path fill="none" stroke="#17707a" stroke-width="5" d="M150 322v78M186 322v20l22 22v40M238 322v14l30 30v40M262 322h0M112 322v26l-26 26v30M66 322v14l-34 34v34"></path>
+  <g fill="#ffc533"><circle cx="150" cy="362" r="7"></circle><circle cx="208" cy="368" r="6"></circle><circle cx="86" cy="376" r="6"></circle><circle cx="268" cy="370" r="6"></circle><circle cx="32" cy="372" r="6"></circle></g>
+</svg>
+<strong class="t">{title}</strong>
+
+<style>
+  .art {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .t {
+    position: absolute;
+    inset: 5cqi 7cqi auto;
+    color: #08292c;
+    font: 400 17cqi/1.15 'Lalezar', 'Vazirmatn Variable', sans-serif;
+    text-wrap: balance;
+  }
+  .t:lang(en) {
+    inset-block-start: 7cqi;
+    font-size: 17.500cqi;
+    line-height: 0.96;
+  }
+</style>

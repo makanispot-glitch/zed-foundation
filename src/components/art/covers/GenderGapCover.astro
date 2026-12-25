@@ -1,0 +1,80 @@
+---
+/** Two ways up to the same landing: a few huge steps on one side, many easy ones on the other. Same doors at the top. */
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+const TOP = 252;
+const easy = Array.from({ length: 6 }, (_, i) => ({ x: 214 + i * 15, y: TOP + (i + 1) * 21.200 }));
+const doors = [
+  { x: 92, face: '#ff7a1a', side: '#d85c08', panel: '#ff9142' },
+  { x: 156, face: '#17707a', side: '#083b40', panel: '#2b848d' },
+];
+---
+
+<svg class="art" viewBox="0 0 300 400" preserveAspectRatio="xMidYMax slice" focusable="false">
+  <path fill="#c8371f" d="M0-200h300v600H0z"></path>
+  <!-- light from both doors, one level band -->
+  <path fill="#d94a30" d="M64 252L22 104h256l-42 148z"></path>
+  <!-- giant steps -->
+  <path fill="#fff" d="M0 334h84v66H0z"></path>
+  <path fill="#d3e6df" d="M0 348h84v52H0z"></path>
+  <!-- easy steps -->
+  {
+    easy.map((s) => (
+      <>
+        <path fill="#d9f0e6" d={`M${s.x - 2} ${s.y.toFixed(1)}h120v9h-120z`} />
+        <path fill="#7fb3a4" d={`M${s.x - 2} ${(s.y + 7).toFixed(1)}h120v200h-120z`} />
+      </>
+    ))
+  }
+  <!-- the landing, level -->
+  <path fill="#9c2813" d="M84 262h132v140H84z"></path>
+  <path fill="#7c1c0c" d="M84 262h14v140H84zM84 266h132v7H84z"></path>
+  <path fill="#ffc533" d="M78 252h144v14H78z"></path>
+  <path fill="#e79d16" d="M78 262h144v5H78z"></path>
+  <g transform="translate(150 252) scale(1.12) translate(-150 -252)">
+  {
+    doors.map((d) => (
+      <>
+        <path fill="#9c2813" d={`M${d.x - 6} 158h50v94h-50z`} />
+        <path fill="#fff" d={`M${d.x} 152h52v100h-52z`} />
+        <path fill="#ffd566" d={`M${d.x + 6} 158h40v94h-40z`} />
+        <path fill={d.side} d={`M${d.x + 20} 166l26-8v94l-26 10z`} />
+        <path fill={d.face} d={`M${d.x + 23} 165l23-7v94l-23 9z`} />
+        <path fill={d.panel} d={`M${d.x + 28} 172l13-4v30l-13 3zM${d.x + 28} 210l13-3v34l-13 5z`} />
+        <circle cx={d.x + 26} cy="208" r="2.200" fill="#08292c" />
+      </>
+    ))
+  }
+  </g>
+  <!-- a crate somebody put down to make the big step smaller -->
+  <g transform="translate(22 296)">
+    <path fill="#08292c" d="M2 2h52v34H2z"></path>
+    <path fill="#c9792b" d="M8 0h7v38H8zM30 0h7v38h-7z"></path>
+    <path fill="#f3b155" d="M19 0h7v38h-7zM41 0h7v38h-7zM-2 0h60v8H-2zM-2 15h60v8H-2zM-2 30h60v8H-2z"></path>
+    <path fill="#c9792b" d="M-2 6h60v2H-2zM-2 21h60v2H-2zM-2 36h60v2H-2zM0-3h7v41H0z"></path>
+  </g>
+</svg>
+<strong class="t">{title}</strong>
+
+<style>
+  .art {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .t {
+    position: absolute;
+    inset: 5cqi 7cqi auto;
+    color: #fff;
+    font: 400 15.500cqi/1.18 'Lalezar', 'Vazirmatn Variable', sans-serif;
+    text-wrap: balance;
+  }
+  .t:lang(en) {
+    inset-block-start: 7cqi;
+    font-size: 19cqi;
+    line-height: 0.96;
+  }
+</style>

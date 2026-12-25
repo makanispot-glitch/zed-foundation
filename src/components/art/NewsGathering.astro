@@ -1,0 +1,115 @@
+---
+/** For `event`: everything is ready and nobody has come yet. Bulbs over chairs, a parasol and tea, or a lit stage. */
+import CafeChair from './CafeChair.astro';
+import CafeThing from './CafeThing.astro';
+import { ink } from './palette';
+import type { Paint } from './news-paints';
+interface Props {
+  scene: number;
+  paint: Paint;
+  turned: boolean;
+}
+const { scene, paint, turned } = Astro.props;
+const { wall, floor, pop, night } = paint;
+const chairs = ['cane', 'slats', 'side', 'stool', 'plastic'] as const;
+/** Nothing is painted in the colour of what is behind it. */
+const inks = (['yellow', 'orange', 'wood', 'red', 'mint'] as const).filter((c) => ink[c][0] !== wall[0]);
+const start = turned ? 2 : 0;
+const chair = (i: number) => ({ kind: chairs[(i + start) % 5] ?? 'cane', color: inks[(i * 2 + start) % inks.length] ?? 'wood' });
+/** Bulbs on a hanging curve from (a, y) to (b, y). */
+const string = (a: number, b: number, y: number, sag: number, n: number) =>
+  Array.from({ length: n }, (_, i) => {
+    const t = (i + 0.5) / n;
+    return [a + (b - a) * t, y + 4 * sag * t * (1 - t)] as const;
+  });
+const bulbs = [...string(-20, 210, 26, 30, 7), ...string(210, 430, 26, 34, 7), ...string(-40, 440, 4, 18, 11)];
+const flags = [...string(-20, 200, 14, 26, 7), ...string(200, 420, 14, 26, 7)];
+const flagInks = [['#c8371f', '#8f2210'], ['#ffc533', '#e79d16'], ['#fff', '#d3e6df'], ['#17707a', '#0c4f55'], ['#ff7a1a', '#d85c08']].filter(([c]) => c !== wall[0]);
+const stool = pop[0] === '#ffc533' ? 'red' : 'yellow';
+const folds = Array.from({ length: 11 }, (_, i) => i * 38 - 8);
+/** The spotlight, as solid paint: each fold of the curtain gets a lighter colour where the beam crosses it. */
+const lit = (c: string) => `#${[1, 3, 5].map((k) => Math.round(parseInt(c.slice(k, k + 2), 16) * 0.84 + 41).toString(16).padStart(2, '0')).join('')}`;
+const beam = (from: number, to: number) => {
+  const high = (x: number) => Math.max(-10 + ((330 - x) * 196) / 222, 0);
+  const low = (x: number) => Math.min(-10 + ((364 - x) * 196) / 72, 178);
+  const xs = [from, 121, 295, 319, 360, to].filter((x) => x >= from && x <= to && high(x) <= low(x)).sort((a, b) => a - b);
+  if (xs.length < 2) return '';
+  return `M${[...xs.map((x) => `${x} ${high(x).toFixed(1)}`), ...xs.reverse().map((x) => `${x} ${low(x).toFixed(1)}`)].join('L')}z`;
+};
+---
+
+{
+  scene === 0 && (
+    <>
+      <path fill={night[0]} d="M0 0h400v250H0z" />
+      {/* the houses of the square, two of them awake */}
+      <path fill={night[1]} d="M0 78h70v110H0zM70 104h64v84H70zM262 92h58v96h-58zM320 64h80v124h-80z" />
+      <path fill="#ffc533" d="M18 96h14v20H18zM92 124h13v18H92zM340 86h14v20h-14zM366 118h14v20h-14zM284 112h12v18h-12z" />
+      <path fill={wall[1]} d="M0 172h400v78H0z" /><path fill={wall[0]} d="M40 172h400v78H0z" />
+      <path fill={wall[1]} d="M0 172h400v5H0z" />
+      <path fill="none" stroke="#041719" stroke-width="2.500" d="M-40 4Q200 40 440 4M-20 26q115 60 230 0 110 68 220 0" />
+      {bulbs.map(([x, y], i) => (
+        <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})${i > 13 ? ' scale(0.75)' : ''}`}>
+          <circle cy="10" r="13" fill="#ffc533" opacity="0.22" />
+          <path fill="#041719" d="M-3-2h6v7h-6z" /><path fill="#ffd566" d="M-6 10q0-7 6-7t6 7q0 8-6 11-6-3-6-11z" /><path fill="#fff" d="M-1 9q0-4 3-4 3 1 3 5 0 4-3 6-3-3-3-7z" />
+        </g>
+      ))}
+      <g transform="translate(0 200) scale(0.56)">{[120, 250, 380, 510, 612].map((x, i) => <CafeChair x={x} y={0} {...chair(i + 3)} />)}</g>
+      <g transform="translate(0 240) scale(0.78)">{[92, 200, 310, 420].map((x, i) => <CafeChair x={x} y={0} {...chair(i)} />)}</g>
+    </>
+  )
+}
+{
+  scene === 1 && (
+    <>
+      <path fill={wall[0]} d="M0 0h400v250H0z" />
+      <path fill={wall[1]} d="M0 190h400v8H0z" /><path fill={floor[0]} d="M0 198h400v52H0z" /><path fill={floor[1]} d="M0 198h400v5H0z" />
+      {/* a big half sun painted on the wall */}
+      <path fill={wall[1]} d="M70 190a130 130 0 0 1 260 0z" /><path fill={wall[0]} d="M108 190a92 92 0 0 1 184 0z" />
+      <path fill="none" stroke="#041719" stroke-width="2" d="M-20 14q110 52 220 0 110 52 220 0" />
+      {flags.map(([x, y], i) => {
+        const [c, d] = flagInks[i % flagInks.length] ?? [];
+        return <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}><path fill={d} d="M-13 0h26L0 26z" /><path fill={c} d="M-6 0h19L0 26z" /></g>;
+      })}
+      {/* parasol: pole, then the cloth */}
+      <path fill="#041719" opacity="0.3" d="M84 226h210l-14 12H66z" />
+      <path fill="#c9792b" d="M196 74h8v150h-8z" /><path fill="#f3b155" d="M199 74h5v150h-5z" />
+      <path fill={pop[1]} d="M92 112q14-54 108-62 94 8 108 62l-18-8-18 8-18-8-18 8-18-8-18 8-18-8-18 8-18-8-18 8-18-8z" />
+      <path fill={pop[0]} d="M128 112q18-50 72-62 94 8 108 62l-18-8-18 8-18-8-18 8-18-8-18 8-18-8-18 8-18-8z" />
+      <path fill="#fff" d="M200 50q-28 16-36 54l18 8 18-8 18 8 18-8q-8-38-36-54zM200 50q46 10 72 62l18-8 18 8q-14-54-108-62z" />
+      <path fill="#041719" d="M196 40h8v11h-8z" />
+      <g transform="translate(200 230) scale(0.86)"><CafeThing kind="table" x={0} y={0} /><g transform="translate(0 -96)"><CafeThing kind="tray" x={4} y={0} /></g></g>
+      <g transform="translate(0 236) scale(0.76)"><CafeChair x={148} y={0} {...chair(2)} kind="side" face={1} /><CafeChair x={378} y={0} {...chair(1)} kind="side" face={-1} /></g>
+    </>
+  )
+}
+{
+  scene === 2 && (
+    <>
+      <path fill={night[1]} d="M0 0h400v250H0z" />
+      {/* curtain in hard folds */}
+      {folds.map((x, i) => (<><path fill={i % 2 ? pop[1] : pop[0]} d={`M${x} 0h38.500v178h-38.500z`} /><path fill={pop[1]} d={`M${x} 0h9v178h-9z`} /></>))}
+      {folds.map((x, i) => (<><path fill={lit((i % 2 ? pop[1] : pop[0]) ?? '')} d={beam(x + 9, x + 38.500)} /><path fill={lit(pop[1] ?? '')} d={beam(x, x + 9.500)} /></>))}
+      <path fill={wall[1]} d="M0 0h400v18H0z" /><path fill={wall[0]} d="M0 0h400v12H0z" />
+      {folds.map((x) => <path fill={wall[0]} d={`M${x} 12h38a19 17 0 0 1-38 0z`} />)}
+      {folds.map((x) => <path fill={wall[1]} d={`M${x} 12h10v15a19 17 0 0 1-10-15z`} />)}
+      {/* boards of the stage */}
+      <path fill="#c9792b" d="M0 178h400v34H0z" /><path fill="#f3b155" d="M0 178h400v20H0z" /><path fill="#c9792b" d="M66 178h3l-8 20h-3zM138 178h3l-4 20h-3zM262 178h3l4 20h-3zM334 178h3l8 20h-3z" />
+      <path fill="#ffe0a3" d="M200 176q86 0 92 10t-92 10-92-10 92-10z" />
+      <path fill={night[0]} d="M0 212h400v38H0z" /><path fill={night[1]} d="M0 212h400v6H0z" />
+      {/* the microphone, waiting */}
+      <path fill="#041719" d="M168 184h64l8 7h-80zM197 84h7v102h-7z" /><path fill="#17707a" d="M201 84h3v102h-3z" />
+      <g transform={`translate(200 84) rotate(${turned ? -24 : 24})`}>
+        <path fill="#041719" d="M-8-8H8l-3 34h-10z" /><path fill="#17707a" d="M1-8h7l-3 34H1z" />
+        <circle cy="-24" r="21" fill="#7fb3a4" /><path fill="#fff" d="M-8-43A21 21 0 1 1 8-5Q-10-18-8-43z" />
+        <path fill="none" stroke="#7fb3a4" stroke-width="2" d="M-19-32h38M-21-24h42M-19-16h38M-8-43v38M0-45v42M8-43v38" /><path fill="#ffc533" d="M-21-8h42v6h-42z" />
+      </g>
+      <g transform="translate(0 246) scale(0.6)">{turned ? <CafeChair x={474} y={-86} kind="stool" color={stool} /> : <CafeChair x={196} y={-86} kind="stool" color={stool} />}</g>
+      {/* backs of the first row */}
+      {[-10, 62, 134, 206, 278, 350].map((x, i) => {
+        const c = (i + start) % 5 === 4 ? ['#d9f0e6', '#aed3c5'] : i % 2 ? ['#ffc533', '#e79d16'] : ['#f3b155', '#c9792b'];
+        return (<><path fill={c[1]} d={`M${x} 250v-34q0-10 10-10h40q10 0 10 10v34h-9v-12h-42v12z`} /><path fill={c[0]} d={`M${x + 8} 250v-32q0-9 9-9h34q9 0 9 8v33h-9v-12h-34v12z`} /><path fill={night[0]} d={`M${x + 14} 220h38v8h-38z`} /></>);
+      })}
+    </>
+  )
+}

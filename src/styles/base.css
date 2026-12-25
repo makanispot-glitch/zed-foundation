@@ -1,0 +1,253 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--deep);
+}
+body {
+  margin: 0;
+  font: 500 var(--t-body) / var(--lh-text) var(--font-text);
+  color: var(--deep);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure, blockquote {
+  margin: 0;
+  padding: 0;
+}
+h1, h2, h3, h4 {
+  font-family: var(--font-sign);
+  font-weight: 400;
+  line-height: var(--lh-sign);
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+ul, ol {
+  list-style: none;
+}
+svg, img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+}
+button {
+  font: inherit;
+  color: inherit;
+}
+main:focus {
+  outline: none;
+}
+
+/* Two-ring focus: one of the rings always contrasts, on any paint. */
+:where(a, button, summary, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--deep);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--white);
+}
+
+.skip {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline-start: 1rem;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  padding: 0.75rem 1.25rem;
+  background: var(--white);
+  font-weight: 700;
+  transform: translateY(-120%);
+}
+.skip:focus {
+  transform: none;
+}
+/* Phone numbers, emails and Latin words inside Arabic. */
+.ltr {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Buttons are enamel plates: a hard lower edge that gives when pressed. */
+.plate {
+  --face: var(--orange);
+  --side: var(--orange-d);
+  --ink: var(--deep);
+  display: inline-grid;
+  place-items: center;
+  min-block-size: 3rem;
+  padding: 0.35rem 1.25rem 0.45rem;
+  border: 0;
+  border-radius: var(--r);
+  background: var(--face);
+  box-shadow: 0 5px 0 var(--side);
+  color: var(--ink);
+  font-size: 1.0625rem;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--d1), box-shadow var(--d1);
+}
+.plate:hover {
+  transform: translateY(2px);
+  box-shadow: 0 3px 0 var(--side);
+}
+.plate:active {
+  transform: translateY(5px);
+  box-shadow: 0 0 0 var(--side);
+}
+.plate:focus-visible {
+  box-shadow: 0 5px 0 var(--side), 0 0 0 7px var(--white);
+}
+.plate.pale {
+  --face: var(--white);
+  --side: var(--mint-x);
+}
+.plate.sun {
+  --face: var(--yellow);
+  --side: var(--red-d);
+}
+.plate.teal {
+  --face: var(--teal);
+  --side: var(--deep-d);
+  --ink: var(--white);
+}
+/* Text links are painted lines. */
+.line {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 2.75rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.4em;
+  text-decoration-color: var(--orange);
+}
+.line:hover {
+  text-decoration-thickness: 6px;
+}
+
+@media (min-width: 60rem) {
+  .plate {
+    min-block-size: 3.3rem;
+    padding-inline: 1.5rem;
+    font-size: 1.125rem;
+  }
+}
+
+/*
+ * Moving between pages: the old page is above a shutter, the new one below it, and the steel runs up.
+ * The steel is the background of the group, seen through the gap that the two pictures leave.
+ * Moving between languages: the whole page turns once, like the plate that was pressed.
+ */
+@view-transition {
+  navigation: auto;
+}
+::view-transition {
+  background: var(--deep);
+  pointer-events: none;
+}
+::view-transition-group(root) {
+  background:
+    linear-gradient(#2b848d 0 18%, #17707a 18% 60%, #083b40 60% 84%, #041719 84%) 0 0 / 100% 1.8rem no-repeat,
+    linear-gradient(#17707a 0 14%, #0c4f55 14% 62%, #083b40 62% 86%, #041719 86%) 0 0 / 100% 2.6rem;
+  animation: steel-runs 0.46s cubic-bezier(0.55, 0.05, 0.25, 1) both;
+}
+::view-transition-image-pair(root) {
+  isolation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  animation: page-out 0.46s cubic-bezier(0.55, 0.05, 0.25, 1) both;
+}
+::view-transition-new(root) {
+  animation: page-in 0.46s cubic-bezier(0.55, 0.05, 0.25, 1) both;
+}
+@keyframes steel-runs {
+  from {
+    background-position: 0 calc(140vh - 1.8rem);
+  }
+  to {
+    background-position: 0 -1.8rem;
+  }
+}
+@keyframes page-out {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 140% 0);
+  }
+}
+@keyframes page-in {
+  from {
+    clip-path: inset(140% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+:root[data-turn] {
+  --way: 1;
+}
+:root[data-turn='en'] {
+  --way: -1;
+}
+:root[data-turn]::view-transition-group(root) {
+  background: none;
+  animation: none;
+}
+:root[data-turn]::view-transition-old(root) {
+  animation: turn-away 0.24s cubic-bezier(0.5, 0, 0.9, 0.7) both;
+}
+:root[data-turn]::view-transition-new(root) {
+  animation: turn-in 0.32s 0.23s cubic-bezier(0.15, 0.6, 0.3, 1) both;
+}
+:root[data-turn][data-wait]::view-transition-new(root) {
+  animation-play-state: paused;
+}
+@keyframes turn-away {
+  to {
+    transform: perspective(170vmax) scale(0.93) rotateY(calc(90deg * var(--way)));
+  }
+}
+@keyframes turn-in {
+  from {
+    transform: perspective(170vmax) scale(0.93) rotateY(calc(-90deg * var(--way)));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

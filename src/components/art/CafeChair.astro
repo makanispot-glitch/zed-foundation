@@ -1,0 +1,127 @@
+---
+/**
+ * An empty chair from a Cairo street café, as an SVG group standing on (x, y), the middle of its feet.
+ * `side` chairs look along the row (face 1 is to the right, -1 to the left); the others face the street.
+ * Turning a chair moves its parts, never its light.
+ */
+import { ink, type Ink } from './palette';
+import { rail, stick } from './stick';
+export type ChairKind = 'side' | 'cane' | 'slats' | 'plastic' | 'stool' | 'plush';
+interface Props {
+  kind: ChairKind;
+  x: number;
+  y: number;
+  color?: Ink;
+  face?: 1 | -1;
+}
+const { kind, x, y, color = 'wood', face = 1 } = Astro.props;
+const [lit, dark] = ink[color];
+const f = (v: number) => v * face;
+/** The far legs stand a little back and to the inside. */
+const F = { x: 17, y: -11 };
+const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+/** Middle of the near back post at a height, for hanging slats on it. */
+const postX = (py: number) => lerp(-30, -45, (py + 70) / -78);
+---
+
+<g transform={`translate(${x} ${y})`}>
+  {
+    kind === 'side' && (
+      <>
+        {/* far side */}
+        {[stick(f(-30 + F.x), -70 + F.y, f(-34 + F.x), F.y, 8, 6), stick(f(28 + F.x), -70 + F.y, f(31 + F.x), F.y, 8, 6), stick(f(-45 + F.x), -148 + F.y, f(-30 + F.x), -70 + F.y, 7, 8)].map(([a]) => (
+          <path fill={dark} d={a} />
+        ))}
+        {/* slats of the back, seen at an angle */}
+        {[-142, -121, -100].map((sy) => {
+          const [a, b] = rail(f(postX(sy)), sy, f(postX(sy) + F.x), sy + F.y, 13);
+          return (<><path fill={lit} d={a} /><path fill={dark} d={b} /></>);
+        })}
+        {/* cane seat, its near rail, stretchers */}
+        <path fill={color === 'wood' ? '#ffe0a3' : ink.wood[0]} d={`M${f(-33)}-78L${f(-33 + F.x)} ${-78 + F.y}L${f(33 + F.x)} ${-78 + F.y}L${f(33)}-78z`} />
+        {[rail(f(-34), -78, f(34), -78, 12), rail(f(-31), -30, f(29), -30, 7)].map(([a, b]) => (<><path fill={lit} d={a} /><path fill={dark} d={b} /></>))}
+        {/* near posts */}
+        {[stick(f(-46), -152, f(-30), -68, 8, 10), stick(f(-30), -70, f(-37), 0, 10, 7), stick(f(29), -72, f(33), 0, 10, 7)].map(([a, b]) => (<><path fill={lit} d={a} /><path fill={dark} d={b} /></>))}
+      </>
+    )
+  }
+  {
+    kind === 'cane' && (
+      <>
+        {/* bentwood: two hoops, and the wall seen through them */}
+        <path fill="none" stroke={dark} stroke-width="6" d="M-20-10l3-56M20-10l-3-56" />
+        <path fill="none" stroke={dark} stroke-width="8" d="M-29-70C-46-176 46-176 29-70" />
+        <path fill="none" stroke={lit} stroke-width="8" d="M-27-70C-43-176 48-174 31-70" />
+        <path fill="none" stroke={dark} stroke-width="5" d="M-15-74C-24-146 24-146 15-74" />
+        <path fill="none" stroke={lit} stroke-width="4" d="M-13-74C-22-144 25-144 17-74" />
+        <ellipse cy="-70" rx="39" ry="11" fill={dark} />
+        <ellipse cy="-73" rx="39" ry="11" fill={lit} />
+        <ellipse cy="-74" rx="31" ry="7.500" fill="#ffe0a3" />
+        <path fill="none" stroke={ink.wood[1]} stroke-width="1.600" d="M-22-78l30 11M-10-80l32 11M-26-71l22 4M22-78l-30 11M10-80l-32 11M26-71l-22 4" />
+        <path fill="none" stroke={dark} stroke-width="5" d="M-31-34q31 12 62 0" />
+        {[stick(-31, -66, -40, 0, 9, 6), stick(31, -66, 40, 0, 9, 6)].map(([a, b]) => (<><path fill={lit} d={a} /><path fill={dark} d={b} /></>))}
+      </>
+    )
+  }
+  {
+    kind === 'slats' && (
+      <>
+        {[stick(-24, -70, -28, -10, 7, 6), stick(24, -70, 28, -10, 7, 6)].map(([a]) => <path fill={dark} d={a} />)}
+        {[-140, -117, -94].map((sy) => {
+          const [a, b] = rail(-34, sy, 34, sy, 14);
+          return (<><path fill={lit} d={a} /><path fill={dark} d={b} /></>);
+        })}
+        {[stick(-37, -154, -32, -70, 9, 10), stick(37, -154, 32, -70, 9, 10)].map(([a, b]) => (<><path fill={lit} d={a} /><path fill={dark} d={b} /></>))}
+        <path fill={color === 'wood' ? '#ffe0a3' : ink.wood[0]} d="M-32-82h64l9 14h-82z" />
+        <path fill={color === 'wood' ? ink.wood[0] : ink.wood[1]} d="M-14-82h5l-3 14h-6zM9-82h5l4 14h-6z" />
+        {[rail(-41, -68, 41, -68, 12), rail(-37, -30, 37, -30, 7), stick(-35, -58, -40, 0, 11, 8), stick(35, -58, 40, 0, 11, 8)].map(([a, b]) => (<><path fill={lit} d={a} /><path fill={dark} d={b} /></>))}
+      </>
+    )
+  }
+  {
+    kind === 'plastic' && (
+      <>
+        <path fill={dark} d="M-27-66h9l-4 56h-9zM18-66h9l4 56h-9z" />
+        {/* back: one moulding with slots in it */}
+        <path fill={lit} fill-rule="evenodd" d="M-34-72l-6-62q-1-20 18-22h44q19 2 18 22l-6 62zM-25-92h7l-3-46q-9 1-9 10zM-12-92h8v-48h-10zM4-92h8l2-48H4zM18-92h7l5-36q0-9-9-10z" />
+        <path fill={dark} d="M-34-72l-6-62q-1-20 18-22h8q-17 4-16 24l5 60z" />
+        {/* arms */}
+        <path fill={dark} d="M-52-108h13l3 9h-7l6 42h-12z" />
+        <path fill={lit} d="M52-108H39l-3 9h7l-6 42h12z" />
+        <path fill={lit} d="M-55-114h16q5 0 5 5t-5 5h-14q-6 0-6-5t4-5zM55-114H39q-5 0-5 5t5 5h14q6 0 6-5t-4-5z" />
+        <path fill={lit} d="M-35-80h70l11 16h-92z" />
+        <path fill={dark} d="M-46-64h92v5q0 5-5 5h-82q-5 0-5-5z" />
+        <path fill={lit} d="M-46-64h16l3 12L-37 0h-13l4-50zM46-64H30l-3 12L37 0h13l-4-50z" />
+        <path fill={dark} d="M-46-64h6l1 14-6 50h-5l4-50zM30-64h6l1 12 6 52h-6L27-52z" />
+      </>
+    )
+  }
+  {
+    kind === 'stool' && (
+      <>
+        <path fill={dark} d="M-15-72h9l-5 62h-8zM6-72h9l4 62h-8z" />
+        {[rail(-31, -32, 31, -32, 8), stick(-24, -74, -36, 0, 13, 10), stick(24, -74, 36, 0, 13, 10)].map(([a, b]) => (<><path fill={lit} d={a} /><path fill={dark} d={b} /></>))}
+        <path fill={lit} d="M-37-86h74q4 0 4 4v7q0 3-3 3h-76q-3 0-3-3v-7q0-4 4-4z" />
+        <path fill={dark} d="M-41-77h82v2q0 3-3 3h-76q-3 0-3-3z" />
+      </>
+    )
+  }
+  {
+    kind === 'plush' && (
+      <>
+        <path fill={ink.wood[1]} d="M-52-16h13l-3 16h-8zM39-16h13l-2 16h-8z" />
+        <path fill={dark} d="M-46-60v-68q0-28 28-30h36q28 2 28 30v68z" />
+        <path fill={lit} d="M-34-60v-66q0-26 26-28h26q26 2 26 28v66z" />
+        <g fill={dark}><circle cx="-14" cy="-124" r="3.500" /><circle cx="14" cy="-124" r="3.500" /><circle cx="0" cy="-102" r="3.500" /><circle cx="-26" cy="-102" r="3.500" /><circle cx="28" cy="-102" r="3.500" /></g>
+        <path fill={ink.yellow[1]} d="M-44-74h88v20h-88z" />
+        <path fill={ink.yellow[0]} d="M-34-74h76q6 0 6 7t-6 7h-76z" />
+        <path fill={dark} d="M-58-60h116v48h-116z" />
+        <path fill={lit} d="M-40-58h98v42h-98z" />
+        <path fill={dark} d="M-68-92q0-10 11-10t12 10v78h-23z" />
+        <path fill={lit} d="M45-92q0-10 12-10t11 10v78H45z" />
+        <path fill={dark} d="M45-92q0-6 5-9v87h-5z" />
+        <path fill={dark} d="M-68-18h136v7h-136z" />
+      </>
+    )
+  }
+</g>

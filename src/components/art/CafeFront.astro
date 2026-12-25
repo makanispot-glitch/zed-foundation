@@ -1,0 +1,68 @@
+---
+/** The lit counter of the street café (النصبة). The cat has the only soft chair. */
+import CafeChair from './CafeChair.astro';
+import CafeThing from './CafeThing.astro';
+import Shelf from './Shelf.astro';
+import Stock from './Stock.astro';
+import { ink } from './palette';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const tiles = Array.from({ length: 9 }, (_, i) => i);
+const scallops = Array.from({ length: 12 }, (_, i) => i);
+---
+
+<svg class={className} viewBox="0 0 640 430" aria-hidden="true" focusable="false">
+  <!-- jambs and lintel -->
+  <path fill="#041719" d="M26 60h588v344H26z"></path>
+  <path fill="#17707a" d="M598 60h16v344h-16zM36 60h8v344h-8z"></path>
+  <!-- room -->
+  <path fill="#ffc533" d="M48 60h546v344H48z"></path>
+  <path fill="#ffd566" d="M250 60h260l80 344H150z"></path>
+  <path fill={ink.orange[0]} d="M48 372h546v32H48z"></path>
+  <g data-room-goods>
+    <Shelf x={70} y={168} w={260} goods={[['glasses'], ['glasses'], ['jar', 'teal', 'yellow'], ['jar', 'red', 'white'], ['tin', 'teal', 'yellow']]} />
+    <Shelf x={70} y={246} w={260} goods={[['can', 'red'], ['can', 'teal'], ['kettle'], ['gap', 'red'], ['soap']]} />
+    <path fill={ink.orange[1]} d="M360 164h214v11H360z"></path><path fill={ink.orange[0]} d="M360 164h214v5H360z"></path>
+    <CafeThing kind="radio" x={420} y={164} />
+    <CafeThing kind="tawla" x={522} y={164} />
+  </g>
+  <!-- the bulb over the counter -->
+  <path fill="#08292c" d="M345 60h4v44h-4zM339 100h16v14h-16z"></path>
+  <circle cx="347" cy="122" r="22" fill="#ffe59a"></circle><circle cx="347" cy="122" r="12" fill="#fff"></circle>
+  <!-- counter, tiled by hand -->
+  <CafeThing kind="tray" x={140} y={292} />
+  <Stock kind="glasses" x={232} y={292} />
+  <CafeThing kind="samovar" x={352} y={292} />
+  <path fill="#083b40" d="M66 302h330v90H66z"></path>
+  <path fill="#d9f0e6" d="M82 302h314v90H82z"></path>
+  {
+    tiles.map((i) =>
+      [0, 1].map((r) => (
+        <path fill={(i + r) % 2 ? ink.red[0] : '#0c4f55'} d={`M${84 + i * 34.7} ${318 + r * 36}l15-15 15 15-15 15z`} transform="translate(2 5)" />
+      )),
+    )
+  }
+  <path fill="#aed3c5" d="M56 300h350v8H56z"></path>
+  <path fill="#fff" d="M56 290h350v11H56z"></path>
+  <!-- canvas valance -->
+  {
+    scallops.map((i) => (
+      <>
+        <path fill={i % 2 ? '#fff' : ink.red[0]} d={`M${8 + i * 52} 22h52v44h-52z`} />
+        <path fill={i % 2 ? '#d3e6df' : ink.red[1]} d={`M${8 + i * 52} 62h52v12a26 17 0 0 1-52 0z`} />
+      </>
+    ))
+  }
+  <path fill="#17707a" d="M0 12h640v12H0z"></path>
+  <path fill="#041719" d="M0 22h640v5H0z"></path>
+  <!-- doorstep and what stands on it -->
+  <path fill="#7fb3a4" d="M10 404h620v14H10z"></path>
+  <path fill="#d9f0e6" d="M10 404h620v6H10z"></path>
+  <g data-best-seat>
+    <path fill="#041719" opacity="0.3" d="M404 418h156v9H392z"></path>
+    <CafeChair kind="plush" x={492} y={422} color="red" />
+    <g transform="translate(496 354) scale(0.82)"><CafeThing kind="cat" x={0} y={0} /></g>
+  </g>
+</svg>

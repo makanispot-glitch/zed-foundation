@@ -1,0 +1,835 @@
+---
+import WorkRoom, { type Room } from './WorkRoom.astro';
+import { path, type Locale } from '~/i18n';
+import { type HomeCopy } from '~/lib/content';
+
+interface Props {
+  copy: HomeCopy['work'];
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+/** From the street up: this is the order you climb, and the order it is read in. */
+const floors: readonly Room[] = ['business', 'empowerment', 'research', 'sustainability'];
+const steps = [0, 1, 2, 3, 4, 5, 6];
+/** One flight of seven steps, as a single outline. `up` is 1 to the right, -1 to the left. */
+const flight = (x: number, y: number, up: 1 | -1) =>
+  `M${x} ${y}${steps.map(() => `v-14.300h${up * 11.4}`).join('')}v12h${up * -4}L${x} ${y + 14}z`;
+---
+
+<section class="work" data-work aria-labelledby="work-title">
+  <div class="stage">
+    <i class="gable" aria-hidden="true"></i>
+    <div class="head">
+      <h2 id="work-title">{copy.title}</h2>
+      <p>{copy.intro}</p>
+    </div>
+
+    <ol class="floors">
+      {
+        floors.map((kind) => (
+          <li class:list={['floor', kind]} data-floor={kind}>
+            <div class="stairs" aria-hidden="true">
+              {kind === 'sustainability' ? (
+                <i class="hatch" />
+              ) : (
+                [0, 1].map(() => (
+                  <svg viewBox="0 0 100 200" preserveAspectRatio="none" focusable="false">
+                    <path fill="var(--mint-x)" d={flight(96, 100, -1)} />
+                    <path fill="var(--white)" d="M82 100h18v10H82z" />
+                    <path fill="var(--white)" d={flight(4, 200, 1)} />
+                    <path fill="none" stroke="var(--teal)" stroke-width="3" vector-effect="non-scaling-stroke" d="M6 158L84 58V100M20 141v32M36 121v32M52 100v32M68 80v32" />
+                  </svg>
+                ))
+              )}
+            </div>
+            <div class="room">
+              <i class="dark" aria-hidden="true" />
+              <div class="art"><WorkRoom kind={kind} /></div>
+              {(kind === 'business' || kind === 'empowerment') && <i class={kind === 'business' ? 'bulb' : 'tube'} aria-hidden="true" />}
+              <div class="words">
+                <h3>{copy.floors[kind].title}</h3>
+                <p>{copy.floors[kind].text}</p>
+              </div>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <!-- The basket (سَبَت) that every Cairo balcony lets down on a rope. -->
+    <div class="hoist" aria-hidden="true">
+      <i class="arm"></i>
+      <div class="well">
+        <div class="basket" data-basket>
+          <svg viewBox="0 0 90 112" focusable="false">
+            <path fill="none" stroke="var(--deep)" stroke-width="3" d="M45 0v12"></path>
+            <path fill="none" stroke="var(--wood-d)" stroke-width="6" d="M12 66Q14 10 45 10T78 66"></path>
+            <g data-load="business"><path fill="var(--white-d)" d="M20 36h22v34H20z"></path><path fill="var(--white)" d="M25 36h17v34H25z"></path><path fill="var(--red)" d="M29 42h9v6h-9z"></path></g>
+            <g data-load="empowerment"><path fill="var(--wood-d)" d="M43 42h17v5H43zM43 62h17v5H43z"></path><path fill="var(--teal)" d="M45 47h13v15H45z"></path></g>
+            <g data-load="research"><path fill="var(--white)" d="M58 28l10 3-9 40-10-3z"></path><path fill="var(--orange)" d="M55 44l10 3-1 5-10-3z"></path></g>
+            <g data-load="sustainability"><path fill="var(--green-d)" d="M38 46Q22 30 34 14q12 14 4 32z"></path><path fill="var(--green)" d="M38 46q-2-26 18-28 2 22-18 28z"></path></g>
+            <path fill="var(--wood-d)" d="M4 60h82l-9 50q-1 2-4 2H17q-3 0-4-2z"></path>
+            <path fill="var(--wood)" d="M17 60h69l-9 50q-1 2-4 2H27z"></path>
+            <path fill="var(--wood-d)" d="M24 74h10v7H24zM44 74h10v7H44zM64 74h10v7H64zM34 84h10v7H34zM54 84h10v7H54zM28 94h8v7h-8zM46 94h8v7h-8zM63 94h8v7h-8z"></path>
+            <path fill="var(--wood)" d="M1 56h88v9H1z"></path>
+            <path fill="var(--wood-d)" d="M1 62h88v3H1zM1 56h10v9H1z"></path>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="entry">
+      <div class="door" aria-hidden="true">
+        <svg viewBox="0 0 150 262" preserveAspectRatio="xMidYMax meet" focusable="false">
+          <path fill="var(--mint-d)" d="M-8 24Q0 0 28-4h110v266H-8z"></path>
+          <path fill="var(--red)" d="M8 262V70a67 67 0 0 1 134 0v192z"></path>
+          <path fill="var(--red-d)" d="M8 262V70A67 67 0 0 1 75 3v0A58 67 0 0 0 20 70v192z"></path>
+          <path fill="var(--glow)" d="M20 262V70a55 55 0 0 1 110 0v192z"></path>
+          <path fill="none" stroke="var(--deep)" stroke-width="4" d="M20 76h110M75 76V16M75 76L36 32M75 76l39-44M52 76a23 23 0 0 1 46 0"></path>
+          <path fill="var(--teal)" d="M20 78h110v184H20z"></path>
+          <path fill="var(--teal-d)" d="M20 78h8v184h-8zM73 78h5v184h-5z"></path>
+          <path fill="var(--glow)" d="M34 92h32v84H34zM86 92h32v84H86z"></path>
+          <path fill="none" stroke="var(--teal-l)" stroke-width="4" d="M50 92v84M34 118l16-14 16 14-16 14zM34 150l16-14 16 14-16 14zM102 92v84M86 118l16-14 16 14-16 14zM86 150l16-14 16 14-16 14z"></path>
+          <path fill="var(--teal-l)" d="M34 190h32v56H34zM86 190h32v56H86z"></path>
+          <path fill="var(--yellow)" d="M66 178h5v26h-5zM80 178h5v26h-5z"></path>
+        </svg>
+      </div>
+      <div class="bells">
+        <h3>{copy.audienceTitle}</h3>
+        <ul>
+          {copy.audience.map((who) => <li data-bell><i aria-hidden="true" /><span>{who}</span></li>)}
+        </ul>
+      </div>
+      <a class="plate" href={path(locale, '/what-we-do/')}>{copy.action}</a>
+    </div>
+    <div class="ground" aria-hidden="true"></div>
+  </div>
+</section>
+
+<script>
+  import './work';
+</script>
+
+<style>
+  .work {
+    --slab: 0.8rem;
+    --stairs: 3.3rem;
+    --strip: 2.7rem;
+    --pave: 4.6rem;
+    --kerb: 0.8rem;
+    --road: 1.4rem;
+    position: relative;
+    z-index: 2;
+    background: var(--mint);
+    color: var(--deep);
+  }
+  .stage {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template: auto repeat(5, auto) calc(var(--kerb) + var(--road)) / minmax(0, 1fr) var(--strip);
+    grid-template-areas: 'head head' 'four .' 'three hoist' 'two hoist' 'one hoist' 'entry entry' 'ground ground';
+    overflow: clip;
+  }
+  .gable {
+    display: none;
+  }
+  .head {
+    grid-area: head;
+    padding: var(--s4) var(--edge) 0;
+  }
+  h2 {
+    font-size: clamp(3.1rem, 17.4vw, 6rem);
+    line-height: 1.12;
+  }
+  .head p {
+    max-inline-size: 30rem;
+    margin-block-start: 0.6rem;
+    font-size: var(--t-lead);
+    font-weight: 600;
+    line-height: 1.7;
+  }
+  /* The cut: white slabs and walls, one room of colour on each. Ground floor first in the text, last on the page. */
+  .floors {
+    display: contents;
+  }
+  .business {
+    grid-area: one;
+  }
+  .empowerment {
+    grid-area: two;
+  }
+  .research {
+    grid-area: three;
+  }
+  .sustainability {
+    grid-area: four;
+  }
+  .floor {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--stairs) minmax(0, 1fr);
+    padding-block-end: var(--slab);
+    background: linear-gradient(var(--white) 0 68%, var(--mint-x) 68%) 0 100% / 100% var(--slab) no-repeat;
+  }
+  .stairs {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: var(--mint-d);
+    border-inline-end: 7px solid var(--white);
+  }
+  /* Two turns a floor where the stairwell is narrow, one where it is wide. */
+  .stairs svg {
+    flex: 1 1 0;
+    min-block-size: 0;
+    inline-size: 100%;
+  }
+  .room {
+    --wall: var(--yellow);
+    --shade: var(--yellow-d);
+    position: relative;
+    display: grid;
+    grid-template: auto minmax(11.5rem, 1fr) / minmax(0, 1fr);
+    overflow: hidden;
+    background: linear-gradient(to right, var(--shade) 0 9px, transparent 9px), var(--wall);
+    border-inline-end: 9px solid var(--white);
+  }
+  .room::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: 7px;
+    background: var(--shade);
+  }
+  .art {
+    grid-row: 2;
+    min-block-size: 0;
+    padding-inline: 0.6rem;
+    container: art / size;
+  }
+  .words {
+    position: relative;
+    z-index: 2;
+    grid-row: 1;
+    padding: 1.15rem 1.1rem 0.8rem;
+  }
+  h3 {
+    font-size: clamp(1.7rem, 8.2vw, 2.6rem);
+  }
+  h3:lang(en) {
+    font-size: clamp(1.45rem, 7.6vw, 2.2rem);
+  }
+  .words p {
+    max-inline-size: 26rem;
+    font-size: 1.0625rem;
+    font-weight: 600;
+    line-height: 1.65;
+  }
+  .empowerment .room {
+    --wall: var(--teal);
+    --shade: var(--teal-d);
+    color: var(--white);
+  }
+  .research .room {
+    --wall: var(--red);
+    --shade: var(--red-d);
+    color: var(--white);
+  }
+  /* A lesson on the blackboard. */
+  .empowerment .words {
+    margin: 1.4rem 1rem 1rem;
+    padding: 0.7rem 0.9rem 0.9rem;
+    background: var(--deep);
+    border: 6px solid var(--wood);
+    border-block-end-width: 10px;
+    border-left-color: var(--wood-d);
+    box-shadow: -6px 7px 0 var(--teal-d);
+  }
+  .empowerment h3 {
+    color: var(--yellow);
+  }
+
+  /* The roof has no ceiling. Its text is on a sheet hung out to dry. */
+  .sustainability {
+    padding-block-start: 1.6rem;
+  }
+  .sustainability .stairs {
+    background: none;
+    border: 0;
+  }
+  .hatch {
+    position: absolute;
+    inset: auto 0.3rem 0 0;
+    block-size: 7rem;
+    background:
+      linear-gradient(var(--white) 0 0.6rem, transparent 0.6rem),
+      linear-gradient(var(--teal), var(--teal)) 50% 100% / 1.5rem 4.4rem no-repeat,
+      linear-gradient(to right, var(--mint-d) 0 0.5rem, var(--white-d) 0.5rem);
+  }
+  .sustainability .room {
+    --wall: transparent;
+    --shade: transparent;
+    overflow: visible;
+    grid-template-rows: auto minmax(13.5rem, 1fr);
+    border-color: transparent;
+  }
+  .sustainability .room::after {
+    display: none;
+  }
+  .sustainability .art {
+    z-index: 1;
+    padding: 0;
+  }
+  /* The poles of the washing line stand on the roof. */
+  .sustainability .words::after {
+    content: '';
+    position: absolute;
+    inset: -1rem -1.1rem calc(var(--foot) * -1 - 4px);
+    z-index: -1;
+    border: 0 solid var(--teal-d);
+    border-inline-width: 5px;
+  }
+  .sustainability .words {
+    --foot: 14.3rem;
+    z-index: 0;
+    margin: 1.1rem 0.6rem 0.8rem;
+    padding: 0.9rem 1rem 1rem;
+    background:
+      linear-gradient(var(--orange), var(--orange)) 0 calc(100% - 0.55rem) / 100% 0.35rem no-repeat,
+      var(--white);
+    border-block-end: 4px solid var(--white-d);
+    transform-origin: 50% -0.5rem;
+  }
+  /* Line and pegs. */
+  .sustainability .words::before {
+    content: '';
+    position: absolute;
+    inset: -0.45rem -1.1rem auto;
+    block-size: 1rem;
+    background:
+      linear-gradient(var(--red), var(--red)) 2.6rem 0 / 0.4rem 1rem no-repeat,
+      linear-gradient(var(--teal), var(--teal)) 50% 0 / 0.4rem 1rem no-repeat,
+      linear-gradient(var(--red), var(--red)) calc(100% - 2.6rem) 0 / 0.4rem 1rem no-repeat,
+      linear-gradient(var(--deep), var(--deep)) 0 0.35rem / 100% 3px no-repeat;
+  }
+
+  /* Lights. Lit is the resting state; the script turns a floor `off` until you reach it. */
+  .dark {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: var(--deep);
+    opacity: 0;
+  }
+  .art {
+    position: relative;
+    z-index: 0;
+  }
+  .bulb,
+  .tube {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+  }
+  .bulb {
+    display: none;
+    inset-inline-start: 47%;
+    inline-size: 4px;
+    block-size: 1.7rem;
+    background: var(--deep);
+  }
+  .bulb::after {
+    content: '';
+    position: absolute;
+    inset-block-start: 100%;
+    left: 50%;
+    inline-size: 1.15rem;
+    aspect-ratio: 1;
+    translate: -50% -15%;
+    border-radius: 50%;
+    background: var(--white);
+    box-shadow: 0 0 0 0.6rem var(--glow);
+  }
+  .tube {
+    inset-block-start: 0.5rem;
+    inset-inline-start: 1.4rem;
+    inline-size: 5rem;
+    block-size: 0.45rem;
+    background: linear-gradient(to right, var(--mint-x) 0 6%, var(--white) 6% 94%, var(--mint-x) 94%);
+    box-shadow: 0 -0.3rem 0 -1px var(--mint-d);
+  }
+  .off .dark {
+    opacity: 0.6;
+  }
+  .sustainability .dark {
+    display: none;
+  }
+  .off .words {
+    color: var(--white);
+  }
+  .off.sustainability .words {
+    color: var(--deep);
+  }
+  .off .bulb::after {
+    background: var(--mint-x);
+    box-shadow: none;
+  }
+  .off .tube {
+    background: linear-gradient(to right, var(--teal-l) 0 6%, var(--mint-x) 6% 94%, var(--teal-l) 94%);
+  }
+  .strike .dark {
+    animation: strike 0.5s steps(1);
+  }
+  @keyframes strike {
+    0% {
+      opacity: 0.6;
+    }
+    16% {
+      opacity: 0.15;
+    }
+    30% {
+      opacity: 0.55;
+    }
+    58% {
+      opacity: 0;
+    }
+    72% {
+      opacity: 0.3;
+    }
+    84% {
+      opacity: 0;
+    }
+  }
+
+  .hoist {
+    grid-area: hoist;
+    position: relative;
+    z-index: 3;
+  }
+  /* The arm is bolted to the edge of the roof slab. */
+  .arm {
+    position: absolute;
+    inset-block-start: calc(var(--slab) * -1);
+    inset-inline: -0.6rem 0.8rem;
+    block-size: 0.5rem;
+    background: linear-gradient(var(--teal-l) 0 55%, var(--deep) 55%);
+  }
+  .arm::after {
+    content: '';
+    position: absolute;
+    inset-inline-end: 0;
+    inset-block-start: -0.35rem;
+    inline-size: 1.2rem;
+    margin-inline-end: 0;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--deep) 0 0.16rem, var(--yellow) 0.16rem 0.4rem, var(--deep) 0.4rem);
+  }
+  .well {
+    position: absolute;
+    inset: calc(var(--slab) * -0.5) 0 0;
+    container-type: size;
+    clip-path: inset(0 -3rem);
+  }
+  /* The rope is part of the basket, long enough for the whole drop. */
+  .basket {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: -0.3rem;
+    inline-size: 3.4rem;
+    transform: translateY(calc(100cqb * 0.42));
+  }
+  .basket::before {
+    content: '';
+    position: absolute;
+    inset-block-end: 100%;
+    left: calc(50% - 1.5px);
+    inline-size: 3px;
+    block-size: 200cqb;
+    background: var(--deep);
+  }
+
+  .entry {
+    grid-area: entry;
+    position: relative;
+    display: grid;
+    grid-template: auto var(--pave) / minmax(4rem, 0.4fr) minmax(0, 1.4fr);
+    column-gap: 1rem;
+    align-items: end;
+    padding-inline: var(--edge);
+    background:
+      linear-gradient(var(--mint-x) 0 4px, var(--mint-d) 4px) 0 100% / 100% var(--pave) no-repeat,
+      var(--white);
+  }
+  .door {
+    position: relative;
+    align-self: stretch;
+    padding-block-start: 1.4rem;
+  }
+  .door svg {
+    inline-size: 100%;
+    block-size: 100%;
+    max-block-size: 17rem;
+    overflow: visible;
+    position: relative;
+    inset-block-start: 0;
+  }
+  .entry .plate {
+    grid-column: 1 / -1;
+    align-self: center;
+    justify-self: start;
+  }
+  /* Brass, screwed to the wall. Names, not links. */
+  .bells {
+    position: relative;
+    margin-block: 1.6rem 1.5rem;
+    padding: 0.85rem 0.85rem 0.95rem;
+    background:
+      radial-gradient(circle at 0.6rem 0.6rem, var(--wood-d) 0.16rem, transparent 0.18rem),
+      radial-gradient(circle at calc(100% - 0.6rem) 0.6rem, var(--wood-d) 0.16rem, transparent 0.18rem),
+      radial-gradient(circle at 0.6rem calc(100% - 0.6rem), var(--wood-d) 0.16rem, transparent 0.18rem),
+      radial-gradient(circle at calc(100% - 0.6rem) calc(100% - 0.6rem), var(--wood-d) 0.16rem, transparent 0.18rem),
+      var(--wood);
+    border-radius: 0.4rem;
+    box-shadow:
+      -4px 5px 0 var(--wood-d),
+      -9px 11px 0 var(--mint-d);
+  }
+  .bells h3 {
+    margin-block-end: 0.4rem;
+    font-size: 1.45rem;
+    text-align: center;
+  }
+  .bells ul {
+    display: grid;
+    gap: 0.45rem;
+  }
+  .bells li {
+    display: grid;
+    grid-template-columns: 1.6rem minmax(0, 1fr);
+    align-items: center;
+    gap: 0.55rem;
+  }
+  .bells i {
+    inline-size: 1.6rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--white) 0 0.3rem, var(--red) 0.3rem 0.52rem, var(--deep) 0.52rem);
+  }
+  .bells .out i {
+    background: radial-gradient(circle, var(--wood-d) 0 0.3rem, var(--red-d) 0.3rem 0.52rem, var(--deep) 0.52rem);
+  }
+  /* A slip of paper behind a slot. */
+  .bells span {
+    padding: 0.1rem 0.6rem;
+    background: var(--white);
+    border-block-start: 3px solid var(--wood-d);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .ground {
+    grid-area: ground;
+    background:
+      repeating-linear-gradient(to left, var(--white) 0 3.2rem, var(--teal) 3.2rem 6.4rem) 0 0 / 100% var(--kerb) no-repeat,
+      var(--deep);
+  }
+
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .work {
+      --stairs: 6.5rem;
+      --strip: 5.5rem;
+      --slab: 1rem;
+    }
+    .room {
+      grid-template: minmax(15rem, auto) / minmax(0, 1fr) minmax(0, 1.05fr);
+    }
+    .art,
+    .words {
+      grid-row: 1;
+    }
+    .sustainability .room {
+      grid-template-rows: minmax(17rem, auto);
+    }
+    .words {
+      align-self: center;
+    }
+    .words {
+      grid-column: 1;
+    }
+    .art {
+      grid-column: 2;
+    }
+    .floor:nth-child(even) .art {
+      grid-column: 1;
+    }
+    .floor:nth-child(even) .words {
+      grid-column: 2;
+    }
+    .sustainability .words {
+      --foot: 5rem;
+      align-self: end;
+      margin-block-end: var(--foot);
+      margin-inline: 1.4rem;
+    }
+    h2:lang(en) {
+      line-height: 1;
+    }
+    .words h3:lang(en) {
+      font-size: 1.9rem;
+    }
+    .basket {
+      inline-size: 5rem;
+      inset-inline: 0;
+      margin-inline: auto;
+    }
+    .arm {
+      inset-inline: -0.8rem calc(50% - 0.6rem);
+    }
+    .entry {
+      grid-template-columns: 9rem minmax(0, 22rem);
+      column-gap: 2.5rem;
+    }
+  }
+
+  /* One screen, one building. The neighbour's blind wall carries the title, as blind walls do. */
+  @media (min-width: 60rem) {
+    .work {
+      --slab: clamp(0.8rem, 1.9svh, 1.15rem);
+      --wing: 30%;
+      --stairs: clamp(5.5rem, 8.6vw, 10rem);
+      --strip: clamp(4.5rem, 7vw, 8rem);
+      --pave: clamp(4rem, 8.6svh, 5.2rem);
+      --kerb: clamp(0.7rem, 1.7svh, 1.1rem);
+      --road: clamp(0.6rem, 2svh, 1.4rem);
+      --top: clamp(1.2rem, 3.4svh, 2.6rem);
+      --pad: clamp(1rem, 2vw, 2.4rem);
+    }
+    .stage {
+      grid-template: minmax(0, 1.42fr) repeat(3, minmax(0, 1fr)) var(--pave) calc(var(--kerb) + var(--road)) / var(--wing) minmax(0, 1fr) var(--strip);
+      grid-template-areas: 'wing four .' 'wing three hoist' 'wing two hoist' 'wing one hoist' 'pave pave pave' 'ground ground ground';
+      block-size: 100svh;
+      min-block-size: 40rem;
+      max-block-size: 72rem;
+    }
+    .gable {
+      display: block;
+      grid-area: wing;
+      margin-block-start: var(--top);
+      background:
+        linear-gradient(var(--white-d) 0 9px, transparent 9px),
+        linear-gradient(to right, var(--white-d) 0 10px, transparent 10px),
+        var(--white);
+    }
+    .stage::after {
+      content: '';
+      grid-area: pave;
+      background: linear-gradient(var(--mint-x) 0 4px, var(--mint-d) 4px);
+      z-index: -1;
+    }
+    .head {
+      grid-area: wing;
+      padding: calc(var(--top) + clamp(1rem, 3svh, 2rem)) var(--pad) 0 var(--pad);
+      padding-inline-start: var(--edge);
+    }
+    h2 {
+      font-size: min(7.1vw, 13.6svh, 8.4rem);
+      line-height: 1.02;
+    }
+    h2:lang(en) {
+      font-size: min(6.3vw, 11.2svh, 7.6rem);
+      line-height: 0.96;
+    }
+    .head p {
+      margin-block-start: clamp(0.5rem, 1.8svh, 1.2rem);
+      font-size: clamp(1.0625rem, min(1.32vw, 2.3svh), 1.375rem);
+      line-height: 1.65;
+    }
+    .floor {
+      min-block-size: 0;
+      grid-template-rows: minmax(0, 1fr);
+    }
+    .stairs svg + svg {
+      display: none;
+    }
+    .floor.sustainability {
+      padding-block-start: 0;
+    }
+    .room {
+      grid-template: minmax(0, 1fr) / minmax(0, 0.9fr) minmax(0, 1fr);
+    }
+    .words {
+      grid-column: 1;
+    }
+    .art {
+      grid-column: 2;
+    }
+    .floor:nth-child(even) .room {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    }
+    .floor:nth-child(even) .art {
+      grid-column: 1;
+    }
+    .floor:nth-child(even) .words {
+      grid-column: 2;
+    }
+    .art,
+    .words {
+      grid-row: 1;
+      min-block-size: 0;
+    }
+    .art {
+      padding: clamp(0.5rem, 1.6svh, 1rem) 0 0;
+    }
+    .words {
+      align-self: center;
+      padding: 0.2rem 1rem 0.2rem 1.2rem;
+      padding-inline: clamp(1rem, 2.2vw, 2.4rem) 1.4rem;
+    }
+    .words {
+      container-type: inline-size;
+    }
+    .words h3 {
+      font-size: min(13.6cqi, 5.4svh, 3.2rem);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    .words h3:lang(en) {
+      font-size: min(9.2cqi, 4.8svh, 2.8rem);
+    }
+    .words p {
+      font-size: clamp(1rem, min(1.28vw, 2.2svh), 1.3rem);
+      line-height: 1.55;
+    }
+    .empowerment .words {
+      margin: 0;
+      margin-inline: 0.6rem clamp(1rem, 2.4vw, 2.6rem);
+      padding: 0.4rem 1rem 0.6rem;
+    }
+    .sustainability .room {
+      grid-template-rows: minmax(0, 1fr);
+    }
+    .sustainability .art {
+      padding-block-start: var(--top);
+    }
+    .sustainability .words {
+      --foot: clamp(1.4rem, 5svh, 3.2rem);
+      margin: 0 0 var(--foot);
+      margin-inline: 1.6rem 1.4rem;
+      padding: 0.6rem 1.1rem 1.1rem;
+      align-self: end;
+    }
+    .hatch {
+      inset-inline: 0 0.8rem;
+      inset-inline-end: 0.8rem;
+      block-size: 58%;
+      background:
+        linear-gradient(var(--white) 0 0.7rem, transparent 0.7rem),
+        linear-gradient(var(--teal), var(--teal)) 50% 100% / 2.6rem 72% no-repeat,
+        linear-gradient(to right, var(--mint-d) 0 0.6rem, var(--white-d) 0.6rem);
+    }
+    .bulb {
+      display: block;
+      inset-inline-start: 52%;
+    }
+    .tube {
+      inset-inline-start: 24%;
+      inline-size: 7rem;
+    }
+    .arm {
+      inset-inline: -1.4rem calc(50% - 0.6rem);
+    }
+    .basket {
+      inline-size: min(76%, 5.4rem);
+      inset-inline: 0;
+      margin-inline: auto;
+      transform: translateY(calc(100cqb * 0.34));
+    }
+    .entry {
+      grid-area: wing / wing / pave / wing;
+      align-self: end;
+      grid-template-rows: auto var(--pave);
+      grid-template-columns: minmax(3.6rem, 1fr) minmax(0, 15.8rem);
+      padding-inline: var(--edge) var(--pad);
+      background: none;
+    }
+    .door {
+      padding: 0;
+    }
+    .door svg {
+      position: absolute;
+      inset: 0;
+      max-block-size: none;
+    }
+    .bells {
+      margin-block: 0 clamp(0.8rem, 2.4svh, 1.6rem);
+      padding: clamp(0.5rem, 1.5svh, 0.9rem) 0.8rem clamp(0.6rem, 1.6svh, 1rem);
+    }
+    .bells ul {
+      gap: clamp(0.2rem, 0.8svh, 0.5rem);
+    }
+    .bells h3 {
+      margin-block-end: 0.3rem;
+      font-size: 1.35rem;
+    }
+  }
+  /* Small laptops: give the rooms every bit of width. */
+  @media (min-width: 60rem) and (max-width: 79.99rem) {
+    .work {
+      --wing: 20.5rem;
+      --stairs: 4.6rem;
+      --strip: 4rem;
+      --pad: 0.9rem;
+    }
+    .room {
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    }
+    .floor:nth-child(even) .room {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    }
+    .words {
+      padding-inline: 1rem 0.3rem;
+    }
+    .words h3:lang(en) {
+      font-size: min(8.8cqi, 4.8svh);
+    }
+    .sustainability .words {
+      margin-inline: 1.2rem 1rem;
+      padding: 0.4rem 0.8rem 0.9rem;
+    }
+    .empowerment .words {
+      margin-inline: 0.2rem 0.8rem;
+      padding: 0.3rem 0.8rem 0.5rem;
+    }
+    .bells {
+      margin-inline-start: -0.4rem;
+    }
+    .bulb {
+      inset-inline-start: 58%;
+    }
+  }
+  @media (min-width: 60rem) and (max-height: 48rem) {
+    h2 {
+      font-size: min(6.4vw, 11.6svh);
+    }
+    h2:lang(en) {
+      font-size: min(5.8vw, 9.4svh);
+    }
+    .bells span {
+      line-height: 1.45;
+      padding-block: 0;
+    }
+  }
+
+  /* The climb. Keep in step with work.ts. */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 60rem) and (min-height: 40rem) {
+    :global(.js) .work {
+      block-size: calc(min(100svh, 72rem) + 130svh);
+    }
+    :global(.js) .stage {
+      position: sticky;
+      inset-block-start: 0;
+    }
+  }
+</style>

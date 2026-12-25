@@ -1,0 +1,100 @@
+---
+/** The reading style for the body of a Markdown entry. The colours come from the paper it is printed on. */
+interface Props {
+  class?: string;
+}
+---
+
+<div class:list={['prose', Astro.props.class]}><slot /></div>
+
+<style is:global>
+  .prose {
+    --rule: var(--orange);
+    max-inline-size: 38rem;
+    font-size: clamp(1.125rem, 1.02rem + 0.4vw, 1.3125rem);
+    line-height: 1.9;
+    overflow-wrap: anywhere;
+  }
+  .prose:lang(en) {
+    line-height: 1.7;
+  }
+  .prose > * + * {
+    margin-block-start: 1.15em;
+  }
+  .prose :is(h2, h3, h4) {
+    margin-block-start: 1.5em;
+    line-height: var(--lh-sign);
+  }
+  .prose h2 {
+    font-size: var(--t-sign-s);
+  }
+  .prose :is(h3, h4) {
+    font-size: 1.375rem;
+  }
+  .prose :is(h2, h3, h4) + * {
+    margin-block-start: 0.45em;
+  }
+  .prose :is(ul, ol) {
+    display: grid;
+    gap: 0.5em;
+    padding-inline-start: 1.7em;
+  }
+  .prose ul > li {
+    position: relative;
+  }
+  /* A brush mark, not a dot. */
+  .prose ul > li::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0.85em;
+    inset-inline-start: -1.45em;
+    inline-size: 0.85em;
+    block-size: 5px;
+    background: var(--rule);
+  }
+  .prose ol {
+    list-style: decimal;
+  }
+  .prose ol > li::marker {
+    font-family: var(--font-sign);
+    font-size: 1.15em;
+  }
+  .prose a {
+    /* A bare address inside Arabic keeps its last slash at its end. */
+    unicode-bidi: plaintext;
+    font-weight: 700;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.35em;
+    text-decoration-color: var(--rule);
+  }
+  .prose a:hover {
+    text-decoration-thickness: 6px;
+  }
+  .prose blockquote {
+    padding: 0.4rem 1.2rem;
+    border-inline-start: 0.6rem solid var(--rule);
+    font-size: 1.1em;
+    font-weight: 700;
+  }
+  .prose img {
+    inline-size: 100%;
+    block-size: auto;
+  }
+  .prose hr {
+    inline-size: 6rem;
+    margin-inline: 0 auto;
+    border: 0;
+    border-block-start: 5px solid var(--rule);
+  }
+  .prose table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    line-height: 1.6;
+  }
+  .prose :is(th, td) {
+    padding: 0.5rem 0.9rem;
+    border-block-end: 3px solid var(--rule);
+    text-align: start;
+  }
+</style>

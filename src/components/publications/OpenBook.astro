@@ -1,0 +1,331 @@
+---
+/** The publication, taken off the shelf and opened on the reading table. */
+import DeskThings from '~/components/art/DeskThings.astro';
+import Cover from '~/components/art/covers/Cover.astro';
+import { useUi, type Locale } from '~/i18n';
+import { mailto, type Item } from '~/lib/content';
+import Prose from './Prose.astro';
+import { onDate } from './date';
+import type { PublicationsCopy } from './shape';
+
+interface Props {
+  copy: PublicationsCopy;
+  locale: Locale;
+  item: Item<'publications'>;
+}
+const { copy, locale, item } = Astro.props;
+const t = useUi(locale);
+/** The source is the name of a report in another language, or an address. */
+const isUrl = item.source ? /^https?:\/\/\S+$/i.test(item.source) && URL.canParse(item.source) : false;
+const foreign = item.source && !/[؀-ۿ]/.test(item.source);
+---
+
+<section class="table" aria-labelledby="book-title">
+  <DeskThings kind="tea" class="thing tea" />
+  <DeskThings kind="glasses" class="thing glasses" />
+  <div class="book" data-book-open>
+    <i class="pages" aria-hidden="true"></i>
+    <div class:list={['plate-page', item.category]} data-turning aria-hidden="true">
+      <div class="art"><Cover item={item} /></div>
+    </div>
+    <article class="page">
+      <p class="kind">{t.categories[item.category]}</p>
+      <h1 id="book-title">{item.title}</h1>
+      {item.publishDate && <p class="date">{copy.published} <time datetime={item.publishDate.toISOString().slice(0, 10)}>{onDate(item.publishDate, locale)}</time></p>}
+      <p class="sum">{item.summary}</p>
+      <Prose><slot /></Prose>
+      {item.source && (
+        <dl class="source">
+          <dt>{copy.source}</dt>
+          <dd>
+            {isUrl ? <a class="ltr" href={item.source}>{item.source.replace(/^https?:\/\/(www\.)?/, '')}</a> : <span class:list={{ ltr: foreign }} lang={foreign ? 'en' : undefined}>{item.source}</span>}
+          </dd>
+        </dl>
+      )}
+    </article>
+  </div>
+
+  {!item.links.some((l) => l.kind === 'file') && (
+    <div class="post">
+      <DeskThings kind="pencil" class="thing pencil" />
+      <div class="envelope">
+        <svg class="stamp" viewBox="0 0 90 104" aria-hidden="true" focusable="false">
+          <path fill="#fff" d="M0 0h90v104H0z"></path>
+          <path fill="#ff7a1a" d="M8 8h74v88H8z"></path>
+          <circle cx="45" cy="60" r="24" fill="#ffc533"></circle>
+          <path fill="#0c4f55" d="M8 62h74v34H8z"></path>
+          <path fill="#fff" d="M26 44q19-14 38 0v34q-19-12-38 0z"></path>
+          <path fill="#d3e6df" d="M26 44q10-7 19-7v36q-9 0-19 5z"></path>
+        </svg>
+        <p>{copy.requestText}</p>
+        <a class="plate" href={mailto(`${t.requestSubject} ${item.title}`)}>{t.requestCopy}</a>
+      </div>
+    </div>
+  )}
+</section>
+
+<script>
+  import './open-book';
+</script>
+
+<style>
+  .table {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: calc(var(--head) + 0.6rem) calc(var(--edge) * 0.6) 3.4rem;
+    /* Long boards. */
+    background:
+      linear-gradient(transparent calc(100% - 1.6rem), var(--wood-d) 0),
+      repeating-linear-gradient(transparent 0 calc(9.4rem - 4px), #dc9a40 calc(9.4rem - 4px) 9.4rem),
+      var(--wood);
+  }
+  .table :global(.thing) {
+    position: absolute;
+    z-index: -1;
+    block-size: auto;
+  }
+  .table :global(.tea) {
+    display: none;
+  }
+  .table :global(.glasses) {
+    display: none;
+  }
+  .book {
+    position: relative;
+    max-inline-size: 80rem;
+    margin-inline: auto;
+    border-radius: 0.3rem;
+    background: var(--teal);
+    box-shadow: -8px 12px 0 var(--wood-d);
+    padding: 0.5rem;
+  }
+  .pages {
+    display: none;
+  }
+  .plate-page {
+    --paint: var(--mint);
+    --dots: var(--mint-d);
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 1.6rem 1rem 0;
+    /* End paper: rows of arches, like a street of shop fronts. */
+    background:
+      radial-gradient(circle at 50% 100%, transparent 0 0.75rem, var(--dots) 0.8rem 1.15rem, transparent 1.2rem) 0 0 / 2.6rem 1.5rem,
+      var(--paint);
+  }
+  .plate-page.reading {
+    --paint: var(--yellow);
+    --dots: var(--glow);
+  }
+  .plate-page.research {
+    --paint: var(--red);
+    --dots: var(--red-l);
+  }
+  .plate-page.policy {
+    --paint: var(--orange);
+    --dots: var(--orange-m);
+  }
+  .plate-page.report {
+    --paint: var(--teal-l);
+    --dots: var(--teal);
+  }
+  .plate-page.booklet {
+    --paint: var(--glow);
+    --dots: var(--yellow);
+  }
+  .art {
+    inline-size: 9.8rem;
+    margin-block-end: -1.4rem;
+    box-shadow: -8px 8px 0 rgb(4 23 25 / 0.35);
+    z-index: 1;
+  }
+  .page {
+    position: relative;
+    padding: 2.6rem 1.1rem 2.2rem;
+    background: var(--white);
+  }
+  .kind {
+    inline-size: fit-content;
+    margin-block-end: 0.6rem;
+    padding: 0.05rem 0.8rem 0.15rem;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 700;
+    transform: rotate(-1.5deg);
+  }
+  h1 {
+    font-size: clamp(1.9rem, 8.6vw, 2.6rem);
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+  }
+  h1:lang(en) {
+    font-size: clamp(1.7rem, 7.6vw, 2.4rem);
+    line-height: 1.08;
+  }
+  .date {
+    margin-block-start: 0.5rem;
+    font-weight: 600;
+    color: var(--teal);
+  }
+  .sum {
+    overflow-wrap: anywhere;
+    max-inline-size: 38rem;
+    margin-block: 0.9rem 1.3rem;
+    padding-block-end: 1.3rem;
+    border-block-end: 4px solid var(--deep);
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.08);
+  }
+  .source {
+    max-inline-size: 38rem;
+    margin-block-start: 1.8rem;
+    padding: 0.8rem 1rem 0.9rem;
+    background: var(--mint);
+    line-height: 1.6;
+  }
+  .source dt {
+    font-weight: 800;
+  }
+  .source .ltr {
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  .post {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    max-inline-size: 46rem;
+    margin: 2.6rem auto 0;
+  }
+  .table :global(.pencil) {
+    inset-block-start: -2.1rem;
+    inset-inline-end: -1rem;
+    inline-size: 11rem;
+  }
+  .envelope {
+    position: relative;
+    inline-size: 100%;
+    padding: 1.8rem 1.4rem 1.7rem;
+    /* Air mail edge, and the flap folded behind. */
+    border: 0.7rem solid transparent;
+    background:
+      linear-gradient(var(--white), var(--white)) padding-box,
+      repeating-linear-gradient(-45deg, var(--red) 0 1rem, var(--white) 1rem 2rem, var(--teal-l) 2rem 3rem, var(--white) 3rem 4rem) border-box;
+    box-shadow: -7px 9px 0 var(--wood-d);
+    transform: rotate(-1.2deg);
+  }
+  .stamp {
+    float: inline-end;
+    inline-size: 4.3rem;
+    block-size: auto;
+    margin-inline-start: 1rem;
+    box-shadow: 0 0 0 3px var(--mint-d);
+    transform: rotate(4deg);
+  }
+  .envelope p {
+    margin-block-end: 1.1rem;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.12);
+  }
+
+  @media (min-width: 40rem) {
+    .art {
+      inline-size: 13rem;
+    }
+    .page {
+      padding: 3rem 2.6rem 3rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .table {
+      padding: calc(var(--head) + 1.2rem) var(--edge) 5rem;
+    }
+    .table :global(.tea) {
+      display: block;
+      inset-block-end: 3.4rem;
+      inset-inline-start: max(2rem, 50vw - 42rem);
+      inline-size: 11rem;
+    }
+    .table :global(.glasses) {
+      display: block;
+      inset-block-end: 5.6rem;
+      inset-inline-end: max(2rem, 50vw - 42rem);
+      inline-size: 16rem;
+    }
+    .book {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+      padding: 0.8rem 1.6rem 1rem;
+      perspective: 2400px;
+      box-shadow: -10px 16px 0 var(--wood-d);
+    }
+    /* The other leaves, seen at both edges. */
+    .pages {
+      display: block;
+      position: absolute;
+      inset: 0.8rem 0.8rem 1rem;
+      background: repeating-linear-gradient(90deg, var(--white) 0 3px, var(--mint-d) 3px 5px);
+    }
+    .plate-page {
+      place-items: start center;
+      padding: 3.4rem 2rem;
+    }
+    /* A long text is read with the cover still in sight. */
+    .art {
+      position: sticky;
+      inset-block-start: 3.4rem;
+      inline-size: min(64%, 23rem);
+      margin: 0;
+      box-shadow: -12px 12px 0 rgb(4 23 25 / 0.35);
+    }
+    .page {
+      min-block-size: min(46vw, 40rem);
+      padding: 3rem clamp(2rem, 4vw, 4.4rem) 3.2rem;
+      padding-inline-start: clamp(3rem, 5vw, 5.4rem);
+    }
+    /* The fold: paper goes down into it in two steps. */
+    .page::before,
+    .plate-page::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      inline-size: 2rem;
+      background: linear-gradient(to left, var(--mint-d) 0 35%, var(--mint) 35%);
+    }
+    .page:lang(en)::before {
+      background: linear-gradient(to right, var(--mint-d) 0 35%, var(--mint) 35%);
+    }
+    .plate-page::after {
+      inset-inline: auto 0;
+      background: linear-gradient(to right, rgb(4 23 25 / 0.4) 0 35%, rgb(4 23 25 / 0.2) 35%);
+    }
+    .plate-page:lang(en)::after {
+      background: linear-gradient(to left, rgb(4 23 25 / 0.4) 0 35%, rgb(4 23 25 / 0.2) 35%);
+    }
+    h1 {
+      font-size: clamp(2.1rem, 3.2vw, 3.3rem);
+    }
+    h1:lang(en) {
+      font-size: clamp(2rem, 2.9vw, 3rem);
+    }
+    .post {
+      margin-block-start: 4rem;
+    }
+    .envelope {
+      padding: 2rem 2.2rem;
+    }
+    .stamp {
+      inline-size: 6rem;
+    }
+    .table :global(.pencil) {
+      inset-block-start: -2.6rem;
+      inline-size: 17rem;
+    }
+  }
+</style>

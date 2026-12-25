@@ -1,0 +1,19 @@
+---
+/** Spoked cart wheel, radius 50. An SVG group; light and shade are left off because it turns. */
+interface Props {
+  cx?: number;
+  cy?: number;
+}
+const { cx = 50, cy = 50 } = Astro.props;
+const spokes = Array.from({ length: 5 }, (_, i) => i * 36);
+---
+
+<g transform={`translate(${cx} ${cy})`}>
+  <circle r="45" fill="none" stroke="#08292c" stroke-width="10"></circle>
+  <circle r="37" fill="none" stroke="#ffc533" stroke-width="6"></circle>
+  {spokes.map((a) => <path stroke="#fff" stroke-width="4.500" transform={`rotate(${a})`} d="M0-36V36" />)}
+  <circle r="12" fill="#c8371f"></circle>
+  <circle r="5" fill="#ffc533"></circle>
+  <!-- one patched spot, so that you can see it turn -->
+  <path fill="none" stroke="#c8371f" stroke-width="6" d="M-10-35.600A37 37 0 0 1 10-35.600"></path>
+</g>

@@ -1,0 +1,34 @@
+---
+/**
+ * What the browser needs to know about page changes before it draws the first frame.
+ * Best placed in <head>: Chrome gives up on the transition when the rule below is still on its way
+ * in a style sheet file. From the header it works most of the time. Printing it twice does no harm.
+ * The look of both transitions is in base.css; the reader's place is kept by place.ts.
+ */
+---
+
+<style is:inline>
+  @view-transition { navigation: auto; }
+  @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+</style>
+<script is:inline>
+  // The page came from its twin in the other language: turn it like the plate that was pressed.
+  (() => {
+    const start = (change) => {
+      const from = window.navigation?.activation?.from?.url;
+      const root = document.documentElement;
+      if (!change || !from || root.dataset.turn) return;
+      const [a, b] = [new URL(from), location].map((u) => /\/(ar|en)(\/.*)$/.exec(u.pathname));
+      if (!a || !b || a[1] === b[1] || a[2] !== b[2]) return;
+      root.dataset.turn = b[1];
+      // The new side waits edge-on until the page has been put at the reader's place.
+      if (document.readyState === 'loading') {
+        root.dataset.wait = '';
+        addEventListener('DOMContentLoaded', () => delete root.dataset.wait, { once: true });
+      }
+      change.finished.catch(() => {}).finally(() => delete root.dataset.turn);
+    };
+    if (document.activeViewTransition) start(document.activeViewTransition);
+    addEventListener('pagereveal', (e) => start(e.viewTransition));
+  })();
+</script>

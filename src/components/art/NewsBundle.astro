@@ -1,0 +1,46 @@
+---
+/** Today's papers, tied with string, fresh from the press. (x, y) is the middle of the foot. */
+import type { Paint } from './news-paints';
+interface Props {
+  x: number;
+  y: number;
+  rows: number;
+  /** Colours of the picture on the front page and of the string. */
+  pop: Paint['pop'];
+  string?: Paint['pop'];
+  scale?: number;
+}
+const { x, y, rows, pop, string = ['#c8371f', '#8f2210'], scale = 1 } = Astro.props;
+const H = 11;
+const top = -rows * H;
+const layers = Array.from({ length: rows }, (_, r) => ({ at: -(r + 1) * H, out: ((r * 5) % 4) - 1.5, tint: r % 3 === 1 }));
+---
+
+<g transform={`translate(${x} ${y}) scale(${scale})`}>
+  <path fill="#041719" opacity="0.35" d="M-80-3H62L52 9H-96z"></path>
+  {
+    layers.map((l) => (
+      <>
+        <path fill={l.tint ? '#d9f0e6' : '#fff'} d={`M${-66 + l.out} ${l.at}h132v${H - 1.5}h-132z`} />
+        <path fill={l.tint ? '#7fb3a4' : '#aed3c5'} d={`M${-66 + l.out} ${l.at}h30v${H - 1.5}h-30zM${-66 + l.out} ${l.at + H - 4}h132v2.5h-132z`} />
+        <path fill="#083b40" d={`M${-66 + l.out} ${l.at + H - 1.5}h132v1.5h-132z`} />
+      </>
+    ))
+  }
+  <g transform={`translate(0 ${top})`}>
+    <path fill="#d3e6df" d="M-66 0L-50-34h102L66 0z"></path>
+    <path fill="#fff" d="M-44 0L-32-34h84L66 0z"></path>
+    <!-- front page, lying down -->
+    <path fill="#08292c" d="M-43-31h86l3 7h-92z"></path>
+    <path fill={pop[1]} d="M-48-20h40l-1.500 16h-46z"></path>
+    <path fill={pop[0]} d="M-38-20h30l-1.500 16h-32z"></path>
+    <path fill="#7fb3a4" d="M10-20h37l1.500 3.500H10zM10-13.500h40l1.500 3.500H10zM10-7h42l1.500 3.500H10z"></path>
+    <!-- string over the top, and its bow -->
+    <path fill={string[0]} d="M-1-34h5L6 0h-7z"></path>
+    <path fill={string[1]} d="M-1-34h2L1 0h-2.500z"></path>
+  </g>
+  <path fill={string[1]} d={`M-1.500 ${top}h7.500V-1h-7.500z`}></path>
+  <path fill={string[0]} d={`M1.500 ${top}H6V-1H1.500z`}></path>
+  <path fill={string[1]} d={`M2 ${top}q-24-15-28-2 5 10 28 2z`}></path>
+  <path fill={string[0]} d={`M2 ${top}q24-16 29-3-5 11-29 3zM2 ${top}l-10 14 5 2 6-14zM3 ${top}l13 11 4-4-15-9z`}></path>
+</g>

@@ -1,0 +1,363 @@
+---
+/**
+ * The entrance hall. The door itself is behind the visitor: it is only seen as light on the wall.
+ * Three things hang on the rail, one for every way in, and each is a link to its part of the page.
+ */
+import CrewPeg from '~/components/art/CrewPeg.astro';
+import Sneaker from '~/components/art/Sneaker.astro';
+import { useUi, type Locale } from '~/i18n';
+import type { JoinCopy } from './shape';
+
+interface Props {
+  copy: JoinCopy;
+  locale: Locale;
+  partnerId: string;
+}
+const { copy, locale, partnerId } = Astro.props;
+const ways = [
+  { kind: 'apron', to: 'volunteer', text: copy.volunteer.title },
+  { kind: 'jacket', to: 'careers', text: copy.careers.title },
+  { kind: 'keys', to: partnerId, text: copy.partner.title },
+] as const;
+---
+
+<section class="hall" data-hall aria-labelledby="hall-title">
+  <div class="light" aria-hidden="true">
+    <svg viewBox="0 0 640 900" preserveAspectRatio="none" focusable="false" data-light>
+      <!-- The daylight that comes in through a double door with a fanlight. -->
+      <path fill="#ffc533" d="M0 262A320 250 0 0 1 640 262z"></path>
+      <path fill="#ffc533" d="M0 284h640v616H0z"></path>
+      <path fill="none" stroke="#ff7a1a" stroke-width="16" d="M320 262V0M320 262L78 80M320 262L562 80M150 262a170 134 0 0 1 340 0"></path>
+    </svg>
+    <!-- Somebody small is waiting in the doorway. -->
+    <svg class="visitor" viewBox="0 0 170 190" focusable="false">
+      <path fill="#e79d16" d="M22 190Q8 128 40 88 34 74 34 58L32 18 56 38q12-4 26 0l24-20-2 40q0 18-8 30 34 42 22 102z"></path>
+      <path fill="none" stroke="#e79d16" stroke-width="15" stroke-linecap="round" d="M104 182q46 2 42-38-2-26 14-34"></path>
+    </svg>
+  </div>
+
+  <div class="words">
+    <h1 id="hall-title">{copy.title}</h1>
+    <p>{copy.lead}</p>
+  </div>
+
+  <nav class="ways" aria-label={useUi(locale).nav.involved}>
+    <i class="rail" aria-hidden="true"></i>
+    <ul>
+      {
+        ways.map((w) => (
+          <li class={w.kind}>
+            <a href={`#${w.to}`} data-hung>
+              <CrewPeg kind={w.kind} class="thing" />
+              <span class="word">{w.text}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+
+  <div class="seat" aria-hidden="true">
+    <Sneaker class="shoe" /><Sneaker class="shoe" />
+    <i class="plank"></i>
+  </div>
+  <div class="floor" aria-hidden="true"></div>
+</section>
+
+<script>
+  import './hall';
+</script>
+
+<style>
+  .hall {
+    --floor: 4.6rem;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    align-content: start;
+    min-block-size: min(48rem, 100svh);
+    padding: calc(var(--head) + 5.2rem) var(--edge) calc(var(--floor) + 0.6rem);
+    background: var(--orange);
+    color: var(--deep);
+  }
+  /* The light always leans the same way: down and to the left. */
+  .light {
+    position: absolute;
+    z-index: -2;
+    inset-block: -7.5rem 0;
+    left: 14%;
+    right: 3%;
+    transform: skewX(-9deg);
+    transform-origin: 100% 0;
+  }
+  .light svg {
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+    transform-origin: 100% 0;
+  }
+  .light .visitor {
+    position: absolute;
+    inset-block-end: var(--floor);
+    right: 12%;
+    inline-size: 5.4rem;
+    block-size: auto;
+  }
+
+  h1 {
+    max-inline-size: 7em;
+    font-size: clamp(3.2rem, 17.4vw, 7rem);
+    line-height: 1.12;
+  }
+  :lang(en) h1 {
+    font-size: clamp(2.9rem, 16vw, 6rem);
+    line-height: 0.98;
+  }
+  .words p {
+    max-inline-size: 26rem;
+    margin-block-start: 0.7rem;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.15);
+  }
+
+  .ways {
+    position: relative;
+    margin-block-start: 1.3rem;
+  }
+  .rail {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: calc(var(--edge) * -1);
+    block-size: 1.5rem;
+    background: linear-gradient(#ffe0a3 0 0.25rem, var(--wood) 0.25rem 1.05rem, var(--wood-d) 1.05rem);
+    box-shadow: 0 0.5rem 0 var(--orange-d);
+  }
+  ul {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1.1fr 1.16fr 1fr;
+    gap: 0.35rem;
+    align-items: start;
+    padding-block-start: 0.3rem;
+  }
+  li {
+    container-type: inline-size;
+    position: relative;
+  }
+  /* The peg. */
+  li::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    left: calc(50% - 0.45rem);
+    inline-size: 0.9rem;
+    block-size: 0.9rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 64% 34%, var(--white) 0 22%, var(--red) 24% 60%, var(--red-d) 62%);
+  }
+  .jacket {
+    margin-block-start: 0;
+  }
+  a {
+    position: relative;
+    display: block;
+    text-decoration: none;
+    transform-origin: 50% 0.45rem;
+    border-radius: var(--r);
+  }
+  li :global(.thing) {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+  /* On a phone the words are a little board pinned over the cloth. */
+  .word {
+    position: absolute;
+    inset-block-start: 58%;
+    left: -1%;
+    right: -1%;
+    display: grid;
+    place-content: center;
+    min-block-size: 4.1rem;
+    padding: 0.3rem 0.2rem;
+    border-radius: 0.2rem;
+    background: var(--white);
+    box-shadow: 0 5px 0 var(--mint-x);
+    font: 400 1.36rem/1.12 var(--font-sign);
+    text-align: center;
+    text-wrap: balance;
+  }
+  :lang(en) .word {
+    font-size: 1.25rem;
+    line-height: 1.02;
+  }
+  .jacket .word {
+    rotate: 2deg;
+  }
+  .keys .word {
+    rotate: -4deg;
+  }
+  a:is(:hover, :focus-visible) {
+    animation: swing 1.5s ease-out;
+  }
+  a:is(:hover, :focus-visible) .word {
+    text-decoration: underline;
+    text-decoration-thickness: 4px;
+    text-underline-offset: 0.16em;
+    text-decoration-color: var(--orange);
+  }
+  @keyframes swing {
+    18% { transform: rotate(6deg); }
+    40% { transform: rotate(-4.500deg); }
+    60% { transform: rotate(2.600deg); }
+    80% { transform: rotate(-1.200deg); }
+  }
+
+  .seat {
+    display: none;
+  }
+  /* Red cement tiles, and the light goes on over them. */
+  .floor {
+    position: absolute;
+    z-index: -1;
+    inset: auto 0 0;
+    block-size: var(--floor);
+    background:
+      linear-gradient(var(--red-d) 0 0.5rem, transparent 0.5rem calc(100% - 0.8rem), var(--white) calc(100% - 0.8rem) calc(100% - 0.3rem), var(--mint-x) calc(100% - 0.3rem)),
+      repeating-linear-gradient(100deg, transparent 0 calc(5rem - 3px), var(--red-d) calc(5rem - 3px) 5rem),
+      var(--red);
+  }
+
+  /* From a tablet up the words are printed on the things themselves. */
+  @media (min-width: 40rem) {
+    .hall {
+      padding-block-start: calc(var(--head) + 8.4rem);
+    }
+    .word,
+    :lang(en) .word {
+      inset-block: 41% 13%;
+      left: 11%;
+      right: 9%;
+      min-block-size: 0;
+      background: none;
+      box-shadow: none;
+      font-size: 22cqi;
+      color: var(--white);
+    }
+    :lang(en) .word {
+      font-size: 16cqi;
+    }
+    .jacket .word {
+      inset-block: 32% 18%;
+      left: 24%;
+      right: 21%;
+      rotate: none;
+      font-size: 18.5cqi;
+      color: var(--teal);
+    }
+    :lang(en) .jacket .word {
+      font-size: 14.5cqi;
+    }
+    .keys .word {
+      inset-block: 56% 12%;
+      left: 21%;
+      right: 21%;
+      font-size: 20cqi;
+    }
+    :lang(en) .keys .word {
+      font-size: 14cqi;
+    }
+    a:is(:hover, :focus-visible) .word {
+      text-decoration-color: var(--yellow);
+    }
+    .jacket a:is(:hover, :focus-visible) .word {
+      text-decoration-color: var(--orange);
+    }
+  }
+  @media (min-width: 60rem) {
+    .hall {
+      --floor: clamp(5rem, 12svh, 7.4rem);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.62fr);
+      column-gap: clamp(1.5rem, 2.5vw, 4rem);
+      min-block-size: min(100svh, 62rem);
+      padding-block: calc(var(--head) + 1rem) calc(var(--floor) + 1rem);
+      padding-inline: max(var(--edge), calc((100% - var(--wide)) / 2));
+    }
+    .light {
+      inset-inline-start: 2%;
+      left: auto;
+      right: auto;
+      inline-size: 45%;
+    }
+    :lang(en) .light {
+      inset-inline-start: 6%;
+    }
+    .words {
+      align-self: start;
+      padding-block-start: clamp(4.5rem, 13svh, 8rem);
+    }
+    h1 {
+      font-size: min(8.6vw, 8.6rem, 21svh);
+    }
+    :lang(en) h1 {
+      font-size: min(7.6vw, 7.6rem, 19svh);
+    }
+    .ways {
+      margin-block-start: 0.6rem;
+      align-self: start;
+    }
+    .rail {
+      block-size: 2.1rem;
+      inset-inline: -1.5rem calc(-50vw);
+      background: linear-gradient(#ffe0a3 0 0.35rem, var(--wood) 0.35rem 1.5rem, var(--wood-d) 1.5rem);
+    }
+    ul {
+      gap: clamp(0.8rem, 1.6vw, 2rem);
+      padding-block-start: 0.5rem;
+    }
+    li :global(.thing) {
+      /* Long enough to reach the bench, never longer than the wall. */
+      max-block-size: calc(100svh - var(--head) - var(--floor) - 6.5rem);
+      min-block-size: 24rem;
+    }
+    .seat {
+      position: absolute;
+      inset-block-end: calc(var(--floor) - 2.4rem);
+      inset-inline-end: max(var(--edge), calc((100% - var(--wide)) / 2));
+      display: block;
+      inline-size: clamp(24rem, 46vw, 46rem);
+    }
+    .seat :global(.shoe) {
+      inline-size: 24%;
+      block-size: auto;
+      margin-inline-start: 54%;
+    }
+    /* The other one of the pair, kicked off a little further on. */
+    .seat :global(.shoe + .shoe) {
+      position: absolute;
+      z-index: -1;
+      inset-block-start: -0.3rem;
+      inset-inline-start: 14%;
+    }
+    .plank {
+      display: block;
+      block-size: 5.6rem;
+      background:
+        linear-gradient(#ffe0a3 0 0.7rem, var(--wood) 0.7rem 1.5rem, var(--wood-d) 1.5rem 1.8rem, transparent 1.8rem),
+        linear-gradient(90deg, var(--wood-d) 40%, var(--wood) 40%) 8% 0 / 1.2rem 100% no-repeat,
+        linear-gradient(90deg, var(--wood-d) 40%, var(--wood) 40%) 92% 0 / 1.2rem 100% no-repeat;
+    }
+  }
+  /* A low window: no room for the shoes under the hooks, nor for the cat under the words. */
+  @media (min-width: 60rem) and (max-height: 43rem) {
+    .light .visitor {
+      display: none;
+    }
+    .seat :global(.shoe) {
+      display: none;
+    }
+  }
+</style>

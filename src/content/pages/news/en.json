@@ -1,0 +1,21 @@
+{
+  "seo": {
+    "title": "News",
+    "description": "The latest news and events from Zed Foundation."
+  },
+  "title": "News from the street",
+  "lead": "What’s happening at Zed, as it happens.",
+  "emptyTitle": "The paper is still at the printer’s",
+  "emptyText": "Our first story will appear here soon. Until then, follow us on Facebook.",
+  "emptyAction": "Follow us on Facebook",
+  "emptySecond": "Read our publications",
+  "kinds": "Kind of story",
+  "all": "All",
+  "back": "All news",
+  "more": "More news",
+  "lever": "Pull the lever",
+  "leverSays": [
+    "One more sheet, still blank.",
+    "The press works. It’s the story that’s late."
+  ]
+}

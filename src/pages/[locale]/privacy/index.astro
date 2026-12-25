@@ -1,0 +1,19 @@
+---
+import Notice from '~/components/privacy/Notice.astro';
+import { privacyShape } from '~/components/privacy/shape';
+import { localePaths, type Locale } from '~/i18n';
+import Base from '~/layouts/Base.astro';
+import { getPage } from '~/lib/content';
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = await getPage('privacy', locale, privacyShape);
+---
+
+{/* Hidden from search while it is a draft. When the text is approved, remove `noindex` and the `draft` line. */}
+<Base locale={locale} title={copy.seo.title} description={copy.seo.description} sky="#ffc533" noindex>
+  <Notice copy={copy} locale={locale} />
+</Base>

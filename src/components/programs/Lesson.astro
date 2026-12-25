@@ -1,0 +1,235 @@
+---
+/** A lesson that has just started: everything about the programme is on one big blackboard. */
+import ChalkSketch, { type Sketch } from '~/components/art/ChalkSketch.astro';
+import TeacherDesk from '~/components/art/TeacherDesk.astro';
+import Prose from '~/components/publications/Prose.astro';
+import { useUi, type Locale } from '~/i18n';
+import { mailto, site, type Item } from '~/lib/content';
+import StateLine from './StateLine.astro';
+import { fit } from './fit';
+import type { ProgramsCopy } from './shape';
+
+interface Props {
+  copy: ProgramsCopy;
+  locale: Locale;
+  item: Item<'programmes'>;
+}
+const { copy, locale, item } = Astro.props;
+const t = useUi(locale);
+const sketches: readonly Sketch[] = ['time', 'skills', 'advice'];
+---
+
+<section class="lesson" data-lesson aria-labelledby="programme-title">
+  <div class="board">
+    <div class="talk">
+      <StateLine item={item} locale={locale} />
+      <h1 id="programme-title" class={fit(item.title)}>{item.title}</h1>
+      <svg class="under" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path data-stroke pathLength="100" d="M4 10Q120 2 240 8t156-3M396 5Q250 12 60 20"></path>
+      </svg>
+      <p class="sum">{item.summary}</p>
+      <Prose><slot /></Prose>
+    </div>
+    {
+      item.highlights.length > 0 && (
+        <div class="points">
+          <h2>{copy.highlights}</h2>
+          <ul>
+            {item.highlights.map((h, i) => (
+              <li data-point>
+                <ChalkSketch class="chalk" kind={sketches[i] ?? 'tick'} />
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+    <i class="tray" aria-hidden="true"></i>
+  </div>
+
+  <div class="front">
+    <TeacherDesk class="desk" />
+    <div class="ask">
+      <a class="plate" href={mailto(`${copy.askSubject} ${item.title}`)}>{copy.ask}</a>
+      {item.link === 'facebook' && <a class="plate pale" href={site.social.facebook} target="_blank" rel="noopener">{copy.facebook} <span class="visually-hidden">{t.newTab}</span></a>}
+    </div>
+  </div>
+</section>
+
+<script>
+  import './lesson';
+</script>
+
+<style>
+  .lesson {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-block-start: calc(var(--head) + 0.6rem);
+    background:
+      linear-gradient(transparent calc(100% - 3rem), var(--wood-d) 0 calc(100% - 2.6rem), var(--wood) 0),
+      linear-gradient(transparent calc(100% - 15rem), var(--teal) 0 calc(100% - 14.6rem), var(--mint-x) 0),
+      var(--mint);
+  }
+  .board {
+    position: relative;
+    display: grid;
+    gap: 2.2rem;
+    max-inline-size: 88rem;
+    margin-inline: calc(var(--edge) * 0.5);
+    padding: 1.6rem 1.1rem 2.6rem;
+    border: 0.75rem solid var(--wood);
+    border-block-end-color: var(--wood-d);
+    border-left-color: var(--wood-d);
+    background: linear-gradient(200deg, #0e3b3f 0 26%, var(--deep) 26%);
+    box-shadow: -9px 12px 0 var(--mint-x);
+    color: var(--white);
+  }
+  h1 {
+    color: var(--yellow);
+    font-size: clamp(3.4rem, 18.4vw, 6rem);
+    line-height: 1.14;
+  }
+  h1:lang(en) {
+    font-size: clamp(2.7rem, 14.6vw, 5.4rem);
+    line-height: 0.98;
+  }
+  .under {
+    inline-size: min(100%, 24rem);
+    block-size: 1.3rem;
+    margin-block: 0.5rem 0.7rem;
+    fill: none;
+    stroke: var(--orange);
+    stroke-width: 5;
+    stroke-linecap: round;
+  }
+  .sum {
+    max-inline-size: 36rem;
+    margin-block-end: 1.2rem;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.12);
+  }
+  h2 {
+    font-size: var(--t-sign-m);
+  }
+  .points ul {
+    display: grid;
+    gap: 1.3rem;
+    margin-block-start: 1.1rem;
+  }
+  .points li {
+    display: grid;
+    grid-template-columns: 6.4rem minmax(0, 1fr);
+    gap: 1.1rem;
+    align-items: center;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.15);
+  }
+  .points :global(.chalk) {
+    inline-size: 100%;
+    block-size: auto;
+  }
+  /* The ledge, with chalk and a duster on it. */
+  .tray {
+    position: absolute;
+    inset: auto 0 0;
+    block-size: 0.55rem;
+    background: var(--wood);
+  }
+  .tray::before,
+  .tray::after {
+    content: '';
+    position: absolute;
+    inset-block-end: 100%;
+  }
+  .tray::before {
+    inset-inline-start: 8%;
+    inline-size: 6.4rem;
+    block-size: 0.5rem;
+    background: linear-gradient(90deg, var(--white) 0 2.6rem, transparent 2.6rem 3.2rem, var(--yellow) 3.2rem 4.8rem, transparent 4.8rem 5.2rem, var(--orange) 5.2rem);
+  }
+  .tray::after {
+    inset-inline-end: 9%;
+    inline-size: 4.4rem;
+    block-size: 1.3rem;
+    background: linear-gradient(var(--wood-d) 0 0.65rem, var(--mint-d) 0.65rem);
+  }
+
+  .front {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    margin-block-start: 2rem;
+    padding-block-end: 0.8rem;
+  }
+  .front :global(.desk) {
+    grid-area: 1 / 1;
+    inline-size: max(100%, 29rem);
+    max-inline-size: none;
+    block-size: auto;
+  }
+  .ask {
+    grid-area: 1 / 1;
+    align-self: end;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.9rem;
+    margin-block-end: 2.6rem;
+  }
+
+  @media (min-width: 60rem) {
+    .board {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      gap: clamp(2rem, 4vw, 4.4rem);
+      margin-inline: max(var(--edge), (100vw - 88rem) / 2);
+      padding: 2.2rem clamp(2rem, 3.6vw, 3.6rem) 3.6rem;
+      border-width: 1.1rem;
+    }
+    h1 {
+      font-size: clamp(5rem, 9vw, 9.4rem);
+    }
+    h1:lang(en) {
+      font-size: clamp(4rem, 6.6vw, 7rem);
+    }
+    .points {
+      align-self: center;
+    }
+    .points ul {
+      gap: 1.7rem;
+    }
+    .points li {
+      grid-template-columns: clamp(6.6rem, 9vw, 9.4rem) minmax(0, 1fr);
+      gap: 1.8rem;
+      font-size: clamp(1.25rem, 1.6vw, 1.5rem);
+    }
+    /* The second lesson sits a little to the side, as it does on a real board. */
+    .points li:nth-child(even) {
+      margin-inline-start: 2rem;
+    }
+    .front {
+      margin-block-start: 2.6rem;
+      padding-block-end: 1.2rem;
+    }
+    .front :global(.desk) {
+      inline-size: min(60rem, 76vw);
+    }
+    .ask {
+      margin-block-end: clamp(3.6rem, 6vw, 5.4rem);
+    }
+  }
+  /* After the sizes above, on every screen. */
+  h1.long:is(:lang(ar), :lang(en)) {
+    font-size: clamp(2.3rem, 11vw, 4.6rem);
+    line-height: var(--lh-sign);
+    overflow-wrap: anywhere;
+  }
+  h1.longer:is(:lang(ar), :lang(en)) {
+    font-size: clamp(1.8rem, 8vw, 3.2rem);
+    line-height: var(--lh-sign);
+    overflow-wrap: anywhere;
+  }
+</style>

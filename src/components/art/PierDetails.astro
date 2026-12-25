@@ -1,0 +1,70 @@
+---
+/** Wide screens only: air conditioner, its drain pipe and a tiled plinth on the pier beside the door. */
+import { ink } from './palette';
+const fins = Array.from({ length: 5 }, (_, i) => 20 + i * 14);
+---
+
+<div class="pier" aria-hidden="true">
+  <i class="pipe"></i>
+  <svg viewBox="-14 0 190 124" focusable="false">
+    <path fill={ink.mint[1]} d="M-14 16H146v98H-14z"></path>
+    <path fill="#083b40" d="M22 100h9v20h-9zM128 100h9v20h-9zM12 112h136v7H12z"></path>
+    <rect x="0" y="4" width="160" height="98" rx="5" fill={ink.white[1]}></rect>
+    <path fill="#fff" d="M14 4h141a5 5 0 0 1 5 5v84a5 5 0 0 1-5 5H14z"></path>
+    <circle cx="62" cy="52" r="38" fill={ink.teal[0]}></circle>
+    <circle cx="62" cy="52" r="33" fill={ink.teal[1]}></circle>
+    {[0, 90, 180, 270].map((a) => <path fill="#17707a" transform={`rotate(${a} 62 52)`} d="M62 52q4-24 22-22q4 16-22 22z" />)}
+    <circle cx="62" cy="52" r="7" fill="#fff"></circle>
+    <path fill="none" stroke="#fff" stroke-width="2.500" d="M24 52h76M62 14v76"></path>
+    {fins.map((y) => <path fill={ink.white[1]} d={`M112 ${y}h38v6h-38z`} />)}
+  </svg>
+  <i class="plinth"></i>
+</div>
+
+<style>
+  .pier {
+    display: none;
+  }
+  @media (min-width: 56rem) and (min-aspect-ratio: 6/5) {
+    .pier {
+      --plinth: clamp(2.2rem, 7svh, 5rem);
+      display: block;
+      grid-area: pitch;
+      position: relative;
+    }
+    .plinth {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline: 0;
+      block-size: var(--plinth);
+      background:
+        repeating-linear-gradient(to left, transparent 0 calc(5rem - 3px), var(--mint) calc(5rem - 3px) 5rem),
+        linear-gradient(#17707a 0 7px, #083b40 7px 11px, #7fb3a4 11px);
+    }
+    svg,
+    .pipe {
+      display: none;
+      position: absolute;
+    }
+  }
+  @media (min-width: 72rem) and (min-aspect-ratio: 6/5) and (min-height: 48rem) {
+    svg {
+      display: block;
+      z-index: 1;
+      inset-block-start: 6%;
+      inset-inline-end: 11%;
+      inline-size: min(9.6vw, 19svh);
+    }
+    .pipe {
+      display: block;
+      inset-block: calc(6% + 3svh) 0;
+      inset-inline-end: 6%;
+      inline-size: 12%;
+      border: 0 solid #7fb3a4;
+      border-block-start-width: 8px;
+      border-inline-end-width: 8px;
+      border-end-end-radius: 0;
+      border-start-end-radius: 14px;
+    }
+  }
+</style>

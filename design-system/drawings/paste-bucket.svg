@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="230" height="150" viewBox="0 0 230 150">
+  <title>Paste tin, brush and a roll of posters</title>
+  <path fill="#041719" opacity="0.25" d="M0 140h210l-8 10H-6z"/>
+  <g transform="rotate(16 190 146)">
+    <path fill="#d3e6df" d="M166 6h30v140h-30z"/>
+    <path fill="#fff" d="M174 6h22v140h-22z"/>
+    <ellipse cx="181" cy="6" rx="15" ry="6" fill="#aed3c5"/>
+    <ellipse cx="182" cy="6" rx="8" ry="3" fill="#08292c"/>
+    <path fill="#ff7a1a" d="M166 70h30v14h-30z"/>
+    <path fill="#d85c08" d="M166 70h8v14h-8z"/>
+  </g>
+  <g transform="rotate(-20 78 66)">
+    <path fill="#c9792b" d="M70-34h15v64H70z"/>
+    <path fill="#f3b155" d="M75-34h10v64H75z"/>
+    <path fill="#17707a" d="M52 30h51v18H52z"/>
+    <path fill="#083b40" d="M52 30h12v18H52z"/>
+    <path fill="#fbe0a8" d="M54 48h47v40H54z"/>
+  </g>
+  <path fill="none" stroke="#7fb3a4" stroke-width="4" d="M28 72q48 62 96 0"/>
+  <path fill="#ffc533" d="M24 68h104l-8 78H32z"/>
+  <path fill="#e79d16" d="M24 68h22l4 78H32z"/>
+  <path fill="#c8371f" d="M27 94h98l-3 28H30z"/>
+  <path fill="#9c2813" d="M27 94h21l1 28H30z"/>
+  <path fill="#fff" d="M20 62h112v9H20z"/>
+  <path fill="#d3e6df" d="M20 62h24v9H20z"/>
+  <path fill="#fff" d="M84 70h28v18q0 6-5 6t-5-6v-6h-4v26q0 6-6 6t-6-6z"/>
+</svg>

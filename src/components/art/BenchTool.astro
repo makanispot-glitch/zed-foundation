@@ -1,0 +1,149 @@
+---
+/**
+ * One tool standing in the pocket of a tool roll. SVG group; (x, 0) is the middle of its lower end,
+ * and roughly the lowest 24 units disappear in the pocket. `[data-tool]` is what hops.
+ */
+import { ink } from './palette';
+export type ToolKind =
+  | 'ruler' | 'pointer' | 'marker' | 'bell' | 'chalk'
+  | 'calculator' | 'pen' | 'stamp' | 'folder'
+  | 'magnifier' | 'notebook' | 'chart' | 'pencil' | 'recorder'
+  | 'megaphone' | 'brush' | 'poster' | 'flag' | 'tape';
+interface Props {
+  kind: ToolKind;
+  x: number;
+  tilt?: number;
+}
+const { kind, x, tilt = 0 } = Astro.props;
+const [wood, woodD] = ink.wood;
+/** Each tool is a list of flat shapes: colour, path. */
+const shapes: Record<ToolKind, readonly (readonly [string, string])[]> = {
+  ruler: [
+    [woodD, 'M-13-142h26V0h-26z'],
+    ['#ffe0a3', 'M-6-142h19V0H-6z'],
+    [woodD, 'M3-132h10v2.500H3zM7-122h6v2.500H7zM7-112h6v2.500H7zM3-102h10v2.500H3zM7-92h6v2.500H7zM7-82h6v2.500H7zM3-72h10v2.500H3zM7-62h6v2.500H7zM7-52h6v2.500H7zM3-42h10v2.500H3z'],
+  ],
+  pointer: [
+    [woodD, 'M-5-150H5V0H-5z'],
+    [wood, 'M0-150h5V0H0z'],
+    [ink.red[1], 'M-6-168q0-7 6-7t6 7v20H-6z'],
+    [ink.red[0], 'M0-175q6 0 6 7v20H0z'],
+  ],
+  marker: [
+    [ink.white[1], 'M-10-86h20V0h-20z'],
+    ['#fff', 'M-4-86h14V0H-4z'],
+    [ink.red[1], 'M-11-122q0-6 6-6H5q6 0 6 6v42h-22z'],
+    [ink.red[0], 'M-4-128H5q6 0 6 6v42H-4z'],
+  ],
+  chalk: [
+    [ink.white[1], 'M-8-76H8V0H-8z'],
+    ['#fff', 'M-2-76H8V0H-2z'],
+    [ink.mint[0], 'M-8-80l6-5 5 3 5-2v8H-8z'],
+  ],
+  bell: [
+    [ink.red[1], 'M-6-118q0-14 8-14t8 14v32H-6z'],
+    [ink.red[0], 'M2-132q8 0 8 14v32H2z'],
+    [ink.yellow[1], 'M-34-26Q-22-40-20-66-18-88 2-88T24-66Q26-40 38-26v26h-72z'],
+    [ink.yellow[0], 'M-14-26Q-6-44-4-68-3-86 6-88 23-86 24-66 26-40 38-26v26h-52z'],
+    ['#fff', 'M14-74q4 20 8 32l-5-2q-5-14-6-29z'],
+  ],
+  calculator: [
+    [ink.deep[1], 'M-32-112q0-6 6-6h54q6 0 6 6V0h-66z'],
+    [ink.teal[0], 'M-24-112q0-6 6-6h46q6 0 6 6V0h-58z'],
+    [ink.mint[0], 'M-16-106h42v22h-42z'],
+    [ink.deep[0], 'M12-100h10v3H12zM8-94h14v3H8z'],
+    ['#fff', 'M-16-74h11v9h-11zM-1-74h11v9H-1zM-16-60h11v9h-11zM-1-60h11v9H-1zM-16-46h11v9h-11zM-1-46h11v9H-1z'],
+    [ink.orange[0], 'M14-74h11v9H14zM14-60h11v23H14z'],
+  ],
+  pen: [
+    [ink.teal[1], 'M-6-124q0-8 6-8t6 8V0H-6z'],
+    [ink.teal[0], 'M0-132q6 0 6 8V0H0z'],
+    [ink.white[1], 'M-6-92H6v5H-6zM4-126h5v34H4z'],
+  ],
+  pencil: [
+    [ink.orange[1], 'M-7-112H7V0H-7z'],
+    [ink.orange[0], 'M-1-112h8V0h-8z'],
+    ['#ffe0a3', 'M-7-112L0-134 7-112z'],
+    [ink.deep[0], 'M-2.500-126L0-134l2.500 8z'],
+  ],
+  stamp: [
+    [ink.red[1], 'M-14-116a15 15 0 0 1 30 0q0 10-7 16-4 6-4 20h-8q0-14-4-20-7-6-7-16z'],
+    [ink.red[0], 'M1-131q15 0 15 15 0 10-7 16-4 6-4 20h-6q2-30 2-51z'],
+    [woodD, 'M-28-80h58v28h-58z'],
+    [wood, 'M-18-80h48v28h-48z'],
+    [ink.deep[0], 'M-26-52h54V0h-54z'],
+  ],
+  folder: [
+    ['#fff', 'M-26-120h54V0h-54z'],
+    [ink.white[1], 'M-26-120h8V0h-8zM-8-110h28v3H-8zM-8-101h20v3H-8z'],
+    [ink.red[1], 'M-38-94h28l6 9h42V0h-76z'],
+    [ink.red[0], 'M-26-94h16l6 9h42V0h-64z'],
+  ],
+  magnifier: [
+    [woodD, 'M-7-66H7V0H-7z'],
+    [wood, 'M0-66h7V0H0z'],
+    [ink.deep[0], 'M-9-74H9v12H-9zM-38-108a38 38 0 1 1 76 0 38 38 0 1 1-76 0z'],
+    [ink.mint[0], 'M-29-108a29 29 0 1 1 58 0 29 29 0 1 1-58 0z'],
+    ['#fff', 'M6-134a29 29 0 0 1 20 34l-9-3a19 19 0 0 0-13-22z'],
+  ],
+  notebook: [
+    [ink.teal[1], 'M-30-112h60V0h-60z'],
+    [ink.teal[0], 'M-20-112h50V0h-50z'],
+    ['#fff', 'M-8-98h28v20H-8z'],
+    [ink.orange[0], 'M-20-112h5V0h-5z'],
+  ],
+  chart: [
+    [ink.white[1], 'M-34-136h68V0h-68z'],
+    ['#fff', 'M-26-136h60V0h-60z'],
+    [ink.yellow[0], 'M-18-84h11v34h-11z'],
+    [ink.orange[0], 'M-2-98h11v48H-2z'],
+    [ink.red[0], 'M14-118h11v68H14z'],
+    [ink.deep[0], 'M-20-48h48v3h-48z'],
+  ],
+  recorder: [
+    [ink.deep[1], 'M-16-96q0-8 8-8H8q8 0 8 8V0h-32z'],
+    [ink.teal[0], 'M-8-104H8q8 0 8 8V0H-8z'],
+    [ink.white[1], 'M-7-84a9 9 0 1 1 18 0 9 9 0 1 1-18 0z'],
+    [ink.deep[1], 'M-3-84a5 5 0 1 1 10 0 5 5 0 1 1-10 0z'],
+    [ink.red[0], 'M-5-66H9v8H-5z'],
+  ],
+  megaphone: [
+    [ink.deep[0], 'M-8-60H8V0H-8z'],
+    [ink.white[1], 'M-30-98l54-34v82l-54-26z'],
+    ['#fff', 'M-30-98l54-34v44h-54z'],
+    [ink.teal[1], 'M-44-100h18v28h-18z'],
+    [ink.orange[0], 'M20-140h12v96H20z'],
+    [ink.orange[1], 'M20-92h12v48H20z'],
+  ],
+  brush: [
+    [woodD, 'M-7-70H7V0H-7z'],
+    [wood, 'M0-70h7V0H0z'],
+    [ink.white[1], 'M-22-86h44v18h-44z'],
+    ['#7fb3a4', 'M-22-86h12v18h-12z'],
+    [ink.teal[1], 'M-22-128q12 6 22 0t22 0v42h-44z'],
+    [ink.teal[0], 'M-10-124q6 0 10-4 10-6 22 0v42h-32z'],
+  ],
+  poster: [
+    [ink.yellow[1], 'M-15-150h30V0h-30z'],
+    [ink.yellow[0], 'M-5-150h20V0H-5z'],
+    ['#fff', 'M-15-150a15 6 0 1 1 30 0 15 6 0 1 1-30 0z'],
+    [ink.yellow[1], 'M-8-150a8 3 0 1 1 16 0 8 3 0 1 1-16 0z'],
+    [ink.deep[0], 'M-15-104h30v7h-30z'],
+  ],
+  flag: [
+    [woodD, 'M-4-158h8V0h-8z'],
+    [ink.green[1], 'M-46-156q12 6 23 0t23 0v44q-12-6-23 0t-23 0z'],
+    [ink.green[0], 'M-32-153q5 0 9-3 11-6 23 0v44q-12-6-23 0-4 3-9 3z'],
+  ],
+  tape: [
+    [woodD, 'M-32-62a32 32 0 1 1 64 0 32 32 0 1 1-64 0z'],
+    ['#ffe0a3', 'M-25-62a29 29 0 1 1 58 0 29 29 0 1 1-58 0z'],
+    [ink.teal[1], 'M-14-62a16 16 0 1 1 32 0 16 16 0 1 1-32 0z'],
+    [ink.deep[1], 'M-8-62a10 10 0 1 1 20 0 10 10 0 1 1-20 0z'],
+  ],
+};
+---
+
+<g transform={`translate(${x} 0) rotate(${tilt})`}>
+  <g data-tool>{shapes[kind].map(([fill, d]) => <path fill={fill} d={d} />)}</g>
+</g>

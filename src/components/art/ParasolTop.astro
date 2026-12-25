@@ -1,0 +1,35 @@
+---
+/** A market umbrella seen from above. Each area of work has its own cloth. `data-canopy` turns; the shade on it does not. */
+import { ink } from './palette';
+export type Area = 'empowerment' | 'business' | 'research' | 'sustainability';
+interface Props {
+  area: Area;
+  class?: string;
+}
+const { area, class: className } = Astro.props;
+const cloth = {
+  empowerment: { n: 12, a: ink.red[0], b: '#fff', cap: ink.yellow[0] },
+  business: { n: 8, a: ink.teal[0], b: ink.yellow[0], cap: ink.red[0] },
+  research: { n: 10, a: ink.yellow[0], b: ink.red[0], cap: '#fff' },
+  sustainability: { n: 14, a: ink.green[0], b: '#fff', cap: ink.orange[0] },
+}[area];
+const { n, a, b, cap } = cloth;
+const at = (deg: number, r: number) => `${(Math.sin((deg * Math.PI) / 180) * r).toFixed(1)} ${(-Math.cos((deg * Math.PI) / 180) * r).toFixed(1)}`;
+const wedge = 360 / n;
+/** The cloth sags a little between two ribs. */
+const piece = (i: number, r: number, sag: number) => `M0 0L${at(i * wedge, r)}Q${at((i + 0.5) * wedge, r * sag)} ${at((i + 1) * wedge, r)}z`;
+const all = Array.from({ length: n }, (_, i) => i);
+---
+
+<svg class:list={['parasol', className]} viewBox="-100 -100 200 200" aria-hidden="true" focusable="false">
+  <g data-canopy>
+    {all.map((i) => <path fill={i % 2 ? a : b} d={piece(i, 98, 0.98)} />)}
+    {area === 'business' && all.map((i) => <path fill={i % 2 ? b : a} d={piece(i, 52, 0.99)} />)}
+    {area === 'research' && <circle r="66" fill="none" stroke={ink.deep[0]} stroke-width="9" />}
+    {area === 'sustainability' && all.map((i) => <path fill={i % 2 ? '#fff' : ink.green[0]} d={piece(i, 34, 0.99)} />)}
+    <g stroke={ink.deep[0]} stroke-opacity="0.22" stroke-width="1.500">{all.map((i) => <path d={`M0 0L${at(i * wedge, 97)}`} />)}</g>
+  </g>
+  <path fill={ink.teal[0]} opacity="0.22" d="M-69-69A98 98 0 0 0 69 69z"></path>
+  <circle r="11" fill={ink.deep[1]}></circle>
+  <circle r="8" cx="1" cy="-1" fill={cap}></circle>
+</svg>

@@ -1,0 +1,376 @@
+---
+/** One door, up close: who it is for, what happens after you knock, and the button on its doorstep. */
+import BigDoor from '~/components/art/BigDoor.astro';
+import DoorKey from '~/components/art/DoorKey.astro';
+import { useUi, type Locale } from '~/i18n';
+import { phoneHref, site } from '~/lib/content';
+import { doors, type DoorName, type SupportCopy } from './shape';
+
+interface Props {
+  name: DoorName;
+  copy: SupportCopy;
+  locale: Locale;
+}
+const { name, copy, locale } = Astro.props;
+const t = useUi(locale);
+const r = copy.routes[name];
+const form = name !== 'family';
+const tip = `${name}-tip`;
+const note = `${name}-note`;
+---
+
+<section class:list={['home', name]} id={name} data-door={name} aria-labelledby={`${name}-title`}>
+  <h2 id={`${name}-title`}><span>{r.title}</span></h2>
+  <div class="art"><BigDoor kind={name} /><i class="spill" data-spill aria-hidden="true"></i></div>
+  <div class="whom">
+    <h3>{copy.whom}</h3>
+    <ul>
+      {r.whom.map((w) => <li><svg viewBox="0 0 30 26" aria-hidden="true" focusable="false"><path d="M3 14l8 8L27 4" /></svg>{w}</li>)}
+    </ul>
+  </div>
+  <div class="then">
+    <h3>{copy.then}</h3>
+    <ol>
+      {r.then.map((s, i) => <li><span class="n" aria-hidden="true">{i + 1}</span><span>{s}</span></li>)}
+    </ol>
+  </div>
+  <div class="step">
+    <p class="tip" id={tip}>{r.tip}</p>
+    <div class="act">
+      {
+        form ? (
+          <a class="plate" href={site.forms.support} target="_blank" rel="noopener" aria-describedby={`${tip} ${note}`}>{r.action}</a>
+        ) : (
+          <a class="plate" href={site.whatsapp} aria-describedby={tip}>{r.action}<span class="visually-hidden">: {t.whatsapp}</span></a>
+        )
+      }
+      {name === 'business' && <a class="plate pale" href={site.whatsapp}>{copy.whatsapp}</a>}
+      {name === 'family' && <a class="plate pale" href={phoneHref}><span>{t.phone} <span class="ltr">{site.phone}</span></span></a>}
+    </div>
+    {form && <p class="note" id={note}>{t.formNote[0]} <span class="ltr">{t.formNote[1]}</span> {t.formNote[2]}</p>}
+  </div>
+  <ul class="others">
+    {
+      doors.filter((d) => d !== name).map((d) => (
+        <li><a href={`#${d}`}><DoorKey kind={d} class="small" /><span>{copy.routes[d].title}</span></a></li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .home {
+    --wall: var(--mint);
+    --wall-d: var(--mint-d);
+    --step: var(--mint-d);
+    --step-d: var(--mint-x);
+    --tick: var(--orange-d);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: 2.4rem var(--edge) 0;
+    background: var(--wall);
+    scroll-margin-block-start: 3.4rem;
+  }
+  h2 {
+    font-size: clamp(2.5rem, 12.6vw, 5rem);
+  }
+  h3 {
+    font-size: 1.75rem;
+  }
+  :lang(en) h3 {
+    font-size: 1.6rem;
+  }
+  .art {
+    position: relative;
+    inline-size: min(17rem, 74vw);
+    margin: 1.1rem auto 0;
+  }
+  /* The light that falls out of an open door. */
+  .spill {
+    position: absolute;
+    inset: 100% -8% auto;
+    z-index: 1;
+    block-size: 2.6rem;
+    background: var(--glow);
+    clip-path: polygon(20% 0, 80% 0, 96% 100%, 4% 100%);
+    transform-origin: 50% 0;
+  }
+  .whom,
+  .then {
+    position: relative;
+  }
+  /* The door stands on a ledge across the whole wall. */
+  .whom {
+    margin-inline: calc(var(--edge) * -1);
+    padding: 3.6rem var(--edge) 1.6rem;
+    background: linear-gradient(var(--step-d) 0 5px, var(--step) 5px 2.6rem, var(--step-d) 2.6rem 3rem, transparent 3rem);
+  }
+  .whom li {
+    display: grid;
+    grid-template-columns: 1.7rem minmax(0, 1fr);
+    column-gap: 0.7rem;
+    padding-block: 0.35rem;
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.15);
+  }
+  .whom svg {
+    inline-size: 1.7rem;
+    block-size: auto;
+    margin-block-start: 0.35rem;
+    fill: none;
+    stroke: var(--tick);
+    stroke-width: 6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .then ol {
+    margin-block-start: 0.7rem;
+  }
+  .then li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 2.7rem minmax(0, 1fr);
+    column-gap: 0.9rem;
+    align-items: center;
+    min-block-size: 3.6rem;
+    padding-block: 0.35rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.2);
+  }
+  /* House number plates, joined by the conduit that runs down every stairwell. */
+  .n {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    inline-size: 2.7rem;
+    block-size: 2.5rem;
+    border-radius: 0.4rem;
+    background: var(--teal);
+    box-shadow:
+      inset 0 0 0 2px var(--teal),
+      inset 0 0 0 4px var(--white);
+    color: var(--white);
+    font: 400 1.6rem/1 var(--font-sign);
+  }
+  .then li + li::before {
+    content: '';
+    position: absolute;
+    inset-block: -50% 50%;
+    inset-inline-start: 1.15rem;
+    inline-size: 0.4rem;
+    background: var(--pipe, var(--mint-x));
+  }
+
+  .step {
+    position: relative;
+    margin: 1.6rem calc(var(--edge) * -1) 0;
+    padding: 1.6rem var(--edge) 1.1rem;
+    background: linear-gradient(var(--step-d) 0 5px, var(--step) 5px);
+    color: var(--deep);
+  }
+  /* A note left on the step for you. */
+  .tip {
+    max-inline-size: 34rem;
+    padding: 0.8rem 1rem 0.9rem;
+    background: var(--yellow);
+    box-shadow: -5px 6px 0 var(--step-d);
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.15);
+    transform: rotate(-0.8deg);
+  }
+  .act {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-block-start: 1.4rem;
+  }
+  .act .plate {
+    min-block-size: 3.6rem;
+    padding-inline: 1.7rem;
+    font-size: 1.25rem;
+  }
+  .note {
+    margin-block-start: 0.9rem;
+    font-weight: 600;
+  }
+  .others {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 2rem;
+    margin-inline: calc(var(--edge) * -1);
+    padding: 0.5rem var(--edge) 0.7rem;
+    background: var(--step);
+    border-block-end: 0.9rem solid var(--step-d);
+    color: var(--deep);
+  }
+  .others a {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-block-size: 3rem;
+    font-weight: 700;
+    text-decoration-thickness: 3px;
+    text-underline-offset: 0.35em;
+    text-decoration-color: var(--teal);
+  }
+  .others a:hover {
+    text-decoration-thickness: 6px;
+  }
+  .others :global(.small) {
+    inline-size: auto;
+    block-size: 2.7rem;
+    transition: transform var(--d2) var(--ease-swing);
+    transform-origin: 50% 10%;
+    /* Brass on pale stone needs its shadow side. */
+    background: var(--deep);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.3rem;
+  }
+  .others a:is(:hover, :focus-visible) :global(.small) {
+    transform: rotate(14deg);
+  }
+
+  /* 1. No idea yet: whitewash, and the steps on a sheet that was just pasted up. */
+  .idea .then {
+    padding: 1rem 1.1rem 1.1rem;
+    border-block-start: 8px solid var(--orange);
+    background: var(--white);
+    box-shadow: -7px 8px 0 var(--mint-d);
+  }
+
+  /* 2. A shop in trouble: red wall, a hanging sign, the steps on the shop's slate. */
+  .business {
+    --wall: var(--red);
+    --tick: var(--yellow);
+    --pipe: var(--wood-d);
+    color: var(--white);
+  }
+  .business .then {
+    margin: 0 6px;
+    padding: 0.9rem 1rem 1rem;
+    background: var(--deep);
+    box-shadow:
+      0 0 0 7px var(--wood),
+      -7px 9px 0 6px var(--red-d);
+  }
+  .business .then h3 {
+    color: var(--yellow);
+  }
+  .business .n {
+    background: var(--red);
+    box-shadow:
+      inset 0 0 0 2px var(--red),
+      inset 0 0 0 4px var(--white);
+  }
+
+  /* 3. A home: teal wall, the steps screwed straight to it. */
+  .family {
+    --wall: var(--teal);
+    --step: var(--white-d);
+    --tick: var(--yellow);
+    --pipe: var(--teal-l);
+    color: var(--white);
+  }
+  .family .n {
+    background: var(--yellow);
+    box-shadow:
+      inset 0 0 0 2px var(--yellow),
+      inset 0 0 0 4px var(--deep);
+    color: var(--deep);
+  }
+
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .then {
+      max-inline-size: 38rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .home {
+      --door: clamp(20rem, 31vw, 34rem);
+      grid-template-columns: var(--door) minmax(0, 1fr) minmax(0, 1.1fr);
+      grid-template-rows: auto 1fr auto auto;
+      grid-template-areas: 'art title title' 'art whom then' 'step step step' 'others others others';
+      column-gap: clamp(2rem, 4vw, 5rem);
+      padding-block-start: 5.4rem;
+      scroll-margin-block-start: 0;
+    }
+    .business {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) var(--door);
+      grid-template-areas: 'title title art' 'whom then art' 'step step step' 'others others others';
+    }
+    h2 {
+      grid-area: title;
+      font-size: clamp(4rem, 6.6vw, 7.4rem);
+    }
+    h2:lang(en) {
+      font-size: clamp(3.4rem, 5.6vw, 6.2rem);
+    }
+    .art {
+      grid-area: art;
+      align-self: end;
+      inline-size: 100%;
+      margin: 0;
+    }
+    .spill {
+      block-size: 5.4rem;
+      z-index: 2;
+    }
+    .whom {
+      grid-area: whom;
+      margin: 0;
+      padding: 1.6rem 0 2.6rem;
+      background: none;
+    }
+    .whom li {
+      padding-block: 0.6rem;
+      font-size: 1.3125rem;
+    }
+    .then {
+      grid-area: then;
+      align-self: start;
+      margin-block: 1.4rem 3rem !important;
+    }
+    .idea .then,
+    .business .then {
+      padding: 1.3rem 1.6rem 1.5rem;
+    }
+    .step {
+      grid-area: step;
+      margin-block-start: 0;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 0.4rem 2.4rem;
+      align-items: center;
+      padding-block: 1.8rem 1.2rem;
+      padding-inline-start: calc(var(--edge) + var(--door) + clamp(2rem, 4vw, 5rem));
+    }
+    .business .step {
+      padding-inline: var(--edge) calc(var(--edge) + var(--door) + clamp(2rem, 4vw, 5rem));
+    }
+    .tip {
+      justify-self: start;
+    }
+    .act {
+      flex-direction: column;
+      align-items: stretch;
+      margin: 0;
+    }
+    .note {
+      grid-column: 1 / -1;
+      margin: 0.4rem 0 0;
+    }
+    .others {
+      grid-area: others;
+      justify-content: flex-end;
+    }
+    .business .others {
+      justify-content: flex-start;
+    }
+  }
+</style>

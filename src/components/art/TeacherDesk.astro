@@ -1,0 +1,46 @@
+---
+/** A teacher's desk seen from the class: exercise books to mark, a glass of tea, a hand bell. Stands on its bottom edge. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const books = [
+  ['#c8371f', '#9c2813', 0],
+  ['#0c4f55', '#083b40', 8],
+  ['#ffc533', '#e79d16', -5],
+  ['#3f9b45', '#2d7633', 5],
+  ['#c8371f', '#9c2813', -2],
+] as const;
+---
+
+<svg class={className} viewBox="0 0 1000 330" aria-hidden="true" focusable="false">
+  <path fill="#041719" opacity="0.3" d="M20 322h920l-22 8H-4z"></path>
+  <path fill="#c9792b" d="M50 120h900v204H50z"></path>
+  <path fill="#f3b155" d="M74 120h876v204H74z"></path>
+  <path fill="#9a5a1c" d="M74 120h876v12H74z"></path>
+  <path fill="#e0993c" d="M100 156h170v140H100zM730 156h170v140H730z"></path>
+  <path fill="#c9792b" d="M100 156h170v7H100zM100 156h8v140h-8zM730 156h170v7H730zM730 156h8v140h-8z"></path>
+  <path fill="#ffe0a3" d="M40 84h920l24 20H16z"></path>
+  <path fill="#f3b155" d="M16 104h968v18H16z"></path>
+  <path fill="#c9792b" d="M16 114h968v8H16zM16 104h18v18H16z"></path>
+  <!-- books to mark, a red pencil on them -->
+  {books.map(([c, d, x], i) => (
+    <>
+      <path fill={c} d={`M${722 + x} ${78 - i * 14}h150v14h-150z`} />
+      <path fill={d} d={`M${722 + x} ${78 - i * 14}h16v14h-16z`} />
+      <path fill="#fff" d={`M${812 + x} ${81 - i * 14}h44v8h-44z`} />
+    </>
+  ))}
+  <path fill="#ffc533" d="M744 15l82-7 1 6-82 8z"></path>
+  <path fill="#08292c" d="M744 15l-10 5 11 2z"></path>
+  <!-- tea -->
+  <path fill="#0c4f55" d="M628 88h70l-6 6h-58z"></path>
+  <path fill="#fff" d="M646 48h34l-5 40h-24z"></path>
+  <path fill="#8f2210" d="M649 60h29l-4 25h-21z"></path>
+  <!-- hand bell -->
+  <path fill="#9a5a1c" d="M178 14h16v30h-16z"></path>
+  <path fill="#c9792b" d="M184 14h10v30h-10z"></path>
+  <path fill="#d85c08" d="M150 88q4-46 28-46h16q24 0 28 46z"></path>
+  <path fill="#ff7a1a" d="M162 88q2-42 24-46h8q24 0 28 46z"></path>
+  <path fill="#fff" d="M144 84h84v8h-84z"></path>
+</svg>

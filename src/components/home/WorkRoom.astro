@@ -1,0 +1,326 @@
+---
+/**
+ * What stands in one room of the cut-open building. The middle 300 units always show;
+ * what is drawn beyond them only appears when the room is wide. The floor is the bottom edge.
+ */
+import Crate from '~/components/art/Crate.astro';
+import Stock from '~/components/art/Stock.astro';
+import { ink, type Ink } from '~/components/art/palette';
+
+export type Room = 'business' | 'empowerment' | 'research' | 'sustainability';
+interface Props {
+  kind: Room;
+}
+const { kind } = Astro.props;
+const box = { business: '0 0 300 200', empowerment: '0 0 300 200', research: '0 0 300 200', sustainability: '0 0 340 262' }[kind];
+const [wood, woodD] = ink.wood;
+
+/** Lever-arch files standing on a board: colour, height. */
+const files: readonly (readonly [Ink, number])[] = [
+  ['red', 50],
+  ['red', 50],
+  ['white', 50],
+  ['teal', 50],
+  ['orange', 44],
+  ['teal', 50],
+  ['white', 50],
+];
+/** Reports on the shelves of the research room, one row per board. */
+const reports: readonly (readonly (readonly [Ink, number, number])[])[] = [
+  [['white', 15, 30], ['yellow', 11, 26], ['white', 15, 30], ['teal', 13, 32], ['orange', 11, 28], ['white', 15, 30]],
+  [['teal', 13, 32], ['teal', 13, 32], ['yellow', 11, 24], ['white', 15, 30], ['mint', 13, 28]],
+  [['orange', 13, 30], ['white', 15, 32], ['white', 15, 32], ['teal', 11, 26], ['yellow', 13, 30], ['white', 11, 28]],
+  [['white', 15, 30], ['teal', 13, 26], ['mint', 13, 32], ['orange', 13, 32]],
+];
+const row = <T extends readonly (string | number)[]>(items: readonly T[], width: (t: T) => number) => {
+  let at = 0;
+  return items.map((t) => {
+    const x = at;
+    at += width(t) + 1.5;
+    return { t, x };
+  });
+};
+---
+
+<svg class="room-art" viewBox={box} preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+  {
+    kind === 'business' && (
+      <>
+        {/* files on the wall */}
+        <path fill={ink.yellow[1]} d="M22 78h196v9H22z" />
+        <path fill={ink.red[1]} d="M22 68h204v11H22z" />
+        <path fill={ink.red[0]} d="M22 68h204v6H22z" />
+        {files.map(([c, h], i) => (
+          <g transform={`translate(${34 + i * 24} ${68 - h})${i === 4 ? ' rotate(-7 0 44)' : ''}`}>
+            <path fill={ink[c][0]} d={`M0 0h22v${h}H0z`} />
+            <path fill={ink[c][1]} d={`M0 0h5v${h}H0z`} />
+            <path fill={c === 'white' ? ink.mint[1] : '#fff'} d="M8 8h11v15H8z" />
+            <circle cx="13.500" cy={h - 10} r="4" fill={c === 'white' ? ink.teal[0] : ink.deep[0]} />
+          </g>
+        ))}
+        {/* counter */}
+        <path fill={ink.red[1]} d="M16 124h274v76H16z" />
+        <path fill={ink.red[0]} d="M30 124h260v76H30z" />
+        {[0, 1, 2].map((i) => (
+          <>
+            <path fill={ink.red[1]} d={`M${42 + i * 82} 138h74v50H${42 + i * 82}z`} />
+            <path fill="#d94a30" d={`M${48 + i * 82} 138h68v44h-68z`} />
+          </>
+        ))}
+        <path fill="#fff" d="M6 112h294v9H6z" />
+        <path fill={ink.white[1]} d="M6 121h294v6H6z" />
+        {/* three ledgers */}
+        <path fill={ink.teal[0]} d="M24 98h84v14H24z" />
+        <path fill={ink.teal[1]} d="M24 98h12v14H24z" />
+        <path fill="#fff" d="M104 101h6v8h-6z" />
+        <path fill={ink.orange[0]} d="M30 84h76v14H30z" />
+        <path fill={ink.orange[1]} d="M30 84h11v14H30z" />
+        <path fill="#fff" d="M102 87h6v8h-6z" />
+        <path fill={ink.white[1]} d="M26 76h72v3H26zM26 71h72v3H26z" />
+        <path fill="#fff" d="M26 73h72v3H26zM26 79h72v5H26z" />
+        <path fill={ink.red[0]} d="M44 71h7v13h-3.500z" />
+        {/* calculator on its easel, paper roll running over the back */}
+        <path fill={ink.deep[1]} d="M136 112l12-4h52l4 4z" />
+        <path fill="#fff" d="M156 26q18-9 34 0v26h-34z" />
+        <path fill={ink.white[1]} d="M156 26q4-3 9-4v30h-9z" />
+        <path fill={ink.mint[1]} d="M169 30h16v3h-16zM169 37h12v3h-12z" />
+        <path fill={ink.deep[0]} d="M144 48h58q4 0 4 4v56q0 4-4 4h-58q-4 0-4-4V52q0-4 4-4z" />
+        <path fill={ink.deep[1]} d="M144 48h5v64h-5q-4 0-4-4V52q0-4 4-4z" />
+        <path fill="#d9f0e6" d="M153 54h47v13h-47z" />
+        <path fill={ink.teal[0]} d="M178 58h4v6h-4zM185 58h4v6h-4zM192 58h4v6h-4z" />
+        {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => <path fill={c === 3 ? (r === 2 ? ink.orange[0] : ink.yellow[0]) : '#fff'} d={`M${153 + c * 12.4} ${73 + r * 12}h9.500v8.500h-9.500z`} />))}
+        <Stock kind="eggs" x={214} y={112} />
+        <g class="extra">
+          <Stock kind="stool" x={-90} y={200} />
+          <Crate x={312} y={200} w={78} h={50} fruit="orange" leaves />
+        </g>
+      </>
+    )
+  }
+  {
+    kind === 'empowerment' && (
+      <>
+        {/* wall clock, no numbers */}
+        <circle cx="146" cy="40" r="22" fill={ink.teal[1]} />
+        <circle cx="150" cy="37" r="22" fill="#fff" />
+        <path stroke={ink.deep[0]} stroke-width="3" stroke-linecap="round" d="M150 37V23M150 37l9 6" />
+        <circle cx="150" cy="37" r="3" fill={ink.red[0]} />
+        {/* bench one: the sewing machine */}
+        <path fill={ink.wood[1]} d="M4 128h134v6H4zM12 134h8v66h-8zM122 134h8v66h-8z" />
+        <path fill={wood} d="M0 119h142v10H0z" />
+        <path fill={woodD} d="M20 170h102v6H20z" />
+        <g transform="translate(-46 -35) scale(.84)">
+          <path fill="#c8371f" d="M58 176q26-10 42-4l20 6v6H58z" />
+          <path fill="#08292c" d="M92 170h134q5 0 5 5v9H87v-9q0-5 5-5z" />
+          <path fill="#08292c" d="M212 172v-54q0-18-18-18H112q-14 0-14 14v36h26v-14q0-8 8-8h40q12 0 12 12v32z" />
+          <path fill="#ff7a1a" d="M212 172h-7v-52q0-13-13-13H112q-7 0-7 7h-7q0-14 14-14h82q18 0 18 18z" />
+          <path fill="none" stroke="#ffc533" stroke-width="3" stroke-linecap="round" d="M134 117h38" />
+          <path fill="#d3e6df" d="M108 150h5v16h-5zM103 164h16v5h-16z" />
+          <path fill="#ffc533" d="M145 84h13v13h-13zM143 81h17v4h-17zM143 95h17v4h-17z" />
+          <circle cx="222" cy="122" r="21" fill="#08292c" />
+          <circle cx="222" cy="122" r="14" fill="#fff" />
+          <path stroke="#08292c" stroke-width="5" d="M222 106v32M208 114l28 16M208 130l28-16" />
+        </g>
+        {/* bench two: a laptop, a mug and a cut pattern */}
+        <path fill={woodD} d="M166 128h134v6H166zM174 134h8v66h-8zM284 134h8v66h-8z" />
+        <path fill={wood} d="M162 119h142v10H162z" />
+        <path fill={woodD} d="M182 170h102v6H182z" />
+        <path fill={ink.deep[1]} d="M190 66h70q4 0 4 4v44h-78V70q0-4 4-4z" />
+        <path fill="#d9f0e6" d="M192 72h66v38h-66z" />
+        <path fill={ink.orange[0]} d="M198 94h10v16h-10z" />
+        <path fill={ink.teal[0]} d="M212 86h10v24h-10z" />
+        <path fill={ink.red[0]} d="M226 78h10v32h-10z" />
+        <circle cx="248" cy="83" r="6" fill={ink.yellow[0]} />
+        <path fill={ink.white[1]} d="M180 113h92l4 6H176z" />
+        <path fill="#fff" d="M276 101h16v18h-16z" />
+        <path fill={ink.white[1]} d="M276 101h4v18h-4z" />
+        <path fill="none" stroke="#fff" stroke-width="3" d="M292 105q7 0 7 5t-7 5" />
+        {/* two stools pulled out */}
+        {[52, 214].map((x, i) => (
+          <>
+            <path fill={i ? ink.red[1] : ink.yellow[1]} d={`M${x + 4} 160h6l-4 40h-7zM${x + 28} 160h6l5 40h-7z`} />
+            <path fill={i ? ink.red[0] : ink.yellow[0]} d={`M${x - 2} 152h42q3 0 3 3v6h-48v-6q0-3 3-3z`} />
+          </>
+        ))}
+        <g class="extra">
+        {/* tailor's dummy */}
+        <path fill={woodD} d="M346 128h6v64h-6zM330 192h38v8h-38z" />
+        <path fill={ink.red[0]} d="M340 46h18l2 10 18 8q-8 24-10 34 10 22 8 38h-54q-2-16 8-38-2-10-10-34l18-8z" />
+        <path fill={ink.red[1]} d="M340 46h6l-2 12-10 8q6 20 6 32-10 20-8 38h-10q-2-16 8-38-2-10-10-34l18-8z" />
+        <path fill={wood} d="M340 38h18v8h-18z" />
+        <path fill="none" stroke={ink.yellow[0]} stroke-width="4" d="M329 66q20 30 6 66" />
+        {/* rolls of cloth */}
+        <path fill={ink.white[1]} d="M-86 60h22v140h-22z" />
+        <path fill="#fff" d="M-80 60h16v140h-16z" />
+        <path fill={ink.orange[1]} d="M-62 84h22v116h-22z" />
+        <path fill={ink.orange[0]} d="M-56 84h16v116h-16z" />
+        <path fill={ink.red[1]} d="M-38 104h22v96h-22z" />
+        <path fill={ink.red[0]} d="M-32 104h16v96h-16z" />
+        </g>
+      </>
+    )
+  }
+  {
+    kind === 'research' && (
+      <>
+        {/* wall chart: shapes only */}
+        <path fill={ink.red[1]} d="M46 22h96v80H46z" />
+        <path fill="#fff" d="M54 16h96v78H54z" />
+        <path fill={ink.white[1]} d="M54 16h96v8H54z" />
+        <path fill={ink.mint[1]} d="M64 82h76v3H64z" />
+        <path fill={ink.teal[0]} d="M68 62h12v20H68z" />
+        <path fill={ink.yellow[0]} d="M86 54h12v28H86z" />
+        <path fill={ink.teal[0]} d="M104 58h12v24h-12z" />
+        <path fill={ink.orange[0]} d="M122 38h12v44h-12z" />
+        <path fill="none" stroke={ink.red[0]} stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M66 54l20-10 20 6 28-20" />
+        {/* light from the desk lamp: one flat step */}
+        <path fill={ink.red[0]} d="M20 84L-26 200h166L44 74z" />
+        <path fill="#e2563d" d="M20 84l-34 50h132L46 74z" />
+        {/* desk */}
+        <path fill={ink.teal[1]} d="M2 146h32v54H2zM118 146h44v54h-44z" />
+        <path fill={ink.teal[0]} d="M8 146h26v54H8zM126 146h36v54h-36z" />
+        <path fill="#17707a" d="M132 152h24v12h-24zM132 168h24v12h-24z" />
+        <path fill={ink.yellow[0]} d="M140 156h8v3h-8zM140 172h8v3h-8z" />
+        <path fill={woodD} d="M-6 142h176v6H-6z" />
+        <path fill={wood} d="M-6 134h176v9H-6z" />
+        {/* the lamp */}
+        <path fill={ink.deep[0]} d="M0 128h30v6H0z" />
+        <path fill="none" stroke={ink.deep[0]} stroke-width="5" stroke-linejoin="round" stroke-linecap="round" d="M15 128L2 96l26-28" />
+        <circle cx="2" cy="96" r="5" fill={ink.yellow[0]} />
+        <path fill={ink.yellow[0]} d="M24 60q18-12 30 8L18 90q-10-20 6-30z" />
+        <path fill={ink.yellow[1]} d="M24 60q4-3 8-4-10 14-6 28l-8 6q-10-20 6-30z" />
+        <circle cx="38" cy="81" r="7" fill="#fff" />
+        {/* open report and a lens, a pile waiting */}
+        <path fill={ink.white[1]} d="M50 130h64v4H50z" />
+        <path fill="#fff" d="M50 124q16-6 32 2 16-8 32-2v7q-16-4-32 3-16-7-32-3z" />
+        <path fill="none" stroke={ink.deep[0]} stroke-width="4" d="M104 118l12 12" />
+        <circle cx="97" cy="111" r="10" fill="#d9f0e6" stroke={ink.deep[0]} stroke-width="4" />
+        <path fill="#fff" d="M126 98h38v36h-38z" />
+        <path fill={ink.white[1]} d="M126 98h8v36h-8zM126 104h38v2h-38zM126 112h38v2h-38zM126 120h38v2h-38zM126 128h38v2h-38z" />
+        <path fill={ink.orange[0]} d="M130 91h36v7h-36z" />
+        {/* bookcase to the ceiling */}
+        <path fill={ink.red[1]} d="M176 14h118v186H176z" />
+        <path fill={woodD} d="M188 8h112v192H188z" />
+        <path fill={ink.deep[0]} d="M196 16h96v176h-96z" />
+        {reports.map((r, i) => (
+          <g transform={`translate(199 ${54 + i * 45})`}>
+            {row(r, (t) => t[1]).map(({ t: [c, w, h], x }) => (
+              <>
+                <path fill={ink[c][0]} d={`M${x} ${-h}h${w}v${h}h${-w}z`} />
+                <path fill={ink[c][1]} d={`M${x} ${-h}h3.500v${h}h-3.500z`} />
+                {h > 27 && <path fill={c === 'white' ? ink.red[0] : ink.deep[0]} d={`M${x + 5} ${6 - h}h${w - 7}v3h${7 - w}z`} />}
+              </>
+            ))}
+            <path fill={wood} d="M-3 0h96v6H-3z" />
+          </g>
+        ))}
+        <path fill={wood} d="M294 8h6v192h-6zM188 8h112v6H188z" />
+        {/* a box of old papers and a plant */}
+        <g class="extra">
+        <path fill={ink.wood[1]} d="M318 156h70v44h-70z" />
+        <path fill={wood} d="M326 156h62v44h-62z" />
+        <path fill="#fff" d="M330 140h16v16h-16zM350 146h14v10h-14zM368 138h12v18h-12zM344 170h26v12h-26z" />
+        <path fill={ink.green[1]} d="M-66 140q-28-30-14-62 18 24 14 62zM-62 140q-4-44 18-66 8 34-18 66z" />
+        <path fill={ink.green[0]} d="M-64 142q-40-8-44-38 34 4 44 38zM-62 142q8-36 42-38-6 32-42 38z" />
+        <path fill={ink.white[1]} d="M-86 150h44l-6 50h-32z" />
+        <path fill="#fff" d="M-76 150h34l-6 50h-22z" />
+        </g>
+      </>
+    )
+  }
+  {
+    kind === 'sustainability' && (
+      <>
+        {/* a white noon sun, behind the loft */}
+        <circle cx="282" cy="66" r="92" fill="#fff" opacity="0.5" />
+        <circle cx="282" cy="66" r="74" fill="#fff" />
+        {/* sun-heated water, up on its frame */}
+        <path fill={ink.teal[1]} d="M18 146h6v116h-6zM112 146h6v116h-6zM18 200h100v5H18z" />
+        <path fill={ink.white[1]} d="M12 104h112q14 14 0 30H12q-14-16 0-30z" />
+        <path fill="#fff" d="M24 104h100q14 14 0 30H24q-10-16 0-30z" />
+        <path fill={ink.mint[1]} d="M48 104h5v30h-5zM88 104h5v30h-5z" />
+        <path fill={ink.deep[0]} d="M10 138h116l14 66H-4z" />
+        {[0, 1, 2, 3, 4, 5].map((i) => <path fill={i % 2 ? '#17707a' : ink.teal[0]} d={`M${15 + i * 18.4} 143h14.500l${(i - 2) * 1.7} 55h-17.500z`} />)}
+        <path fill="#d9f0e6" d="M92 143h6l10 55h-8z" />
+        {/* three drums cut in half and planted */}
+        {[0, 1, 2].map((i) => {
+          const c = ([ink.orange, ink.teal, ink.red] as const)[i] ?? ink.teal;
+          return (
+            <g transform={`translate(${-4 + i * 50} 262)`}>
+              {i === 0 && (
+                <>
+                  <path fill={ink.green[1]} d="M22-30Q-4-46 2-72 22-62 22-30zM24-30Q50-46 44-76 22-62 24-30z" />
+                  <path fill={ink.green[0]} d="M23-30Q8-60 24-88 40-60 23-30zM22-34Q-4-32-8-52 14-56 22-34zM26-34Q50-34 54-54 32-56 26-34z" />
+                </>
+              )}
+              {i === 1 && (
+                <>
+                  <path stroke={woodD} stroke-width="3" d="M12-30v-58M34-30v-62" />
+                  <path fill={ink.green[0]} d="M6-36q-10-14 2-22-8-14 6-20 0-14 12-14 14 0 12 14 12 6 4 20 12 8 0 22z" />
+                  <path fill={ink.green[1]} d="M6-36q-10-14 2-22-8-14 6-20-2 24 6 42z" />
+                  <g fill={ink.red[0]}><circle cx="14" cy="-50" r="6" /><circle cx="33" cy="-60" r="6" /><circle cx="24" cy="-76" r="5" /><circle cx="28" cy="-44" r="5" /></g>
+                </>
+              )}
+              {i === 2 && (
+                <>
+                  <path fill={ink.green[1]} d="M4-34q-4-18 8-26l4 26zM30-34q0-22 12-28l2 28z" />
+                  <path fill={ink.green[0]} d="M10-34q-2-26 10-34 10 10 6 34zM22-34q2-22 14-28 6 14-2 28z" />
+                </>
+              )}
+              <path fill={c[0]} d="M0-36h46v36H0z" />
+              <path fill={c[1]} d="M0-36h9V0H0zM0-20h46v3H0z" />
+              <path fill={ink.white[1]} d="M-2-39h50v5H-2z" />
+            </g>
+          );
+        })}
+        {/* three bins: bottles, paper, scraps */}
+        {[ink.teal, ink.yellow, ink.green].map((c, i) => (
+          <g transform={`translate(${154 + i * 30} 262)`}>
+            <path fill={c[0]} d="M1-44h25l-2 44H3z" />
+            <path fill={c[1]} d="M1-44h6L8 0H3z" />
+            <path fill={c[1]} d="M-1-50h29v7H-1z" />
+            <path fill={i === 1 ? ink.deep[0] : '#fff'} d={['M13-34h5v5l3 4v14H10v-14l3-4z', 'M10-33h8l4 4v18H10z', 'M10-14q-2-16 12-18 2 16-9 17v5h-3z'][i]} />
+          </g>
+        ))}
+        {/* pigeon loft (غية) */}
+        <path fill={ink.red[1]} d="M250 150h7v112h-7zM330 150h7v112h-7zM250 196l84 60v8l-84-60zM334 196l-84 60v8l84-60z" />
+        <path fill={wood} d="M238 144h110v8H238z" />
+        <path fill={woodD} d="M238 150h110v5H238z" />
+        <path fill={ink.red[1]} d="M248 40h90v104h-90z" />
+        <path fill={ink.red[0]} d="M260 40h78v104h-78z" />
+        <path fill={ink.yellow[0]} d="M248 88h90v7h-90z" />
+        {[0, 1].map((r) => [0, 1, 2].map((c) => <path fill={(r + c) % 2 ? '#fff' : ink.deep[0]} d={`M${264 + c * 24} ${82 + r * 54}v-20a9 9 0 0 1 18 0v20z`} />))}
+        <path fill={ink.orange[1]} d="M240 34h106v8H240z" />
+        <path fill={ink.orange[0]} d="M293 2l53 34H240z" />
+        <path fill={ink.orange[1]} d="M293 2l-34 34h-19z" />
+        {/* two of its tenants */}
+        {[{ x: 268, y: 136, f: 1 }, { x: 232, y: 34, f: -1 }].map((p) => (
+          <g transform={`translate(${p.x} ${p.y}) scale(${p.f * 0.62} .62)`} data-pigeon>
+            <path stroke={ink.red[0]} stroke-width="3" d="M25-12V0M32-12V0" />
+            <path fill={ink.white[0]} d="M50-33q-2-8-9-8-8 0-10 9-1 4-6 5L1-18q-2 4 3 5l12-1q5 6 13 5 13-2 14-16 1-4 1-5z" />
+            <path fill={ink.mint[1]} d="M1-18l24-9q9 0 10 6 0 6-9 7l-22 1q-5-1-3-5z" />
+            <circle cx="42" cy="-35" r="2.500" fill={ink.deep[0]} />
+            <path fill={ink.orange[0]} d="M49-35l8 4-8 1z" />
+          </g>
+        ))}
+      </>
+    )
+  }
+</svg>
+
+<style>
+  .room-art {
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+  /* The room's art cell is a size container: things at the sides come in when it is wide enough. */
+  .extra {
+    display: none;
+  }
+  @container art (min-aspect-ratio: 49/20) {
+    .extra {
+      display: inline;
+    }
+  }
+</style>

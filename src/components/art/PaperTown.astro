@@ -1,0 +1,104 @@
+---
+/**
+ * A folded picture map of a Cairo neighbourhood. It is a drawing: the streets are invented and carry no names.
+ * One house has the number 8 and a light on its second floor, like the address of the foundation.
+ * `[data-pin]` drops on it, `[data-thud]` is the mark it makes.
+ */
+import TownHouse from './TownHouse.astro';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const trees = [[96, 246], [130, 252], [700, 214], [668, 220], [54, 560], [92, 570], [838, 420], [866, 432], [486, 556], [520, 564], [336, 250], [300, 6], [356, -6], [700, -20], [736, -14], [150, -22], [560, 14]] as const;
+---
+
+<svg class={className} viewBox="0 -86 900 726" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <path fill="#d9f0e6" d="M0-86h900v726H0z"></path>
+  <path fill="#aed3c5" d="M270-86h320l-10 90-280 30zM0 60h210l-40 150L0 236zM640 0h260v170l-230 40zM0 470l210 20-30 150H0zM600 480l300-40v200H560z"></path>
+  <!-- a canal of green, and the streets -->
+  <path fill="none" stroke="#fff" stroke-width="62" stroke-linecap="square" d="M-20 316Q200 268 420 312T920 270"></path>
+  <path fill="none" stroke="#fff" stroke-width="46" d="M216-110Q262 140 226 290T300 660M640-110q-46 230-20 400T540 660"></path>
+  <path fill="none" stroke="#fff" stroke-width="34" d="M-20 466q170-20 310 24M576 436q150 20 320-30M606 124q170 36 320-8M-20 110q130 20 260-10"></path>
+  <path fill="none" stroke="#ff7a1a" stroke-width="5" stroke-dasharray="20 16" d="M-20 316Q200 268 420 312T920 270"></path>
+  <path fill="none" stroke="#aed3c5" stroke-width="4" stroke-dasharray="14 12" d="M216-110Q262 140 226 290T300 660M640-110q-46 230-20 400T540 660"></path>
+
+  <!-- Everything below is drawn from the far side to the near side. -->
+  {trees.filter(([, y]) => y < 60).map(([x, y]) => (
+    <g transform={`translate(${x} ${y})`}>
+      <path fill="#7fb3a4" d="M-8 0h18l-10 7h-18z" />
+      <path fill="#8f3a04" d="M-3-14h6V0h-6z" />
+      <path fill="#2d7633" d="M-17-28a17 17 0 0 1 34 0q0 16-17 16t-17-16z" />
+      <path fill="#3f9b45" d="M-9-30a14 14 0 0 1 26 2q0 14-13 16-14-4-13-18z" />
+    </g>
+  ))}
+
+  <TownHouse x={78} y={78} w={104} h={96} color="wood" top="dish" />
+  <TownHouse x={170} y={214} w={84} h={112} color="teal" top="tank" />
+  <TownHouse x={60} y={230} w={76} h={92} color="red" shop="yellow" />
+  <TownHouse x={330} y={108} w={110} h={104} color="yellow" top="wash" />
+  <TownHouse x={452} y={92} w={86} h={124} color="mint" top="tank" />
+  <TownHouse x={546} y={120} w={74} h={84} color="orange" shop="red" />
+  <TownHouse x={744} y={92} w={120} h={92} color="red" top="loft" />
+  <TownHouse x={860} y={96} w={78} h={120} color="white" top="dish" />
+  <TownHouse x={338} y={236} w={98} h={84} color="white" shop="orange" />
+  <TownHouse x={746} y={222} w={92} h={76} color="yellow" shop="teal" top="tank" />
+  <TownHouse x={850} y={214} w={80} h={102} color="teal" />
+
+  <!-- number 8: ground floor, first floor, and the second with its light on -->
+  <g>
+    <path fill="#7fb3a4" d="M404 268h150l-24 16H380z"></path>
+    <path fill="#0c4f55" d="M432 78h4v16h-4zM462 78h4v16h-4z"></path><path fill="#d3e6df" d="M426 56h46v24h-46z"></path><path fill="#fff" d="M438 56h34v24h-34z"></path>
+    <path fill="#8f2210" d="M404 92h150v176H404z"></path><path fill="#c8371f" d="M420 92h134v176H420z"></path>
+    <path fill="#fff" d="M398 84h162v12H398z"></path><path fill="#d3e6df" d="M398 92h162v4H398z"></path>
+    <path fill="#8f2210" d="M420 150h134v4H420zM420 206h134v4H420z"></path>
+    <!-- light on -->
+    <path fill="#ffd566" d="M428 104h38v36h-38zM476 104h30v36h-30zM516 104h30v36h-30z"></path>
+    <path fill="#fff" d="M470 142h82v6h-82zM474 122h3v22h-3zM484 122h3v22h-3zM494 122h3v22h-3zM504 122h3v22h-3zM514 122h3v22h-3zM524 122h3v22h-3zM534 122h3v22h-3zM544 122h3v22h-3zM472 120h78v4h-78z"></path>
+    <path fill="#041719" d="M430 164h26v30h-26zM478 164h26v30h-26zM518 164h26v30h-26z"></path>
+    <path fill="#17707a" d="M438 164h18v30h-18zM486 164h18v30h-18zM526 164h18v30h-18z"></path>
+    <path fill="#041719" d="M466 218h40v50h-40z"></path><path fill="#ff7a1a" d="M474 218h32v50h-32z"></path><path fill="#d85c08" d="M474 218h6v50h-6z"></path>
+    <path fill="#0c4f55" d="M516 214h30v30h-30z"></path>
+    <path fill="none" stroke="#fff" stroke-width="4" d="M531 219a4.600 4.600 0 1 1-.1 0zM531 228.500a5.600 5.600 0 1 1-.1 0z"></path>
+  </g>
+
+  <TownHouse x={70} y={426} w={96} h={86} color="yellow" top="wash" />
+  <TownHouse x={172} y={430} w={78} h={66} color="orange" shop="teal" />
+  <TownHouse x={362} y={436} w={92} h={70} color="teal" shop="orange" top="dish" />
+  <TownHouse x={470} y={446} w={90} h={92} color="wood" top="loft" />
+  <TownHouse x={698} y={412} w={106} h={90} color="mint" shop="red" top="wash" />
+  <TownHouse x={806} y={398} w={78} h={72} color="orange" />
+  <TownHouse x={140} y={592} w={100} h={84} color="white" shop="red" top="tank" />
+  <TownHouse x={392} y={596} w={110} h={96} color="red" top="dish" />
+  <TownHouse x={650} y={584} w={92} h={100} color="yellow" top="tank" />
+  <TownHouse x={766} y={572} w={104} h={80} color="teal" shop="yellow" />
+  <TownHouse x={868} y={582} w={70} h={96} color="white" />
+
+
+  {trees.filter(([, y]) => y >= 60).map(([x, y]) => (
+    <g transform={`translate(${x} ${y})`}>
+      <path fill="#7fb3a4" d="M-8 0h18l-10 7h-18z" />
+      <path fill="#8f3a04" d="M-3-14h6V0h-6z" />
+      <path fill="#2d7633" d="M-17-28a17 17 0 0 1 34 0q0 16-17 16t-17-16z" />
+      <path fill="#3f9b45" d="M-9-30a14 14 0 0 1 26 2q0 14-13 16-14-4-13-18z" />
+    </g>
+  ))}
+
+  <!-- a tuk-tuk on its way -->
+  <g transform="translate(700 306)">
+    <path fill="#041719" d="M-34-40q2-10 14-10h32q10 0 16 12l12 22v14h-74z"></path>
+    <path fill="#ffc533" d="M-30-44h44q6 2 8 6h-54zM-34-20h76v14h-76z"></path><path fill="#fff" d="M14-36h6l9 16H14z"></path><path fill="#c8371f" d="M-22-36h28v16h-28z"></path>
+    <g fill="#041719"><circle cx="-20" cy="-4" r="9"></circle><circle cx="30" cy="-4" r="9"></circle></g><g fill="#aed3c5"><circle cx="-20" cy="-4" r="4"></circle><circle cx="30" cy="-4" r="4"></circle></g>
+  </g>
+
+  <!-- the folds of the paper -->
+  <path fill="#0c4f55" opacity="0.07" d="M0-86h150v726H0zM300-86h150v726H300zM600-86h150v726H600z"></path>
+  <path fill="#0c4f55" opacity="0.05" d="M0 320h900v320H0z"></path>
+
+  <ellipse data-thud cx="479" cy="96" rx="34" ry="8" fill="#5f1509"></ellipse>
+  <g data-pin>
+    <path fill="#c24f04" d="M479 94q-58-60-58-104a58 58 0 0 1 116 0q0 44-58 104z"></path>
+    <path fill="#ff7a1a" d="M481 88q-46-54-46-98 0-42 40-56 62-4 62 56 0 42-56 98z"></path>
+    <circle cx="482" cy="-10" r="27" fill="#041719"></circle><circle cx="484" cy="-11" r="24" fill="#ffc533"></circle>
+    <path fill="#c8371f" d="M466 0a18 18 0 0 1 36 0z"></path>
+  </g>
+</svg>

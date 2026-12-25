@@ -1,0 +1,239 @@
+---
+/** One page for both languages: the server sends the same file for every missing address. */
+import { z } from 'astro/zod';
+import ShutDoor from '~/components/art/ShutDoor.astro';
+import { dir, locales, path, useUi, type Route } from '~/i18n';
+import Base from '~/layouts/Base.astro';
+import { getPage } from '~/lib/content';
+
+const s = z.string().min(1);
+const shape = z.object({ seo: z.object({ title: s, description: s }), title: s, text: s });
+const sides = await Promise.all(
+  locales.map(async (locale) => {
+    const t = useUi(locale);
+    const more: [Route, string][] = [
+      ['/about/', t.nav.about],
+      ['/what-we-do/', t.nav.work],
+      ['/programs/', t.nav.programmes],
+      ['/publications/', t.nav.publications],
+      ['/get-support/', t.nav.support],
+      ['/contact/', t.nav.contact],
+    ];
+    return { locale, t, more, copy: await getPage('not-found', locale, shape) };
+  }),
+);
+const [ar, en] = sides as [(typeof sides)[number], (typeof sides)[number]];
+---
+
+<Base locale="ar" title={`${ar.copy.seo.title} | ${en.copy.seo.title}`} description={ar.copy.seo.description} sky="#ffc533" noindex>
+  <section class="shut" data-shut>
+    {
+      sides.map(({ locale, t, more, copy }) => (
+        <div class:list={['side', locale]} lang={locale} dir={dir(locale)}>
+          {locale === 'ar' ? <h1>{copy.title}</h1> : <h2>{copy.title}</h2>}
+          <p>{copy.text}</p>
+          <a class="plate teal" href={path(locale)}>{t.home}</a>
+          <ul>
+            {more.map(([r, label]) => <li><a class="line" href={path(locale, r)}>{label}</a></li>)}
+          </ul>
+        </div>
+      ))
+    }
+    <div class="door">
+      <div class="leaf" data-leaf><ShutDoor /></div>
+      <button type="button" data-handle>
+        <svg viewBox="0 0 90 60" aria-hidden="true" focusable="false">
+          <path fill="#c9792b" d="M8 2h22v56H8z"></path>
+          <path fill="#f3b155" d="M12 2h18v52H12z"></path>
+          <g data-lever>
+            <path fill="#c9792b" d="M15 18h58q9 0 9 8 0 7-7 7H15z"></path>
+            <path fill="#ffd566" d="M15 16h58q9 0 9 6 0 5-7 5H15z"></path>
+            <circle cx="21" cy="22" r="9" fill="#ffd566"></circle>
+            <circle cx="21" cy="22" r="4" fill="#c9792b"></circle>
+          </g>
+        </svg>
+        <span class="tag" data-tag><span>{ar.t.handle}</span><span lang="en" dir="ltr">{en.t.handle}</span></span>
+      </button>
+    </div>
+    <p class="visually-hidden" role="status" data-says={JSON.stringify([ar.t.handleSays, en.t.handleSays])}></p>
+    <i class="ground" aria-hidden="true"></i>
+  </section>
+</Base>
+
+<script>
+  import '~/components/site/handle';
+</script>
+
+<style>
+  .shut {
+    --pave: 3.4rem;
+    --kerb: 0.9rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    padding: calc(var(--head) + 1.2rem) var(--edge) 0;
+    background: var(--yellow);
+    overflow: clip;
+  }
+  .side {
+    position: relative;
+    z-index: 2;
+    inline-size: 100%;
+    max-inline-size: 30rem;
+  }
+  h1,
+  h2 {
+    font-size: clamp(2.6rem, 13vw, 4.6rem);
+  }
+  h2 {
+    font-size: clamp(2rem, 9.6vw, 3.6rem);
+    line-height: 1.02;
+  }
+  .side p {
+    margin-block: 0.5rem 1.1rem;
+    max-inline-size: 26rem;
+    font-size: var(--t-lead);
+    line-height: 1.6;
+    font-weight: 600;
+  }
+  .side ul {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 1.3rem;
+    margin-block-start: 0.8rem;
+  }
+  .side .line {
+    text-decoration-color: var(--red);
+  }
+  .door {
+    position: relative;
+    z-index: 1;
+    inline-size: min(66vw, 17rem);
+    margin-block: 1.6rem 0;
+  }
+  .leaf :global(svg) {
+    inline-size: 100%;
+    block-size: auto;
+  }
+  button {
+    display: none;
+    position: absolute;
+    inset-block-start: 53%;
+    left: 19%;
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :global(.js) button {
+    display: block;
+  }
+  button svg {
+    position: relative;
+    z-index: 1;
+    inline-size: 5.6rem;
+    max-inline-size: none;
+  }
+  [data-lever] {
+    transform-origin: 21px 22px;
+  }
+  /* A card tied to the lever. */
+  .tag {
+    position: absolute;
+    inset-block-start: 2rem;
+    left: 2.9rem;
+    display: grid;
+    padding: 1rem 0.7rem 0.45rem;
+    background:
+      radial-gradient(circle at 50% 0.55rem, var(--teal-d) 3.5px, transparent 4px),
+      var(--white);
+    box-shadow:
+      0 4px 0 var(--white-d),
+      -6px 8px 0 var(--teal-d);
+    clip-path: polygon(22% -10%, 78% -10%, 100% 20%, 100% 130%, -20% 130%, -20% 20%, 0 20%);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.45;
+    white-space: nowrap;
+    transform-origin: 50% 0.55rem;
+    transform: rotate(3deg);
+  }
+  button:hover .tag {
+    background-color: var(--glow);
+  }
+  .ground {
+    position: relative;
+    display: block;
+    block-size: calc(var(--pave) + var(--kerb));
+    justify-self: stretch;
+    margin-inline: calc(var(--edge) * -1);
+    margin-block-end: 1.6rem;
+    margin-block-start: -4px;
+    background:
+      repeating-linear-gradient(to left, #fff 0 3.2rem, var(--teal) 3.2rem 6.4rem) 0 100% / 100% var(--kerb) no-repeat,
+      linear-gradient(var(--mint-x) 0 4px, var(--mint-d) 4px);
+  }
+  /* Phone order: Arabic, the door on its pavement, then English on the road. */
+  .side.ar {
+    order: 1;
+  }
+  .door {
+    order: 2;
+  }
+  .ground {
+    order: 3;
+  }
+  .side.en {
+    order: 4;
+    padding-block-end: 2.4rem;
+  }
+
+  @media (min-width: 56rem) {
+    .shut {
+      grid-template: minmax(0, 1fr) auto / minmax(0, 1fr) auto minmax(0, 1fr);
+      column-gap: clamp(2rem, 4.5vw, 5rem);
+      align-items: end;
+      min-block-size: max(38rem, 100svh);
+      padding-block-start: calc(var(--head) + 0.5rem);
+    }
+    .side,
+    .side.en {
+      grid-row: 1;
+      align-self: center;
+      padding-block: 0 2rem;
+    }
+    .side.ar {
+      grid-column: 1;
+    }
+    .side.en {
+      grid-column: 3;
+    }
+    h1 {
+      font-size: clamp(3rem, 5.6vw, 6rem);
+    }
+    h2 {
+      font-size: clamp(2.8rem, 4.7vw, 5rem);
+    }
+    .door {
+      grid-row: 1;
+      grid-column: 2;
+      inline-size: auto;
+      margin: 0;
+    }
+    .leaf :global(svg) {
+      block-size: min(calc(100svh - var(--head) - 7.4rem), 46rem);
+      min-block-size: 30rem;
+      inline-size: auto;
+    }
+    .ground {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      margin-block-end: 0;
+      --pave: clamp(4rem, 9svh, 6rem);
+      border-block-end: 1rem solid var(--deep);
+    }
+  }
+</style>

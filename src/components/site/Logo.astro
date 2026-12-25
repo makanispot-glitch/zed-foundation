@@ -1,0 +1,25 @@
+---
+/** The logo. Its two colours follow the ground it stands on: `--logo` for the body, `--logo-leaf` for the leaf. */
+import { logo } from './logo';
+
+interface Props {
+  class?: string;
+  /** Under 64 px the sun has fewer and wider rays. */
+  small?: boolean;
+}
+const { class: className, small = false } = Astro.props;
+---
+
+<svg class={className} viewBox="256 72 512 880" aria-hidden="true" focusable="false">
+  <path class="body" d={(small ? logo.few : logo.rays) + logo.sun + logo.bar + logo.gear}></path>
+  <path class="leaf" d={logo.leaf}></path>
+</svg>
+
+<style>
+  .body {
+    fill: var(--logo, var(--orange));
+  }
+  .leaf {
+    fill: var(--logo-leaf, var(--green));
+  }
+</style>

@@ -1,0 +1,38 @@
+---
+/** What the poster man left on the pavement: a paint tin of paste, his brush, and a roll of posters. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 230 150" aria-hidden="true" focusable="false">
+  <path fill="#041719" opacity="0.25" d="M0 140h210l-8 10H-6z"></path>
+  <!-- roll of posters, leaning -->
+  <g transform="rotate(16 190 146)">
+    <path fill="#d3e6df" d="M166 6h30v140h-30z"></path>
+    <path fill="#fff" d="M174 6h22v140h-22z"></path>
+    <ellipse cx="181" cy="6" rx="15" ry="6" fill="#aed3c5"></ellipse>
+    <ellipse cx="182" cy="6" rx="8" ry="3" fill="#08292c"></ellipse>
+    <path fill="#ff7a1a" d="M166 70h30v14h-30z"></path>
+    <path fill="#d85c08" d="M166 70h8v14h-8z"></path>
+  </g>
+  <!-- brush standing in the tin -->
+  <g transform="rotate(-20 78 66)">
+    <path fill="#c9792b" d="M70-34h15v64H70z"></path>
+    <path fill="#f3b155" d="M75-34h10v64H75z"></path>
+    <path fill="#17707a" d="M52 30h51v18H52z"></path>
+    <path fill="#083b40" d="M52 30h12v18H52z"></path>
+    <path fill="#fbe0a8" d="M54 48h47v40H54z"></path>
+  </g>
+  <!-- tin -->
+  <path fill="none" stroke="#7fb3a4" stroke-width="4" d="M28 72q48 62 96 0"></path>
+  <path fill="#ffc533" d="M24 68h104l-8 78H32z"></path>
+  <path fill="#e79d16" d="M24 68h22l4 78H32z"></path>
+  <path fill="#c8371f" d="M27 94h98l-3 28H30z"></path>
+  <path fill="#9c2813" d="M27 94h21l1 28H30z"></path>
+  <path fill="#fff" d="M20 62h112v9H20z"></path>
+  <path fill="#d3e6df" d="M20 62h24v9H20z"></path>
+  <!-- paste running down the side -->
+  <path fill="#fff" d="M84 70h28v18q0 6-5 6t-5-6v-6h-4v26q0 6-6 6t-6-6z"></path>
+</svg>

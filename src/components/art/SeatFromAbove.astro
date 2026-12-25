@@ -1,0 +1,73 @@
+---
+/**
+ * One place at the training table, seen from above: the seat at the bottom, what is on the table at the top.
+ * A laptop, a pattern and scissors, a set of tools, a tablet with a page of braille. No two seats are the same.
+ */
+import { ink } from './palette';
+interface Props {
+  who: 0 | 1 | 2 | 3;
+}
+const { who } = Astro.props;
+const [wood, woodD] = ink.wood;
+const braille = ['110100', '101101', '011010', '111001', '100110'];
+---
+
+<svg viewBox="0 0 220 260" aria-hidden="true" focusable="false">
+  {
+    who === 0 && (
+      <>
+        <circle cx="106" cy="206" r="46" fill="#041719" opacity="0.25" /><circle cx="112" cy="200" r="46" fill={ink.orange[1]} /><circle cx="114" cy="198" r="40" fill={ink.orange[0]} />
+        <path fill={ink.orange[1]} d="M98 192h32v12H98z" />
+        <path fill="#041719" d="M44 24h132v10H44z" /><path fill="#17707a" d="M40 32h140l6 80H34z" /><path fill="#083b40" d="M52 42h116l3 36H49z" />
+        <g fill="#aed3c5">{[0, 1, 2].map((r) => [0, 1, 2, 3, 4, 5, 6, 7].map((c) => <path d={`M${56 + c * 13.6} ${46 + r * 10}h10v7h-10z`} />))}</g>
+        <path fill="#0c4f55" d="M88 84h44v20H88z" />
+        <path fill={ink.yellow[0]} d="M4 50h24v36H4z" /><path fill={ink.red[0]} d="M4 50h24v8H4z" /><path fill={ink.yellow[1]} d="M4 58h6v28H4z" />
+        <circle cx="202" cy="46" r="15" fill="#fff" /><circle cx="202" cy="46" r="10" fill={ink.red[1]} />
+      </>
+    )
+  }
+  {
+    who === 1 && (
+      <>
+        <path fill="#041719" opacity="0.25" d="M58 160h92v84H58z" />
+        <path fill={ink.red[1]} d="M66 150h92v78q0 8-8 8H74q-8 0-8-8z" /><path fill={ink.red[0]} d="M78 150h80v70H78z" /><path fill={ink.red[1]} d="M62 232h100v14H62z" />
+        <path fill={ink.mint[1]} d="M22 20h150l12 92H16z" /><path fill="#fff" d="M34 20h138l12 92H40z" />
+        <path fill="none" stroke={ink.teal[0]} stroke-width="3" stroke-dasharray="8 6" d="M60 34h84l8 26-14 4 4 38H68l4-38-14-4z" />
+        <path fill={ink.yellow[0]} d="M4 96h118v11H4z" transform="rotate(-8 60 100)" /><path stroke="#041719" stroke-width="2" d="M14 107v-6M28 105v-6M42 103v-6M56 101v-6M70 99v-6M84 97v-6M98 95v-6" />
+        <g transform="translate(168 74) rotate(24)"><path fill="#7fb3a4" d="M-5-48l6 48h-8zM7-46L3 2h-8z" /><circle cx="-10" cy="16" r="12" fill="none" stroke={ink.orange[0]} stroke-width="7" /><circle cx="12" cy="16" r="12" fill="none" stroke={ink.orange[0]} stroke-width="7" /></g>
+        <circle cx="24" cy="38" r="15" fill={woodD} /><circle cx="25" cy="37" r="11" fill={ink.teal[0]} /><circle cx="25" cy="37" r="4" fill="#fff" />
+      </>
+    )
+  }
+  {
+    who === 2 && (
+      <>
+        <path fill="#041719" opacity="0.25" d="M56 166q50-14 96 0v76H56z" />
+        <path fill={ink.green[1]} d="M64 156q48-14 94 0v68q-46 14-94 0z" /><path fill={ink.green[0]} d="M76 154q44-10 82 2v62q-40 10-82 2z" /><path fill={ink.green[1]} d="M90 172h54v5H90zM90 184h54v5H90zM90 196h54v5H90z" /><path fill={ink.green[0]} d="M58 222q54 22 106 0v14q-52 22-106 0z" />
+        <path fill={woodD} d="M10 24h200v86H10z" /><path fill={wood} d="M22 24h188v76H22z" /><path fill={woodD} d="M30 32h172v60H30z" />
+        <path fill="#041719" d="M36 38h160v48H36z" />
+        <path fill="#d3e6df" d="M46 78V58q-8-8-2-16l6 6h6l6-6q6 8-2 16v20z" /><path fill={ink.orange[0]} d="M80 40h12v24H80z" /><path fill="#d3e6df" d="M83 64h6v18h-6z" />
+        <path fill={ink.red[0]} d="M106 60q-6 14 0 22h6q0-12 4-18 4 6 4 18h6q6-8 0-22l-6-8h-8z" /><path fill="#7fb3a4" d="M108 54l6-14 4 14zM118 54l2-14 6 14z" />
+        <path fill={ink.yellow[0]} d="M142 42h44v18h-28v20h-16z" /><path fill={ink.yellow[1]} d="M142 42h6v38h-6z" /><path fill="#d3e6df" d="M186 47h8v7h-8z" />
+        <path fill={ink.red[0]} d="M170 66h20v12h-20z" />
+      </>
+    )
+  }
+  {
+    who === 3 && (
+      <>
+        {/* a wheelchair needs no chair moved, only room */}
+        <path fill="#041719" opacity="0.25" d="M50 158h112v90H50z" />
+        <path fill="#041719" d="M58 150h13v88H58zM151 150h13v88h-13z" /><path fill="#7fb3a4" d="M66 150h5v88h-5zM159 150h5v88h-5z" />
+        <path fill={ink.teal[1]} d="M76 160h70v66H76z" /><path fill={ink.teal[0]} d="M86 160h60v58H86z" />
+        <path fill="#041719" d="M72 158h8v52h-8zM142 158h8v52h-8zM72 222h78v11H72z" /><path fill={ink.orange[0]} d="M80 224h62v7H80z" />
+        <path fill="#041719" d="M76 232h8v20h-8zM138 232h8v20h-8z" /><path fill={ink.red[0]} d="M76 242h8v11h-8zM138 242h8v11h-8z" />
+        <path fill="#7fb3a4" d="M86 142h20v14H86zM116 142h20v14h-20z" />
+        <path fill="#041719" d="M18 26h102v84H18z" /><path fill="#d9f0e6" d="M26 34h86v68H26z" />
+        <path fill={ink.red[0]} d="M32 40h34v26H32z" /><path fill={ink.yellow[0]} d="M72 40h34v26H72z" /><path fill={ink.teal[0]} d="M32 72h34v24H32z" /><path fill={ink.orange[0]} d="M72 72h34v24H72z" />
+        <path fill="#d3e6df" d="M134 20h74l6 86h-74z" /><path fill="#fff" d="M144 20h64l6 86h-62z" />
+        <g fill={ink.teal[0]}>{braille.map((row, r) => [...row].map((d, c) => d === '1' && <circle cx={157 + c * 9 + (c > 2 ? 3 : 0) + r * 0.8} cy={36 + r * 14} r="2.800" />))}</g>
+      </>
+    )
+  }
+</svg>

@@ -1,0 +1,125 @@
+---
+/** The lane ends at two doors: one for people with a project, one for people who want to back it. */
+import MarketDoor from '~/components/art/MarketDoor.astro';
+import { path, type Locale } from '~/i18n';
+import { mailto } from '~/lib/content';
+import type { MarketCopy } from './shape';
+
+interface Props {
+  copy: MarketCopy;
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+---
+
+<section class="two">
+  <div class="side owner">
+    <MarketDoor kind="gate" class="door" />
+    <div class="words">
+      <h2>{copy.owner.title}</h2>
+      <p>{copy.owner.text}</p>
+      <a class="plate" href={path(locale, '/get-support/')}>{copy.owner.action}</a>
+    </div>
+  </div>
+  <div class="side backer">
+    <MarketDoor kind="mail" class="door" />
+    <div class="words">
+      <h2>{copy.backer.title}</h2>
+      <p>{copy.backer.text}</p>
+      <a class="plate sun" href={mailto(copy.backer.subject)}>{copy.backer.action}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .two {
+    display: grid;
+    border-block-end: 0.9rem solid var(--mint-x);
+  }
+  .side {
+    --floor: 3.4rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    padding: 2.6rem var(--edge) 1.4rem;
+    background: linear-gradient(transparent calc(100% - var(--floor)), var(--mint-d) calc(100% - var(--floor))), var(--wall);
+  }
+  .owner {
+    --wall: var(--mint);
+    background: linear-gradient(transparent calc(100% - var(--floor)), var(--mint-x) calc(100% - var(--floor)) calc(100% - var(--floor) + 5px), var(--mint-d) calc(100% - var(--floor) + 5px)), var(--wall);
+  }
+  .backer {
+    --wall: var(--red);
+    color: var(--white);
+  }
+  .side :global(.door) {
+    order: 1;
+    inline-size: min(15rem, 66vw);
+    block-size: auto;
+    overflow: visible;
+  }
+  .backer :global(.door) {
+    justify-self: end;
+  }
+  h2 {
+    font-size: clamp(2.3rem, 10vw, 4rem);
+  }
+  p {
+    max-inline-size: 28rem;
+    margin-block: 0.7rem 1.2rem;
+    font-size: var(--t-lead);
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.15);
+  }
+  .words {
+    margin-block-end: 1.8rem;
+  }
+  /* Pointing at the button already puts a hand on the door. */
+  .side :global([data-leaf]) {
+    transform-origin: 70px 200px;
+    transition: transform var(--d3) var(--ease-steel);
+  }
+  .side :global([data-letter]) {
+    transition: transform var(--d2) var(--ease-steel);
+  }
+  .side:has(.plate:is(:hover, :focus-visible)) :global([data-leaf]) {
+    transform: scaleX(0.62);
+  }
+  .side:has(.plate:is(:hover, :focus-visible)) :global([data-letter]) {
+    transform: translateY(-34px);
+  }
+
+  @media (min-width: 40rem) {
+    .side {
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: clamp(1.4rem, 3vw, 3.5rem);
+      align-items: end;
+    }
+    .side :global(.door) {
+      order: 0;
+      inline-size: clamp(13rem, 21vw, 22rem);
+    }
+    .backer :global(.door) {
+      order: 1;
+    }
+    .backer {
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+    .words {
+      align-self: center;
+      margin-block-end: 3.4rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .two {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    }
+    .side {
+      --floor: 4.4rem;
+      padding-block: 4.4rem 2.4rem;
+    }
+    h2 {
+      font-size: clamp(2.3rem, 3.3vw, 3.9rem);
+    }
+  }
+</style>

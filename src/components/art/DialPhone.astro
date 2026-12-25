@@ -1,0 +1,41 @@
+---
+/** The red telephone with a dial that every counter used to have. `[data-dial]` turns around (150, 172), `[data-handset]` hops. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+/** Ten finger holes, leaving a gap at the finger stop. */
+const holes = Array.from({ length: 10 }, (_, i) => {
+  const a = ((i * 29 - 140) * Math.PI) / 180;
+  return { x: (Math.cos(a) * 41).toFixed(1), y: (Math.sin(a) * 41).toFixed(1) };
+});
+---
+
+<svg class={className} viewBox="0 0 330 262" aria-hidden="true" focusable="false">
+  <!-- the curly cord -->
+  <path fill="none" stroke="#041719" stroke-width="7" stroke-linecap="round" d="M44 92q-26 10-20 26 8 14 20 4 8-14-10-12-16 8-10 24 8 14 20 4 8-14-10-12-16 8-10 24 8 14 20 4 8-14-10-12-16 8-10 24 8 12 30 12"></path>
+  <path fill="#8f2210" d="M44 248l30-128q8-26 34-30h90l-30 158z"></path>
+  <path fill="#8f2210" d="M36 236h232q8 0 8 8v10H28v-10q0-8 8-8z"></path>
+  <path fill="#c8371f" d="M62 248l34-126q8-28 34-32h74q28 4 36 30l30 128z"></path>
+  <path fill="#c8371f" d="M58 238h208q8 0 8 8v8H50v-8q0-8 8-8z"></path>
+  <path fill="#e2563d" d="M208 92q24 6 32 28l30 118h-14l-34-116q-6-20-20-24z"></path>
+  <path fill="#041719" d="M52 254h26v6H52zM226 254h26v6h-26z"></path>
+  <!-- cradle -->
+  <path fill="#041719" d="M108 66h16v30h-16zM188 66h16v30h-16z"></path>
+  <path fill="#8f2210" d="M100 88h114v10H100z"></path>
+  <g data-handset>
+    <path fill="#8f2210" d="M22 74q0-52 70-60h122q70 8 70 60 0 10-10 10h-42q-10 0-12-10-2-20-20-22H106q-18 2-20 22-2 10-12 10H32q-10 0-10-10z"></path>
+    <path fill="#c8371f" d="M34 70q2-46 62-54h118q70 8 70 58 0 10-10 10h-42q-10 0-12-10-2-24-22-26H108q-16 0-24 14-6 8-16 8z"></path>
+    <path fill="#e2563d" d="M112 20h104q44 6 56 34-22-20-56-22H112z"></path>
+    <path fill="#041719" d="M28 84h50v8H28zM226 84h50v8h-50z"></path>
+  </g>
+  <circle cx="150" cy="172" r="62" fill="#8f2210"></circle>
+  <circle cx="153" cy="170" r="58" fill="#d3e6df"></circle>
+  <circle cx="154" cy="169" r="55" fill="#fff"></circle>
+  <g data-dial transform="translate(153 170)">
+    {holes.map((h) => <circle cx={h.x} cy={h.y} r="9.500" fill="#0c4f55" />)}
+    <circle r="22" fill="#e79d16"></circle><circle cx="2" cy="-2" r="19" fill="#ffc533"></circle>
+    <path fill="#c8371f" d="M-10 6a12 12 0 0 1 24 0z"></path>
+  </g>
+  <path fill="#041719" d="M196 206l18 10-4 7-19-11z"></path>
+</svg>

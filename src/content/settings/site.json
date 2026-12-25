@@ -1,0 +1,26 @@
+{
+  "name": {
+    "ar": "مؤسسة زد للتمكين الاقتصادي ودعم المشاريع الصغيرة",
+    "en": "Zed Foundation for Economic Empowerment and Small Business Support"
+  },
+  "shortName": { "ar": "مؤسسة زد", "en": "Zed Foundation" },
+  "registration": { "number": "12259", "year": "2024" },
+  "email": "zed.foundation.eg@gmail.com",
+  "phone": "+20 155 889 5945",
+  "whatsapp": "https://wa.me/201558895945",
+  "address": {
+    "ar": "عمارة 8، الدور الثاني، شقة 5، مساكن عثمان، عزبة النخل، القاهرة",
+    "en": "Building 8, 2nd floor, apartment 5, Osman Housing, Ezbet El Nakhl, Cairo, Egypt"
+  },
+  "map": { "lat": 30.140489, "lng": 31.327433 },
+  "hours": { "opens": "09:00", "closes": "17:00", "days": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday"] },
+  "social": {
+    "facebook": "https://www.facebook.com/profile.php?id=61558015037911",
+    "linkedin": "https://www.linkedin.com/company/zed-foundation-مؤسسة-زد/"
+  },
+  "forms": {
+    "volunteer": "https://docs.google.com/forms/d/e/1FAIpQLScgLrnFuwwW6W9IhqZ-uVtHCJ9HR59IgEtfCczya4nxs_ab2Q/viewform",
+    "contact": "https://docs.google.com/forms/d/e/1FAIpQLSe9xqaqDXoUbkdv9Y4kynFlDbEwNR3bB9OBjBO0HFMR40US3A/viewform",
+    "support": "https://docs.google.com/forms/d/e/1FAIpQLSctan9l_y5pfmpcbRhckTBRPVej6pj0uSyHqzmJ_LJ6kYaClw/viewform"
+  }
+}

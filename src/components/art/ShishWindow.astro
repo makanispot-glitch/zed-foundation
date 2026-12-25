@@ -1,0 +1,57 @@
+---
+/** A flat window with its wooden shutters (شيش) closed, and a cat asleep on the ledge. [data-side] is one shutter. */
+import { ink } from './palette';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const louvres = Array.from({ length: 13 }, (_, i) => 58 + i * 17);
+---
+
+<svg class={className} viewBox="0 0 340 400" aria-hidden="true" focusable="false">
+  <path fill={ink.yellow[1]} d="M14 52h40v262H14z"></path>
+  <path fill={ink.white[1]} d="M34 22h278v292H34z"></path>
+  <path fill="#fff" d="M46 22h266v292H46z"></path>
+  <path fill={ink.white[1]} d="M22 10h300v18H22z"></path>
+  <path fill="#fff" d="M22 6h300v14H22z"></path>
+  <path fill={ink.deep[0]} d="M58 36h242v272H58z"></path>
+  <!-- the lamp is on inside; nobody can see in -->
+  <path fill={ink.yellow[0]} d="M64 42h230v266H64z"></path>
+  <circle cx="179" cy="140" r="58" fill="#ffd566"></circle>
+  <path fill={ink.red[0]} d="M64 42h52q4 120-52 190zM294 42h-52q-4 120 52 190z"></path>
+  {
+    [0, 1].map((s) => (
+      <g data-side transform={`translate(${s ? 179 : 64} 42)`}>
+        <g data-turn={s ? 'right' : 'left'}>
+          <path fill={ink.teal[1]} d="M0 0h115v266H0z" />
+          <path fill={ink.teal[0]} d="M7 0h108v266H7z" />
+          {louvres.slice(0, 12).map((y) => (
+            <>
+              <path fill={ink.teal[1]} d={`M18 ${y - 42}h80v12H18z`} />
+              <path fill="#2b848d" d={`M18 ${y - 42}h80v4.500H18z`} />
+            </>
+          ))}
+          <path fill={ink.teal[1]} d="M18 224h80v28H18z" />
+          <path fill="#17707a" d="M24 224h74v22H24z" />
+          <path fill={ink.yellow[0]} d={s ? 'M8 126h7v24H8z' : 'M100 126h7v24h-7z'} />
+        </g>
+      </g>
+    ))
+  }
+  <!-- ledge -->
+  <path fill={ink.white[1]} d="M18 322h310v18H18z"></path>
+  <path fill="#fff" d="M14 310h318v18H14z"></path>
+  <path fill={ink.yellow[1]} d="M10 340h302l-10 12H10z"></path>
+  <!-- the cat -->
+  <g transform="translate(126 -28) scale(0.98)">
+    <path fill="none" stroke={ink.orange[1]} stroke-width="14" stroke-linecap="round" d="M34 338q-26 14-20 44t26 20"></path>
+    <path fill="none" stroke={ink.orange[0]} stroke-width="9" stroke-linecap="round" d="M35 337q-24 14-19 43t24 21"></path>
+    <path fill={ink.orange[1]} d="M22 346C6 314 30 280 76 278c30-2 54 14 62 36l-2 32z"></path>
+    <path fill={ink.orange[0]} d="M36 346C16 318 40 282 84 280c30-1 50 14 58 36l-4 30z"></path>
+    <path fill={ink.orange[1]} d="M64 283l13-3 5 22q-9 4-12-3zM88 280l13 2 1 21q-8 5-12-2zM45 294l11-7 8 20q-8 6-12-2zM114 302l2-22 18 14zM150 294l18-13 1 23z"></path>
+    <path fill={ink.orange[0]} d="M112 320c0-18 13-29 30-29s30 11 30 28c0 16-13 25-30 25s-30-9-30-24z"></path>
+    <path fill="#fff" d="M126 330c0-9 7-12 16-12s16 3 16 12-7 13-16 13-16-4-16-13zM86 334h17v12H92a6 6 0 0 1-6-12z"></path>
+    <path fill="none" stroke={ink.deep[0]} stroke-width="3" stroke-linecap="round" d="M122 317q5 5 10 0M152 317q5 5 10 0"></path>
+    <path fill={ink.deep[0]} d="M138 323h8l-4 5z"></path>
+  </g>
+</svg>

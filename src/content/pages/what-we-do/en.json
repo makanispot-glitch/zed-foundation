@@ -1,0 +1,102 @@
+{
+  "seo": {
+    "title": "What we do",
+    "description": "Four areas of work at Zed Foundation: economic empowerment, small business support, research and sustainability."
+  },
+  "title": "What we do",
+  "lead": "Four areas that complete each other. Pick the one that matters to you and step in.",
+  "areas": {
+    "empowerment": {
+      "title": "Economic empowerment",
+      "lead": "Training and opportunities for people the market overlooks.",
+      "points": [
+        {
+          "title": "Young people",
+          "text": "Programmes that prepare them for work, and advice for youth-led businesses."
+        },
+        {
+          "title": "Women",
+          "text": "Training in setting up and running a business, with financial and legal advice."
+        },
+        {
+          "title": "Refugees",
+          "text": "Vocational training, and support for those who want to start a business."
+        },
+        {
+          "title": "People with disabilities",
+          "text": "Training that fits their needs, and support for the businesses they run."
+        }
+      ]
+    },
+    "business": {
+      "title": "Small business support",
+      "lead": "Beside the owner from the first calculation until the business is steady.",
+      "points": [
+        {
+          "title": "Feasibility studies",
+          "text": "Know what the market needs and start with a clear plan."
+        },
+        {
+          "title": "Law and accounts",
+          "text": "Advice that keeps your papers in order and your books straight."
+        },
+        {
+          "title": "Access to finance",
+          "text": "We build partnerships with financial institutions that make funding easier to reach."
+        },
+        {
+          "title": "Guidance",
+          "text": "Someone to ask when you hit a problem in managing or running the business."
+        }
+      ]
+    },
+    "research": {
+      "title": "Research and reports",
+      "lead": "So that decisions rest on facts.",
+      "points": [
+        {
+          "title": "Analysis",
+          "text": "We study economic challenges and suggest practical answers."
+        },
+        {
+          "title": "Reports",
+          "text": "We look at where different sectors can grow."
+        },
+        {
+          "title": "Policy papers",
+          "text": "Ideas that help decision makers improve the business climate."
+        },
+        {
+          "title": "The effect of small businesses",
+          "text": "We study what they do for the local economy."
+        }
+      ]
+    },
+    "sustainability": {
+      "title": "Sustainability",
+      "lead": "A business that earns without harming what’s around it.",
+      "points": [
+        {
+          "title": "Less waste",
+          "text": "We encourage recycling and cutting waste."
+        },
+        {
+          "title": "Solutions that save",
+          "text": "Advice that is good for the environment and for the till."
+        },
+        {
+          "title": "Community initiatives",
+          "text": "We stand with people who protect resources where they live."
+        },
+        {
+          "title": "Awareness",
+          "text": "We spread the idea of sustainable development and why it matters to all of us."
+        }
+      ]
+    }
+  },
+  "next": {
+    "title": "Found what you need?",
+    "action": "Get support"
+  }
+}

@@ -1,0 +1,145 @@
+---
+/** What stands on the roof of a market shop: you can tell the trade from the end of the lane. */
+import type { Trade } from './MarketScene.astro';
+import { ink } from './palette';
+interface Props {
+  trade: Trade;
+  class?: string;
+}
+const { trade, class: className } = Astro.props;
+const [wood, woodD] = ink.wood;
+const box: Record<Trade, string> = {
+  food: '0 0 190 118',
+  sewing: '0 0 150 150',
+  crafts: '0 0 400 128',
+  services: '0 0 220 130',
+  trade: '0 0 300 130',
+  farming: '0 0 400 120',
+};
+const tubs = [
+  { x: 14, w: 66, c: ink.red },
+  { x: 92, w: 48, c: ink.white },
+  { x: 236, w: 60, c: ink.orange },
+  { x: 308, w: 76, c: ink.red },
+];
+---
+
+<svg class={className} viewBox={box[trade]} aria-hidden="true" focusable="false">
+  {
+    trade === 'food' && (
+      <>
+        <path fill={ink.white[1]} d="M22 46h44v72H22z" />
+        <path fill="#fff" d="M34 46h32v72H34z" />
+        <path fill={ink.red[1]} d="M16 36h56v14H16z" />
+        <path fill={ink.red[0]} d="M30 36h42v9H30z" />
+        <path fill={ink.deep[0]} d="M30 26h28v10H30z" />
+        <path fill={ink.mint[0]} opacity="0.9" d="M44 24q-18-8-6-18 2-8 14-5 14-3 16 7 12 6 0 13-10 6-24 3z" />
+        <path fill={ink.deep[0]} d="M108 88h7v30h-7zM166 88h7v30h-7z" />
+        <path fill={ink.orange[1]} d="M94 52h92q12 19 0 40H94q-12-21 0-40z" />
+        <path fill={ink.orange[0]} d="M112 52h74q12 19 0 40h-74q-10-21 0-40z" />
+        <path fill={ink.orange[1]} d="M136 52h5v40h-5zM164 52h5v40h-5z" />
+      </>
+    )
+  }
+  {
+    trade === 'sewing' && (
+      <>
+        {/* a reel as tall as a child, with the needle through it */}
+        <path fill={woodD} d="M26 20h84v16H26zM26 134h84v16H26z" />
+        <path fill={wood} d="M44 20h66v16H44zM44 134h66v16H44z" />
+        <path fill={ink.red[1]} d="M36 36h64v98H36z" />
+        <path fill={ink.red[0]} d="M56 36h44v98H56z" />
+        <path fill={ink.red[1]} d="M36 48h64v6H36zM36 66h64v6H36zM36 84h64v6H36zM36 102h64v6H36zM36 120h64v6H36z" />
+        <path fill={ink.white[1]} d="M12 118L132 4l8 1 1 8L20 126l-14 6z" />
+        <path fill="#fff" d="M20 126L141 13l-1-6L16 122z" />
+        <path fill={ink.teal[0]} d="M122 18l10-9 3 3-10 9z" />
+        <path fill="none" stroke={ink.red[0]} stroke-width="4" stroke-linecap="round" d="M128 14q20 12 14 40t-42 30" />
+      </>
+    )
+  }
+  {
+    trade === 'crafts' && (
+      <>
+        {/* a mud-brick dome, and pots drying on the parapet */}
+        <path fill={ink.orange[1]} d="M96 128V96Q100 14 200 14t104 82v32z" />
+        <path fill={ink.orange[0]} d="M136 128V96q4-74 78-82 86 4 90 82v32z" />
+        <path fill={ink.deep[0]} d="M170 66a9 9 0 0 1 18 0v14h-18zM204 58a9 9 0 0 1 18 0v16h-18zM238 66a9 9 0 0 1 18 0v14h-18z" />
+        <path fill={ink.yellow[0]} d="M192 4h16v12h-16z" />
+        <path fill={ink.orange[1]} d="M0 104h400v24H0z" />
+        <path fill={ink.orange[0]} d="M12 104h388v24H12z" />
+        <g transform="translate(46 104)">
+          <path fill={ink.red[0]} d="M-13-50h26v7q-6 3-6 9 14 6 15 20Q22 0 9 0H-9Q-22 0-22-14q1-14 15-20 0-6-6-9z" />
+          <path fill={ink.red[1]} d="M-13-50h8v7q-6 3-6 9-8 8-7 20 0 14 9 14Q-22 0-22-14q1-14 15-20 0-6-6-9z" />
+          <path fill={ink.yellow[0]} d="M-18-21h36l2 5h-40z" />
+        </g>
+        <path fill={ink.white[1]} d="M324 76h48q-2 22-14 28h-20q-12-6-14-28z" />
+        <path fill="#fff" d="M336 76h36q-2 22-14 28h-14q-8-8-8-28z" />
+        <path fill={ink.teal[0]} d="M326 84h45l-1 6h-43z" />
+      </>
+    )
+  }
+  {
+    trade === 'services' && (
+      <>
+        {/* an aerial, and tyres that will be useful one day */}
+        <path fill={ink.white[1]} d="M54 10h6v120h-6z" />
+        <path fill="#fff" d="M57 10h3v120h-3zM14 22h92v6H14zM24 40h70v6H24zM34 58h50v6H34z" />
+        <path fill={ink.white[1]} d="M20 16h5v18h-5zM40 16h5v18h-5zM70 16h5v18h-5zM92 16h5v18h-5zM40 35h5v16h-5zM74 35h5v16h-5z" />
+        {[0, 1].map((i) => (
+          <>
+            <path fill={ink.deep[1]} d={`M${132 - i * 4} ${104 - i * 27}h72q12 0 12 13t-12 13h-72q-12 0-12-13t12-13z`} />
+            <path fill={ink.white[1]} d={`M${130 - i * 4} ${113 - i * 27}h76v7h-76z`} />
+          </>
+        ))}
+        <path fill={ink.yellow[1]} d="M146 38h40l6 12h-52z" />
+        <path fill={ink.yellow[0]} d="M158 38h28l6 12h-32z" />
+      </>
+    )
+  }
+  {
+    trade === 'trade' && (
+      <>
+        {/* the owner's window upstairs */}
+        <path fill={ink.mint[1]} d="M40 18h220v112H40z" />
+        <path fill={ink.mint[0]} d="M52 18h208v112H52z" />
+        <path fill={ink.white[1]} d="M28 8h244v12H28z" />
+        <path fill="#fff" d="M28 4h244v10H28z" />
+        <path fill={ink.teal[1]} d="M112 34h76v64h-76z" />
+        <path fill={ink.yellow[0]} d="M118 40h64v58h-64z" />
+        <path fill={ink.red[0]} d="M118 40h20q2 30-20 40zM182 40h-20q-2 30 20 40z" />
+        <path fill={ink.teal[0]} d="M84 34h28v64H84zM188 34h28v64h-28z" />
+        <path fill="#17707a" d="M89 40h18v7H89zM89 51h18v7H89zM89 62h18v7H89zM89 73h18v7H89zM89 84h18v7H89zM193 40h18v7h-18zM193 51h18v7h-18zM193 62h18v7h-18zM193 73h18v7h-18zM193 84h18v7h-18z" />
+        <path fill={ink.green[1]} d="M108 98q0-14 12-13 4-10 14-5 8-9 17-1 9-7 16 1 10-4 14 6 10-1 11 12z" />
+        <g fill={ink.red[0]}><circle cx="126" cy="90" r="4" /><circle cx="150" cy="86" r="4" /><circle cx="176" cy="91" r="4" /></g>
+        <path fill={ink.orange[1]} d="M104 97h92v14h-92z" />
+        <path fill={ink.orange[0]} d="M114 97h82v14h-82z" />
+      </>
+    )
+  }
+  {
+    trade === 'farming' && (
+      <>
+        <path fill="none" stroke={wood} stroke-width="7" d="M150 120V20h76v100" />
+        <path fill="none" stroke={woodD} stroke-width="4" d="M150 50h76M150 80h76M176 20v100M201 20v100" />
+        <path fill={ink.green[0]} d="M150 40q-14-20 6-24 16 6-6 24zM188 26q-4-22 14-22 12 12-14 22zM226 62q-24-2-20-20 18-4 20 20zM176 74q-22 0-18-18 18-4 18 18zM206 100q-20-4-14-20 18 0 14 20zM226 34q18-6 16-20-18-2-16 20z" />
+        <path fill={ink.green[1]} d="M162 104q-18-2-14-18 16-2 14 18zM198 56q-16-4-10-18 16 2 10 18zM216 92q16-2 14-18-16 0-14 18z" />
+        <g fill={ink.red[0]}><circle cx="168" cy="46" r="7" /><circle cx="214" cy="72" r="7" /><circle cx="184" cy="92" r="7" /></g>
+        {tubs.map((t, i) => (
+          <g transform={`translate(${t.x} 120)`}>
+            {i % 2 ? (
+              <path fill={ink.green[1]} d={`M${t.w / 2} -24q-34-10-30-52 28 10 30 44 2-40 26-54 14 40-26 62z`} />
+            ) : (
+              <>
+                <path fill={ink.green[1]} d={`M6-24q-10-20 4-28 0-18 18-16 10-16 24-2 16 2 10 20 8 14-6 26z`} />
+                <path fill={ink.green[0]} d={`M20-24q-6-18 8-24 2-16 16-12 14 4 10 18 8 10-2 18z`} />
+                <g fill={i ? ink.yellow[0] : ink.orange[0]}><circle cx="22" cy="-46" r="5.500" /><circle cx="42" cy="-54" r="5.500" /><circle cx="46" cy="-34" r="5.500" /></g>
+              </>
+            )}
+            <path fill={t.c[1]} d={`M0-28h${t.w}v28H0z`} />
+            <path fill={t.c[0]} d={`M12-28h${t.w - 12}v28H12z`} />
+          </g>
+        ))}
+      </>
+    )
+  }
+</svg>

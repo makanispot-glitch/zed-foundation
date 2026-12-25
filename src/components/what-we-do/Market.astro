@@ -1,0 +1,244 @@
+---
+/** The street market from a high balcony: four umbrellas, and each one is a way in. */
+import DeskThing from '~/components/art/DeskThing.astro';
+import ParasolTop from '~/components/art/ParasolTop.astro';
+import { areaKeys, type WorkCopy } from './copy';
+
+interface Props {
+  copy: Pick<WorkCopy, 'title' | 'lead' | 'areas'>;
+}
+const { copy } = Astro.props;
+---
+
+<section class="market" data-market aria-labelledby="work-title">
+  <div class="inner">
+    <div class="call">
+      <h1 id="work-title">{copy.title}</h1>
+      <p>{copy.lead}</p>
+    </div>
+    <ul>
+      {
+        areaKeys.map((key) => (
+          <li class={key}>
+            <a href={`#${key}`}>
+              <ParasolTop area={key} class="shade" />
+              <span class="tag">{copy.areas[key].title}</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <DeskThing kind="oranges" class="oranges" />
+    <DeskThing kind="cat" class="cat" />
+  </div>
+</section>
+
+<script>
+  import './market';
+</script>
+
+<style>
+  .market {
+    position: relative;
+    overflow: clip;
+    /* Paving, laid by hand: every other row is shifted. */
+    --slab: clamp(5.5rem, 11vw, 9.5rem);
+    background:
+      linear-gradient(90deg, var(--mint-d) 3px, transparent 3px) 0 0 / var(--slab) calc(var(--slab) * 2) repeat,
+      linear-gradient(var(--mint-d) 3px, transparent 3px) 0 0 / 100% var(--slab),
+      var(--mint);
+  }
+  .inner {
+    position: relative;
+    padding: calc(var(--head) + 0.4rem) var(--edge) 2.6rem;
+    max-inline-size: calc(var(--wide) + 8rem);
+    margin-inline: auto;
+  }
+  h1 {
+    font-size: clamp(4rem, 23vw, 8rem);
+    line-height: 1.1;
+  }
+  :lang(en) h1 {
+    font-size: clamp(3.2rem, 17.4vw, 7rem);
+    line-height: 1;
+  }
+  .call p {
+    max-inline-size: 26rem;
+    margin-block-start: 0.4rem;
+    font-size: var(--t-lead);
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.15);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem 0.7rem;
+    margin-block-start: 1rem;
+  }
+  a {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: start;
+    border-radius: 1rem;
+    text-decoration: none;
+  }
+  a :global(.shade) {
+    inline-size: 100%;
+    block-size: auto;
+    /* The shadow lies on the ground, far below: the umbrella is up in the air. */
+    border-radius: 50%;
+    box-shadow: -0.9rem 1.3rem 0 var(--mint-d);
+  }
+  .tag {
+    position: relative;
+    /* The negative margin would stretch it. */
+    align-self: start;
+    z-index: 1;
+    margin-block-start: -2.6rem;
+    padding: 0.65rem 0.55rem 0.4rem;
+    border-radius: var(--r);
+    background: var(--white);
+    box-shadow: 0 5px 0 var(--mint-x);
+    font: 400 1.3125rem / 1.2 var(--font-sign);
+    text-align: center;
+    text-wrap: balance;
+    transition: transform var(--d1), box-shadow var(--d1);
+  }
+  a:is(:hover, :focus-visible) .tag {
+    background: var(--deep);
+    color: var(--white);
+    box-shadow: 0 5px 0 var(--orange);
+  }
+  .business {
+    margin-block-start: 2.4rem;
+  }
+  .business :global(.shade) {
+    inline-size: 90%;
+  }
+  .research {
+    margin-block-start: -0.6rem;
+  }
+  .research :global(.shade) {
+    inline-size: 92%;
+  }
+  .sustainability {
+    margin-block-start: 1.4rem;
+  }
+  .sustainability :global(.shade) {
+    inline-size: 84%;
+  }
+  .inner :global(.thing) {
+    position: absolute;
+    block-size: auto;
+  }
+  .inner :global(.oranges),
+  .inner :global(.cat) {
+    display: none;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    a :global(.shade [data-canopy]) {
+      transition: rotate var(--d3) var(--ease-swing);
+      transform-origin: 0 0;
+    }
+    a:hover :global(.shade [data-canopy]),
+    a:focus-visible :global(.shade [data-canopy]) {
+      rotate: 30deg;
+    }
+  }
+
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    ul {
+      grid-template-columns: repeat(4, 1fr);
+      margin-block-start: 3rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .inner {
+      --one: min(26vw, 43svh, 27rem);
+      display: grid;
+      min-block-size: min(100svh, 62rem);
+      align-content: space-evenly;
+      padding-block: calc(var(--head) + 0.4rem) 3rem;
+    }
+    h1 {
+      font-size: min(11.6vw, 12rem);
+      white-space: nowrap;
+    }
+    :lang(en) h1 {
+      font-size: min(8.2vw, 7.8rem);
+    }
+    .call {
+      grid-area: 1 / 1;
+      align-self: start;
+      inline-size: 46%;
+    }
+    .call p {
+      margin-block-start: 1rem;
+      font-size: clamp(1.375rem, 1.8vw, 1.75rem);
+    }
+    /* Two rows; the first one starts where the title ends. */
+    ul {
+      grid-area: 1 / 1;
+      display: grid;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      gap: 0;
+      margin: 0;
+    }
+    li {
+      display: grid;
+      justify-items: center;
+    }
+    .market li :global(.shade) {
+      inline-size: var(--one);
+      box-shadow: -1.6rem 2.4rem 0 var(--mint-d);
+    }
+    .tag {
+      margin-block-start: -4.6rem;
+      padding: 0.8rem 1.2rem 0.55rem;
+      font-size: clamp(1.75rem, 2.4vw, 2.4rem);
+      white-space: nowrap;
+    }
+    :lang(en) .tag {
+      padding: 0.95rem 0.9rem 0.6rem;
+      font-size: clamp(1.4rem, 1.85vw, 1.9rem);
+    }
+    .empowerment {
+      grid-area: 1 / 11 / auto / span 8;
+      margin-block-start: 0.5rem;
+    }
+    .business {
+      grid-area: 1 / 18 / auto / span 7;
+      margin-block-start: 5.6rem;
+    }
+    .market .business :global(.shade) {
+      inline-size: calc(var(--one) * 0.86);
+    }
+    .research {
+      grid-area: 2 / 3 / auto / span 8;
+      margin-block-start: 0;
+    }
+    .market .research :global(.shade) {
+      inline-size: calc(var(--one) * 0.94);
+    }
+    .sustainability {
+      grid-area: 2 / 12 / auto / span 7;
+      margin-block-start: 2.6rem;
+    }
+    .market .sustainability :global(.shade) {
+      inline-size: calc(var(--one) * 0.8);
+    }
+    .inner :global(.oranges) {
+      display: block;
+      inset: auto auto 6%;
+      inset-inline-end: 3%;
+      inline-size: clamp(9rem, 14vw, 14rem);
+    }
+    .inner :global(.cat) {
+      display: block;
+      inset: auto auto 4%;
+      inset-inline-start: 0;
+      inline-size: clamp(6rem, 9vw, 9rem);
+    }
+  }
+</style>

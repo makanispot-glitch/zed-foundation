@@ -1,0 +1,95 @@
+---
+/**
+ * The three things that hang in the entrance hall: an apron for volunteers, a crew jacket seen
+ * from the back for the team, and a bunch of keys for partners. The hook is at the top, in the middle.
+ * The large plain areas are left for words that lie over the drawing.
+ */
+import { ink } from './palette';
+interface Props {
+  kind: 'apron' | 'jacket' | 'keys';
+  class?: string;
+}
+const { kind, class: className } = Astro.props;
+const box = { apron: '0 0 260 462', jacket: '0 0 300 420', keys: '0 0 260 446' }[kind];
+const keys = [
+  { turn: 27, c: ink.teal, len: 216 },
+  { turn: -25, c: ink.deep, len: 190 },
+  { turn: 3, c: ink.white, len: 240 },
+] as const;
+---
+
+<svg class={className} viewBox={box} aria-hidden="true" focusable="false">
+  {
+    kind === 'apron' && (
+      <>
+        <path fill="none" stroke={ink.yellow[1]} stroke-width="11" d="M76 118Q74 40 130 20" />
+        <path fill="none" stroke={ink.yellow[0]} stroke-width="11" d="M184 118Q186 40 130 20" />
+        <path fill="none" stroke={ink.yellow[1]} stroke-width="8" stroke-linecap="round" d="M20 192Q-2 214 10 246T4 352" />
+        <path fill="none" stroke={ink.yellow[0]} stroke-width="8" stroke-linecap="round" d="M240 192q20 20 10 52t6 74" />
+        <path fill={ink.teal[1]} d="M70 104h120q2 50 56 76v260q0 12-12 12H26q-12 0-12-12V180q54-26 56-76z" />
+        <path fill={ink.teal[0]} d="M84 104h106q2 50 56 76v260q0 12-12 12H36q-8 0-8-12V186q52-28 56-82z" />
+        {/* what is in the bib pocket */}
+        <path fill={ink.red[0]} d="M104 96h12v50h-12z" />
+        <path fill={ink.red[1]} d="M104 96h4v50h-4z" />
+        <path fill={ink.white[1]} d="M104 96l6-14 6 14z" />
+        <path fill={ink.deep[0]} d="M107.500 88l2.500-6 2.500 6z" />
+        <path fill={ink.white[0]} d="M124 88h16v56h-16z" />
+        <path fill={ink.white[1]} d="M124 88h5v56h-5zM132 96h8v2h-8zM132 104h5v2h-5zM132 112h8v2h-8z" />
+        <path fill={ink.orange[0]} d="M150 104l10-20 8 4-6 22z" />
+        <path fill={ink.orange[1]} d="M150 104l10-20 3 1.500-7 22z" />
+        <path fill={ink.yellow[0]} d="M92 122h78v34q0 8-8 8h-62q-8 0-8-8z" />
+        <path fill={ink.yellow[1]} d="M92 122h12v42h-4q-8 0-8-8z" />
+        <path fill="none" stroke={ink.red[1]} stroke-width="2.500" stroke-dasharray="6 5" d="M98 130h66" />
+        <path fill="none" stroke={ink.mint[1]} stroke-width="2.500" stroke-dasharray="7 6" opacity="0.7" d="M76 112h108M28 428h206" />
+      </>
+    )
+  }
+  {
+    kind === 'jacket' && (
+      <>
+        {/* sleeves hang straight down behind the back */}
+        <path fill={ink.white[1]} d="M76 82Q34 92 26 128L8 300l48 10 26-120z" />
+        <path fill={ink.yellow[1]} d="M14.500 236l4.200-40 55 8-8 40z" />
+        <path fill="#f0f8f4" d="M224 82q42 10 50 46l18 172-48 10-26-120z" />
+        <path fill={ink.yellow[0]} d="M285.500 236l-4.200-40-51 8 8 40z" />
+        <path fill={ink.teal[1]} d="M9 292l-2 14 48 10 3-14z" />
+        <path fill={ink.teal[0]} d="M291 292l2 14-48 10-3-14z" />
+        {/* the hanger */}
+        <path fill="none" stroke={ink.wood[1]} stroke-width="9" stroke-linecap="round" d="M96 78l54-26 54 26" />
+        <path fill="none" stroke={ink.deep[0]} stroke-width="5" stroke-linecap="round" d="M150 52V34q0-14 12-14" />
+        <path fill={ink.white[1]} d="M104 68q46 22 92 0l40 18q10 6 9 20l-7 288H62L55 106q-1-14 9-20z" />
+        <path fill={ink.white[0]} d="M116 72q40 16 80-4l40 18q10 6 9 20l-7 288H78L72 106q-1-14 9-20z" />
+        <path fill={ink.teal[1]} d="M100 66q50-26 100 0l6 16q-56 24-112 0z" />
+        <path fill={ink.teal[0]} d="M116 60q42-16 84 6l6 16q-46 20-92 6z" />
+        <path fill={ink.yellow[1]} d="M61 364h178l-1 16H61.500z" />
+        <path fill={ink.yellow[0]} d="M77 364h162l-1 16H77.500z" />
+        <path fill="none" stroke="#7fb3a4" stroke-width="2.500" stroke-dasharray="7 6" d="M82 122q68 22 138 0" />
+      </>
+    )
+  }
+  {
+    kind === 'keys' && (
+      <>
+        {keys.map(({ turn, c, len }) => (
+          <g transform={`translate(130 66) rotate(${turn})`}>
+            <path fill={c[1]} d={`M-8 40H8V${len}H-8zM8 ${len - 46}h22v16H20v8h10v16H8z`} />
+            <path fill={c[0]} d={`M0 40h8V${len}H0zM8 ${len - 46}h22v12H8zM8 ${len - 22}h22v12H8z`} />
+            <circle cy="26" r="22" fill="none" stroke={c[1]} stroke-width="16" />
+            <path fill="none" stroke={c[0]} stroke-width="16" d="M8 4.500a22 22 0 0 1 0 43" />
+          </g>
+        ))}
+        <circle cx="130" cy="48" r="28" fill="none" stroke={ink.deep[1]} stroke-width="8" />
+        <path fill="none" stroke={ink.mint[1]} stroke-width="3" d="M136 21a28 28 0 0 1 20 38" />
+        {/* the tag */}
+        <path fill="none" stroke={ink.white[0]} stroke-width="4" d="M118 74q-30 60-4 152" />
+        <g transform="rotate(-4 130 320) translate(0 60)">
+          <path fill={ink.red[1]} d="M38 180l22-22h140l22 22v176q0 8-8 8H46q-8 0-8-8z" />
+          <path fill={ink.red[0]} d="M54 180l20-22h126l22 22v176q0 8-8 8H60q-6 0-6-8z" />
+          <path fill="none" stroke={ink.white[0]} stroke-width="3" d="M52 188l16-18h124l16 18v162H52z" />
+          <circle cx="114" cy="178" r="8" fill={ink.deep[1]} />
+          <circle cx="114" cy="178" r="10" fill="none" stroke={ink.yellow[0]} stroke-width="4" />
+        </g>
+      </>
+    )
+  }
+</svg>

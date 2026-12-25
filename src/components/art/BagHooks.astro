@@ -1,0 +1,43 @@
+---
+/** School bags left on their hooks along a corridor wall, and a football under them. Stands on its bottom edge. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 560 300" aria-hidden="true" focusable="false">
+  <path fill="#c9792b" d="M10 18h540v26H10z"></path>
+  <path fill="#f3b155" d="M18 18h532v18H18z"></path>
+  <!-- backpack -->
+  <path fill="#aed3c5" d="M84 26h12v24H84z"></path>
+  <path fill="none" stroke="#8f2210" stroke-width="8" d="M72 74q0-26 18-26t18 26"></path>
+  <path fill="#8f2210" d="M34 104q2-40 40-40h20l-6 142H50q-16 0-16-16z"></path>
+  <path fill="#c8371f" d="M50 104q2-40 40-40h16q38 0 40 40v86q0 16-16 16H66q-16 0-16-16z"></path>
+  <path fill="#8f2210" d="M62 138h72v52H62z"></path>
+  <path fill="#e2563d" d="M68 138h66v46H68z"></path>
+  <path fill="#ffc533" d="M66 116h66v7H66zM94 138h12v14H94z"></path>
+  <path fill="#fff" d="M118 74l14-26 9 5-13 26z"></path>
+  <!-- cloth bag with an exercise book -->
+  <path fill="#aed3c5" d="M244 26h12v24h-12z"></path>
+  <path fill="none" stroke="#e79d16" stroke-width="7" d="M216 118q2-70 34-70t34 70"></path>
+  <path fill="#0c4f55" d="M214 92h54v40h-54z"></path>
+  <path fill="#fff" d="M222 98h34v10h-34z"></path>
+  <path fill="#e79d16" d="M192 114h16l-4 112h-20z"></path>
+  <path fill="#ffc533" d="M204 114h104l8 112H198z"></path>
+  <path fill="#ff7a1a" d="M230 178a26 26 0 0 1 52 0z"></path>
+  <path fill="#c8371f" d="M226 178h60v7h-60z"></path>
+  <!-- lunch tin on a strap -->
+  <path fill="#aed3c5" d="M394 26h12v24h-12z"></path>
+  <path fill="none" stroke="#08292c" stroke-width="5" d="M372 122l28-72 28 72"></path>
+  <path fill="#083b40" d="M356 122h16v62h-10q-6 0-6-6z"></path>
+  <path fill="#17707a" d="M366 122h78v56q0 6-6 6h-72z"></path>
+  <path fill="#0c4f55" d="M354 114h92v12h-92z"></path>
+  <path fill="#d9f0e6" d="M390 146h34v16h-34z"></path>
+  <!-- empty hook, and the ball -->
+  <path fill="#aed3c5" d="M504 26h12v20q0 8 10 8v8q-22 0-22-14z"></path>
+  <ellipse cx="482" cy="294" rx="44" ry="6" fill="#041719" opacity="0.3"></ellipse>
+  <circle cx="486" cy="256" r="38" fill="#d3e6df"></circle>
+  <path fill="#fff" d="M486 218a38 38 0 0 1 14 73 46 46 0 0 1-26-71 38 38 0 0 1 12-2z"></path>
+  <path fill="#08292c" d="M484 240l17 12-7 20h-21l-6-20zM508 226l12 14-8 4-8-12zM512 268l10-4-6 16-8 4zM454 240l-6 18 8 4 4-14z"></path>
+</svg>

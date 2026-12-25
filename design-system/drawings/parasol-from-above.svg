@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="-100 -100 200 200">
+  <title>Market parasol, seen from above</title>
+  <g>
+    <path fill="#fff" d="M0 0L0 -98Q24.9 -92.8 49 -84.9z"/>
+    <path fill="#c8371f" d="M0 0L49 -84.9Q67.9 -67.9 84.9 -49z"/>
+    <path fill="#fff" d="M0 0L84.9 -49Q92.8 -24.9 98 -0z"/>
+    <path fill="#c8371f" d="M0 0L98 -0Q92.8 24.9 84.9 49z"/>
+    <path fill="#fff" d="M0 0L84.9 49Q67.9 67.9 49 84.9z"/>
+    <path fill="#c8371f" d="M0 0L49 84.9Q24.9 92.8 0 98z"/>
+    <path fill="#fff" d="M0 0L0 98Q-24.9 92.8 -49 84.9z"/>
+    <path fill="#c8371f" d="M0 0L-49 84.9Q-67.9 67.9 -84.9 49z"/>
+    <path fill="#fff" d="M0 0L-84.9 49Q-92.8 24.9 -98 0z"/>
+    <path fill="#c8371f" d="M0 0L-98 0Q-92.8 -24.9 -84.9 -49z"/>
+    <path fill="#fff" d="M0 0L-84.9 -49Q-67.9 -67.9 -49 -84.9z"/>
+    <path fill="#c8371f" d="M0 0L-49 -84.9Q-24.9 -92.8 -0 -98z"/>
+    <g stroke="#08292c" stroke-opacity="0.22" stroke-width="1.5">
+      <path d="M0 0L0 -97"/>
+      <path d="M0 0L48.5 -84"/>
+      <path d="M0 0L84 -48.5"/>
+      <path d="M0 0L97 -0"/>
+      <path d="M0 0L84 48.5"/>
+      <path d="M0 0L48.5 84"/>
+      <path d="M0 0L0 97"/>
+      <path d="M0 0L-48.5 84"/>
+      <path d="M0 0L-84 48.5"/>
+      <path d="M0 0L-97 0"/>
+      <path d="M0 0L-84 -48.5"/>
+      <path d="M0 0L-48.5 -84"/>
+    </g>
+  </g>
+  <path fill="#0c4f55" opacity="0.22" d="M-69-69A98 98 0 0 0 69 69z"/>
+  <circle r="11" fill="#041719"/>
+  <circle r="8" cx="1" cy="-1" fill="#ffc533"/>
+</svg>

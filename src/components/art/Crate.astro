@@ -1,0 +1,51 @@
+---
+/** Egyptian palm-rib crate (قفص جريد) as an SVG group. x, y is the bottom-left corner. */
+import { ink, type Ink } from './palette';
+interface Props {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+  fruit?: Ink | undefined;
+  leaves?: boolean;
+}
+const { x, y, w, h, fruit, leaves = false } = Astro.props;
+const [wood, dark] = ink.wood;
+const n = Math.round(w / 15);
+const step = (w - 14) / n;
+const r = 13.5;
+const count = Math.floor((w - 10) / (r * 1.72));
+const gap = (w - 10 - 2 * r) / (count - 1);
+const row = Array.from({ length: count }, (_, i) => 5 + r + i * gap);
+const rails = [0, h / 2 - 4.5, h - 10];
+---
+
+<g transform={`translate(${x} ${y - h})`}>
+  {
+    fruit && (
+      <>
+        {row.slice(0, -1).map((cx, i) => (
+          <circle cx={cx + gap / 2} cy={-9 - (i % 2) * 2} r={r} fill={ink[fruit][1]} />
+        ))}
+        {row.map((cx, i) => (
+          <>
+            <circle cx={cx} cy={2 - (i % 3)} r={r} fill={ink[fruit][0]} />
+            {leaves && i % 2 === 0 && <path fill={ink.green[0]} d={`M${cx} ${-7}q3-10 13-9q-2 10-13 9z`} />}
+          </>
+        ))}
+      </>
+    )
+  }
+  <path fill={ink.deep[0]} d={`M5 4h${w - 10}v${h - 8}H5z`}></path>
+  {Array.from({ length: n - 1 }, (_, i) => (
+    <path fill={i % 2 ? wood : dark} d={`M${7 + (i + 1) * step - 3.5} 4h7v${h - 8}h-7z`} />
+  ))}
+  {rails.map((ry) => (
+    <>
+      <rect x="-3" y={ry} width={w + 6} height="10" rx="2" fill={wood} />
+      <path fill={dark} d={`M-1 ${ry + 7}h${w + 2}q2 0 2 1q0 2-2 2H-1q-2 0-2-2q0-1 2-1z`} />
+    </>
+  ))}
+  <path fill={dark} d={`M0 -5h9v${h + 5}H0z`}></path>
+  <path fill={wood} d={`M${w - 9} -5h9v${h + 5}h-9z`}></path>
+</g>

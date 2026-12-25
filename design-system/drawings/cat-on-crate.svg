@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="190" height="196" viewBox="0 0 190 196">
+  <title>The street cat asleep on a palm-rib crate</title>
+  <path fill="#041719" opacity="0.28" d="M4 186h166l-8 10H0z"/>
+  <g transform="translate(16 102)">
+    <path fill="#08292c" d="M5 4h146v80H5z"/>
+    <path fill="#c9792b" d="M17.7 4h7v80h-7z"/>
+    <path fill="#f3b155" d="M31.9 4h7v80h-7z"/>
+    <path fill="#c9792b" d="M46.099999999999994 4h7v80h-7z"/>
+    <path fill="#f3b155" d="M60.3 4h7v80h-7z"/>
+    <path fill="#c9792b" d="M74.5 4h7v80h-7z"/>
+    <path fill="#f3b155" d="M88.69999999999999 4h7v80h-7z"/>
+    <path fill="#c9792b" d="M102.89999999999999 4h7v80h-7z"/>
+    <path fill="#f3b155" d="M117.1 4h7v80h-7z"/>
+    <path fill="#c9792b" d="M131.3 4h7v80h-7z"/>
+    <rect x="-3" y="0" width="162" height="10" rx="2" fill="#f3b155"/>
+    <path fill="#c9792b" d="M-1 7h158q2 0 2 1q0 2-2 2H-1q-2 0-2-2q0-1 2-1z"/>
+    <rect x="-3" y="39.5" width="162" height="10" rx="2" fill="#f3b155"/>
+    <path fill="#c9792b" d="M-1 46.5h158q2 0 2 1q0 2-2 2H-1q-2 0-2-2q0-1 2-1z"/>
+    <rect x="-3" y="78" width="162" height="10" rx="2" fill="#f3b155"/>
+    <path fill="#c9792b" d="M-1 85h158q2 0 2 1q0 2-2 2H-1q-2 0-2-2q0-1 2-1z"/>
+    <path fill="#c9792b" d="M0 -5h9v93H0z"/>
+    <path fill="#f3b155" d="M147 -5h9v93h-9z"/>
+  </g>
+  <path fill="none" stroke="#d85c08" stroke-width="13" stroke-linecap="round" d="M31 96C12 108 14 128 20 142S34 162 46 152"/>
+  <path fill="none" stroke="#ff7a1a" stroke-width="8" stroke-linecap="round" d="M32 95C15 108 17 128 22 141S35 160 46 152"/>
+  <path fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" d="M42 154.5l4-2.5"/>
+  <g>
+    <path fill="#d85c08" d="M22 104C6 72 30 38 76 36c30-2 54 14 62 36l-4 32z"/>
+    <path fill="#ff7a1a" d="M34 104C16 76 40 40 84 38c30-1 50 14 58 36l-6 30z"/>
+    <path fill="#d85c08" d="M64 41l13-3 5 22q-9 4-12-3zM88 38l13 2 1 21q-8 5-12-2zM112 44l11 6-3 15q-8 3-9-5zM45 52l11-7 8 20q-8 6-12-2z"/>
+    <path fill="none" stroke="#d85c08" stroke-width="4" stroke-linecap="round" d="M74 99C80 78 62 66 46 74"/>
+    <path fill="#ff7a1a" d="M92 92h34v12H92a6 6 0 0 1 0-12z"/>
+    <rect x="86" y="92" width="17" height="12" rx="6" fill="#fff"/>
+    <path fill="#d85c08" d="M114 60l2-22 18 14zM150 52l18-13 1 23z"/>
+    <path fill="#ff7a1a" d="M119 58l3-15 14 11zM149 54l14-10v15z"/>
+    <path fill="#ff7a1a" d="M112 78c0-18 13-29 30-29s30 11 30 28c0 16-13 25-30 25s-30-9-30-24z"/>
+    <path fill="#fff" d="M126 88c0-9 7-12 16-12s16 3 16 12-7 13-16 13-16-4-16-13z"/>
+    <path fill="#d85c08" d="M137 50h10l-2 13h-6z"/>
+    <path fill="none" stroke="#08292c" stroke-width="3" stroke-linecap="round" d="M122 75q5 5 10 0M152 75q5 5 10 0"/>
+    <path fill="#08292c" d="M138 81h8l-4 5z"/>
+  </g>
+</svg>

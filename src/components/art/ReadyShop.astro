@@ -1,0 +1,159 @@
+---
+/**
+ * One shop on four mornings, from a bare front with two chairs outside to an open door.
+ * 340 by 330 units, standing on the bottom edge. In the last one [data-steel] is the shutter, drawn up;
+ * 118 units lower it is shut.
+ */
+import Crate from './Crate.astro';
+import Shelf from './Shelf.astro';
+import Stock from './Stock.astro';
+import { ink } from './palette';
+interface Props {
+  stage: 1 | 2 | 3 | 4;
+  class?: string;
+}
+const { stage, class: className } = Astro.props;
+const [wood, woodD] = ink.wood;
+const tealL = '#17707a';
+/** How far the steel hangs down, out of 150. */
+const hang = [150, 150, 96, 30][stage - 1] ?? 150;
+const slats = Array.from({ length: stage === 4 ? 13 : Math.ceil(hang / 13) }, (_, i) => i);
+const clip = `ready-${stage}`;
+---
+
+<svg class={className} viewBox="0 0 340 330" aria-hidden="true" focusable="false">
+  <defs><clipPath id={clip}><path d="M96 172h168v150H96z"></path></clipPath></defs>
+  {/* wall and roof */}
+  <path fill={ink.teal[1]} d="M46 62h248v260H46z"></path>
+  <path fill={ink.teal[0]} d="M58 62h236v260H58z"></path>
+  <path fill={ink.white[1]} d="M36 56h268v12H36z"></path>
+  <path fill="#fff" d="M36 52h268v10H36z"></path>
+  <path fill={ink.teal[1]} d="M58 298h236v24H58z"></path>
+  {/* the sign: whitewashed first, painted later */}
+  <path fill={ink.teal[1]} d="M66 86h200v52H66z"></path>
+  <path fill="#fff" d="M74 80h200v50H74z"></path>
+  {
+    stage === 1 ? (
+      <path fill={ink.mint[1]} d="M74 94h200v2H74zM74 115h200v2H74z" />
+    ) : (
+      <>
+        <path fill={ink.red[0]} d="M74 80h200v50H74z" />
+        <path fill="none" stroke={ink.yellow[0]} stroke-width="3" d="M81 87h186v36H81z" />
+        <path fill={ink.yellow[0]} d="M152 121a22 22 0 0 1 44 0z" />
+        <path fill={ink.orange[0]} d="M160 121a14 14 0 0 1 28 0z" />
+        <path stroke={ink.yellow[0]} stroke-width="4" stroke-linecap="round" d="M143 112l-7-4M150 100l-5-6M163 93l-2-5M185 93l2-5M198 100l5-6M205 112l7-4" />
+        {stage === 2 ? (
+          <path fill="#fff" d="M74 80h52l-10 50H74z" />
+        ) : (
+          <path fill="#fff" d="M100 102l10-8 10 8-10 8zM228 102l10-8 10 8-10 8z" />
+        )}
+      </>
+    )
+  }
+  {/* inside */}
+  <path fill={ink.deep[0]} d="M88 164h184v158H88z"></path>
+  <g clip-path={`url(#${clip})`}>
+    <path fill={ink.yellow[0]} d="M96 172h168v150H96z"></path>
+    <path fill={ink.orange[0]} d="M96 304h168v20H96z"></path>
+    {
+      stage === 3 && (
+        <>
+          <path fill="#ffd566" d="M150 172h60l40 132H110z" />
+          <Crate x={112} y={312} w={70} h={34} />
+          <Stock kind="broom" x={222} y={312} />
+        </>
+      )
+    }
+    {
+      stage === 4 && (
+        <>
+          <Shelf x={92} y={250} w={180} goods={[['jar', 'red'], ['can', 'teal'], ['tin', 'red', 'yellow'], ['bottle', 'mint', 'red']]} />
+          <path fill={ink.red[1]} d="M110 278h140v30H110z" />
+          <path fill={ink.red[0]} d="M122 278h128v30H122z" />
+          <path fill="#fff" d="M102 270h156v9H102z" />
+        </>
+      )
+    }
+    <g data-steel>
+      <g transform={`translate(0 ${172 + hang})`}>
+        {slats.map((i) => (
+          <>
+            <path fill={i % 4 === 2 ? ink.yellow[0] : ink.mint[0]} d={`M96 ${-(i + 1) * 13 - 8}h168v13.500H96z`} />
+            <path fill={i % 4 === 2 ? ink.yellow[1] : ink.mint[1]} d={`M96 ${-(i + 1) * 13 + 1}h168v4H96z`} />
+          </>
+        ))}
+        <path fill="none" stroke={ink.deep[0]} stroke-width="5" d="M126-8v-12h28v12M206-8v-12h28v12" />
+        <path fill={tealL} d="M96-9h168v9H96z" />
+        <path fill={ink.deep[0]} d="M96-3h168v3H96z" />
+      </g>
+    </g>
+  </g>
+  {
+    stage === 1 && (
+      <>
+        {/* two chairs and one glass of tea: somebody is being listened to */}
+        <path fill={woodD} d="M16 232h7v90h-7zM16 276h44v8H16zM54 284h7v38h-7z" />
+        <path fill={wood} d="M20 232h5v90h-5zM16 276h44v5H16zM57 284h5v38h-5zM16 238h9v8h-9zM16 254h9v8h-9z" />
+        <path fill={ink.red[1]} d="M176 232h-7v90h7zM176 276h-44v8h44zM138 284h-7v38h7z" />
+        <path fill={ink.red[0]} d="M176 232h-4v90h4zM176 276h-44v5h44zM138 284h-4v38h4z" />
+        <Stock kind="stool" x={62} y={324} />
+      </>
+    )
+  }
+  {
+    stage === 2 && (
+      <>
+        {/* his story, pasted up where the street can read it */}
+        <path fill={ink.orange[1]} d="M130 194h84v104h-84z" />
+        <path fill="#fff" d="M136 190h84v102h-84z" />
+        <path fill={ink.mint[0]} d="M144 199h68v38h-68z" />
+        <path fill={ink.red[0]} d="M160 215h36v22h-36z" />
+        <path fill={ink.yellow[0]} d="M156 208h44v9h-44z" />
+        <path fill={ink.deep[0]} d="M144 246h68v5h-68zM144 257h54v5h-54zM144 268h62v5h-62z" />
+        <path fill={ink.yellow[0]} d="M160 184h34v11h-34z" />
+        {/* ladder and a tin of paint */}
+        <path fill={woodD} d="M284 84h7l28 238h-9zM252 84h7l28 238h-9z" />
+        <path fill={wood} d="M288 84h4l28 238h-5zM256 84h4l28 238h-5zM257 108h32v6h-32zM261 142h32v6h-32zM265 176h32v6h-32zM269 210h32v6h-32zM273 244h32v6h-32zM277 278h32v6h-32z" />
+        <path fill="none" stroke={ink.deep[0]} stroke-width="3" d="M42 298q14-26 28 0" />
+        <path fill={ink.white[1]} d="M40 298h32v24H40z" />
+        <path fill="#fff" d="M50 298h22v24H50z" />
+        <path fill={ink.red[0]} d="M38 294h36v7H38zM54 300h6v12q-3 4-6 0z" />
+      </>
+    )
+  }
+  {
+    stage > 2 && (
+      <g transform="translate(66 138)">
+        {Array.from({ length: 9 }, (_, i) => (
+          <>
+            <path fill={i % 2 ? ink.orange[0] : '#fff'} d={`M${8 + i * 23.1} 0h23.100l${(i + 1 - 4.5) * 1.8} 26h-26.700z`} />
+            <path fill={i % 2 ? ink.orange[1] : ink.white[1]} d={`M${(i * 24.9 - 0.2).toFixed(1)} 26h25v6a12.500 10 0 0 1-25 0z`} />
+          </>
+        ))}
+      </g>
+    )
+  }
+  {
+    stage === 3 && (
+      <>
+        <Crate x={2} y={324} w={88} h={42} fruit="orange" leaves />
+        <Crate x={10} y={268} w={66} h={34} fruit="green" />
+        <Stock kind="bread" x={182} y={328} />
+      </>
+    )
+  }
+  {
+    stage === 4 && (
+      <>
+        <path fill="none" stroke={ink.deep[0]} stroke-width="2.500" d="M0 30q170 44 340 0" />
+        {Array.from({ length: 9 }, (_, i) => {
+          const x = 18 + i * 36;
+          const y = 30 + 44 * 2 * (x / 340) * (1 - x / 340);
+          return <path fill={[ink.red[0], '#fff', ink.orange[0], ink.green[0]][i % 4]} d={`M${x - 10} ${(y - 1).toFixed(1)}h22l-11 24z`} />;
+        })}
+        <Crate x={268} y={324} w={66} h={38} fruit="red" leaves />
+        <Stock kind="stool" x={10} y={324} />
+      </>
+    )
+  }
+</svg>

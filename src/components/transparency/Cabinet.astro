@@ -1,0 +1,288 @@
+---
+/** A steel filing cabinet out in the street. Each drawer opens on what is inside it, even when that is nothing yet. */
+import CafeChair from '~/components/art/CafeChair.astro';
+import CafeThing from '~/components/art/CafeThing.astro';
+import type { Locale } from '~/i18n';
+import { drawerKeys, files, type TransparencyCopy } from './copy';
+
+interface Props {
+  copy: TransparencyCopy['drawers'];
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+const drawers = drawerKeys.map((key) => ({ key, ...copy[key], files: files[locale][key] }));
+---
+
+<section class="records" aria-labelledby="drawers-title">
+  <div class="inner">
+    <div class="call">
+      <h2 id="drawers-title">{copy.title}</h2>
+      <p>{copy.text}</p>
+    </div>
+    <!-- Somebody is already waiting for the first report. -->
+    <svg class="waiting" viewBox="0 0 400 230" aria-hidden="true" focusable="false">
+      <path fill="#8f2210" opacity="0.35" d="M20 214h330l-12 14H4z" />
+      <CafeChair kind="plush" x={130} y={220} color="teal" />
+      <g transform="translate(134 152) scale(0.82)"><CafeThing kind="cat" x={0} y={0} /></g>
+      <g transform="translate(296 220) scale(1.15)"><CafeThing kind="flyers" x={0} y={0} /></g>
+    </svg>
+    <div class="cabinet">
+      <svg class="onTop" viewBox="0 0 520 124" aria-hidden="true" focusable="false">
+        <CafeThing kind="radio" x={62} y={124} />
+        <g transform="translate(236 124) scale(1.35)"><CafeThing kind="reports" x={0} y={0} /></g>
+        <CafeThing kind="tray" x={410} y={124} />
+      </svg>
+      <div class="steel">
+        {
+          drawers.map((d) => (
+            <details id={d.key}>
+              <summary>
+                <span class="card">
+                  <h3>{d.title}</h3>
+                  {d.files.length === 0 && <span class="state">{copy.pending}</span>}
+                </span>
+                <i class="pull" aria-hidden="true" />
+              </summary>
+              <div class="paper">
+                <p>{d.text}</p>
+                {d.files.length > 0 && (
+                  <ul>
+                    {d.files.map((f) => (
+                      <li><a class="line" href={f.href}>{f.title}</a>{f.size && <span class="ltr">{f.size}</span>}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            </details>
+          ))
+        }
+      </div>
+      <i class="feet" aria-hidden="true"></i>
+    </div>
+  </div>
+  <div class="ground" aria-hidden="true"></div>
+</section>
+
+<style>
+  .records {
+    position: relative;
+    isolation: isolate;
+    background: var(--orange);
+  }
+  .ground {
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    block-size: 5.6rem;
+    background: linear-gradient(var(--orange-d) 0 6px, var(--orange-m) 6px);
+  }
+  .inner {
+    display: grid;
+    gap: 1.8rem;
+    padding: 3.4rem var(--edge) 2.4rem;
+    max-inline-size: calc(var(--wide) + 8rem);
+    margin-inline: auto;
+  }
+  h2 {
+    font-size: clamp(3rem, 16.5vw, 5rem);
+  }
+  :lang(en) h2 {
+    font-size: clamp(2.8rem, 13.6vw, 4.6rem);
+  }
+  .call p {
+    max-inline-size: 26rem;
+    margin-block-start: 0.4rem;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.15);
+  }
+  .waiting {
+    display: none;
+  }
+  .onTop {
+    inline-size: 82%;
+    margin-inline: auto;
+    block-size: auto;
+    margin-block-end: -2px;
+  }
+  .steel {
+    position: relative;
+    display: grid;
+    gap: 0.8rem;
+    padding: 1rem 0.9rem 1.2rem;
+    border-radius: 0.5rem 0.5rem 0.2rem 0.2rem;
+    background: linear-gradient(90deg, var(--deep) 0 0.6rem, var(--teal) 0.6rem);
+    box-shadow: inset 0 0.35rem 0 #2b848d, -0.9rem 0.6rem 0 var(--orange-d);
+  }
+  .feet {
+    display: block;
+    block-size: 1rem;
+    margin-inline: 1rem;
+    background: linear-gradient(90deg, var(--deep-d) 3rem, transparent 3rem calc(100% - 3rem), var(--deep-d) 0);
+  }
+
+  summary {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    justify-items: center;
+    gap: 0.8rem;
+    padding: 1rem 1rem 1.3rem;
+    border-radius: 0.3rem;
+    background: linear-gradient(90deg, #125c64 0 0.6rem, var(--teal-l) 0.6rem);
+    box-shadow: 0 0 0 0.25rem var(--deep), inset 0 0.25rem 0 #2b848d;
+    cursor: pointer;
+    list-style: none;
+    transition: transform var(--d2) var(--ease-steel), box-shadow var(--d2);
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  .card {
+    display: grid;
+    justify-items: center;
+    inline-size: min(100%, 19rem);
+    padding: 0.45rem 1rem 0.6rem;
+    border: 0.35rem solid var(--mint-d);
+    border-block-end-color: var(--mint-x);
+    border-left-color: var(--mint-x);
+    background: var(--white);
+    text-align: center;
+  }
+  h3 {
+    font-size: 1.8rem;
+  }
+  .state {
+    font-weight: 700;
+    line-height: 1.5;
+    color: var(--red);
+  }
+  .pull {
+    inline-size: 8rem;
+    block-size: 1.35rem;
+    border: 0.4rem solid var(--white-d);
+    border-block-start: 0.55rem solid var(--white);
+    border-radius: 0.2rem 0.2rem 0.8rem 0.8rem;
+    background: var(--deep);
+  }
+  summary:hover {
+    transform: translateY(0.2rem);
+    box-shadow: 0 0 0 0.25rem var(--deep), 0 0.5rem 0 0.1rem var(--deep-d), inset 0 0.25rem 0 #2b848d;
+  }
+  summary:hover .pull,
+  summary:focus-visible .pull {
+    border-color: var(--yellow-d);
+    border-block-start-color: var(--yellow);
+  }
+  summary:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 0.25rem var(--deep);
+  }
+
+  /* Pulled out: the drawer comes towards you, and the tops of its folders show behind the front. */
+  details[open] summary {
+    margin-block-start: 2.6rem;
+    margin-inline: -0.5rem;
+    transform: none;
+    box-shadow: 0 0 0 0.25rem var(--deep), 0 0.7rem 0 0.1rem var(--deep-d), inset 0 0.25rem 0 #2b848d;
+  }
+  details[open] summary::before {
+    content: '';
+    position: absolute;
+    inset: -2.6rem 0.7rem 100%;
+    background:
+      linear-gradient(var(--yellow) 0 0) 12% 0.5rem / 24% 0.7rem no-repeat,
+      linear-gradient(var(--mint) 0 0) 50% 0.8rem / 24% 0.6rem no-repeat,
+      linear-gradient(var(--wood) 0 0) 88% 1.1rem / 24% 0.6rem no-repeat,
+      linear-gradient(var(--yellow-d) 0 0) 0 1.15rem / 100% 0.35rem no-repeat,
+      linear-gradient(var(--mint-d) 0 0) 0 1.5rem / 100% 0.35rem no-repeat,
+      linear-gradient(var(--wood-d) 0 0) 0 1.85rem / 100% 1rem no-repeat,
+      var(--deep-d);
+  }
+  /* The slip from inside hangs over the front. */
+  .paper {
+    position: relative;
+    margin: -0.2rem 1.4rem 0.8rem;
+    padding: 1.9rem 1.2rem 1.2rem;
+    background: linear-gradient(90deg, var(--white-d) 0 0.5rem, transparent 0.5rem), var(--white);
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 1.3rem), calc(100% - 1.3rem) 100%, 0 100%);
+    font-size: 1.1875rem;
+    font-weight: 600;
+  }
+  .paper li {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    align-items: center;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    details[open] summary {
+      animation: pull-out 0.34s var(--ease-steel);
+    }
+    details[open] .paper {
+      animation: slip 0.42s 0.08s var(--ease-steel) backwards;
+    }
+    @keyframes pull-out {
+      from {
+        translate: 0 -2.6rem;
+      }
+      62% {
+        translate: 0 0.35rem;
+      }
+    }
+    @keyframes slip {
+      from {
+        translate: 0 -100%;
+      }
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 38rem);
+      column-gap: 5vw;
+      padding-block: 5rem 3rem;
+    }
+    .call {
+      grid-area: 1 / 1;
+      align-self: start;
+    }
+    .waiting {
+      display: block;
+      grid-area: 1 / 1;
+      align-self: end;
+      inline-size: min(100%, 30rem);
+      block-size: auto;
+      margin-block-end: -0.6rem;
+    }
+    .cabinet {
+      grid-area: 1 / 2;
+    }
+    h2 {
+      font-size: min(10vw, 10.5rem);
+    }
+    :lang(en) h2 {
+      font-size: min(8vw, 8.4rem);
+    }
+    .call p {
+      margin-block-start: 1rem;
+      font-size: clamp(1.375rem, 1.85vw, 1.8rem);
+    }
+    .steel {
+      gap: 1.1rem;
+      padding: 1.5rem 1.4rem 1.7rem;
+    }
+    summary {
+      padding-block: 1.3rem 1.6rem;
+    }
+    h3 {
+      font-size: 2.3rem;
+    }
+    .paper {
+      margin-inline: 3rem;
+      padding-inline: 2rem;
+      font-size: 1.3125rem;
+    }
+  }
+</style>

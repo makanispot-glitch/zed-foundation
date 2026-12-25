@@ -1,0 +1,273 @@
+---
+/** Business support: the owner's ledger lies open on a red counter; the four services are its entries. */
+import DeskThing from '~/components/art/DeskThing.astro';
+import ParasolTop from '~/components/art/ParasolTop.astro';
+import type { AreaCopy } from './copy';
+
+interface Props {
+  copy: AreaCopy;
+}
+const { copy } = Astro.props;
+/** Pencil sketches in the margin: a plan under a lens, a stamped paper, coins by a door, two glasses of tea. */
+const sketches = [
+  'M6 10h38v44H6zM12 20h14M12 28h10M12 36h12M42 40a13 13 0 1 0 .1 0M52 58l10 10',
+  'M10 6h34v50H10zM18 16h18M18 24h18M18 32h10M44 46a12 12 0 1 1-.1 0M38 58l4 5 8-10',
+  'M8 60V22L32 8l24 14v38zM26 60V38h14v22M54 62h16v-6H54zM54 56h16v-6H54zM54 50h16v-6H54z',
+  'M8 24h22l-4 34H12zM40 24h22l-4 34H44zM10 36h18M42 36h18M15 14q-4-6 2-10M48 14q-4-6 2-10',
+];
+---
+
+<section class="counter" id="business" data-area aria-labelledby="business-title">
+  <ParasolTop area="business" class="over" />
+  <div class="inner">
+    <div class="head">
+      <h2 id="business-title">{copy.title}</h2>
+      <p>{copy.lead}</p>
+    </div>
+    <DeskThing kind="calculator" class="calc" />
+    <DeskThing kind="tea" class="tea" />
+    <div class="book">
+      <ul>
+        {
+          copy.points.map((p, i) => (
+            <li>
+              <svg viewBox="0 0 76 72" aria-hidden="true" focusable="false"><path d={sketches[i]} /></svg>
+              <h3>{p.title}</h3>
+              <p>{p.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <DeskThing kind="pen" class="pen" />
+    </div>
+    <DeskThing kind="coins" class="coins" />
+    <DeskThing kind="stamp" class="stamp" />
+  </div>
+</section>
+
+<style>
+  .counter {
+    position: relative;
+    overflow: clip;
+    background: linear-gradient(var(--white) 0 0.7rem, var(--mint-d) 0.7rem 1.1rem, var(--red-d) 1.1rem 1.7rem, transparent 1.7rem), var(--red);
+    color: var(--white);
+  }
+  .counter :global(.over) {
+    position: absolute;
+    inset-block-start: -6rem;
+    inset-inline-end: -5rem;
+    inline-size: 14rem;
+    block-size: 14rem;
+    border-radius: 50%;
+    box-shadow: -1rem 1.4rem 0 var(--red-d);
+  }
+  .inner {
+    position: relative;
+    display: grid;
+    padding: 4.4rem var(--edge) 6.5rem;
+    max-inline-size: calc(var(--wide) + 8rem);
+    margin-inline: auto;
+  }
+  .inner :global(.thing) {
+    block-size: auto;
+  }
+  h2 {
+    max-inline-size: calc(100% - 6rem);
+    font-size: clamp(2.7rem, 13vw, 4rem);
+    text-shadow: -0.05em 0.05em 0 var(--red-d);
+  }
+  .head p {
+    max-inline-size: 26rem;
+    margin-block-start: 0.7rem;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.15);
+  }
+  .inner :global(.calc),
+  .inner :global(.tea) {
+    display: none;
+  }
+
+  /* The book: a dark cover, the block of leaves, then the ruled page. */
+  .book {
+    --ln: 2.1rem;
+    --rule: var(--mint-d);
+    position: relative;
+    margin-block-start: 1.8rem;
+    margin-inline: calc(var(--edge) * -0.4);
+    padding: 0.7rem 0.7rem 1.1rem;
+    border-radius: 0.4rem;
+    background: linear-gradient(var(--teal-d) 0 0);
+    box-shadow: -0.8rem 1rem 0 var(--red-d);
+    color: var(--deep);
+  }
+  ul {
+    background:
+      linear-gradient(90deg, var(--white-d) 0 6px, transparent 6px),
+      linear-gradient(transparent calc(100% - 3px), var(--rule) 0) 0 0 / 100% var(--ln),
+      var(--white);
+    padding-block: var(--ln);
+  }
+  li {
+    --gutter: 4.3rem;
+    position: relative;
+    padding-inline: calc(var(--gutter) + 0.8rem) 0.9rem;
+    margin-block-end: var(--ln);
+  }
+  li:last-child {
+    margin-block-end: 0;
+  }
+  /* The red line of the margin. */
+  li::before {
+    content: '';
+    position: absolute;
+    inset-block: calc(var(--ln) * -1);
+    inset-inline-start: var(--gutter);
+    inline-size: 3px;
+    background: var(--red-l);
+  }
+  li svg {
+    position: absolute;
+    inset-block-start: 0.2rem;
+    inset-inline-start: 0.7rem;
+    inline-size: 3.1rem;
+    block-size: auto;
+    fill: none;
+    stroke: var(--teal-l);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    overflow: visible;
+  }
+  h3 {
+    font-size: 1.75rem;
+    line-height: var(--ln);
+  }
+  li p {
+    line-height: var(--ln);
+    font-weight: 600;
+  }
+  .book :global(.pen) {
+    display: none;
+  }
+  .inner :global(.coins) {
+    position: absolute;
+    inset-block-end: 4rem;
+    inset-inline-end: 1rem;
+    inline-size: 5.4rem;
+  }
+  .inner :global(.stamp) {
+    position: absolute;
+    inset-block-end: 3.9rem;
+    inset-inline-start: 1.4rem;
+    inline-size: 5.6rem;
+    rotate: -9deg;
+  }
+
+  @media (min-width: 60rem) {
+    .counter :global(.over) {
+      inset-block-start: -12rem;
+      inset-inline-end: -9rem;
+      inline-size: 27rem;
+      block-size: 27rem;
+      box-shadow: -1.8rem 2.6rem 0 var(--red-d);
+    }
+    .inner {
+      grid-template: auto 1fr / minmax(0, 0.86fr) minmax(0, 2fr);
+      column-gap: 3.5rem;
+      row-gap: 2.4rem;
+      padding-block: 5.4rem 7.5rem;
+    }
+    .head {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: auto minmax(0, 24rem);
+      justify-content: start;
+      align-items: end;
+      gap: 3rem;
+      padding-inline-end: 12rem;
+    }
+    h2 {
+      max-inline-size: 6.4em;
+      font-size: min(7.6vw, 7.8rem);
+    }
+    :lang(en) h2 {
+      max-inline-size: 8em;
+      font-size: min(6.4vw, 6.5rem);
+    }
+    .head p {
+      padding-block-end: 1.2rem;
+      font-size: clamp(1.375rem, 1.75vw, 1.7rem);
+    }
+    .inner :global(.calc) {
+      display: block;
+      grid-area: 2 / 1;
+      inline-size: 82%;
+      justify-self: center;
+      align-self: start;
+      margin-block-start: 1.4rem;
+      rotate: 7deg;
+    }
+    .inner :global(.tea) {
+      display: block;
+      position: absolute;
+      inset-block-end: 3.2rem;
+      inset-inline-start: 2%;
+      inline-size: clamp(7rem, 9.5vw, 10rem);
+    }
+    .book {
+      --ln: 2.7rem;
+      grid-area: 2 / 2;
+      margin: 0;
+      padding: 1rem 1rem 1.6rem;
+      box-shadow: -1.4rem 1.8rem 0 var(--red-d);
+      rotate: -1deg;
+    }
+    ul {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      /* Two pages, darker where they dip into the spine. */
+      background:
+        linear-gradient(90deg, var(--white-d) 0 8px, transparent 8px calc(50% - 22px), rgb(8 41 44 / 0.1) calc(50% - 22px) calc(50% - 3px), var(--teal-d) calc(50% - 3px) calc(50% + 1px), rgb(8 41 44 / 0.05) calc(50% + 1px) calc(50% + 14px), transparent 0),
+        linear-gradient(transparent calc(100% - 3px), var(--rule) 0) 0 0 / 100% var(--ln),
+        var(--white);
+    }
+    li {
+      --gutter: 6.2rem;
+      padding-inline: calc(var(--gutter) + 1.2rem) 2rem;
+    }
+    li:nth-child(3) {
+      margin-block-end: 0;
+    }
+    li svg {
+      inset-inline-start: 1.1rem;
+      inline-size: 4.2rem;
+      stroke-width: 3.4;
+    }
+    h3 {
+      font-size: clamp(2rem, 2.7vw, 2.7rem);
+    }
+    li p {
+      min-block-size: calc(var(--ln) * 3);
+      font-size: clamp(1.125rem, 1.35vw, 1.3125rem);
+    }
+    .book :global(.pen) {
+      display: block;
+      position: absolute;
+      inset-block-end: -10.5rem;
+      left: 46%;
+      inline-size: 2.3rem;
+      rotate: 74deg;
+    }
+    .inner :global(.coins) {
+      inset-block-end: 2.6rem;
+      inset-inline-end: 5%;
+      inline-size: 9rem;
+    }
+    .inner :global(.stamp) {
+      inset-block-end: 2.6rem;
+      inset-inline-start: 38%;
+      inline-size: 8.4rem;
+    }
+  }
+</style>

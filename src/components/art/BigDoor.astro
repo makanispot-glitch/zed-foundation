@@ -1,0 +1,200 @@
+---
+/**
+ * One of the three doors, seen from its own doorstep. 380 by 470 units, standing on the bottom edge.
+ * `idea`: a shop being emptied and swept, its steel half up ([data-steel], 288 units lower it is shut).
+ * `business`: a shop with papers piling up behind the glass. `family`: somebody's home.
+ * The leaf that opens is its own layer ([data-leaf]), so it can turn in depth.
+ */
+import Crate from './Crate.astro';
+import Shelf from './Shelf.astro';
+import Stock from './Stock.astro';
+import { ink } from './palette';
+interface Props {
+  kind: 'idea' | 'business' | 'family';
+}
+const { kind } = Astro.props;
+const [wood, woodD] = ink.wood;
+const tealL = '#17707a';
+const slats = Array.from({ length: 24 }, (_, i) => i);
+const sheets = Array.from({ length: 9 }, (_, i) => ({ x: 214 + ((i * 7) % 13), y: 424 - i * 9 }));
+---
+
+<div class:list={['door', kind]}>
+  {
+    kind === 'idea' && (
+      <svg viewBox="0 0 380 470" aria-hidden="true" focusable="false">
+        <defs><clipPath id="idea-door"><path d="M64 122h252v340H64z" /></clipPath></defs>
+        <path fill={ink.mint[1]} d="M10 26h330v436H10z" />
+        <path fill={ink.white[1]} d="M34 10h312v452H34z" />
+        <path fill="#fff" d="M48 10h298v452H48z" />
+        {/* a sign with nothing on it yet but the painter's lines */}
+        <path fill={ink.teal[1]} d="M46 36h280v60H46z" />
+        <path fill={ink.teal[0]} d="M56 30h280v58H56z" />
+        <path fill="none" stroke={tealL} stroke-width="3" stroke-dasharray="14 9" d="M72 48h248M72 71h248" />
+        <path fill={ink.white[0]} d="M300 74l24-34 6 4-24 34-8 4z" />
+        <path fill={ink.deep[0]} d="M54 112h272v350H54z" />
+        <g clip-path="url(#idea-door)">
+          <path fill={ink.yellow[0]} d="M64 122h252v340H64z" />
+          <path fill="#ffd566" d="M168 122h48l84 300H84z" />
+          <path fill={ink.orange[0]} d="M64 422h252v44H64z" />
+          <path fill={woodD} d="M74 276h90v10H74z" />
+          <path fill={wood} d="M74 276h90v5H74z" />
+          <Stock kind="glasses" x={84} y={276} />
+          {/* one bulb, switched on */}
+          <path fill={ink.deep[0]} d="M190 122h4v96h-4zM183 216h18v16h-18z" />
+          <circle cx="192" cy="256" r="50" fill="#ffe59a" />
+          <path fill="#fff" d="M192 230c16 0 27 11 27 26 0 14-12 18-14 30h-26c-2-12-14-16-14-30 0-15 11-26 27-26z" />
+          <path fill="none" stroke={ink.orange[0]} stroke-width="4" stroke-linecap="round" d="M183 262l5-8 4 8 4-8 5 8" />
+          <path fill={ink.white[1]} d="M179 286h26v8h-26zM182 297h20v5h-20z" />
+          <Stock kind="broom" x={262} y={444} />
+          <Crate x={96} y={450} w={130} h={56} />
+          <g data-steel>
+            {slats.map((i) => (
+              <>
+                <path fill={i % 6 === 3 ? ink.orange[0] : ink.teal[0]} d={`M64 ${154 - (i + 1) * 14}h252v14.600H64z`} />
+                <path fill={i % 6 === 3 ? '#ff9142' : tealL} d={`M64 ${154 - (i + 1) * 14}h252v4H64z`} />
+                <path fill={i % 6 === 3 ? ink.orange[1] : ink.teal[1]} d={`M64 ${154 - (i + 1) * 14 + 10}h252v4H64z`} />
+              </>
+            ))}
+            <path fill="none" stroke={ink.white[1]} stroke-width="7" d="M112 154v-16h40v16M228 154v-16h40v16" />
+            <path fill="#2b848d" d="M64 152h252v18H64z" />
+            <path fill={ink.teal[1]} d="M64 161h252v9H64z" />
+          </g>
+        </g>
+        <path fill={ink.white[1]} d="M22 458h336v12H22z" />
+        <path fill="#fff" d="M22 454h336v8H22z" />
+      </svg>
+    )
+  }
+  {
+    kind === 'business' && (
+      <>
+        <svg viewBox="0 0 380 470" aria-hidden="true" focusable="false">
+          <path fill={ink.red[1]} d="M10 60h320v402H10z" />
+          <path fill={woodD} d="M40 60h300v402H40z" />
+          <path fill={wood} d="M52 60h288v402H52z" />
+          <path fill={ink.deep[0]} d="M64 96h264v366H64z" />
+          <path fill={ink.yellow[0]} d="M74 104h244v320H74z" />
+          <path fill={ink.orange[0]} d="M74 424h244v38H74z" />
+          <Shelf x={66} y={196} w={260} goods={[['jar', 'red'], ['gap', 'red'], ['can', 'teal'], ['gap', 'red'], ['box', 'white', 'red']]} />
+          <Shelf x={66} y={290} w={260} goods={[['gap', 'red'], ['tin', 'teal', 'yellow'], ['gap', 'red'], ['bottle', 'mint', 'red']]} />
+          {/* bills, letters and more bills */}
+          {sheets.map(({ x, y }, i) => (
+            <>
+              <path fill={i === 4 ? ink.red[0] : '#fff'} d={`M${x} ${y}h78v9h-78z`} />
+              <path fill={i === 4 ? ink.red[1] : ink.white[1]} d={`M${x} ${y + 6.5}h78v2.500h-78z`} />
+            </>
+          ))}
+          <path fill={woodD} d="M196 432h122v9H196z" />
+          <path fill={wood} d="M196 430h122v5H196z" />
+          <path fill="#fff" d="M232 340l48-10 5 22-48 10z" />
+          <path fill={ink.red[0]} d="M240 344l22-5 1 5-22 5z" />
+          {/* the window beside the door stays shut */}
+          <path fill={woodD} d="M190 96h12v366h-12z" />
+          <path fill={wood} d="M194 96h8v366h-8z" />
+          <path fill="#fff" opacity="0.35" d="M250 104h30l-60 190h-18v-40zM300 104h12l-92 290h-18z" />
+          {/* fascia, with a corner of the sign loose */}
+          <path fill={ink.red[1]} d="M40 26h286v60H40z" transform="rotate(3 330 40)" />
+          <path fill={ink.yellow[1]} d="M52 22h286v60H52z" transform="rotate(3 330 40)" />
+          <path fill={ink.yellow[0]} d="M52 18h286v56H52z" transform="rotate(3 330 40)" />
+          <g transform="rotate(3 330 40)" fill={ink.deep[0]}>
+            <circle cx="66" cy="46" r="4.500" /><circle cx="324" cy="46" r="4.500" />
+            <path fill={ink.red[0]} d="M162 68a34 34 0 0 1 68 0z" /><path fill={ink.orange[0]} d="M174 68a22 22 0 0 1 44 0z" />
+            <path fill={ink.red[0]} d="M100 46l14-11 14 11-14 11zM264 46l14-11 14 11-14 11z" />
+          </g>
+          <path fill={woodD} d="M28 454h326v16H28z" />
+          <path fill={wood} d="M28 452h326v9H28z" />
+        </svg>
+        <svg class="leaf" data-leaf viewBox="0 0 120 358" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path fill={ink.teal[1]} d="M0 0h120v358H0z" />
+          <path fill={ink.teal[0]} d="M6 0h114v358H6z" />
+          <path fill={ink.mint[0]} d="M20 18h84v196H20z" />
+          <path fill="#fff" d="M70 18h22L42 214H20z" />
+          <path fill={ink.teal[1]} d="M20 236h84v102H20z" />
+          <path fill={tealL} d="M28 236h76v94H28z" />
+          <path fill={ink.yellow[1]} d="M34 252h62v14H34z" />
+          <path fill="#fff" d="M40 258h48v34H40zM48 262l46-6 3 26-46 6z" />
+          <path fill={ink.yellow[0]} d="M34 252h62v8H34z" />
+          <path fill={ink.yellow[0]} d="M8 170h8v50H8z" />
+        </svg>
+      </>
+    )
+  }
+  {
+    kind === 'family' && (
+      <>
+        <svg viewBox="0 0 380 470" aria-hidden="true" focusable="false">
+          <path fill={ink.teal[1]} d="M24 462V170Q34 40 190 26l20 14-70 60v362z" />
+          <path fill={ink.white[1]} d="M52 462V166C52 76 112 14 190 14s138 62 138 152v296z" />
+          <path fill="#fff" d="M66 462V166c0-86 54-146 128-146s134 60 134 146v296z" />
+          <path fill={ink.deep[0]} d="M82 462V166c0-72 46-122 110-122s110 50 110 122v296z" />
+          <path fill={ink.yellow[0]} d="M92 462V170h200v292z" />
+          <path fill="#ffd566" d="M160 170h64l68 262H92z" />
+          <path fill={ink.orange[0]} d="M92 430h200v32H92z" />
+          {/* fanlight */}
+          <path fill="#ffd566" d="M94 154c4-60 42-98 98-98s94 38 98 98z" />
+          <path fill="none" stroke="#fff" stroke-width="8" d="M192 54v102M192 156l-70-66M192 156l70-66M86 160h212" />
+          {/* the hall: a machine on its table, a coat on a hook */}
+          <path fill={woodD} d="M176 350h112v11H176zM190 361h9v72h-9zM268 361h9v72h-9z" />
+          <path fill={wood} d="M176 350h112v6H176z" />
+          <path fill={ink.deep[0]} d="M192 342h84q4 0 4 4v4h-92v-4q0-4 4-4z" />
+          <path fill={ink.deep[0]} d="M272 344v-36q0-14-14-14h-52q-12 0-12 12v22h20v-7q0-6 6-6h24q8 0 8 8v21z" />
+          <circle cx="278" cy="312" r="15" fill={ink.deep[0]} /><circle cx="278" cy="312" r="10" fill={ink.yellow[0]} />
+          <path fill={ink.red[0]} d="M150 344h44v8h-22l-4 34q-10 2-18-1z" />
+          <path fill={ink.white[1]} d="M226 214h52v44h-52z" />
+          <path fill="#fff" d="M231 214h47v40h-47z" />
+          <path fill={ink.teal[0]} d="M236 220h37v28h-37z" />
+          <path fill={ink.orange[0]} d="M244 248a11 11 0 0 1 22 0z" />
+          {/* step, mat, slippers */}
+          <path fill={ink.white[1]} d="M40 456h300v14H40z" />
+          <path fill="#fff" d="M40 452h300v9H40z" />
+        </svg>
+        <svg class="leaf" data-leaf viewBox="0 0 200 292" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path fill={ink.orange[1]} d="M0 0h200v292H0z" />
+          <path fill={ink.orange[0]} d="M9 0h191v292H9z" />
+          {[[22, 18, 72, 104], [108, 18, 72, 104], [22, 142, 72, 128], [108, 142, 72, 128]].map(([x = 0, y = 0, w = 0, h = 0]) => (
+            <>
+              <path fill={ink.orange[1]} d={`M${x} ${y}h${w}v${h}h${-w}z`} />
+              <path fill="#ff9142" d={`M${x + 8} ${y}h${w - 8}v${h - 8}h${8 - w}z`} />
+            </>
+          ))}
+          <circle cx="16" cy="132" r="8" fill={ink.deep[0]} />
+          <path fill={ink.yellow[0]} d="M94 34h14v12H94z" />
+          <circle cx="101" cy="58" r="12" fill="none" stroke={ink.yellow[0]} stroke-width="6" />
+        </svg>
+      </>
+    )
+  }
+</div>
+
+<style>
+  .door {
+    position: relative;
+    direction: ltr;
+  }
+  svg {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+  .leaf {
+    position: absolute;
+    inline-size: auto;
+    transform-origin: 100% 50%;
+    transform: perspective(60rem) rotateY(-46deg);
+  }
+  .business .leaf {
+    inset: 20.4% 50% 3.2% 19.5%;
+    inline-size: 30.5%;
+    block-size: 76.4%;
+    transform-origin: 0 50%;
+    transform: perspective(60rem) rotateY(48deg);
+  }
+  .family .leaf {
+    inset: 35.4% 23.2% 3.6% 24.2%;
+    inline-size: 52.6%;
+    block-size: 61%;
+    transform-origin: 0 50%;
+    transform: perspective(60rem) rotateY(52deg);
+  }
+</style>

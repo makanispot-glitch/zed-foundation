@@ -1,0 +1,22 @@
+---
+import Door from '~/components/get-support/Door.astro';
+import Keys from '~/components/get-support/Keys.astro';
+import Prepare from '~/components/get-support/Prepare.astro';
+import { doors, supportShape } from '~/components/get-support/shape';
+import { localePaths, type Locale } from '~/i18n';
+import Base from '~/layouts/Base.astro';
+import { getPage } from '~/lib/content';
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = await getPage('get-support', locale, supportShape);
+---
+
+<Base locale={locale} title={copy.seo.title} description={copy.seo.description} sky="#ff7a1a">
+  <Keys copy={copy} />
+  {doors.map((name) => <Door name={name} copy={copy} locale={locale} />)}
+  <Prepare copy={copy.prepare} />
+</Base>

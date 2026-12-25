@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>لوحة تحكم زد</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <header class="bar">
+      <strong>لوحة تحكم زد</strong>
+      <nav id="tabs" aria-label="الأقسام"></nav>
+      <span class="grow"></span>
+      <button type="button" id="online" class="main" hidden>ارفع على الإنترنت</button>
+      <button type="button" id="check" class="ghost">افحص الموقع</button>
+      <a id="site" class="ghost" target="_blank" rel="noopener">افتح الموقع</a>
+    </header>
+    <div id="says" role="status" aria-live="polite"></div>
+    <main id="main" tabindex="-1"><p class="empty">ثانية واحدة...</p></main>
+  </body>
+</html>

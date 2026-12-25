@@ -1,0 +1,202 @@
+---
+/** A long sheet pinned up in the entrance of the building, beside a window with its shutters closed. */
+import ShishWindow from '~/components/art/ShishWindow.astro';
+import { useUi, type Locale } from '~/i18n';
+import { mailto, site } from '~/lib/content';
+import type { PrivacyCopy } from './shape';
+
+interface Props {
+  copy: PrivacyCopy;
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+const t = useUi(locale);
+/** Latin words stay together inside Arabic lines. */
+const parts = (s: string) => (locale === 'ar' ? s.split(/(Google)/) : [s]);
+---
+
+<section class="hall" data-hall aria-labelledby="privacy-title">
+  <div class="wall">
+    <h1 id="privacy-title">{copy.title}</h1>
+    <div class="window"><ShishWindow /></div>
+  </div>
+  <div class="sheet">
+    <i class="pin" aria-hidden="true"></i><i class="pin far" aria-hidden="true"></i>
+    <p class="stamp" data-stamp>{copy.draft}</p>
+    <p class="lead">{copy.lead}</p>
+    {
+      copy.sections.map((s) => (
+        <div class="part">
+          <h2>{s.title}</h2>
+          <div>{s.paragraphs.map((p) => <p>{parts(p).map((w) => (locale === 'ar' && w === 'Google' ? <span class="ltr">{w}</span> : w))}</p>)}</div>
+        </div>
+      ))
+    }
+    <a class="plate teal" href={mailto(copy.title)}><span>{t.email} <span class="ltr">{site.email}</span></span></a>
+    <div class="tabs" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i class:list={{ gone: i === 2 || i === 6 }} />)}</div>
+  </div>
+</section>
+
+<script>
+  import './hall';
+</script>
+
+<style>
+  .hall {
+    --dado: 1.6rem;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding: calc(var(--head) + 0.4rem) var(--edge) 4rem;
+    background:
+      linear-gradient(transparent calc(100% - var(--dado)), var(--teal) calc(100% - var(--dado)) calc(100% - var(--dado) + 6px), var(--mint-x) calc(100% - var(--dado) + 6px)),
+      var(--yellow);
+  }
+  .wall {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 7.4rem);
+    justify-content: space-between;
+    column-gap: 0.8rem;
+    align-items: center;
+  }
+  h1 {
+    font-size: clamp(2.5rem, 14.6vw, 6rem);
+  }
+  .window :global(svg) {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+  .sheet {
+    position: relative;
+    margin-block-start: 1.6rem;
+    padding: 2.6rem 1.2rem 0;
+    background: var(--white);
+    box-shadow: -8px 10px 0 var(--yellow-d);
+  }
+  .pin {
+    position: absolute;
+    inset-block-start: 0.8rem;
+    inset-inline-start: 0.8rem;
+    inline-size: 1.1rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 65% 35%, var(--white) 0 18%, var(--red) 19%);
+    box-shadow: -4px 5px 0 var(--white-d);
+  }
+  .far {
+    inset-inline: auto 0.8rem;
+  }
+  /* Stamped by the office, a little crooked. */
+  .stamp {
+    justify-self: start;
+    inline-size: fit-content;
+    margin-block-end: 1.5rem;
+    padding: 0.5rem 1.1rem 0.6rem;
+    border: 4px solid var(--red);
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+    color: var(--red);
+    font: 400 clamp(1.4rem, 6vw, 2rem) / 1.25 var(--font-sign);
+    text-align: center;
+    text-wrap: balance;
+    rotate: -2.5deg;
+  }
+  .lead {
+    font-size: clamp(1.4rem, 1.2rem + 1vw, 2rem);
+    font-weight: 800;
+    line-height: calc(var(--lh-text) - 0.2);
+  }
+  .part {
+    margin-block-start: 1.6rem;
+    padding-block-start: 1.4rem;
+    border-block-start: 4px solid var(--mint-d);
+  }
+  h2 {
+    margin-block-end: 0.4rem;
+    font-size: var(--t-sign-s);
+  }
+  .part p {
+    max-inline-size: 40rem;
+    font-size: 1.125rem;
+  }
+  .part p + p {
+    margin-block-start: 0.8rem;
+  }
+  .sheet .plate {
+    max-inline-size: 100%;
+    margin-block: 1.7rem 2.2rem;
+    padding-inline: 1rem;
+    font-size: clamp(0.94rem, 4.6vw, 1.125rem);
+  }
+  /* The strips you tear off a street notice. Two are gone already. */
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(9, 1fr);
+    margin-inline: -1.2rem;
+    border-block-start: 3px dashed var(--mint-x);
+  }
+  .tabs i {
+    block-size: 4.4rem;
+    background: linear-gradient(var(--teal) 0 0) 50% 1.1rem / 0.35rem 2.2rem no-repeat;
+    border-inline-end: 3px solid var(--mint-d);
+  }
+  .tabs i:last-child {
+    border: 0;
+  }
+  .tabs .gone {
+    background: linear-gradient(var(--yellow) 0 0) 0 0.9rem / 100% 100% no-repeat;
+    clip-path: polygon(0 0.6rem, 30% 1.1rem, 55% 0.5rem, 100% 1rem, 100% 100%, 0 100%);
+    border-color: var(--yellow);
+  }
+
+  @media (min-width: 60rem) {
+    .hall {
+      --dado: 3.4rem;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
+      column-gap: clamp(2.5rem, 5vw, 6rem);
+      padding-block: calc(var(--head) + 1.6rem) 6.4rem;
+    }
+    .wall {
+      grid-template-columns: minmax(0, 1fr);
+      align-self: start;
+      position: sticky;
+      inset-block-start: 5rem;
+      row-gap: 1.2rem;
+      max-inline-size: 30rem;
+    }
+    h1 {
+      font-size: clamp(4.4rem, 7.6vw, 8rem);
+      line-height: 1.1;
+    }
+    .window {
+      inline-size: min(100%, 56svh);
+    }
+    .sheet {
+      max-inline-size: 62rem;
+      margin: 0;
+      padding: 3.4rem 3.6rem 0;
+    }
+    .stamp {
+      margin-block-end: 2rem;
+    }
+    .part {
+      display: grid;
+      grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+      column-gap: 2rem;
+      margin-block-start: 2.2rem;
+      padding-block-start: 1.8rem;
+    }
+    .part p {
+      font-size: 1.1875rem;
+    }
+    .sheet .plate {
+      margin-block: 2.4rem 3rem;
+    }
+    .tabs {
+      margin-inline: -3.6rem;
+    }
+  }
+</style>

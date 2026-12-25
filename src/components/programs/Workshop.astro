@@ -1,0 +1,209 @@
+---
+/** Any other programme: a workshop with its door rolled up, its points hanging on the tool board. */
+import Prose from '~/components/publications/Prose.astro';
+import { onDate } from '~/components/publications/date';
+import { useUi, type Locale } from '~/i18n';
+import { mailto, site, type Item } from '~/lib/content';
+import Staircase from './Staircase.astro';
+import { fit } from './fit';
+import type { ProgramsCopy } from './shape';
+
+interface Props {
+  copy: ProgramsCopy;
+  locale: Locale;
+  item: Item<'programmes'>;
+}
+const { copy, locale, item } = Astro.props;
+const t = useUi(locale);
+/** Hammer, spanner, saw, brush: one over each label. */
+const tools = [
+  '<path fill="#c9792b" d="M44 30h12v66H44z"/><path fill="#f3b155" d="M49 30h7v66h-7z"/><path fill="#083b40" d="M22 10h44l12 8v14H22z"/><path fill="#0c4f55" d="M30 10h36l12 8v8H30z"/>',
+  '<path fill="#8f2210" d="M42 34h16v62H42z"/><path fill="#c8371f" d="M48 34h10v62H48z"/><path fill="#8f2210" d="M28 6l12 4v14h20V10l12-4q8 26-14 34H42Q20 32 28 6z"/><path fill="#c8371f" d="M60 24V10l12-4q8 26-14 34h-9V24z"/>',
+  '<path fill="#aed3c5" d="M12 40l76-10v26l-6-5-5 7-6-5-5 7-6-5-5 7-6-5-5 7-6-5-5 7-6-5-5 7z"/><path fill="#d85c08" d="M60 10h30v34H60zM69 18v16h12V18z" fill-rule="evenodd"/>',
+  '<path fill="#f3b155" d="M45 8h12v44H45z"/><path fill="#c9792b" d="M45 8h5v44h-5z"/><path fill="#083b40" d="M34 50h34v14H34z"/><path fill="#ffc533" d="M34 64h34l-4 32H38z"/><path fill="#e79d16" d="M34 64h10l-1 32h-5z"/>',
+];
+---
+
+<section class="workshop" aria-labelledby="programme-title">
+  <div class="sign">
+    <p class="kind">{t.categories[item.category]}{item.state && <span>{t.states[item.state]}</span>}{item.publishDate && <time datetime={item.publishDate.toISOString().slice(0, 10)}>{onDate(item.publishDate, locale)}</time>}</p>
+    <h1 id="programme-title" class={fit(item.title)}>{item.title}</h1>
+    <p>{item.summary}</p>
+  </div>
+  <div class="frame">
+    <i class="box" aria-hidden="true"></i>
+    <div class:list={['inside', { plain: !item.highlights.length }]}>
+      <div class="about"><Prose><slot /></Prose></div>
+      {
+        item.highlights.length > 0 && (
+          <div class="tools">
+            <h2>{copy.highlights}</h2>
+            <ul>
+              {item.highlights.map((h, i) => (
+                <li>
+                  <svg viewBox="0 0 100 100" aria-hidden="true" focusable="false" set:html={tools[i % tools.length]} />
+                  <span>{h}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      }
+      <p class="bench">
+        <a class="plate teal" href={mailto(`${copy.askSubject} ${item.title}`)}>{copy.ask}</a>
+        {item.link === 'facebook' && (
+          <a class="plate pale" href={site.social.facebook} target="_blank" rel="noopener">{copy.facebook} <span class="visually-hidden">{t.newTab}</span></a>
+        )}
+      </p>
+    </div>
+  </div>
+  {item.glossary.length > 0 && <div class="outside"><Staircase title={copy.glossary} words={item.glossary} /></div>}
+</section>
+
+<style>
+  .workshop {
+    padding-block-start: calc(var(--head) + 0.4rem);
+    background:
+      linear-gradient(transparent calc(100% - 7rem), var(--teal-d) 0),
+      var(--teal);
+    overflow: clip;
+  }
+  .sign {
+    position: relative;
+    z-index: 1;
+    max-inline-size: 84rem;
+    margin-inline: auto;
+    inline-size: calc(100% - var(--edge));
+    padding: 1.2rem 1.3rem 1.4rem;
+    background: var(--red);
+    box-shadow:
+      inset 0 0 0 0.45rem var(--red),
+      inset 0 0 0 0.62rem var(--yellow),
+      -7px 9px 0 var(--deep-d);
+    color: var(--white);
+  }
+  h1 {
+    font-size: clamp(2.6rem, 13vw, 6.4rem);
+    overflow-wrap: anywhere;
+  }
+  h1:lang(en) {
+    font-size: clamp(2.3rem, 10.6vw, 5.6rem);
+  }
+  /* Painted along the top of the sign: what it is, where it stands, when. */
+  .kind {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem 1rem;
+    padding: 0.2rem 0.4rem 0;
+    color: var(--white);
+    font-weight: 700;
+  }
+  .kind span {
+    padding-inline: 0.6rem;
+    background: var(--yellow);
+    color: var(--deep);
+  }
+  .sign p:not(.kind) {
+    overflow-wrap: anywhere;
+    max-inline-size: 46rem;
+    margin-block-start: 0.4rem;
+    font-size: var(--t-lead);
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.15);
+  }
+  .frame {
+    max-inline-size: 80rem;
+    margin-inline: auto;
+    inline-size: calc(100% - var(--edge) * 1.5);
+  }
+  .box {
+    display: block;
+    block-size: 2.6rem;
+    background: linear-gradient(var(--teal-l) 60%, var(--deep) 60%);
+  }
+  .inside {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+    padding: 1.8rem 1.2rem 0;
+    border-inline: 0.7rem solid var(--deep);
+    background: linear-gradient(90deg, var(--yellow) 0 1rem, transparent 1rem), var(--glow);
+  }
+  .tools {
+    padding: 1rem 1.1rem 1.6rem;
+    border: 0.5rem solid var(--wood-d);
+    background: radial-gradient(circle, var(--wood-d) 2px, transparent 2.6px) 0 0 / 1.5rem 1.5rem, var(--wood);
+  }
+  h2 {
+    font-size: var(--t-sign-s);
+  }
+  .tools ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1.6rem 1.2rem;
+    margin-block-start: 1rem;
+  }
+  .tools li {
+    position: relative;
+    display: grid;
+    align-content: start;
+    justify-items: center;
+  }
+  .tools svg {
+    inline-size: 5.6rem;
+    block-size: auto;
+  }
+  .tools span {
+    overflow-wrap: anywhere;
+    inline-size: 100%;
+    margin-block-start: 0.4rem;
+    padding: 0.5rem 0.8rem 0.6rem;
+    background: var(--white);
+    box-shadow: -5px 6px 0 var(--wood-d);
+    font-weight: 700;
+    line-height: 1.6;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .bench {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.9rem;
+    margin-inline: -1.2rem;
+    padding: 1.9rem 1.2rem 1.6rem;
+    background: linear-gradient(var(--white) 0 0.7rem, var(--white-d) 0.7rem 1rem, var(--orange-m) 1rem 1.2rem, var(--orange) 1.2rem);
+  }
+  .outside {
+    padding-block-start: 2.4rem;
+    background: var(--mint);
+  }
+  @media (min-width: 60rem) {
+    .sign {
+      padding: 1.9rem 3rem 2.2rem;
+    }
+    .inside {
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      column-gap: 4vw;
+      padding: 2.6rem 3rem 0;
+    }
+    .plain {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .bench {
+      grid-column: 1 / -1;
+      margin-inline: -3rem;
+      padding: 2.4rem 3rem 2rem;
+    }
+  }
+  /* After the sizes above, on every screen. */
+  h1.long:is(:lang(ar), :lang(en)) {
+    font-size: clamp(2.2rem, 10vw, 5rem);
+    line-height: var(--lh-sign);
+    overflow-wrap: anywhere;
+  }
+  h1.longer:is(:lang(ar), :lang(en)) {
+    font-size: clamp(1.8rem, 7.6vw, 3.6rem);
+    line-height: var(--lh-sign);
+    overflow-wrap: anywhere;
+  }
+</style>

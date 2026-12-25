@@ -1,0 +1,71 @@
+---
+/**
+ * A campaign filmed at home: one canvas shoe on a paper backdrop, a ring light and a phone.
+ * `data-ring` is the lit ring, `data-flash` the flash of the phone. Stands on the bottom edge of its box.
+ */
+import Sneaker from './Sneaker.astro';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<div class:list={['studio', className]} aria-hidden="true">
+  <svg viewBox="0 0 560 400" focusable="false">
+    <path fill="#041719" opacity="0.35" d="M10 386h520l-16 14H-10z"></path>
+    <!-- backdrop on two stands -->
+    <path fill="#041719" d="M196 8h8v380h-8zM534 8h8v380h-8z"></path>
+    <path fill="#c9792b" d="M184 6h370v12H184z"></path>
+    <path fill="#f3b155" d="M196 6h358v6H196z"></path>
+    <path fill="#e79d16" d="M212 18h12v300l-40 62h-14l42-62z"></path>
+    <path fill="#ffc533" d="M224 18h302v300l30 62H184l40-62z"></path>
+    <circle cx="376" cy="196" r="104" fill="#ff7a1a"></circle>
+    <path fill="#ffc533" d="M224 262h302v60H224z"></path>
+    <path fill="#e79d16" opacity="0.55" d="M224 312h302l3 6H220z"></path>
+    <!-- the box the shoe stands on -->
+    <path fill="#aed3c5" d="M262 300h30v62h-30z"></path>
+    <path fill="#fff" d="M292 300h196v62H292z"></path>
+    <path fill="#d9f0e6" d="M254 290h242v14H254z"></path>
+    <path fill="#c8371f" d="M292 326h196v8H292z"></path>
+  </svg>
+  <Sneaker class="shoe" />
+  <svg class="front" viewBox="0 0 560 400" focusable="false">
+    <!-- tripod -->
+    <path fill="#041719" d="M96 224h10v104h-10z"></path>
+    <path fill="none" stroke="#041719" stroke-width="8" stroke-linecap="round" d="M101 300L52 388M101 300l48 88M101 300v80"></path>
+    <circle cx="101" cy="140" r="88" fill="none" stroke="#041719" stroke-width="30"></circle>
+    <circle cx="103" cy="138" r="88" fill="none" stroke="#d3e6df" stroke-width="22"></circle>
+    <g data-ring><circle cx="103" cy="138" r="88" fill="none" stroke="#ffd566" stroke-width="22"></circle><circle cx="103" cy="138" r="88" fill="none" stroke="#fff" stroke-width="9"></circle></g>
+    <!-- the phone, showing what it sees -->
+    <path fill="#041719" d="M60 70q0-8 8-8h68q8 0 8 8v136q0 8-8 8H68q-8 0-8-8z"></path>
+    <path fill="#0c4f55" d="M70 74h66v128H70z"></path>
+    <circle cx="106" cy="126" r="24" fill="#ff7a1a"></circle>
+    <path fill="#d9f0e6" d="M76 150v-9q1-8 13-10 9-3 14-14h5q4 7 17 3 3-1 3 3l2 27z"></path>
+    <path fill="none" stroke="#c8371f" stroke-width="3" d="M95 128l7 6M100 122l7 6"></path>
+    <path fill="#fff" d="M73 150h60v7H73z"></path>
+    <path fill="#ffc533" d="M76 172h54v5H76zM76 182h36v5H76z"></path>
+    <circle cx="103" cy="194" r="4" fill="#c8371f"></circle>
+    <g data-flash opacity="0"><path fill="#fff" d="M122 46l5 12 12-6-4 13 13 3-12 7 8 11-13-2-1 13-9-10-10 9 1-13-13-1 11-8-8-11 13 1z"></path></g>
+  </svg>
+</div>
+
+<style>
+  .studio {
+    position: relative;
+    aspect-ratio: 560 / 400;
+  }
+  svg {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+  .studio :global(.shoe) {
+    position: absolute;
+    left: 45%;
+    bottom: 27%;
+    inline-size: 45%;
+    block-size: auto;
+  }
+</style>

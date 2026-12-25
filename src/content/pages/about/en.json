@@ -1,0 +1,77 @@
+{
+  "seo": {
+    "title": "About us",
+    "description": "Zed Foundation is an Egyptian nonprofit that helps people start small, registered businesses and grow them. Read our story, vision and objectives."
+  },
+  "title": "We are Zed Foundation",
+  "lead": "An Egyptian nonprofit. Our job is to make sure that anyone with a skill or an idea can find a way into the market, on their own feet and in their own name.",
+  "story": {
+    "title": "The story",
+    "paragraphs": [
+      "Many people are good at what they do but have no place in the formal economy: young people, women, refugees, people with disabilities and small business owners.",
+      "Zed was registered in 2024 for them. We train, advise and research, and we stay beside business owners through the paperwork and the accounts until they stand on their own.",
+      "Technology is part of the work, artificial intelligence above all, so that a small business can compete."
+    ]
+  },
+  "vision": {
+    "title": "Our vision",
+    "text": "A strong formal economy with room for everyone, and no one left out."
+  },
+  "mission": {
+    "title": "Our mission",
+    "text": "To bring people and small and micro businesses into the formal economy, by backing entrepreneurs and offering new solutions that keep up with technology."
+  },
+  "objectives": {
+    "title": "Six objectives we work on",
+    "items": [
+      {
+        "title": "A way into the formal economy",
+        "text": "Training, guidance, and legal and accounting services, so you can open a registered business or find decent work."
+      },
+      {
+        "title": "Young people building with technology",
+        "text": "We support ventures in artificial intelligence, fintech and green technology."
+      },
+      {
+        "title": "Closing the digital gap",
+        "text": "We train people who have been left out of technology to use it in running their businesses."
+      },
+      {
+        "title": "Research and policy",
+        "text": "We track the obstacles and suggest ways to make the market easier for new businesses."
+      },
+      {
+        "title": "Small businesses that last",
+        "text": "Tools and advice that cut costs and look after the environment."
+      },
+      {
+        "title": "Partnerships that open doors",
+        "text": "We work with financial, technology and development organisations that can bring resources and technical support."
+      }
+    ]
+  },
+  "governance": {
+    "title": "How we work",
+    "items": [
+      {
+        "title": "Board of trustees",
+        "text": "Sets the foundation’s direction and checks that the work serves its objectives."
+      },
+      {
+        "title": "Working teams",
+        "text": "Run the programmes, training, advice and research."
+      },
+      {
+        "title": "Volunteers and trainees",
+        "text": "A core part of the foundation: they help others and gain experience."
+      }
+    ],
+    "action": "See our official details"
+  },
+  "team": "The people at work",
+  "partners": "Our partners",
+  "next": {
+    "title": "Want to know exactly what we do?",
+    "action": "Go to our work"
+  }
+}

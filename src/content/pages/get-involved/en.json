@@ -1,0 +1,48 @@
+{
+  "seo": {
+    "title": "Join us",
+    "description": "Volunteer with Zed Foundation, look for a job with us, or become a partner."
+  },
+  "title": "The door is open",
+  "lead": "Three ways in: your time, your career or your organisation.",
+  "volunteer": {
+    "title": "Volunteer with us",
+    "text": "You don’t need years of experience. Bring some time and goodwill, and we’ll find your place.",
+    "gainsTitle": "What you’ll get out of it",
+    "gains": [
+      "Hands-on experience in real work",
+      "New skills",
+      "People like you who enjoy helping"
+    ],
+    "action": "Sign up to volunteer",
+    "research": "Want to volunteer in research? Write it in the form, as it isn’t among the options yet.",
+    "nameLabel": "Write your name on the apron",
+    "nameNote": "Just for fun. Your name isn’t sent anywhere."
+  },
+  "careers": {
+    "title": "Work with us",
+    "text": "When there’s a free place on the team, we announce it here.",
+    "emptyTitle": "No open jobs right now",
+    "emptyText": "Follow us on LinkedIn. When we post a job you’ll see it there and here.",
+    "emptyAction": "Follow us on LinkedIn",
+    "apply": "Apply",
+    "closes": "Closing date"
+  },
+  "partner": {
+    "title": "Become a partner",
+    "text": "If you run a company, an organisation or a training centre, we could open more doors together.",
+    "ideas": [
+      "Training and jobs for young people",
+      "Legal, accounting or technical expertise",
+      "Joint research and projects"
+    ],
+    "action": "Talk to us about partnering",
+    "subject": "Partnership with Zed Foundation"
+  },
+  "categories": {
+    "full-time": "Full time",
+    "part-time": "Part time",
+    "contract": "Fixed term",
+    "internship": "Internship"
+  }
+}

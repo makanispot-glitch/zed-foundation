@@ -1,0 +1,114 @@
+---
+/**
+ * Street name plates at the end of a text. Each one leads out of our street: to the photo album, the post, the file.
+ * It says where it goes, because the visitor leaves the site. Nothing loads from there until it is pressed.
+ */
+import { useUi, type Locale } from '~/i18n';
+import type { OutsideLink } from '~/lib/content/schemas';
+
+interface Props {
+  links: OutsideLink[];
+  locale: Locale;
+}
+const { links, locale } = Astro.props;
+const t = useUi(locale);
+const known: readonly (readonly [RegExp, string])[] = [
+  [/(^|\.)(drive|docs)\.google\.com$/, 'Google Drive'],
+  [/(^|\.)(photos\.google\.com|photos\.app\.goo\.gl)$/, 'Google Photos'],
+  [/(^|\.)(forms\.gle)$/, 'Google Forms'],
+  [/(^|\.)(facebook\.com|fb\.com|fb\.watch|fb\.me)$/, 'Facebook'],
+  [/(^|\.)(youtube\.com|youtu\.be)$/, 'YouTube'],
+  [/(^|\.)linkedin\.com$/, 'LinkedIn'],
+  [/(^|\.)instagram\.com$/, 'Instagram'],
+  [/(^|\.)(dropbox\.com)$/, 'Dropbox'],
+];
+const hostOf = (url: string) => {
+  const u = new URL(url);
+  if (u.hostname === 'docs.google.com' && u.pathname.startsWith('/forms')) return 'Google Forms';
+  return known.find(([r]) => r.test(u.hostname))?.[1] ?? u.hostname.replace(/^www\./, '');
+};
+/** Two albums become "album 1" and "album 2". */
+const plates = links.map((l, i) => {
+  const alike = links.filter((x) => x.kind === l.kind && !x.label);
+  const no = !l.label && alike.length > 1 ? ` ${links.slice(0, i + 1).filter((x) => x.kind === l.kind && !x.label).length}` : '';
+  return { url: l.url, host: hostOf(l.url), name: (l.label || t.links[l.kind]) + no };
+});
+---
+
+{
+  plates.length > 0 && (
+    <nav class="out" aria-label={t.links.title}>
+      {plates.map((p) => (
+        <a href={p.url} target="_blank" rel="noopener">
+          <span class="name">{p.name}</span>
+          <span class="host">{t.links.on} <span class="ltr">{p.host}</span> <span class="visually-hidden">{t.newTab}</span></span>
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+<style>
+  .out {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: 1.3rem 1rem;
+    margin-block-start: 2rem;
+    padding-block-end: 0.6rem;
+  }
+  /* Enamel: the painted rim, a screw at each end, the steel edge under it. */
+  .out a {
+    --face: var(--teal);
+    --rim: var(--white);
+    display: grid;
+    align-content: center;
+    min-inline-size: 0;
+    min-block-size: 4.4rem;
+    padding: 0.7rem 1.7rem 0.75rem;
+    border-radius: 0.4rem;
+    background:
+      radial-gradient(circle at 0.95rem 50%, var(--white-d) 0 0.2rem, transparent 0.22rem),
+      radial-gradient(circle at calc(100% - 0.95rem) 50%, var(--white-d) 0 0.2rem, transparent 0.22rem),
+      var(--face);
+    box-shadow:
+      inset 0 0 0 0.2rem var(--face),
+      inset 0 0 0 0.34rem var(--rim),
+      0 5px 0 var(--deep-d);
+    color: var(--white);
+    font-weight: 700;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    transition: transform var(--d1), box-shadow var(--d1);
+  }
+  .name {
+    font: 400 1.5rem/1.25 var(--font-sign);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+  .name:lang(en) {
+    line-height: 1.08;
+  }
+  .host {
+    font-size: 1rem;
+    overflow-wrap: anywhere;
+  }
+  .out a:hover {
+    --face: var(--deep);
+    --rim: var(--yellow);
+    transform: translateY(2px);
+    box-shadow:
+      inset 0 0 0 0.2rem var(--face),
+      inset 0 0 0 0.34rem var(--rim),
+      0 3px 0 var(--deep-d);
+  }
+  .out a:active {
+    transform: translateY(5px);
+  }
+  .out a:focus-visible {
+    box-shadow:
+      inset 0 0 0 0.2rem var(--face),
+      inset 0 0 0 0.34rem var(--rim),
+      0 0 0 7px var(--white);
+  }
+</style>

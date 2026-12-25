@@ -1,0 +1,460 @@
+---
+/**
+ * The school seen from its yard. The name of the page stands on the roof in cut-out letters,
+ * the first two programmes are the two big rooms, open to the yard. The hopscotch leads to them.
+ */
+import ClassDesks from '~/components/art/ClassDesks.astro';
+import PhoneStudio from '~/components/art/PhoneStudio.astro';
+import { path, type Locale } from '~/i18n';
+import type { Item } from '~/lib/content';
+import Hopscotch from './Hopscotch.astro';
+import StateLine from './StateLine.astro';
+import { fit } from './fit';
+import type { ProgramsCopy } from './shape';
+
+interface Props {
+  copy: ProgramsCopy;
+  locale: Locale;
+  items: Item<'programmes'>[];
+}
+const { copy, locale, items } = Astro.props;
+/** Two kinds of room: the studio for a campaign, the class for everything else. */
+const room = (p: Item<'programmes'>) => (p.category === 'campaign' ? 'campaign' : 'training');
+---
+
+<section class="yard" data-yard aria-labelledby="programs-title">
+  <div class="roof">
+    <h1 id="programs-title"><span>{copy.title}</span></h1>
+    <svg class="bell" viewBox="0 0 120 170" aria-hidden="true" focusable="false">
+      <path fill="#083b40" d="M14 20h9v150h-9zM97 20h9v150h-9z"></path>
+      <path fill="#0c4f55" d="M4 14h112v12H4zM17 20h6v150h-6zM100 20h6v150h-6z"></path>
+      <g data-bell>
+        <path fill="#083b40" d="M57 24h6v14h-6z"></path>
+        <path fill="#d85c08" d="M34 88q0-52 26-52t26 52l9 14H25z"></path>
+        <path fill="#ff7a1a" d="M46 88q0-48 18-52 22 4 22 52l9 14H38z"></path>
+        <path fill="#fff" d="M25 100h70v8H25z"></path>
+        <circle cx="60" cy="116" r="9" fill="#8f2210"></circle>
+      </g>
+    </svg>
+  </div>
+
+  <div class:list={['front', `n${items.length}`]}>
+    <i class="coping" aria-hidden="true"></i>
+    <p class="lead">{copy.lead}</p>
+    {
+      items.map((p) => (
+        <article class:list={['room', room(p)]} aria-labelledby={`room-${p.slug}`}>
+          <i class="lintel" aria-hidden="true" />
+          <div class="inside">
+            <div class="words">
+              <StateLine item={p} locale={locale} short />
+              <h2 id={`room-${p.slug}`} class={fit(p.title)}>
+                <a href={path(locale, `/programs/${p.slug}/`)}>{p.title}</a>
+              </h2>
+              <p>{p.summary}</p>
+            </div>
+            {room(p) === 'training' ? (
+              <>
+                <svg class="clock" viewBox="0 0 80 80" aria-hidden="true" focusable="false">
+                  <circle cx="38" cy="42" r="36" fill="#083b40" />
+                  <circle cx="41" cy="39" r="36" fill="#ff7a1a" />
+                  <circle cx="41" cy="39" r="27" fill="#fff" />
+                  <path fill="none" stroke="#08292c" stroke-width="6" stroke-linecap="round" d="M41 22v17l12 8" />
+                </svg>
+                <div class="scene"><ClassDesks /></div>
+              </>
+            ) : (
+              <div class="scene"><PhoneStudio /></div>
+            )}
+          </div>
+        </article>
+      ))
+    }
+  </div>
+  <div class="court"><Hopscotch rtl={locale === 'ar'} /></div>
+</section>
+
+<script>
+  import './yard';
+</script>
+
+<style>
+  .yard {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background: var(--yellow);
+  }
+
+  /* 1. The roof, and the letters that stand on it. */
+  .roof {
+    position: relative;
+    max-inline-size: calc(var(--wide) + 4rem);
+    margin-inline: auto;
+    padding: var(--head) var(--edge) 0;
+  }
+  h1 {
+    position: relative;
+    inline-size: fit-content;
+    font-size: clamp(4.6rem, 25vw, 8rem);
+    line-height: 1.12;
+  }
+  h1:lang(en) {
+    font-size: min(16.4vw, 8rem);
+    line-height: 1.04;
+  }
+  /* The painted face of each letter, and its thickness. */
+  h1 span {
+    position: relative;
+    color: var(--red);
+    text-shadow:
+      -0.02em 0.02em 0 var(--red-d),
+      -0.04em 0.04em 0 var(--red-d),
+      -0.06em 0.06em 0 var(--red-d);
+  }
+  /* The steel that holds them up. */
+  h1::before {
+    content: '';
+    position: absolute;
+    inset: 44% -0.14em 0;
+    background:
+      linear-gradient(var(--deep), var(--deep)) 0 0 / 100% 5px no-repeat,
+      linear-gradient(var(--deep), var(--deep)) 0 58% / 100% 5px no-repeat,
+      repeating-linear-gradient(90deg, var(--deep) 0 5px, transparent 5px calc((100% - 5px) / 4));
+  }
+  .lead {
+    font-size: 1.1875rem;
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.2);
+    text-wrap: balance;
+  }
+  .bell {
+    position: absolute;
+    inset-block-end: 0;
+    inset-inline-end: 1.2rem;
+    inline-size: 4.1rem;
+    block-size: auto;
+  }
+
+  /* Two lines in English: the bell stands on the frame, beside the short one. */
+  @media (max-width: 39.99rem) {
+    .bell:lang(en) {
+      inset-block-end: 21vw;
+      inline-size: 2.5rem;
+    }
+    h1:lang(en)::before {
+      inset-block-start: 41%;
+    }
+  }
+
+  /* 2. The front of the school. */
+  .front {
+    position: relative;
+    display: grid;
+    gap: 1.2rem;
+    padding: 2.1rem calc(var(--edge) * 0.75) 0;
+    background:
+      linear-gradient(transparent calc(100% - 4.6rem), var(--teal) 0 calc(100% - 4.3rem), var(--mint-d) 0),
+      var(--white);
+  }
+  .coping {
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: 1.3rem;
+    background: linear-gradient(var(--teal) 0 0.55rem, var(--teal-d) 0.55rem 0.8rem, var(--white-d) 0.8rem);
+  }
+  .room {
+    --in: var(--teal);
+    --in-d: var(--teal-d);
+    position: relative;
+    display: grid;
+    min-inline-size: 0;
+  }
+  .room.campaign {
+    --in: var(--red);
+    --in-d: var(--red-d);
+  }
+  /* A roll-up door, all the way up in its box. */
+  .lintel {
+    position: relative;
+    z-index: 2;
+    display: block;
+    block-size: 1.7rem;
+    margin-inline: -0.4rem;
+    background: linear-gradient(var(--teal-l) 0 0.3rem, var(--teal) 0.3rem 1.1rem, var(--teal-d) 1.1rem);
+  }
+  .inside {
+    container-type: inline-size;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: clip;
+    border-inline: 0.6rem solid var(--mint-d);
+    /* Shade under the door, side wall, back wall, floor. */
+    background:
+      linear-gradient(var(--in-d) 0 0.9rem, transparent 0.9rem),
+      linear-gradient(90deg, var(--in-d) 0 1.4rem, transparent 1.4rem),
+      linear-gradient(transparent calc(100% - 3.2rem), var(--wood-d) 0 calc(100% - 2.8rem), var(--wood) 0),
+      var(--in);
+    color: var(--white);
+  }
+  .words {
+    position: relative;
+    z-index: 1;
+  }
+  .words p {
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.12);
+  }
+  h2 {
+    font-size: 15.6cqi;
+    line-height: 1.16;
+  }
+  h2:lang(en) {
+    font-size: 13cqi;
+    line-height: 1;
+  }
+  .inside .words h2.long {
+    font-size: 9.6cqi;
+    overflow-wrap: anywhere;
+  }
+  .inside .words h2.longer {
+    font-size: 7cqi;
+    overflow-wrap: anywhere;
+  }
+  h2 a {
+    text-decoration: none;
+  }
+  h2 a::after {
+    content: '';
+    position: absolute;
+    inset: -20rem;
+    z-index: 3;
+  }
+  .training .words {
+    margin: 1.9rem 1rem 0 1.6rem;
+    padding: 0.7rem 1.1rem 1.4rem;
+    border: 0.6rem solid var(--wood);
+    border-block-end-color: var(--wood-d);
+    border-left-color: var(--wood-d);
+    background: linear-gradient(202deg, #0e3b3f 0 30%, var(--deep) 30%);
+    box-shadow: -7px 9px 0 var(--deep-d);
+  }
+  .training h2 {
+    color: var(--yellow);
+  }
+  /* Chalk in the tray. */
+  .training .words::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(100% + 0.1rem);
+    inset-inline-start: 12%;
+    inline-size: 4.6rem;
+    block-size: 0.5rem;
+    background: linear-gradient(90deg, var(--white) 0 2.4rem, transparent 2.4rem 3rem, var(--yellow) 3rem);
+  }
+  .campaign .words {
+    padding: 1.8rem 1.1rem 0 1.9rem;
+  }
+  .campaign h2 {
+    font-size: 21cqi;
+    text-shadow:
+      -0.022em 0.022em 0 var(--red-d),
+      -0.044em 0.044em 0 var(--red-d);
+  }
+  .campaign h2:lang(en) {
+    font-size: 17cqi;
+  }
+  .scene {
+    position: relative;
+    margin: auto 0.4rem 0.7rem;
+  }
+  .scene > :global(svg) {
+    inline-size: 100%;
+    block-size: auto;
+  }
+  .training .scene {
+    inline-size: 116%;
+    margin-block-start: 1.6rem;
+    margin-inline: -3% -20%;
+  }
+  .campaign .scene {
+    margin-block-start: 0.9rem;
+    margin-inline: 1.4rem 0.6rem;
+  }
+  .clock {
+    display: none;
+  }
+  .room:is(:hover, :focus-within) h2 a {
+    text-decoration: underline;
+    text-decoration-thickness: 0.09em;
+    text-underline-offset: 0.16em;
+    text-decoration-color: var(--orange);
+  }
+  h2 a:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  .room:has(a:focus-visible) {
+    outline: 3px solid var(--deep);
+    outline-offset: 6px;
+  }
+
+  .court {
+    --kerb: 0.9rem;
+    position: relative;
+    padding: 1.2rem 0.4rem calc(1.4rem + var(--kerb));
+    background:
+      repeating-linear-gradient(to left, var(--white) 0 3.2rem, var(--teal) 3.2rem 6.4rem) 0 100% / 100% var(--kerb) no-repeat,
+      linear-gradient(var(--orange-d) 0 0.45rem, transparent 0.45rem),
+      var(--orange);
+  }
+
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .front {
+      padding-inline: 6vw;
+    }
+    h2,
+    h2:lang(en) {
+      font-size: 11cqi;
+    }
+    .campaign h2 {
+      font-size: 14cqi;
+    }
+    h1:lang(en) {
+      font-size: 11vw;
+      line-height: 1.2;
+    }
+    .training .scene {
+      inline-size: auto;
+      margin-inline: 1.8rem 1rem;
+    }
+    .campaign .scene {
+      inline-size: 70%;
+      margin-inline: auto;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .roof {
+      padding-block-start: calc(var(--head) + 0.4rem);
+    }
+    h1 {
+      font-size: clamp(7rem, 12.4vw, 12.5rem);
+      line-height: 1.08;
+    }
+    h1:lang(en) {
+      font-size: clamp(4.4rem, 7.2vw, 7.2rem);
+      line-height: 1.24;
+    }
+    /* It stands on the roof too, between the letters and the bell. */
+    .lead {
+      --out: max(var(--edge), (100vw - var(--wide)) / 2);
+      position: absolute;
+      inset-block-end: calc(100% + 1.6rem);
+      inset-inline-end: calc(var(--out) + clamp(10rem, 14vw, 13rem));
+      max-inline-size: 26rem;
+      font-size: var(--t-lead);
+      line-height: 1.6;
+    }
+    .lead:lang(en) {
+      max-inline-size: 17rem;
+    }
+    .bell {
+      inline-size: clamp(6rem, 8vw, 8rem);
+      inset-inline-end: calc(var(--edge) + 1rem);
+    }
+    .front {
+      grid-template-columns: minmax(0, 1.72fr) minmax(0, 1fr);
+      gap: clamp(1.6rem, 2.6vw, 2.8rem);
+      padding: 3.4rem max(var(--edge), (100vw - var(--wide)) / 2) 0;
+    }
+    .front.n1 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .coping {
+      block-size: 1.8rem;
+      background: linear-gradient(var(--teal) 0 0.8rem, var(--teal-d) 0.8rem 1.15rem, var(--white-d) 1.15rem);
+    }
+    .room {
+      grid-template-rows: auto 1fr;
+    }
+    .lintel {
+      block-size: 2.2rem;
+    }
+    .inside {
+      min-block-size: clamp(30rem, 66svh, 40rem);
+      background:
+        linear-gradient(var(--in-d) 0 1.2rem, transparent 1.2rem),
+        linear-gradient(90deg, var(--in-d) 0 2.2rem, transparent 2.2rem),
+        linear-gradient(transparent calc(100% - 4.6rem), var(--wood-d) 0 calc(100% - 4rem), var(--wood) 0),
+        var(--in);
+    }
+    .training .words {
+      inline-size: 72%;
+      margin: 2.4rem 0 0;
+      margin-inline-start: 3.4rem;
+      padding: 0.8rem 1.8rem 1.7rem;
+    }
+    .training h2 {
+      font-size: 11.4cqi;
+    }
+    .training h2:lang(en) {
+      padding-block-start: 0.5rem;
+      font-size: 8.6cqi;
+    }
+    .training .words h2.long {
+      font-size: 6.6cqi;
+    }
+    .training .words h2.longer {
+      font-size: 4.8cqi;
+    }
+    .words p {
+      font-size: clamp(1.125rem, 1.45vw, 1.375rem);
+    }
+    .training .scene {
+      inline-size: auto;
+      margin: auto 2.4rem 1rem 3.6rem;
+      max-inline-size: 46rem;
+    }
+    .training:nth-child(n) .scene {
+      margin-block-start: 1.4rem;
+    }
+    .clock {
+      display: block;
+      position: absolute;
+      inset-block-start: 3.2rem;
+      inset-inline-end: 6.5cqi;
+      inline-size: 11cqi;
+      block-size: auto;
+    }
+    /* The second room is narrow: its board takes the whole wall, without a clock. */
+    .room + .room .clock {
+      display: none;
+    }
+    .room.training + .room.training .words,
+    .room.campaign + .room.training .words {
+      inline-size: auto;
+      margin-inline-end: 1.4rem;
+    }
+    .campaign .words {
+      padding: 2rem 1.6rem 0 3rem;
+    }
+    .campaign h2 {
+      font-size: 19cqi;
+    }
+    .campaign h2:lang(en) {
+      font-size: 16cqi;
+      line-height: 0.96;
+      padding-block: 0.4rem 0.7rem;
+    }
+    .campaign .scene {
+      margin: auto 1.2rem 1rem 2.6rem;
+    }
+    .court {
+      --kerb: 1.1rem;
+      padding-block: 1.6rem calc(2rem + var(--kerb));
+    }
+  }
+</style>

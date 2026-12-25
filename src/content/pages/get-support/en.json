@@ -1,0 +1,67 @@
+{
+  "seo": {
+    "title": "Get support",
+    "description": "Three ways to get support from Zed Foundation: no idea yet, a business with a problem, or a family with no income."
+  },
+  "title": "Knock on your door",
+  "lead": "Pick the situation closest to yours. We’ll tell you exactly what happens next.",
+  "whom": "This door is for you if",
+  "then": "What happens next",
+  "routes": {
+    "idea": {
+      "title": "I don’t have an idea yet",
+      "whom": [
+        "You want to start but don’t know where",
+        "It’s your first time in business",
+        "You have a skill and don’t know how to put it to work"
+      ],
+      "then": [
+        "You fill in the form",
+        "We meet you and learn about your skills and interests",
+        "We suggest ideas that suit you and your market",
+        "We prepare a feasibility study with you"
+      ],
+      "action": "Send your request",
+      "tip": "The form is written for people who have an idea. If you don’t have one yet, describe your skills instead."
+    },
+    "business": {
+      "title": "My business has a problem",
+      "whom": [
+        "You’re open, but managing it is wearing you out",
+        "Your marketing isn’t bringing customers",
+        "Accounts or legal paperwork are holding you back"
+      ],
+      "then": [
+        "You tell us the problem",
+        "We connect you with a specialist",
+        "We work with you on a practical fix"
+      ],
+      "action": "Tell us the problem",
+      "tip": "The form suits new businesses best. Describe your problem in it, or send it on WhatsApp, which is quicker."
+    },
+    "family": {
+      "title": "A home with no income",
+      "whom": [
+        "Your family has no steady income",
+        "You want a small project you can rely on"
+      ],
+      "then": [
+        "You contact us on WhatsApp or by phone",
+        "We look at your family’s situation",
+        "We suggest a project that fits",
+        "We tell you plainly what we can and can’t do"
+      ],
+      "action": "Talk to us first",
+      "tip": "We don’t promise funding. We promise to listen and give you an honest answer."
+    }
+  },
+  "whatsapp": "Or message us on WhatsApp",
+  "prepare": {
+    "title": "What should you have ready?",
+    "items": [
+      "Your name, phone number and area",
+      "Your idea or problem in two lines",
+      "Any numbers you know about the business, even rough ones"
+    ]
+  }
+}

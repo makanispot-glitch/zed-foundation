@@ -1,0 +1,69 @@
+/* Design tokens. The page is one day on an Egyptian street; every colour is a painted surface. */
+:root {
+  /* Colour: base, then the one darker step used for its shaded side. */
+  --teal: #0c4f55;
+  --teal-d: #083b40;
+  --teal-l: #17707a;
+  --deep: #08292c;
+  --deep-d: #041719;
+  --orange: #ff7a1a;
+  --orange-m: #d85c08;
+  --orange-d: #c24f04;
+  --yellow: #ffc533;
+  --yellow-d: #e79d16;
+  --glow: #ffd566;
+  --mint: #d9f0e6;
+  --mint-d: #aed3c5;
+  --mint-x: #7fb3a4;
+  --red: #c8371f;
+  --red-d: #8f2210;
+  --red-l: #e2563d;
+  --white: #fff;
+  --white-d: #d3e6df;
+  --wood: #f3b155;
+  --wood-d: #c9792b;
+  --green: #3f9b45;
+  --green-d: #2d7633;
+
+  /* Type. Lalezar is the sign painter, Vazirmatn does the reading. */
+  --font-sign: 'Lalezar', 'Vazirmatn Variable', system-ui, sans-serif;
+  --font-text: 'Vazirmatn Variable', system-ui, sans-serif;
+  --lh-sign: 1.25;
+  --lh-text: 1.75;
+  --t-small: 1rem;
+  --t-body: clamp(1.0625rem, 0.98rem + 0.3vw, 1.1875rem);
+  --t-lead: clamp(1.1875rem, 1.05rem + 0.6vw, 1.5rem);
+  --t-sign-s: clamp(1.5rem, 1.3rem + 0.8vw, 2rem);
+  --t-sign-m: clamp(2rem, 1.6rem + 1.7vw, 3rem);
+  --t-sign-l: clamp(2.6rem, 1.6rem + 4.4vw, 5.25rem);
+  --t-sign-xl: clamp(3.1rem, 1.4rem + 7.6vw, 8rem);
+
+  /* Space. */
+  --edge: clamp(1rem, 3.2vw, 3.5rem);
+  --s1: 0.5rem;
+  --s2: 1rem;
+  --s3: 1.5rem;
+  --s4: clamp(2rem, 1.5rem + 2vw, 3rem);
+  --s5: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --s6: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --wide: 90rem;
+  --read: 42rem;
+  --r: 0.35rem;
+  --head: 4.4rem;
+
+  /* Motion. Steel is heavy and rattles; paper and chairs are light. */
+  --ease-steel: cubic-bezier(0.2, 0.75, 0.3, 1);
+  --ease-swing: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --d1: 0.14s;
+  --d2: 0.28s;
+  --d3: 0.5s;
+}
+:root:lang(en) {
+  --lh-sign: 1.06;
+  --lh-text: 1.6;
+}
+@media (min-width: 60rem) {
+  :root {
+    --head: 5.2rem;
+  }
+}

@@ -1,0 +1,135 @@
+---
+/** Things lying on a table, seen from straight above. */
+import { ink } from './palette';
+export type DeskKind = 'calculator' | 'tea' | 'coins' | 'pen' | 'stamp' | 'magnifier' | 'pin' | 'compass' | 'ruler' | 'cat' | 'oranges' | 'can' | 'shoes';
+interface Props {
+  kind: DeskKind;
+  class?: string;
+}
+const { kind, class: className } = Astro.props;
+const [wood, woodD] = ink.wood;
+const box: Record<DeskKind, string> = {
+  calculator: '0 0 200 300', tea: '0 0 150 150', coins: '0 0 150 120', pen: '0 0 40 260', stamp: '0 0 130 90', magnifier: '0 0 240 380', pin: '0 0 60 80',
+  compass: '0 0 160 240', ruler: '0 0 420 60', cat: '0 0 230 170', oranges: '0 0 200 150', can: '0 0 150 190', shoes: '0 0 170 170',
+};
+---
+
+<svg class:list={['thing', kind, className]} viewBox={box[kind]} aria-hidden="true" focusable="false">
+  {
+    kind === 'calculator' && (
+      <>
+        <path fill="#041719" opacity="0.3" d="M6 16h180v284H6z" />
+        <path fill="#083b40" d="M16 0h176q8 0 8 8v272q0 8-8 8H24q-8 0-8-8z" /><path fill="#0c4f55" d="M30 0h162q8 0 8 8v264H30z" />
+        <path fill="#d9f0e6" d="M44 20h142v52H44z" /><path fill="#aed3c5" d="M44 20h142v10H44z" /><path fill="#08292c" d="M112 42h12v22h-12zM132 42h12v22h-12zM152 42h12v22h-12zM170 56h8v8h-8z" />
+        {[0, 1, 2, 3].map((r) => [0, 1, 2, 3].map((c) => {
+          const col = c === 3 ? ink.orange : r === 0 ? ink.red : ink.white;
+          return <><path fill={col[1]} d={`M${44 + c * 37} ${90 + r * 45}h31v35h-31z`} /><path fill={col[0]} d={`M${48 + c * 37} ${90 + r * 45}h27v29h-27z`} /></>;
+        }))}
+      </>
+    )
+  }
+  {
+    kind === 'tea' && (
+      <>
+        <circle cx="68" cy="82" r="66" fill="#041719" opacity="0.3" /><circle cx="76" cy="74" r="70" fill="#d3e6df" /><circle cx="78" cy="72" r="62" fill="#fff" /><circle cx="77" cy="73" r="46" fill="#aed3c5" />
+        <circle cx="77" cy="73" r="39" fill="#fff" /><circle cx="77" cy="73" r="33" fill={ink.red[1]} /><path fill="#e2563d" d="M84 46q22 6 24 28l-8 2q-2-18-18-24z" />
+        <path fill="#7fb3a4" d="M18 108l44-32 6 7-44 33q-10 6-12 2t6-10z" />
+      </>
+    )
+  }
+  {
+    kind === 'coins' && ([[44, 74, 34], [98, 44, 30], [104, 92, 25]] as const).map(([x, y, r]) => (
+      <>
+        <circle cx={x - 5} cy={y + 7} r={r} fill="#041719" opacity="0.3" /><circle cx={x} cy={y} r={r} fill={ink.yellow[1]} /><circle cx={x + 1.5} cy={y - 1.5} r={r - 5} fill={ink.yellow[0]} /><circle cx={x + 1} cy={y - 1} r={r * 0.42} fill={ink.yellow[1]} />
+      </>
+    ))
+  }
+  {
+    kind === 'pen' && (
+      <>
+        <path fill="#041719" opacity="0.3" d="M2 20h18v196l-9 34-9-34z" /><path fill={ink.red[1]} d="M10 0h20v200H10z" /><path fill={ink.red[0]} d="M16 0h14v200H16z" /><path fill={ink.yellow[0]} d="M10 20h20v8H10z" /><path fill="#d3e6df" d="M10 200h20l-9 40h-2z" /><path fill="#041719" d="M17 230h6l-2 14h-2z" />
+      </>
+    )
+  }
+  {
+    kind === 'stamp' && (
+      <>
+        <path fill="#041719" opacity="0.3" d="M0 18h104v72H0z" /><path fill="#083b40" d="M10 4h116v72H10z" /><path fill="#0c4f55" d="M22 4h104v62H22z" /><path fill={ink.red[1]} d="M32 14h84v42H32z" /><path fill={ink.red[0]} d="M40 14h76v34H40z" />
+        <circle cx="76" cy="36" r="24" fill={woodD} /><circle cx="79" cy="33" r="19" fill={wood} /><circle cx="83" cy="29" r="7" fill="#ffe0a3" />
+      </>
+    )
+  }
+  {
+    kind === 'magnifier' && (
+      <>
+        <path fill="#041719" opacity="0.35" d="M94 210h34v160H94z" transform="rotate(18 112 290)" /><g transform="rotate(18 130 200)"><path fill={ink.red[1]} d="M116 216h30v150q0 8-8 8h-14q-8 0-8-8z" /><path fill={ink.red[0]} d="M126 216h20v150q0 8-8 8h-12z" /><path fill="#7fb3a4" d="M118 196h26v24h-26z" /></g>
+        <circle cx="112" cy="108" r="104" fill="#041719" opacity="0.3" /><circle cx="124" cy="104" r="104" fill="#041719" /><circle cx="124" cy="104" r="94" fill="#7fb3a4" /><circle cx="124" cy="104" r="84" fill="#d9f0e6" />
+        {/* under the lens, one small shop */}
+        <path fill={ink.red[1]} d="M78 100h92v60H78z" /><path fill={ink.red[0]} d="M90 100h80v60H90z" /><path fill="#ffd566" d="M98 118h30v42H98z" /><path fill={ink.teal[0]} d="M136 118h26v24h-26z" />
+        {[0, 1, 2, 3, 4].map((i) => <path fill={i % 2 ? '#fff' : ink.orange[0]} d={`M${72 + i * 21} 82h21v24a10.500 7 0 0 1-21 0z`} />)}
+        <path fill="#fff" opacity="0.7" d="M56 74q12-34 48-42l3 9q-30 8-41 36z" />
+      </>
+    )
+  }
+  {
+    kind === 'pin' && (
+      <>
+        <path fill="#041719" opacity="0.35" d="M4 74q12-28 34-34l6 8Q26 54 14 80z" /><path fill="#d3e6df" d="M24 44l6-2 2 34h-3z" /><circle cx="30" cy="26" r="24" fill={ink.orange[1]} /><circle cx="33" cy="23" r="19" fill={ink.orange[0]} /><circle cx="38" cy="17" r="6" fill="#ffe0a3" />
+      </>
+    )
+  }
+  {
+    kind === 'compass' && (
+      <>
+        <path fill="#041719" opacity="0.35" d="M62 30l-54 190 8 4 66-184z" /><path fill={ink.yellow[1]} d="M72 30h16L36 214l-10 20-2-24z" /><path fill={ink.yellow[0]} d="M80 30h16l44 180-2 24-10-20z" /><path fill={ink.yellow[1]} d="M56 130h52v9H54z" /><circle cx="83" cy="28" r="20" fill={ink.yellow[1]} /><circle cx="85" cy="26" r="14" fill={ink.yellow[0]} /><circle cx="84" cy="27" r="5" fill="#041719" />
+      </>
+    )
+  }
+  {
+    kind === 'ruler' && (
+      <>
+        <path fill="#041719" opacity="0.3" d="M0 14h408v46H0z" /><path fill={woodD} d="M8 0h412v48H8z" /><path fill={wood} d="M8 0h412v40H8z" /><path stroke={ink.deep[0]} stroke-width="3" d={Array.from({ length: 26 }, (_, i) => `M${22 + i * 15.5} 0v${i % 5 ? 10 : 20}`).join('')} />
+      </>
+    )
+  }
+  {
+    kind === 'cat' && (
+      <>
+        {/* curled up, seen from a balcony */}
+        <ellipse cx="104" cy="94" rx="92" ry="72" fill="#041719" opacity="0.22" />
+        <path fill={ink.orange[1]} d="M112 12c62-4 104 34 102 76s-46 72-104 70S16 122 18 82 62 14 112 12z" /><path fill={ink.orange[0]} d="M124 14c56 0 92 34 90 74s-40 66-94 64-86-32-84-68 38-68 88-70z" />
+        <path fill={ink.orange[1]} d="M150 18l14 5-14 30-14-4zM182 36l12 11-26 22-9-10zM204 66l5 16-32 6-2-12zM116 14h14l-4 28h-12z" />
+        <path fill="none" stroke={ink.orange[1]} stroke-width="22" stroke-linecap="round" d="M196 110q-30 50-96 38-30-6-40-20" /><path fill="none" stroke={ink.orange[0]} stroke-width="16" stroke-linecap="round" d="M198 108q-30 48-96 37-28-6-38-18" /><path fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round" d="M66 130l-3-4" />
+        <path fill={ink.orange[1]} d="M58 58l-4-26 24 14zM112 50l22-14-2 26z" /><ellipse cx="92" cy="82" rx="42" ry="37" fill={ink.orange[1]} /><ellipse cx="94" cy="80" rx="39" ry="34" fill={ink.orange[0]} />
+        <path fill={ink.orange[1]} d="M86 46h6v20h-6zM96 46h6v20h-6zM76 50h6v14h-6z" /><path fill="#fff" d="M74 104q18-16 40 0-18 16-40 0z" /><path fill="none" stroke="#08292c" stroke-width="3" stroke-linecap="round" d="M70 88q7 6 14 0M102 88q7 6 14 0" /><path fill="#08292c" d="M90 98h9l-4.500 6z" />
+      </>
+    )
+  }
+  {
+    kind === 'oranges' && (
+      <>
+        <path fill="#041719" opacity="0.22" d="M0 16h188v134H0z" /><path fill={woodD} d="M10 2h190v134H10z" /><path fill={ink.deep[0]} d="M22 14h166v110H22z" />
+        {[0, 1, 2].map((r) => [0, 1, 2, 3].map((c) => (
+          <><circle cx={44 + c * 41 + (r % 2) * 2} cy={34 + r * 35} r="19" fill={ink.orange[1]} /><circle cx={47 + c * 41 + (r % 2) * 2} cy={31 + r * 35} r="16" fill={ink.orange[0]} />{(r + c) % 3 === 0 && <path fill={ink.green[0]} d={`M${46 + c * 41} ${30 + r * 35}q4-14 18-12-4 14-18 12z`} />}</>
+        )))}
+        <path fill={wood} d="M10 2h190v9H10zM10 124h190v8H10zM192 2h8v134h-8zM102 2h9v134h-9z" />
+      </>
+    )
+  }
+  {
+    kind === 'can' && (
+      <>
+        <circle cx="62" cy="122" r="56" fill="#041719" opacity="0.3" /><path fill="none" stroke="#041719" stroke-width="13" d="M70 60q-6-56 26-54t10 76" /><path fill="#7fb3a4" d="M100 120l40 34 8-10-32-44z" /><circle cx="140" cy="152" r="15" fill="#d9f0e6" /><g fill="#083b40"><circle cx="136" cy="148" r="2" /><circle cx="144" cy="149" r="2" /><circle cx="139" cy="156" r="2" /><circle cx="146" cy="156" r="2" /></g>
+        <circle cx="70" cy="114" r="56" fill={ink.red[1]} /><circle cx="73" cy="111" r="50" fill={ink.red[0]} /><circle cx="71" cy="113" r="36" fill="#041719" /><circle cx="71" cy="113" r="31" fill="#17707a" /><path fill="#7fb3a4" d="M54 104q16-10 34-2-16-2-34 2z" />
+      </>
+    )
+  }
+  {
+    kind === 'shoes' && [0, 1].map((i) => (
+      <g transform={`translate(${i * 82} ${i * 10}) rotate(${i ? 8 : -4} 40 80)`}>
+        <path fill="#041719" opacity="0.25" d="M0 30q0-22 30-22t32 40l-4 40 2 50q-2 20-26 20t-26-20l2-50z" />
+        <path fill="#fff" d="M8 26Q10 0 38 0t30 30l-4 50 2 52q-2 22-26 22t-26-22l2-52z" /><path fill={i ? ink.teal[0] : ink.teal[0]} d="M15 30Q18 8 38 8t23 24l-4 48 2 50q-2 16-19 16t-19-16l2-50z" /><path fill="#041719" d="M26 78h26l1 48q-2 12-13 12t-13-12z" /><path fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" d="M26 40h26M26 52h26M27 64h24" /><path fill={ink.orange[0]} d="M22 20q16-9 31 0v7q-15-7-31 0z" />
+      </g>
+    ))
+  }
+</svg>

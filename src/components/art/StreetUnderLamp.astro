@@ -1,0 +1,82 @@
+---
+/** The whole street at night under one lamp: shops, homes, a cart and a cat on the wall, and nobody outside the light. */
+import { ink } from './palette';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+/** x, width, height, wall colour, kind of opening. */
+const houses = [
+  [0, 120, 128, 'red', 'windows'], [120, 104, 92, 'yellow', 'shutter'], [224, 150, 168, 'teal', 'windows'], [374, 130, 104, 'white', 'awning'],
+  [504, 96, 142, 'orange', 'door'], [600, 160, 110, 'red', 'awning'], [760, 112, 176, 'mint', 'windows'], [872, 128, 98, 'orange', 'shutter'],
+  [1000, 92, 132, 'white', 'door'], [1092, 108, 158, 'yellow', 'windows'],
+] as const;
+const ground = 296;
+---
+
+<svg class={className} viewBox="0 0 1200 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <g data-glow>
+    <path fill="#0c4f55" d="M556 36h88l640 294H-84z"></path>
+    <path fill="#17707a" d="M566 36h68l420 294H146z"></path>
+  </g>
+  {
+    houses.map(([x, w, h, c, kind], i) => {
+      const top = ground - h;
+      const cols = Math.floor((w - 22) / 38);
+      const rows = Math.floor((h - 50) / 42);
+      return (
+        <>
+          <path fill={ink[c][0]} d={`M${x} ${top}h${w}v${h}h${-w}z`} />
+          <path fill={ink[c][1]} d={`M${x} ${top}h14v${h}h-14z`} />
+          <path fill={i % 2 ? '#fff' : '#d9f0e6'} d={`M${x - 4} ${top - 8}h${w + 8}v10h${-w - 8}z`} />
+          {kind === 'windows' &&
+            Array.from({ length: rows * cols }, (_, k) => {
+              const wx = x + 24 + (k % cols) * 38;
+              const wy = top + 16 + Math.floor(k / cols) * 42;
+              return (
+                <>
+                  <path fill="#ffd566" d={`M${wx} ${wy}h22v26h-22z`} />
+                  <path fill="#041719" d={`M${wx - 3} ${wy + 26}h28v4h-28zM${wx + 10} ${wy}h2v26h-2z`} />
+                </>
+              );
+            })}
+          {kind === 'windows' && <path fill="#041719" d={`M${x + 24} ${ground - 40}h26v40h-26z`} />}
+          {kind === 'windows' && <path fill="#ffc533" d={`M${x + 60} ${ground - 34}h${w - 78}v20h${-(w - 78)}z`} />}
+          {kind === 'door' && (
+            <>
+              <path fill="#ffd566" d={`M${x + 28} ${ground - 58}h44v58h-44z`} />
+              <path fill={ink.teal[0]} d={`M${x + 28} ${ground - 58}h26l-8 6v58h-18z`} />
+              <path fill="#ffd566" d={`M${x + 32} ${top + 18}h36v30h-36z`} />
+              <path fill="#041719" d={`M${x + 28} ${top + 48}h44v5h-44zM${x + 49} ${top + 18}h3v30h-3z`} />
+            </>
+          )}
+          {(kind === 'shutter' || kind === 'awning') && (
+            <>
+              <path fill="#ffd566" d={`M${x + 22} ${ground - 56}h${w - 34}v56h${-(w - 34)}z`} />
+              <path fill={ink.wood[1]} d={`M${x + 28} ${ground - 26}h${w - 46}v26h${-(w - 46)}z`} />
+              <path fill={ink.wood[0]} d={`M${x + 34} ${ground - 26}h${w - 52}v26h${-(w - 52)}z`} />
+              <g fill={i % 3 ? ink.red[0] : ink.green[0]}>
+                {[0, 1, 2].map((k) => <circle cx={x + 48 + k * 17} cy={ground - 31} r="8" />)}
+              </g>
+            </>
+          )}
+          {kind === 'shutter' && <path fill={ink.teal[0]} d={`M${x + 22} ${ground - 62}h${w - 34}v18h${-(w - 34)}z`} />}
+          {kind === 'awning' &&
+            Array.from({ length: 6 }, (_, k) => (
+              <path fill={k % 2 ? '#fff' : c === 'red' ? ink.yellow[0] : ink.red[0]} d={`M${x + 14 + (k * (w - 18)) / 6} ${ground - 66}h${(w - 18) / 6}v20a${(w - 18) / 12} 7 0 0 1-${(w - 18) / 6} 0z`} />
+            ))}
+        </>
+      );
+    })
+  }
+  <path fill="#aed3c5" d={`M0 ${ground}h1200v34H0z`}></path>
+  <path fill="#d9f0e6" d={`M0 ${ground}h1200v7H0z`}></path>
+  <path fill="#ffd566" d={`M330 ${ground + 7}h540l60 27H270z`}></path>
+  <!-- the lamp hangs from a wire that runs across the street -->
+  <path fill="none" stroke="#7fb3a4" stroke-width="3" d="M-10-30Q600 30 1210-30"></path>
+  <path fill="#7fb3a4" d="M597-2h6v14h-6z"></path>
+  <path fill={ink.red[1]} d="M540 40q6-28 50-31h20q44 3 50 31z"></path>
+  <path fill={ink.red[0]} d="M562 40q4-28 34-31h14q44 3 50 31z"></path>
+  <path fill="#d3e6df" d="M538 38h124v6H538z"></path>
+  <path fill="#fff" d="M580 44a20 17 0 0 0 40 0z"></path>
+</svg>

@@ -1,0 +1,32 @@
+---
+/** A yellow letter box with a letter on its way in: `[data-letter]` slides behind the slot. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<svg class={className} viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+  <path fill="#c9792b" d="M28 100q0-72 76-72h20v252H28z"></path>
+  <path fill="#e79d16" d="M36 100q0-72 76-72h16v262H36z"></path>
+  <path fill="#ffc533" d="M62 100q0-72 70-72 72 0 72 72v190H62z"></path>
+  <path fill="#ffd566" d="M150 32q46 10 46 68v186h-10V100q0-52-36-68z"></path>
+  <path fill="#e79d16" d="M62 196h142v7H62z"></path>
+  <!-- the letter is drawn before the hood, so it can go in under it -->
+  <path fill="#041719" d="M80 112h106v22H80z"></path>
+  <g data-letter>
+    <path fill="#d3e6df" d="M90 126h86v64H90z"></path>
+    <path fill="#fff" d="M98 126h78v64H98z"></path>
+    <path fill="none" stroke="#aed3c5" stroke-width="4" d="M98 188l30-28M176 188l-30-28"></path>
+    <path fill="#c8371f" d="M152 170h16v14h-16z"></path>
+    <path fill="#0c4f55" d="M106 172h28v4h-28zM106 180h20v4h-20z"></path>
+  </g>
+  <path fill="#e79d16" d="M74 94h118q6 0 6 6v20H68v-20q0-6 6-6z"></path>
+  <path fill="#ffc533" d="M88 94h104q6 0 6 6v14H82v-14q0-6 6-6z"></path>
+  <path fill="#8f2210" d="M66 118h134v5H66z"></path>
+  <!-- the plate with an envelope on it, and the lock -->
+  <path fill="#8f2210" d="M88 216h90v52H88z"></path><path fill="#c8371f" d="M96 216h82v52H96z"></path>
+  <path fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" d="M112 228h50v28h-50zM112 229l25 16 25-16"></path>
+  <circle cx="190" cy="240" r="5" fill="#8f2210"></circle>
+  <path fill="#041719" d="M46 290h148v8H46z"></path>
+</svg>

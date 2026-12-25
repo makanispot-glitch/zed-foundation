@@ -1,0 +1,164 @@
+---
+/** Things you would really find in a small Cairo shop. SVG groups; x, y is the bottom-left corner. */
+import { ink } from './palette';
+export type StockKind = 'bread' | 'cylinder' | 'stool' | 'eggs' | 'kettle' | 'slate' | 'broom' | 'glasses' | 'spools' | 'soap';
+interface Props {
+  kind: StockKind;
+  x: number;
+  y: number;
+}
+const { kind, x, y } = Astro.props;
+const [wood, woodD] = ink.wood;
+/** Stacked rows, widest at the bottom. */
+const pile = (rows: readonly number[], w: number, h: number) =>
+  rows.flatMap((n, r) => Array.from({ length: n }, (_, i) => ({ px: (r * w) / 2 + i * w, py: -(r + 1) * h, k: r * 3 + i })));
+---
+
+<g transform={`translate(${x} ${y})`}>
+  {
+    kind === 'bread' && (
+      <>
+        {/* baladi loaves on a two-tier rack of palm sticks */}
+        <path fill={woodD} d="M4-112h8V0H4zM30-54h5v46h-5zM58-54h5v46h-5zM87-54h5v46h-5zM115-54h5v46h-5z" />
+        {[-55, -8].map((ty, t) => (
+          <>
+            {[0, 1, 2, 3].map((i) => (
+              <g transform={`translate(${32 + i * 29} ${ty - 23 - ((i + t) % 2) * 3}) rotate(${i % 2 ? 7 : -6})`}>
+                <ellipse rx="25" ry="13" fill={woodD} cy="3" />
+                <ellipse rx="25" ry="13" fill="#f9d795" />
+                <path fill="#e6a451" d="M-14-4q5-5 11-2-3 6-11 2zM4 3q7-5 13 0-6 6-13 0zM-9 6q4-3 8 0-4 4-8 0zM5-7q4-2 7 1-4 2-7-1z" />
+              </g>
+            ))}
+            {[0, 1, 2, 3, 4].map((i) => (
+              <g transform={`translate(${20 + i * 27.500} ${ty - 8 - ((i + t) % 2) * 2}) rotate(${i % 2 ? -5 : 6})`}>
+                <ellipse rx="25" ry="12" fill={woodD} cy="3" />
+                <ellipse rx="25" ry="12" fill="#fbe0a8" />
+                <path fill="#e6a451" d="M-15 0q5-6 12-2-4 6-12 2zM3-4q6-4 12 1-6 4-12-1zM0 5q6-3 10 1-5 3-10-1z" />
+              </g>
+            ))}
+            <rect x="-4" y={ty} width="158" height="9" rx="2" fill={wood} />
+            <path fill={woodD} d={`M-3 ${ty + 6}h156v3h-156z`} />
+          </>
+        ))}
+        <path fill={wood} d="M0-114h8V0H0zM142-114h8V0h-8z" />
+      </>
+    )
+  }
+  {
+    kind === 'cylinder' && (
+      <>
+        <path fill="#083b40" d="M10-8h48v8H10z" />
+        <path fill="#17707a" d="M4-82q0-20 22-24h16q22 4 22 24v66q0 10-10 10H14q-10 0-10-10z" />
+        <path fill="#0c4f55" d="M4-82q0-20 22-24-8 8-8 26v74h-4q-10 0-10-10z" />
+        <path fill="#d9f0e6" d="M4-58h60v9H4z" />
+        <path fill="#aed3c5" d="M4-58h14v9H4z" />
+        <path fill="#e79d16" d="M31-120h7v16h-7zM26-122h17v5H26z" />
+        <path fill="none" stroke="#083b40" stroke-width="5" d="M17-102v-22q0-4 4-4h27q4 0 4 4v22" />
+      </>
+    )
+  }
+  {
+    kind === 'stool' && (
+      <>
+        <path fill="#aed3c5" d="M21-60h9l-5 54h-8zM48-60h9l4 54h-8z" />
+        <path fill="#fff" d="M9-64h16L14 0H0zM54-64h16L79 0H65z" />
+        <path fill="#d3e6df" d="M9-64h6L5 0H0zM54-64h6l9 64h-4z" />
+        <path fill="#fff" d="M13-36h53l2 9H11z" />
+        <path fill="#fff" d="M8-74h63q5 0 5 5v7q0 3-3 3H6q-3 0-3-3v-7q0-5 5-5z" />
+        <path fill="#d3e6df" d="M3-64h73v2q0 3-3 3H6q-3 0-3-3z" />
+        {/* a glass of tea on a tin tray */}
+        <path fill="#0c4f55" d="M16-79h46l-4 5H20z" />
+        <path fill="#fff" d="M30-104h19l-3 25H33z" />
+        <path fill="#8f2210" d="M31.500-96h16l-2 14h-12z" />
+        <path stroke="#fff" stroke-width="1.500" opacity="0.6" d="M36-96l1 14M43-96l-1 14" />
+      </>
+    )
+  }
+  {
+    kind === 'eggs' && (
+      <>
+        {[0, 1].map((r) => (
+          <g transform={`translate(0 ${-r * 22})`}>
+            {[0, 1, 2, 3, 4, 5].map((i) => (
+              <>
+                <ellipse cx={12 + i * 15} cy="-13" rx="7.500" ry="10" fill={(i + r) % 3 === 1 ? '#f0b98a' : '#fff'} />
+                <path fill={(i + r) % 3 === 1 ? '#d8925c' : '#d3e6df'} d={`M${5 + i * 15}-13q0-7 4-9-1 8 0 15-4-2-4-6z`} />
+              </>
+            ))}
+            <path fill="#7fb3a4" d="M0-12q7.500 8 15 0 7.500 8 15 0 7.500 8 15 0 7.500 8 15 0 7.500 8 15 0 7.500 8 15 0L88 0H4z" />
+            <path fill="#5d9383" d="M1-4h89L88 0H4z" />
+          </g>
+        ))}
+      </>
+    )
+  }
+  {
+    kind === 'kettle' && (
+      <>
+        <path fill="none" stroke="#08292c" stroke-width="5" d="M14-36Q14-58 30-58T46-36" />
+        <path fill="#9c2813" d="M44-22l12-16h7L50-8z" />
+        <path fill="#c8371f" d="M13-38h34q10 16 8 38H5Q3-22 13-38z" />
+        <path fill="#9c2813" d="M13-38h7Q12-20 14 0H5Q3-22 13-38z" />
+        <path fill="#fff" d="M4.500-9h51l-.5 5H5z" />
+        <path fill="#08292c" d="M14-42h32v5H14zM26-48h8v6h-8z" />
+      </>
+    )
+  }
+  {
+    kind === 'slate' && (
+      <>
+        <path fill={woodD} d="M0-72h104V0H0z" />
+        <path fill={wood} d="M6-72h98v66H6z" />
+        <path fill="#08292c" d="M13-65h84v52H13z" />
+        <path fill="none" stroke="#17707a" stroke-width="5" stroke-linecap="round" d="M26-50q18-6 34 0M36-32q22 7 44-2" />
+        <path fill="#fff" d="M72-10h14v4H72z" />
+      </>
+    )
+  }
+  {
+    kind === 'broom' && (
+      <>
+        <path stroke={woodD} stroke-width="7" stroke-linecap="round" d="M17-62L30-262" />
+        <path stroke={wood} stroke-width="3" stroke-linecap="round" d="M18.500-62l13-200" />
+        <path fill="#e79d16" d="M8-72h20q3 40 14 72H-4Q6-32 8-72z" />
+        <path fill="#c9792b" d="M8-72h6Q14-32 5 0h-9Q6-32 8-72z" />
+        <path stroke="#c9792b" stroke-width="2" d="M20-50l2 50M25-50L33 0" />
+        <path fill="#c8371f" d="M7-70h22v5H7zM6-58h24v5H6z" />
+      </>
+    )
+  }
+  {
+    kind === 'glasses' &&
+      pile([3, 2, 1], 18, 19).map(({ px, py }) => (
+        <g transform={`translate(${px} ${py})`}>
+          <path fill="#fff" d="M4 0h10l3 19H1z" />
+          <path fill="#aed3c5" d="M4 0h2L4 19H1zM8.200 2h1.800v14H8.200zM12 2h1.500l1.200 14h-1.800z" />
+          <path fill="#7fb3a4" d="M1 17h16v2H1z" />
+        </g>
+      ))
+  }
+  {
+    kind === 'spools' &&
+      pile([3, 2], 19, 23).map(({ px, py, k }) => {
+        const [c, d] = [ink.red, ink.teal, ink.white, ink.white, ink.orange][k] ?? ink.red;
+        return (
+          <g transform={`translate(${px} ${py})`}>
+            <path fill={woodD} d="M1 0h16v4H1zM1 19h16v4H1z" />
+            <path fill={c} d="M3 4h12v15H3z" />
+            <path fill={d} d="M3 4h3v15H3zM3 8h12v1.200H3zM3 12h12v1.200H3zM3 16h12v1.200H3z" />
+          </g>
+        );
+      })
+  }
+  {
+    kind === 'soap' &&
+      [0, 1, 2].map((r) =>
+        [0, 1].map((i) => (
+          <>
+            <path fill={(r + i) % 2 ? ink.green[0] : '#d9f0e6'} d={`M${i * 27 + (r % 2) * 5} ${-(r + 1) * 14}h26v13h-26z`} />
+            <path fill={(r + i) % 2 ? ink.green[1] : '#aed3c5'} d={`M${i * 27 + (r % 2) * 5} ${-(r + 1) * 14}h6v13h-6z`} />
+          </>
+        )),
+      )
+  }
+</g>

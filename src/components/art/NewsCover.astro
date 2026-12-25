@@ -1,0 +1,26 @@
+---
+/**
+ * The picture of a story that has no photo: the same slug and number always give the same one. Three drawings for each kind of story, in several paints.
+ * It fills the box it is given, square or wide: the subject stays inside the middle 250 by 170.
+ */
+import NewsGathering from './NewsGathering.astro';
+import NewsNotice from './NewsNotice.astro';
+import NewsPapers from './NewsPapers.astro';
+import NewsTale from './NewsTale.astro';
+import { dress, type CoverKind } from './news-paints';
+
+interface Props {
+  slug: string;
+  kind: CoverKind;
+  /** Give stories of one kind numbers in a row, and no two neighbours look alike. Without it the slug decides. */
+  no?: number;
+  class?: string;
+}
+const { slug, kind, no, class: className } = Astro.props;
+const { scene, paint, turned } = dress(slug, kind, no);
+const Scene = { news: NewsPapers, announcement: NewsNotice, event: NewsGathering, story: NewsTale }[kind];
+---
+
+<svg class={className} viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <Scene scene={scene} paint={paint} turned={turned} />
+</svg>

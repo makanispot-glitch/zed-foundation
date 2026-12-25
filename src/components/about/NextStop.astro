@@ -1,0 +1,69 @@
+---
+/** The end of the wall: over the roofs you can already see the four umbrellas of the next page. */
+import MarketAhead from '~/components/art/MarketAhead.astro';
+import { path, type Locale } from '~/i18n';
+import type { AboutCopy } from './copy';
+
+interface Props {
+  copy: AboutCopy['next'];
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+---
+
+<section class="next" aria-labelledby="next-title">
+  <div class="words">
+    <h2 id="next-title">{copy.title}</h2>
+    <a class="plate teal" href={path(locale, '/what-we-do/')}>{copy.action}</a>
+  </div>
+  <MarketAhead class="market" />
+</section>
+
+<style>
+  .next {
+    position: relative;
+    display: grid;
+    overflow: clip;
+    padding-block-start: 3.4rem;
+    background: linear-gradient(var(--deep-d) 0 0.6rem, var(--orange-d) 0.6rem 1.2rem, transparent 1.2rem), var(--orange);
+  }
+  .words {
+    display: grid;
+    justify-items: start;
+    gap: 1.3rem;
+    position: relative;
+    z-index: 1;
+    padding-inline: var(--edge);
+  }
+  h2 {
+    max-inline-size: 11em;
+    font-size: var(--t-sign-l);
+  }
+  .next :global(.market) {
+    inline-size: 100%;
+    block-size: 15rem;
+    margin-block-start: 1rem;
+    overflow: visible;
+  }
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .next :global(.market) {
+      block-size: 22rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .next {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      align-items: end;
+      padding-block-start: 4.4rem;
+      padding-inline-start: max(0px, (100vw - var(--wide) - 8rem) / 2);
+    }
+    .words {
+      align-self: center;
+      padding-block-end: 4.4rem;
+    }
+    .next :global(.market) {
+      block-size: 23rem;
+      margin: 0;
+    }
+  }
+</style>

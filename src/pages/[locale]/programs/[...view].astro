@@ -1,0 +1,33 @@
+---
+/** Every list of programmes: the school on `/programs/`, and more of its corridor on `/programs/page/2/`. */
+import Corridor from '~/components/programs/Corridor.astro';
+import Yard from '~/components/programs/Yard.astro';
+import { programsShape } from '~/components/programs/shape';
+import { locales, useUi, type Locale } from '~/i18n';
+import Base from '~/layouts/Base.astro';
+import { ROOMS, getPage, getProgrammePages, programmesPath, titleOf, type ProgrammesPage } from '~/lib/content';
+
+export async function getStaticPaths() {
+  const lists = await Promise.all(locales.map(async (locale) => ({ locale, views: await getProgrammePages(locale) })));
+  return lists.flatMap(({ locale, views }) =>
+    views.map((view) => ({
+      params: { locale, view: programmesPath(view.page).replace(/^\/programs\/|\/$/g, '') || undefined },
+      props: { locale, view },
+    })),
+  );
+}
+interface Props {
+  locale: Locale;
+  view: ProgrammesPage;
+}
+const { locale, view } = Astro.props;
+const copy = await getPage('programs', locale, programsShape);
+const { pager } = useUi(locale);
+const first = view.page === 1;
+const doors = first ? view.items.slice(ROOMS) : view.items;
+---
+
+<Base locale={locale} title={titleOf(locale, copy.seo.title, view.page)} description={titleOf(locale, copy.seo.description, view.page)} sky={first ? '#ffc533' : '#d9f0e6'}>
+  {first && <Yard copy={copy} locale={locale} items={view.items.slice(0, ROOMS)} />}
+  {doors.length > 0 && <Corridor title={first ? copy.more : copy.title} note={first ? undefined : `${pager.page} ${view.page} ${pager.of} ${view.pages}`} locale={locale} items={doors} view={view} />}
+</Base>

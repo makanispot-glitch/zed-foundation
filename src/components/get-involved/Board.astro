@@ -1,0 +1,409 @@
+---
+/**
+ * The notice board. With no job it holds its pins, a sign and the cat; with jobs every one is a sheet.
+ * A job whose closing day has passed is left out when the site is built.
+ */
+import LedgeCat from '~/components/art/LedgeCat.astro';
+import { useUi, type Locale } from '~/i18n';
+import { mailto, site, type Item } from '~/lib/content';
+import type { JoinCopy } from './shape';
+
+interface Props {
+  copy: JoinCopy['careers'];
+  categories: JoinCopy['categories'];
+  jobs: Item<'jobs'>[];
+  locale: Locale;
+}
+const { copy, categories, jobs, locale } = Astro.props;
+const t = useUi(locale);
+const DAY = 86_400_000;
+const open = jobs.filter((j) => !j.closes || j.closes.getTime() + DAY > Date.now());
+/** Written by a person as a date, stored as midnight UTC, so it is read back in UTC. */
+const day = new Intl.DateTimeFormat(locale === 'ar' ? 'ar-EG-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const sheets = ['white', 'glow', 'mint', 'white', 'orange'] as const;
+/** Pins that wait: place in percent, colour, and whether they only fit on a wide board. */
+const pins = [
+  [4, 5, 'red', false], [44, 5, 'white', false], [94, 5, 'teal', false], [8, 94, 'teal', false], [47, 95, 'red', false], [90, 93, 'white', false],
+  [36, 12, 'red', true], [46, 34, 'teal', true], [44, 55, 'white', true], [48, 74, 'red', true], [27, 88, 'white', true], [96, 48, 'red', true], [68, 91, 'teal', true], [4, 52, 'white', true],
+] as const;
+---
+
+<section class="careers" id="careers" data-careers aria-labelledby="careers-title">
+  <i class="lintel" aria-hidden="true"></i>
+  <div class="words">
+    <h2 id="careers-title">{copy.title}</h2>
+    <p>{copy.text}</p>
+  </div>
+
+  <div class:list={['board', { empty: open.length === 0 }]}>
+    <LedgeCat class="cat" />
+    <div class="cork">
+      {open.length < 2 && (
+        <div class="pins" aria-hidden="true">
+          {pins.map(([x, y, c, wide]) => (
+            <i class:list={[c, { wide }]} style={`left:${x}%;top:${y}%`} />
+          ))}
+        </div>
+      )}
+      {open.length === 0 && (
+        <>
+          <div class="sign" data-sign>
+            <svg class="string" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+              <path fill="none" stroke="#08292c" stroke-width="3" vector-effect="non-scaling-stroke" d="M14 60L100 6l86 54" />
+            </svg>
+            <i class="nail" aria-hidden="true" />
+            <h3>{copy.emptyTitle}</h3>
+          </div>
+          <div class="note">
+            <i class="pin" aria-hidden="true" />
+            <p>{copy.emptyText}</p>
+            <a class="plate teal" href={site.social.linkedin}>{copy.emptyAction}</a>
+          </div>
+        </>
+      )}
+      {open.length > 0 && (
+        <ul class:list={['jobs', { few: open.length < 3 }]}>
+          {open.map((j, i) => (
+            <li class={sheets[i % sheets.length]}>
+              <i class="pin" aria-hidden="true" />
+              <h3>{j.title}</h3>
+              <p class="kind">
+                <strong>{categories[j.category]}</strong>
+                <span>{j.location}</span>
+              </p>
+              <p>{j.summary}</p>
+              {j.closes && (
+                <p class="closes">
+                  {copy.closes}: <time datetime={j.closes.toISOString().slice(0, 10)}>{day.format(j.closes)}</time>
+                </p>
+              )}
+              {j.applyUrl ? (
+                <a class="plate teal" href={j.applyUrl} target="_blank" rel="noopener">
+                  <span>{copy.apply}<span class="visually-hidden">: {j.title} {t.newTab}</span></span>
+                </a>
+              ) : (
+                <a class="plate teal" href={mailto(j.title)}>
+                  <span>{copy.apply}<span class="visually-hidden">: {j.title}</span></span>
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  </div>
+</section>
+
+<script>
+  import './board';
+</script>
+
+<style>
+  .careers {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: 3.6rem var(--edge) 4.4rem;
+    background: var(--teal);
+    color: var(--white);
+  }
+  /* The shadow of the floor above, and the sun that comes in at the side. */
+  .careers::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--teal-l);
+    clip-path: polygon(100% 0, 100% 62%, 34% 100%, 0 100%, 0 82%, 78% 0);
+  }
+  .lintel {
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: 1rem;
+    background: linear-gradient(var(--deep) 0 0.4rem, var(--teal-d) 0.4rem);
+  }
+  .words {
+    max-inline-size: 78rem;
+    margin-inline: auto;
+  }
+  h2 {
+    font-size: clamp(3rem, 15.5vw, 6rem);
+    line-height: 1.15;
+  }
+  :lang(en) h2 {
+    font-size: clamp(2.6rem, 13vw, 5rem);
+    line-height: 1;
+  }
+  .words p {
+    max-inline-size: 28rem;
+    margin-block-start: 0.6rem;
+    font-size: var(--t-lead);
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.12);
+  }
+
+  .board {
+    position: relative;
+    max-inline-size: 78rem;
+    margin: 6.4rem auto 0;
+    border: 0.9rem solid var(--wood-d);
+    border-block-start-color: #ffe0a3;
+    border-right-color: var(--red);
+    border-left-color: var(--red-d);
+    border-block-color: var(--red) var(--red-d);
+    background: var(--wood);
+    box-shadow: -0.8rem 1.1rem 0 var(--deep);
+    color: var(--deep);
+  }
+  /* It lies on the frame and does not mind the lack of news. */
+  .board :global(.cat) {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: calc(-0.9rem - 6.45rem);
+    inset-inline-end: 0.6rem;
+    inline-size: 18.200rem;
+    max-inline-size: 72%;
+    block-size: auto;
+    aspect-ratio: 230 / 176;
+  }
+  @media (max-width: 39.99rem) {
+    .board :global(.cat) {
+      inline-size: 12.6rem;
+      inset-block-start: calc(-0.9rem - 4.36rem);
+    }
+  }
+  .cork {
+    position: relative;
+    padding: 5.2rem 1rem 3.8rem;
+    background:
+      radial-gradient(circle, var(--wood-d) 1.6px, transparent 2px) 0 0 / 1.7rem 2.3rem,
+      radial-gradient(circle, #ffe0a3 1.6px, transparent 2px) 0.9rem 0.8rem / 2.9rem 1.9rem,
+      linear-gradient(var(--wood-d) 0 0.7rem, transparent 0.7rem),
+      var(--wood);
+  }
+
+  .pins {
+    position: absolute;
+    inset: 0;
+  }
+  .pins i,
+  .pin,
+  .nail {
+    --p: var(--red);
+    --d: var(--red-d);
+    position: absolute;
+    inline-size: 0.95rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 66% 32%, var(--white) 0 18%, var(--p) 20% 62%, var(--d) 64%);
+    box-shadow: -0.35rem 0.4rem 0 -0.1rem var(--wood-d);
+  }
+  @media (max-width: 59.99rem) {
+    .pins .wide {
+      display: none;
+    }
+  }
+  .pins .white {
+    --p: var(--white);
+    --d: var(--mint-x);
+  }
+  .pins .teal {
+    --p: var(--teal-l);
+    --d: var(--deep);
+  }
+  .sign {
+    position: relative;
+    z-index: 1;
+    inline-size: min(100%, 26rem);
+    margin-inline: auto;
+    padding-block-start: 3.2rem;
+    transform-origin: 50% 0.4rem;
+    rotate: -2deg;
+  }
+  .string {
+    position: absolute;
+    inset-block-start: 0.2rem;
+    inset-inline: 0;
+    inline-size: 100%;
+    block-size: 3.4rem;
+  }
+  .nail {
+    inset-block-start: 0;
+    left: calc(50% - 0.5rem);
+  }
+  .sign h3 {
+    display: grid;
+    place-items: center;
+    padding: 1.1rem 1.4rem 1.3rem;
+    border-radius: 0.4rem;
+    background: var(--red);
+    box-shadow:
+      inset 0 0 0 0.4rem var(--red),
+      inset 0 0 0 0.6rem var(--yellow),
+      0 0.5rem 0 var(--red-d),
+      -0.6rem 1.1rem 0 var(--wood-d);
+    color: var(--white);
+    font-size: clamp(1.9rem, 8.6vw, 3.1rem);
+    line-height: 1.22;
+    text-align: center;
+  }
+  :lang(en) .sign h3 {
+    line-height: 1.05;
+  }
+  .note {
+    position: relative;
+    inline-size: min(100%, 24rem);
+    margin: 2.6rem auto 0;
+    padding: 2.1rem 1.4rem 1.7rem;
+    background: var(--white);
+    box-shadow: -0.5rem 0.7rem 0 var(--wood-d);
+    rotate: 1.5deg;
+  }
+  .note p {
+    margin-block-end: 1.1rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+  }
+  .pin {
+    inset-block-start: 0.6rem;
+    left: calc(50% - 0.5rem);
+    box-shadow: -0.3rem 0.35rem 0 -0.1rem var(--mint-x);
+  }
+
+  /* Sheets of different paper. They are as long as what is written on them. */
+  .jobs {
+    columns: 18rem;
+    column-gap: 1.8rem;
+  }
+  .jobs.few {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: 2rem;
+  }
+  .few li {
+    flex: 0 1 27rem;
+    margin: 0;
+  }
+  .few li:only-child {
+    flex-basis: 36rem;
+  }
+  li {
+    --paper: var(--white);
+    position: relative;
+    display: grid;
+    justify-items: start;
+    gap: 0.7rem;
+    break-inside: avoid;
+    margin-block-end: 2rem;
+    padding: 2.3rem 1.3rem 1.6rem;
+    border-block-end: 0.7rem solid var(--wood-d);
+    background: var(--paper);
+    background-clip: padding-box;
+    overflow-wrap: break-word;
+  }
+  li:nth-child(3n + 1) {
+    rotate: -0.8deg;
+  }
+  li:nth-child(3n + 2) {
+    rotate: 0.9deg;
+  }
+  li.glow {
+    --paper: var(--glow);
+  }
+  li.mint {
+    --paper: var(--mint);
+  }
+  li.orange {
+    --paper: var(--orange);
+  }
+  li h3 {
+    max-inline-size: 100%;
+    font-size: var(--t-sign-s);
+  }
+  .kind {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 0.8rem;
+    padding-block-end: 0.5rem;
+    border-block-end: 3px solid var(--deep);
+  }
+  .kind strong {
+    font-weight: 800;
+  }
+  .closes {
+    font-weight: 800;
+  }
+  time {
+    white-space: nowrap;
+  }
+
+  @media (min-width: 60rem) {
+    .careers {
+      padding-block: 5rem 6.4rem;
+    }
+    .words {
+      display: grid;
+      grid-template-columns: auto minmax(0, 24rem);
+      align-items: end;
+      gap: 3rem;
+      max-inline-size: 78rem;
+    }
+    h2 {
+      font-size: min(8vw, 8rem);
+    }
+    :lang(en) h2 {
+      font-size: min(6.8vw, 6.8rem);
+    }
+    .words p {
+      padding-block-end: 1rem;
+    }
+    /* The cat gets the free end of the wall. */
+    .board {
+      margin-block-start: 8.6rem;
+    }
+    .cork {
+      padding: 4rem 3.4rem 4rem;
+    }
+    .empty .cork {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 4rem;
+      min-block-size: 27rem;
+    }
+    .empty .sign {
+      inline-size: min(100%, 33rem);
+      margin: 0;
+      padding-block-start: 4.6rem;
+    }
+    .string {
+      block-size: 4.8rem;
+    }
+    .sign h3 {
+      padding: 1.8rem 2rem 2.1rem;
+      font-size: clamp(2.8rem, 4.3vw, 4rem);
+    }
+    .note {
+      margin-block-start: 7.2rem;
+      margin-inline: 0;
+      padding: 2.6rem 2rem 2.1rem;
+    }
+    .board:not(.empty) .cork {
+      padding-block-start: 6.4rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    /* The one small thing that never stops, as long as somebody looks at it. */
+    .careers:global(.seen) :global([data-tail]) {
+      animation: tail 4.6s ease-in-out infinite;
+    }
+  }
+  @keyframes tail {
+    0%, 22%, 100% { transform: rotate(0); }
+    34% { transform: rotate(7deg); }
+    48% { transform: rotate(-3deg); }
+    62% { transform: rotate(4deg); }
+    76% { transform: rotate(0); }
+  }
+</style>

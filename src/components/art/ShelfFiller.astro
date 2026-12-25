@@ -1,0 +1,83 @@
+---
+/** What stands in the empty places of a bookcase: other people's books, a plant, a radio. 3 by 4, on its bottom edge. */
+import { ink, type Ink } from './palette';
+interface Props {
+  kind: 0 | 1 | 2 | 'side';
+  class?: string;
+}
+const { kind, class: className } = Astro.props;
+const spines: readonly (readonly [w: number, h: number, c: Ink, band: Ink])[] = [
+  [38, 236, 'teal', 'yellow'],
+  [28, 208, 'white', 'red'],
+  [46, 258, 'red', 'yellow'],
+  [24, 218, 'yellow', 'deep'],
+  [34, 240, 'green', 'white'],
+  [30, 200, 'orange', 'deep'],
+];
+let x = 14;
+const row = spines.map(([w, h, c, b]) => {
+  const at = x;
+  x += w + 2;
+  return { at, w, h, c, b };
+});
+---
+
+<svg class={className} viewBox={kind === 'side' ? '0 0 200 300' : '0 0 300 400'} preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
+  {
+    kind === 0 && (
+      <>
+        {row.map((s) => (
+          <>
+            <path fill={ink[s.c][0]} d={`M${s.at} ${400 - s.h}h${s.w}v${s.h}h-${s.w}z`} />
+            <path fill={ink[s.c][1]} d={`M${s.at} ${400 - s.h}h7v${s.h}h-7z`} />
+            <path fill={ink[s.b][0]} d={`M${s.at + 7} ${400 - s.h + 26}h${s.w - 7}v10h-${s.w - 7}zM${s.at + 7} ${400 - s.h + 44}h${s.w - 7}v${s.w > 32 ? 44 : 6}h-${s.w - 7}z`} />
+          </>
+        ))}
+        <g transform="rotate(-15 286 400)">
+          <path fill={ink.mint[1]} d="M246 176h8v224h-8z" />
+          <path fill={ink.mint[0]} d="M254 176h30v224h-30z" />
+          <path fill={ink.red[0]} d="M254 206h30v12h-30z" />
+        </g>
+      </>
+    )
+  }
+  {
+    kind === 1 && (
+      <>
+        {([['red', 210, 40, 0], ['mint', 190, 26, 14], ['teal', 222, 44, -8], ['yellow', 176, 28, 24]] as const).reduce<{ y: number; out: { c: Ink; w: number; h: number; x: number; y: number }[] }>(
+          (acc, [c, w, h, dx]) => ({ y: acc.y - h, out: [...acc.out, { c, w, h, x: 40 + dx, y: acc.y - h }] }),
+          { y: 400, out: [] },
+        ).out.map((b) => (
+          <>
+            <path fill={ink[b.c][0]} d={`M${b.x} ${b.y}h${b.w}v${b.h}h-${b.w}z`} />
+            <path fill={ink[b.c][1]} d={`M${b.x} ${b.y}h12v${b.h}h-12zM${b.x} ${b.y + b.h - 5}h${b.w}v5h-${b.w}z`} />
+            <path fill={b.c === 'mint' ? ink.red[0] : '#fff'} d={`M${b.x + 34} ${b.y + 8}h70v${b.h - 20}h-70z`} />
+          </>
+        ))}
+        {/* a radio on top: it only plays Umm Kulthum */}
+        <path fill={ink.deep[1]} d="M94 154l66-46 3 5-60 41z" />
+        <path fill={ink.orange[1]} d="M76 156h146v106H76z" />
+        <path fill={ink.orange[0]} d="M88 156h134v106H88z" />
+        <circle cx="128" cy="212" r="32" fill={ink.deep[0]} />
+        <circle cx="130" cy="210" r="20" fill={ink.wood[0]} />
+        <path fill={ink.white[0]} d="M170 174h42v26h-42z" />
+        <path fill={ink.red[0]} d="M190 170h4v34h-4z" />
+        <circle cx="180" cy="224" r="9" fill={ink.white[0]} />
+        <circle cx="204" cy="224" r="9" fill={ink.white[0]} />
+      </>
+    )
+  }
+  {
+    (kind === 2 || kind === 'side') && (
+      <g transform={kind === 'side' ? 'translate(-52 -100)' : ''}>
+        <path fill={ink.green[1]} d="M146 300q-64-20-70-92 54 14 72 74 0-70-20-122 56 40 44 122 22-54 64-66 0 66-66 84z" />
+        <path fill={ink.green[0]} d="M150 300q-10-70 22-140 24 60-8 140zM156 300q8-60 72-82-6 56-60 82zM144 300q-50-22-58-78 44 18 60 78z" />
+        <path fill={ink.red[1]} d="M94 296h108l-12 104h-82z" />
+        <path fill={ink.red[0]} d="M108 296h94l-12 104h-72z" />
+        <path fill={ink.yellow[0]} d="M106 330h92l-3 26h-86z" />
+        <path fill={ink.white[0]} d="M88 288h120v18H88z" />
+        <path fill={ink.white[1]} d="M88 288h16v18H88z" />
+      </g>
+    )
+  }
+</svg>

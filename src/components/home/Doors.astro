@@ -1,0 +1,921 @@
+---
+import Awning from '~/components/art/Awning.astro';
+import Chain from '~/components/art/Chain.astro';
+import Crate from '~/components/art/Crate.astro';
+import Rooftop from '~/components/art/Rooftop.astro';
+import SewingWindow from '~/components/art/SewingWindow.astro';
+import Shelf from '~/components/art/Shelf.astro';
+import Shutter from '~/components/art/Shutter.astro';
+import Stock from '~/components/art/Stock.astro';
+import { useUi, type Locale } from '~/i18n';
+import { site, type HomeCopy } from '~/lib/content';
+
+interface Props {
+  copy: HomeCopy['doors'];
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+const note = useUi(locale).formNote;
+const form = { href: site.forms.support, target: '_blank', rel: 'noopener', 'aria-describedby': 'form-note' };
+---
+
+<section class="next" id="next" data-next aria-labelledby="next-title">
+  <div class="street">
+    <div class="head">
+      <h2 id="next-title">{copy.title}</h2>
+      <p>{copy.intro}</p>
+    </div>
+
+    <article class="lot lot1" data-door="shut">
+      <i class="sun low" data-sun-end aria-hidden="true"></i>
+      <div class="house">
+        <Rooftop kind="pigeons" />
+        <div class="fascia"><h3>{copy.idea.title}</h3></div>
+        <p class="whom"><span class="visually-hidden">{copy.whom}</span> {copy.idea.whom}</p>
+        <div class="front" aria-hidden="true">
+          <div class="box"></div>
+          <div class="hole">
+            <svg class="inside" viewBox="0 0 300 240" preserveAspectRatio="xMidYMax slice" focusable="false">
+              <path fill="#ffc533" d="M-200-200h700v600h-700z"></path>
+              <path fill="#ff7a1a" d="M-200 208h700v60h-700z"></path>
+              <!-- swept clean, with an empty crate: the shop is waiting for an idea -->
+              <Stock kind="broom" x={226} y={222} />
+              <Crate x={82} y={229} w={124} h={46} />
+            </svg>
+            <Shutter rows={17} lift={0.27} paint="bands" lock />
+          </div>
+          <i class="glow" data-glow></i>
+        </div>
+        <div class="side"><div class="then"><strong>{copy.then}</strong><p>{copy.idea.then}</p></div></div>
+      </div>
+      <div class="foot"><a class="plate" {...form}>{copy.idea.action}</a></div>
+    </article>
+
+    <!-- Painted on the road. On wide screens a road line joins it to the two form buttons above it. -->
+    <p class="note" id="form-note"><span>{note[0]} <span class="ltr">{note[1]}</span> {note[2]}</span></p>
+
+    <article class="lot lot2" data-door="open">
+      <div class="house">
+        <Rooftop kind="tank" />
+        <div class="hang">
+          <i class="beam" aria-hidden="true"></i>
+          <Chain links={3} class="good" />
+          <Chain links={3} snapped class="broken" />
+          <div class="board" data-board>
+            <h3>{copy.business.title}</h3>
+          </div>
+        </div>
+        <p class="whom"><span class="visually-hidden">{copy.whom}</span> {copy.business.whom}</p>
+        <div class="canopy" aria-hidden="true"><Awning /></div>
+        <div class="front" aria-hidden="true">
+          <div class="hole">
+            <svg class="inside" viewBox="0 0 260 240" preserveAspectRatio="xMidYMax slice" focusable="false">
+              <path fill="#ffc533" d="M-300-300h960v700h-960z"></path>
+              <Shelf x={-20} y={124} w={300} goods={[['jar', 'teal', 'yellow'], ['glasses'], ['gap', 'red'], ['kettle'], ['bottle', 'mint', 'red'], ['can', 'red']]} />
+              <path fill="#ff7a1a" d="M-300 212h960v80h-960z"></path>
+              <path fill="#083b40" d="M52 164h230v56H52z"></path>
+              <path fill="#0c4f55" d="M62 164h230v56H62z"></path>
+              <path fill="#17707a" d="M72 176h50v34h-50zM130 176h50v34h-50zM188 176h50v34h-50z"></path>
+              <path fill="#fff" d="M42 155h250v10H42z"></path>
+              <!-- papers piling up on the counter -->
+              <path fill="#fff" d="M120 119h58v6h-58zM127 125h58v6h-58zM118 131h58v6h-58zM124 137h58v6h-58zM116 143h60v6h-60zM121 149h60v6h-60z"></path>
+              <path fill="#d3e6df" d="M120 124h58v1.500h-58zM127 130h58v1.500h-58zM118 136h58v1.500h-58zM124 142h58v1.500h-58zM116 148h60v1.500h-60z"></path>
+              <Crate x={34} y={234} w={82} h={42} fruit="orange" leaves />
+            </svg>
+            <Shutter rows={11} lift={0.74} paint="bands" />
+          </div>
+          <i class="glow" data-glow></i>
+        </div>
+        <div class="side"><div class="then"><strong>{copy.then}</strong><p>{copy.business.then}</p></div></div>
+      </div>
+      <div class="foot"><a class="plate" {...form}>{copy.business.action}</a></div>
+    </article>
+
+    <article class="lot lot3" data-door="home">
+      <i class="sun high" data-sun-end aria-hidden="true"></i>
+      <div class="house">
+        <Rooftop kind="washing" />
+        <h3>{copy.family.title}</h3>
+        <p class="whom"><span class="visually-hidden">{copy.whom}</span> {copy.family.whom}</p>
+        <div class="front" aria-hidden="true">
+          <div class="doorway">
+            <div class="leaf" data-leaf>
+              <svg viewBox="0 0 120 250" preserveAspectRatio="none" focusable="false">
+                <path fill="#d85c08" d="M0 0h120v250H0z"></path>
+                <path fill="#ff7a1a" d="M0 0h112v250H0z"></path>
+                {[14, 92, 176].map((y, i) => (
+                  <>
+                    <path fill="#d85c08" d={`M14 ${y}h84v${i === 1 ? 72 : 62}H14z`} />
+                    <path fill="#ff9142" d={`M20 ${y + 7}h78v${(i === 1 ? 72 : 62) - 7}H20z`} />
+                  </>
+                ))}
+                <circle cx="13" cy="140" r="6" fill="#08292c"></circle>
+              </svg>
+            </div>
+          </div>
+          <i class="glow" data-glow></i>
+        </div>
+        <div class="side">
+          <div class="window" aria-hidden="true"><SewingWindow /></div>
+          <div class="then"><strong>{copy.then}</strong><p>{copy.family.then}</p></div>
+        </div>
+      </div>
+      <div class="foot"><a class="plate" href={site.whatsapp}>{copy.family.action}</a></div>
+    </article>
+  </div>
+</section>
+
+<style>
+  .next {
+    --pave: 4.5rem;
+    --kerb: 0.9rem;
+    position: relative;
+    z-index: 2;
+    background: var(--yellow);
+    color: var(--deep);
+    overflow: clip;
+    margin-block-end: -1px; /* no seam between the road and the strip */
+  }
+  .head {
+    position: relative;
+    z-index: 3;
+    padding: 1.5rem var(--edge) 0;
+  }
+  h2 {
+    font: 400 clamp(2.5rem, 12.6vw, 5rem)/1.25 'Lalezar', 'Vazirmatn Variable', sans-serif;
+    text-wrap: balance;
+  }
+  .head p {
+    max-inline-size: 26rem;
+    margin-block-start: 0.35rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  /*
+   * A lot is one building plus its piece of pavement:
+   * sign, one sentence, then the door with a notice beside it, and the button as the doorstep.
+   */
+  .lot {
+    --door: 1fr;
+    --beside: 1fr;
+    --in: 1.1rem;
+    --gap: 1rem;
+    container-type: inline-size;
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+  }
+  .house {
+    --shade: var(--mint-d);
+    flex: 1;
+    position: relative;
+    display: grid;
+    grid-template: auto auto minmax(var(--opening, 14.5rem), 1fr) / minmax(0, var(--door)) minmax(0, var(--beside));
+    grid-template-areas: 'sign sign' 'whom whom' 'door side';
+    column-gap: var(--gap);
+    padding: 14px var(--in) 0;
+    background:
+      linear-gradient(to right, var(--shade) 0 10px, transparent 10px),
+      var(--wall);
+  }
+  /* Roof slab. */
+  .house::before {
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: -8px;
+    block-size: 14px;
+    background: linear-gradient(var(--slab) 0 9px, var(--shade) 9px);
+  }
+  .foot {
+    display: grid;
+    grid-template-columns: minmax(0, var(--door)) minmax(0, var(--beside));
+    column-gap: var(--gap);
+    align-items: center;
+    block-size: calc(var(--pave) + var(--kerb));
+    padding: 0 var(--in) var(--kerb);
+    background:
+      repeating-linear-gradient(to left, #fff 0 3.2rem, var(--teal) 3.2rem 6.4rem) 0 100% / 100% var(--kerb) no-repeat,
+      linear-gradient(#7fb3a4 0 4px, var(--mint-d) 4px);
+  }
+  .foot .plate {
+    position: relative;
+    z-index: 2;
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: center;
+    white-space: nowrap;
+  }
+  h3 {
+    grid-area: sign;
+    font: 400 min(12.4cqi, 4.4rem)/1.25 'Lalezar', 'Vazirmatn Variable', sans-serif;
+  }
+  .whom {
+    grid-area: whom;
+    padding-block: 0.5rem 0.8rem;
+    font-size: clamp(1.1875rem, 1.42vw, 1.3125rem);
+    font-weight: 600;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+  .side {
+    grid-area: side;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-inline-size: 0;
+    padding-block-end: 0.8rem;
+  }
+  .then strong {
+    display: block;
+    font: 400 1.35rem/1.35 'Lalezar', 'Vazirmatn Variable', sans-serif;
+  }
+  .then p {
+    font-size: clamp(1rem, 1.15vw, 1.0625rem);
+    font-weight: 500;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .front {
+    grid-area: door;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .hole {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: var(--yellow);
+    border-inline: 8px solid #083b40;
+  }
+  .inside {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .glow {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: -4%;
+    z-index: 1;
+    block-size: var(--pave);
+    background: linear-gradient(#ffd566, rgb(255 197 51 / 0.25));
+    clip-path: polygon(5% 0, 95% 0, 100% 100%, 0 100%);
+    transform-origin: 50% 0;
+    transform: scaleY(var(--g, 1));
+  }
+
+  /* The hero's bulb lands here as the morning sun, behind a roofline. */
+  .sun {
+    position: absolute;
+    z-index: -1;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--orange);
+    box-shadow: 0 0 0 var(--ring) #ffd566;
+  }
+  .sun.low {
+    --ring: 1.2rem;
+    inline-size: 9.6rem;
+    inset-block-start: -4.8rem;
+    inset-inline-end: 2.6rem;
+  }
+  .sun.high {
+    display: none;
+  }
+
+  /* The note belongs to the road, under the kerb. */
+  .note {
+    display: grid;
+    align-items: center;
+    min-block-size: 3.4rem;
+    padding: 0.5rem 1.1rem;
+    background: var(--deep);
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.7;
+  }
+
+  /* 1. A low, wide shop. Whitewashed sign, still waiting for its name. */
+  .lot1 {
+    --door: 1.16fr;
+    margin-block-start: 4.3rem;
+  }
+  .lot1 .house {
+    --wall: var(--mint);
+    --slab: #fff;
+    grid-template-areas: 'sign sign' 'whom whom' 'side door';
+    grid-template-columns: minmax(0, var(--beside)) minmax(0, var(--door));
+    margin-inline: 0 1.4rem;
+  }
+  .lot1 .foot {
+    grid-template-columns: minmax(0, var(--beside)) minmax(0, var(--door));
+    padding-inline-end: calc(var(--in) + 1.4rem);
+  }
+  .lot1 .plate {
+    grid-column: 2;
+  }
+  .fascia {
+    grid-area: sign;
+    margin-block-start: 0.7rem;
+    padding: 0.15rem 1rem 0.3rem;
+    background:
+      linear-gradient(transparent 0 24%, #aed3c5 24% calc(24% + 2px), transparent calc(24% + 2px) 78%, #aed3c5 78% calc(78% + 2px), transparent calc(78% + 2px)),
+      #fff;
+    box-shadow:
+      0 6px 0 #d3e6df,
+      -7px 13px 0 var(--mint-d);
+  }
+  .lot1 h3 {
+    font-size: min(11.6cqi, 4.4rem);
+    white-space: nowrap;
+  }
+  .lot1 .whom {
+    padding-block-start: 1.2rem;
+  }
+  .lot1 .box {
+    position: relative;
+    z-index: 1;
+    block-size: 1.7rem;
+    margin-inline: -5px;
+    background: linear-gradient(#2b848d 0 9%, #0c4f55 9% 70%, #083b40 70%);
+    box-shadow: 0 4px 0 #041719;
+  }
+  /* A bill pasted on the wall. */
+  .lot1 .then {
+    padding: 0.5rem 0.8rem 0.7rem;
+    background: #fff;
+    border-block-start: 7px solid var(--orange);
+    box-shadow: -5px 6px 0 var(--mint-d);
+  }
+
+  /* 2. Tall and narrow. The sign lost a chain. */
+  .lot2 {
+    --door: 1.12fr;
+    z-index: 1;
+    margin-block-start: 5rem;
+  }
+  .lot2 .house {
+    --wall: var(--red);
+    --shade: var(--red-d);
+    --slab: #e2563d;
+    grid-template-areas: 'sign sign' 'whom whom' 'awning awning' 'door side';
+    grid-template-rows: auto auto auto minmax(var(--opening, 14.5rem), 1fr);
+    margin-inline: 1.4rem 0;
+    color: #fff;
+  }
+  .lot2 .foot {
+    padding-inline-start: calc(var(--in) + 1.4rem);
+  }
+  .hang {
+    grid-area: sign;
+    position: relative;
+    padding-block: 3.35rem calc(5.8cqi + 0.6rem);
+  }
+  .beam {
+    position: absolute;
+    inset-block-start: 0.6rem;
+    inset-inline: 0;
+    block-size: 9px;
+    background: linear-gradient(#17707a 0 4px, #083b40 4px);
+    box-shadow: -5px 7px 0 var(--red-d);
+  }
+  /* The good chain hangs straight from the beam to the ring in the board's corner. */
+  .hang :global(.chain) {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: 0.75rem;
+  }
+  .hang :global(.good) {
+    inset-inline-start: 0.7rem;
+  }
+  .hang :global(.broken) {
+    inset-inline-end: 0.9rem;
+  }
+  .board {
+    position: relative;
+    padding: 0.25rem 0.5rem 0.4rem;
+    background: var(--yellow);
+    color: var(--deep);
+    text-align: center;
+    box-shadow:
+      0 5px 0 #e79d16,
+      -7px 11px 0 var(--red-d);
+    /* It swings from that ring. */
+    transform-origin: calc(100% - 0.7rem - 7px) -4px;
+    transform: rotate(-4deg);
+  }
+  .board::before,
+  .board::after {
+    content: '';
+    position: absolute;
+    inset-block-end: calc(100% - 3px);
+    inset-inline-start: 0.7rem;
+    inline-size: 14px;
+    block-size: 13px;
+    border: 4px solid #7fb3a4;
+    border-radius: 7px 7px 0 0;
+  }
+  .board::after {
+    inset-inline: auto 0.9rem;
+  }
+  .lot2 h3 {
+    font-size: min(8.7cqi, 3.1rem);
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+  .canopy {
+    grid-area: awning;
+    position: relative;
+    z-index: 2;
+    margin-inline: calc(var(--in) * -0.75);
+    margin-block-end: -1rem;
+  }
+  .canopy :global(svg) {
+    inline-size: 100%;
+    block-size: var(--awning, 4rem);
+  }
+  .lot2 .side {
+    padding-block-start: 1.6rem;
+  }
+  /* The shop's slate. */
+  .lot2 .then {
+    padding: 0.55rem 0.7rem 0.7rem;
+    background: var(--deep);
+    box-shadow:
+      0 0 0 5px #f3b155,
+      -5px 9px 0 3px var(--red-d);
+  }
+
+  /* 3. A home: washing on the roof, a door left ajar, a machine in the window. */
+  .lot3 {
+    --door: 1fr;
+    --beside: 1.2fr;
+    margin-block-start: 6.6rem;
+  }
+  .lot3 .house {
+    --wall: var(--teal);
+    --shade: #083b40;
+    --slab: #17707a;
+    margin-inline: 0 0.9rem;
+    color: #fff;
+  }
+  .lot3 .foot {
+    padding-inline-end: calc(var(--in) + 0.9rem);
+  }
+  .lot3 h3 {
+    margin-block-start: 0.6rem;
+    font-size: min(14.5cqi, 4.8rem);
+    white-space: nowrap;
+  }
+  .doorway {
+    flex: 1;
+    position: relative;
+    border: 9px solid var(--mint);
+    border-block-end: 0;
+    background: linear-gradient(#ffc533 0 88%, #ff7a1a 88%);
+    perspective: 760px;
+    perspective-origin: 50% 100%;
+  }
+  .doorway::after {
+    content: '';
+    position: absolute;
+    inset: 100% -20px auto;
+    z-index: 2;
+    block-size: 9px;
+    background: linear-gradient(#fff 5px, #d3e6df 5px);
+  }
+  .leaf {
+    position: absolute;
+    inset: 0;
+    transform-origin: 100% 50%;
+    transform: rotateY(-38deg);
+  }
+  .leaf svg {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .lot3 .side {
+    gap: 0.4rem;
+  }
+  .window {
+    flex: 1 1 7rem;
+    position: relative;
+    min-block-size: 6rem;
+    max-block-size: 15rem;
+  }
+  .window :global(svg) {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
+  }
+
+  /*
+   * English: the lines are longer and the letters lower, so every sign is set in two tight lines,
+   * sentences sit closer together and the notices get more of the width.
+   */
+  .lot:lang(en) h3 {
+    line-height: 1;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .lot:lang(en) .whom,
+  .lot:lang(en) .then p {
+    line-height: 1.5;
+  }
+  .lot:lang(en) .then strong {
+    margin-block-end: 0.3rem;
+    font-size: 1.25rem;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+  /* The good chain is on the other side, so the board drops the other way. */
+  .board:dir(ltr) {
+    transform-origin: calc(0.7rem + 7px) -4px;
+    transform: rotate(4deg);
+  }
+  .lot1:lang(en) {
+    --door: 1fr;
+    --beside: 1.1fr;
+  }
+  .lot2:lang(en) {
+    --door: 1fr;
+    --beside: 1.1fr;
+  }
+  .lot1:lang(en) .fascia {
+    justify-self: start;
+    padding: 0.55rem 2.4rem 0.75rem 1rem;
+    /* The painter's guide lines run under each line of letters. */
+    background:
+      linear-gradient(transparent 0 46%, #aed3c5 46% calc(46% + 2px), transparent calc(46% + 2px) 85%, #aed3c5 85% calc(85% + 2px), transparent calc(85% + 2px)),
+      #fff;
+  }
+  .lot1:lang(en) h3 {
+    max-inline-size: 6.2em;
+    font-size: min(13.4cqi, 4.4rem);
+  }
+  .lot2:lang(en) .board {
+    padding-block: 0.55rem 0.75rem;
+  }
+  .lot2:lang(en) h3 {
+    font-size: min(11.4cqi, 3.4rem);
+    line-height: 1.02;
+  }
+  .lot3:lang(en) h3 {
+    margin-block: 0.9rem 0.2rem;
+    font-size: min(14.6cqi, 4.8rem);
+  }
+  .lot3:lang(en) .then strong {
+    margin-block-start: 0.4rem;
+  }
+
+  /* Tablets, still one building after another: bigger doors, buildings set to alternate sides. */
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .lot {
+      --in: 2rem;
+      --gap: 2rem;
+      --opening: 19rem;
+    }
+    .lot1 .house {
+      margin-inline-end: 12vw;
+    }
+    .lot1 .foot {
+      padding-inline-end: calc(var(--in) + 12vw);
+    }
+    .lot2 .house {
+      margin-inline-start: 18vw;
+    }
+    .lot2 .foot {
+      padding-inline-start: calc(var(--in) + 18vw);
+    }
+    .lot3 .house {
+      margin-inline-end: 8vw;
+    }
+    .lot3 .foot {
+      padding-inline-end: calc(var(--in) + 8vw);
+    }
+    .then p {
+      font-size: 1.125rem;
+    }
+  }
+
+  /* One street, one screen. */
+  @media (min-width: 60rem) {
+    .next {
+      --pave: clamp(3.9rem, 7.9svh, 5rem);
+      --kerb: clamp(0.7rem, 1.7svh, 1.1rem);
+      --road: 2.7rem;
+      --w1: 37fr;
+      --w2: 31fr;
+      --w3: 32fr;
+    }
+    .street {
+      display: grid;
+      grid-template: auto minmax(0, 1fr) var(--road) / minmax(0, var(--w1)) minmax(0, var(--w2)) minmax(0, var(--w3));
+      grid-template-areas: 'head head head' 'one two three' 'note note road';
+      min-block-size: clamp(35rem, 100svh, 64rem);
+      background: linear-gradient(var(--deep), var(--deep)) 0 100% / 100% var(--road) no-repeat;
+    }
+    .head {
+      grid-area: head;
+      display: flex;
+      align-items: center;
+      gap: clamp(1.2rem, 2.4vw, 3rem);
+      padding-block: clamp(0.4rem, 2svh, 1.8rem) 0;
+    }
+    h2 {
+      font-size: min(5.9vw, 11.4svh);
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+    .head p {
+      max-inline-size: 17.5rem;
+      margin: 0;
+      font-size: clamp(1.0625rem, 1.42vw, 1.375rem);
+    }
+    h2:lang(en) {
+      font-size: min(5.1vw, 10.6svh);
+    }
+    .head p:lang(en) {
+      max-inline-size: 24.5rem;
+      line-height: 1.5;
+    }
+    .lot {
+      --opening: 9.5rem;
+      --in: clamp(1rem, 1.9vw, 2.2rem);
+      --gap: clamp(0.9rem, 1.5vw, 1.8rem);
+      --awning: clamp(2.7rem, 7.6svh, 4.6rem);
+    }
+    .lot .house {
+      margin-inline: 0;
+    }
+    .lot .foot {
+      padding-inline: var(--in);
+    }
+    /* One continuous kerb under all three buildings. */
+    .lot .foot {
+      background: linear-gradient(#7fb3a4 0 4px, var(--mint-d) 4px) 0 0 / 100% var(--pave) no-repeat;
+    }
+    .street::after {
+      content: '';
+      grid-row: 2;
+      grid-column: 1 / -1;
+      align-self: end;
+      z-index: -1;
+      block-size: var(--kerb);
+      background: repeating-linear-gradient(to left, #fff 0 3.2rem, var(--teal) 3.2rem 6.4rem);
+      border-block-end: 3px solid #041719;
+    }
+    .lot1 {
+      grid-area: one;
+      margin-block-start: clamp(3.6rem, 13svh, 9rem);
+    }
+    .lot2 {
+      grid-area: two;
+      margin-block-start: clamp(1.9rem, 8svh, 5.6rem);
+    }
+    .lot3 {
+      grid-area: three;
+      margin-block-start: clamp(3.2rem, 13.4svh, 9.4rem);
+    }
+    .lot1 h3 {
+      font-size: min(12.4cqi, 8.6svh);
+    }
+    .lot3 h3 {
+      margin-block-start: 0.2rem;
+      font-size: min(14cqi, 8.8svh);
+    }
+    .lot2 h3 {
+      font-size: min(8.8cqi, 6.2svh);
+    }
+    .lot1:lang(en) h3 {
+      font-size: min(13.4cqi, 6.9svh);
+    }
+    .lot2:lang(en) h3 {
+      font-size: min(11.4cqi, 5.3svh);
+    }
+    .lot3:lang(en) h3 {
+      margin-block: 0.4rem 0.2rem;
+      font-size: min(13cqi, 6.6svh);
+    }
+    .lot1:lang(en) .fascia {
+      padding-block: 0.4rem 0.6rem;
+    }
+    .lot2:lang(en) .board {
+      padding-block: 0.4rem 0.55rem;
+    }
+    .fascia {
+      margin-block-start: clamp(0.3rem, 1.3svh, 0.9rem);
+    }
+    .whom {
+      padding-block: 0.2rem clamp(0.4rem, 1.4svh, 1rem);
+    }
+    .lot1 .whom {
+      padding-block-start: clamp(0.9rem, 2svh, 1.4rem);
+    }
+    .hang {
+      padding-block-end: calc(5.8cqi + 0.55rem);
+    }
+    .sun.low {
+      display: none;
+    }
+    .sun.high {
+      --d: clamp(9rem, 27svh, 17rem);
+      --ring: calc(var(--d) * 0.125);
+      display: block;
+      inline-size: var(--d);
+      inset-block-start: calc(var(--d) * -0.6);
+      inset-inline-end: 13%;
+    }
+    /* The tall house in the middle throws its shadow on the lower one. */
+    .lot3 .house {
+      padding-inline-start: calc(var(--in) + 14px);
+      background:
+        linear-gradient(to left, #083b40 0 16px, transparent 16px),
+        var(--wall);
+    }
+    .lot3 .foot {
+      padding-inline-start: calc(var(--in) + 14px);
+    }
+
+    /* Road marking: one painted line leaves both form buttons, crosses the kerb and meets over the note. */
+    .lot1 .foot::after,
+    .lot2 .foot::after {
+      --turn: 0.55rem;
+      content: '';
+      grid-row: 1;
+      align-self: end;
+      z-index: 1;
+      block-size: calc(var(--pave) * 0.3 + var(--kerb) + var(--turn));
+      margin-block-end: calc(-1 * (var(--kerb) + var(--turn)));
+      border: 0 solid var(--orange);
+      border-block-end-width: 4px;
+    }
+    .lot1 .foot::after {
+      grid-column: 2;
+      margin-inline: 50% calc(var(--in) * -1);
+      border-inline-start-width: 4px;
+      border-end-start-radius: 8px;
+    }
+    .lot2 .foot::after {
+      grid-column: 1;
+      margin-inline: calc(var(--in) * -1) 50%;
+      border-inline-end-width: 4px;
+      border-end-end-radius: 8px;
+    }
+    .note {
+      grid-area: note;
+      display: block;
+      min-block-size: 0;
+      padding: 0.7rem 0 0;
+      background: none;
+    }
+    /* Centred on the wall the two shops share. */
+    .note > span {
+      display: block;
+      inline-size: max-content;
+      margin-inline-start: 54.4%;
+      transform: translateX(50%);
+    }
+    .note > span:dir(ltr) {
+      transform: translateX(-50%);
+    }
+  }
+  /* Short or narrow laptops: a little more width for the middle shop, less air everywhere. */
+  @media (min-width: 60rem) and (max-height: 50rem), (min-width: 60rem) and (max-width: 80rem) {
+    .next {
+      --w1: 35fr;
+      --w2: 34fr;
+      --w3: 31fr;
+    }
+    .hang {
+      padding-block: 3.1rem calc(5.8cqi + 0.4rem);
+    }
+    .lot {
+      --awning: clamp(2.4rem, 6.4svh, 3.4rem);
+    }
+    .lot .side {
+      padding-block-end: 0.5rem;
+    }
+    .lot2 .side {
+      padding-block-start: 1.3rem;
+    }
+    .lot2 .then {
+      padding-block: 0.3rem 0.45rem;
+    }
+    .window {
+      min-block-size: 4.2rem;
+    }
+    .whom {
+      padding-block: 0 0.3rem;
+    }
+    .note > span {
+      margin-inline-start: 50.7%;
+    }
+  }
+  @media (min-width: 60rem) and (max-height: 46rem) {
+    .next {
+      --pave: 3.6rem;
+      --kerb: 0.65rem;
+    }
+    .head {
+      padding-block-start: 0.2rem;
+    }
+    h2 {
+      font-size: min(5.7vw, 10svh);
+    }
+    .lot {
+      --awning: 2.3rem;
+    }
+    .lot2 {
+      margin-block-start: 2.3rem;
+    }
+    .lot2 :global(.tank) {
+      block-size: 1.9rem;
+    }
+    .lot3 {
+      margin-block-start: 3.7rem;
+    }
+    .hang {
+      padding-block: 2.95rem calc(5.8cqi + 0.2rem);
+    }
+    .window {
+      min-block-size: 3.6rem;
+    }
+    .lot3 h3 {
+      margin-block-start: 0;
+      font-size: min(13cqi, 7svh);
+    }
+    .lot .side {
+      padding-block-end: 0.3rem;
+    }
+    .lot1:lang(en) h3 {
+      font-size: min(12cqi, 5.8svh);
+    }
+    .lot3:lang(en) h3 {
+      margin-block: 0.1rem;
+      font-size: min(13cqi, 5.8svh);
+    }
+    .lot2:lang(en) h3 {
+      font-size: min(11cqi, 4.9svh);
+    }
+  }
+  /* English on the smallest laptops: wider notices and narrower doors. */
+  @media (min-width: 60rem) and (max-width: 74rem) {
+    .lot:lang(en) {
+      --door: 1fr;
+      --beside: 1.42fr;
+      --in: 0.9rem;
+      --gap: 0.8rem;
+    }
+    .lot:lang(en) .whom {
+      font-size: 1.0625rem;
+      line-height: 1.4;
+    }
+    .lot:lang(en) .then p {
+      line-height: 1.38;
+    }
+    .lot1:lang(en) .whom {
+      padding-block-start: 0.95rem;
+    }
+    .lot1:lang(en) .then {
+      padding-inline: 0.65rem;
+    }
+    .lot:lang(en) .plate {
+      padding-inline: 0.9rem;
+      font-size: 1.0625rem;
+    }
+    .lot2:lang(en) .hang {
+      padding-block-end: calc(5.8cqi + 0.5rem);
+    }
+    /* Neighbouring doorsteps: each one keeps to its own side of the shared wall. */
+    .lot1:lang(en) .plate {
+      justify-self: end;
+    }
+    .lot2:lang(en) .plate {
+      justify-self: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-height: 39rem),
+    (prefers-reduced-motion: no-preference) and (min-height: 32rem) and (min-width: 56rem) and (min-aspect-ratio: 6/5) {
+    /* The street rises over the end of the shop scene. Once the script moves that scene,
+       its yellow wall is the sky here; until then the street brings its own. */
+    :global(.js) .next {
+      margin-block-start: -75svh;
+    }
+    :global(.js) .next:global(.lit) {
+      background: linear-gradient(transparent 0 75svh, var(--yellow) 75svh);
+    }
+  }
+</style>

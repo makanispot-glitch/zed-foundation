@@ -1,0 +1,129 @@
+---
+/** An official sheet taped to a shutter that is still down: no money is taken through this site yet. */
+import type { MarketCopy } from './shape';
+
+interface Props {
+  copy: MarketCopy['money'];
+}
+const { copy } = Astro.props;
+---
+
+<section class="shut" aria-labelledby="money-title">
+  <div class="sheet">
+    <i class="tape a" aria-hidden="true"></i><i class="tape b" aria-hidden="true"></i><i class="tape c" aria-hidden="true"></i>
+    <svg class="lock" viewBox="0 0 120 150" aria-hidden="true" focusable="false">
+      <path fill="none" stroke="#7fb3a4" stroke-width="18" d="M30 78V46a30 30 0 0 1 60 0v32"></path>
+      <path fill="none" stroke="#d3e6df" stroke-width="9" d="M33 78V46a27 27 0 0 1 54 0v32"></path>
+      <path fill="#e79d16" d="M8 72h104v70q0 6-6 6H14q-6 0-6-6z"></path>
+      <path fill="#ffc533" d="M26 72h86v70q0 6-6 6H26z"></path>
+      <path fill="#08292c" d="M68 92a12 12 0 0 1 7 22l5 18H56l5-18a12 12 0 0 1 7-22z"></path>
+    </svg>
+    <h2 id="money-title">{copy.title}</h2>
+    <p>{copy.text}</p>
+  </div>
+  <i class="bar" aria-hidden="true"><i></i><i></i></i>
+</section>
+
+<style>
+  .shut {
+    --slat: 2.6rem;
+    position: relative;
+    overflow: clip;
+    display: grid;
+    padding: 4.2rem var(--edge) 6.4rem;
+    background:
+      linear-gradient(var(--deep-d) 0 1.4rem, rgb(4 23 25 / 0.4) 1.4rem 2.2rem, transparent 2.2rem),
+      repeating-linear-gradient(rgb(255 255 255 / 0.18) 0 0.4rem, transparent 0.4rem 1.5rem, rgb(4 23 25 / 0.28) 1.5rem 2.2rem, rgb(4 23 25 / 0.75) 2.2rem var(--slat)),
+      var(--teal);
+  }
+  .sheet {
+    position: relative;
+    justify-self: center;
+    inline-size: 100%;
+    max-inline-size: 62rem;
+    padding: 2.4rem 1.4rem 1.8rem;
+    border-block-start: 0.9rem solid var(--red);
+    background: var(--white);
+    box-shadow: -8px 10px 0 var(--deep-d);
+    transform: rotate(-0.8deg);
+  }
+  .tape {
+    position: absolute;
+    inline-size: 5.2rem;
+    block-size: 1.6rem;
+    background: var(--glow);
+    clip-path: polygon(0 0, 100% 6%, 97% 30%, 100% 55%, 97% 100%, 3% 94%, 0 70%, 3% 40%);
+  }
+  .a {
+    inset-block-start: -1.4rem;
+    inset-inline-start: -1rem;
+    rotate: -32deg;
+  }
+  .b {
+    inset-block-start: -1.4rem;
+    inset-inline-end: -1rem;
+    rotate: 34deg;
+  }
+  .a:dir(rtl) {
+    rotate: 34deg;
+  }
+  .b:dir(rtl) {
+    rotate: -32deg;
+  }
+  .c {
+    inset-block-end: -0.7rem;
+    inset-inline-start: 40%;
+    rotate: 3deg;
+  }
+  h2 {
+    font-size: clamp(2.2rem, 9.6vw, 4rem);
+    color: var(--red);
+  }
+  p {
+    margin-block-start: 0.7rem;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.1);
+  }
+  .lock {
+    float: inline-end;
+    inline-size: 4.2rem;
+    block-size: auto;
+    margin-inline-start: 1rem;
+    margin-block-start: -0.6rem;
+  }
+  .bar {
+    position: absolute;
+    inset: auto 0 0;
+    display: flex;
+    justify-content: space-between;
+    padding-inline: 18%;
+    block-size: 2rem;
+    background: linear-gradient(#2b848d 0 18%, var(--teal-l) 18% 60%, var(--teal-d) 60% 84%, var(--deep-d) 84%);
+  }
+  .bar i {
+    inline-size: 4.4rem;
+    block-size: 1.5rem;
+    margin-block-start: -1.5rem;
+    border: 7px solid var(--white-d);
+    border-block-end: 0;
+    border-radius: 8px 8px 0 0;
+  }
+  @media (min-width: 60rem) {
+    .shut {
+      padding-block: 5.4rem 7.4rem;
+    }
+    .sheet {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 2.5rem;
+      padding: 2.4rem 3rem 2.6rem;
+    }
+    .lock {
+      grid-area: 1 / 2 / 3 / 3;
+      align-self: center;
+      inline-size: 8rem;
+      margin: 0;
+    }
+  }
+</style>

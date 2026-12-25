@@ -1,0 +1,51 @@
+---
+/**
+ * The door of a classroom, a hand's width open, with the light on inside. Every fourth one looks the same,
+ * so a corridor of them never becomes a pattern. `data-leaf` opens further on hover.
+ */
+import { ink, type Ink } from './palette';
+interface Props {
+  class?: string;
+  n?: number;
+}
+const { class: className, n = 0 } = Astro.props;
+const paints: readonly Ink[] = ['orange', 'teal', 'red', 'green'];
+const [lit, dark] = ink[paints[n % 4] ?? 'orange'];
+const kind = n % 3;
+---
+
+<svg class={className} viewBox="0 0 200 330" aria-hidden="true" focusable="false">
+  <path fill="#7fb3a4" d="M0 24h20v306H0z"></path>
+  <path fill="#fff" d="M12 12h176v318H12z"></path>
+  <path fill="#d3e6df" d="M12 12h10v318H12z"></path>
+  <path fill="#08292c" d="M28 28h144v302H28z"></path>
+  <path fill="#ffc533" d="M28 28h144v302H28z"></path>
+  <!-- what the light falls on -->
+  <path fill="#ff7a1a" d="M28 300h144v30H28z"></path>
+  {kind === 0 && <path fill="#0c4f55" d="M34 96h44v38H34zM38 330v-58h40v8H46v50z" />}
+  {kind === 1 && <path fill="#c8371f" d="M36 210h34v90H36zM32 204h42v8H32zM40 180h26v24H40z" />}
+  {kind === 2 && <path fill="#17707a" d="M32 120h46v8H32zM36 98h8v22h-8zM48 92h10v28H48zM62 102h8v18h-8zM32 176h46v8H32zM38 156h16v20H38z" />}
+  <path fill="#fff" opacity="0.9" d="M96 28h8v30h-8z"></path>
+  <circle cx="100" cy="64" r="11" fill="#fff"></circle>
+  <g class="leaf">
+    <path fill={dark} d="M62 32l10-4v302l-10-6z"></path>
+    <path fill={lit} d="M72 28h100v302H72z"></path>
+    <path fill={dark} d="M86 48h72v92H86zM86 170h72v136H86z"></path>
+    {kind === 1 ? (
+      <path fill="#d9f0e6" d="M92 48h66v86H92z" />
+    ) : (
+      <path fill="#d9f0e6" d="M92 48h28v40H92zM126 48h32v40h-32zM92 94h28v40H92zM126 94h32v40h-32z" />
+    )}
+    <path fill={lit} d="M94 170h64v128H94z"></path>
+    {kind === 2 && <path fill="#ffc533" d="M100 220h50v8h-50zM100 236h34v8h-34z" />}
+    <path fill="#08292c" d="M80 152h14v7H80z"></path>
+    <circle cx="82" cy="155" r="6" fill="#ffd566"></circle>
+  </g>
+</svg>
+
+<style>
+  .leaf {
+    transform-origin: 86% 50%;
+    transition: transform var(--d3) var(--ease-steel);
+  }
+</style>

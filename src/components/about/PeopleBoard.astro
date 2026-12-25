@@ -1,0 +1,49 @@
+---
+/** Names painted on a wooden board. Renders nothing until team members are published. */
+import type { Item } from '~/lib/content';
+
+interface Props {
+  title: string;
+  people: Item<'team'>[];
+}
+const { title, people } = Astro.props;
+---
+
+{
+  people.length > 0 && (
+    <section class="people" aria-labelledby="team-title">
+      <h2 id="team-title">{title}</h2>
+      <ul>
+        {people.map((p) => (
+          <li>
+            <h3>{p.title}</h3>
+            <p class="role">{p.role}</p>
+            <p>{p.summary}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .people {
+    padding: var(--s5) max(var(--edge), (100vw - var(--wide)) / 2);
+    background: repeating-linear-gradient(var(--wood) 0 5.7rem, var(--wood-d) 5.7rem 6rem);
+  }
+  h2 {
+    font-size: var(--t-sign-l);
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+    gap: 2rem 3rem;
+    margin-block-start: 1.5rem;
+  }
+  h3 {
+    font-size: var(--t-sign-s);
+  }
+  .role {
+    font-weight: 800;
+  }
+</style>

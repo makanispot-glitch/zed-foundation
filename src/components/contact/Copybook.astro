@@ -1,0 +1,244 @@
+---
+/**
+ * A sheet of squared paper for people who would rather write. The first way is a plain link to the form.
+ * The second one sticks the form on this sheet, but only after the visitor asks for it, because the browser
+ * then connects to Google. Without JavaScript the second way is not offered.
+ */
+import { useUi, type Locale } from '~/i18n';
+import { site } from '~/lib/content';
+import type { ContactCopy } from './shape';
+
+interface Props {
+  copy: ContactCopy['form'];
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+const note = useUi(locale).formNote;
+const embed = new URL(site.forms.contact);
+embed.searchParams.set('embedded', 'true');
+const rings = Array.from({ length: 14 }, (_, i) => i);
+---
+
+<section class="desk" data-copybook aria-labelledby="form-title">
+  <i class="lip" aria-hidden="true"></i>
+  <div class="book">
+    <div class="rings" aria-hidden="true">{rings.map(() => <i />)}</div>
+    <div class="page">
+      <div class="words">
+        <h2 id="form-title">{copy.title}</h2>
+        <p>{copy.text}</p>
+        <a class="plate" href={site.forms.contact} target="_blank" rel="noopener" aria-describedby="form-note">{copy.action}</a>
+        <p class="note" id="form-note">{note[0]} <span class="ltr">{note[1]}</span> {note[2]}</p>
+      </div>
+      <div class="place" data-place>
+        <div class="offer" data-offer>
+          <button class="plate pale" type="button" data-load data-src={embed.href} data-title={copy.frame} aria-describedby="form-privacy">{copy.load}</button>
+          <p id="form-privacy">{copy.privacy}</p>
+        </div>
+        <p class="wait" role="status" data-wait data-text={copy.loading}></p>
+      </div>
+    </div>
+    <svg class="pencil" viewBox="0 0 90 640" aria-hidden="true" focusable="false">
+      <path fill="#8f2210" d="M4 120h52v440H4z"></path>
+      <path fill="#e2563d" d="M28 78q0-18 24-18t24 18v30H28z"></path><path fill="#9c2813" d="M28 78q0-18 14-18-4 6-4 18v30H28z"></path>
+      <path fill="#aed3c5" d="M28 104h48v30H28z"></path><path fill="#fff" d="M40 104h36v30H40z"></path><path fill="#7fb3a4" d="M28 112h48v4H28zM28 122h48v4H28z"></path>
+      <path fill="#e79d16" d="M28 134h48v400H28z"></path><path fill="#ffc533" d="M44 134h32v400H44z"></path><path fill="#ffe59a" d="M62 134h14v400H62z"></path>
+      <path fill="#c9792b" d="M28 534h48l-24 84z"></path><path fill="#ffe0a3" d="M42 534h34l-24 84z"></path>
+      <path fill="#041719" d="M43 588h17.500L52 618z"></path>
+    </svg>
+  </div>
+</section>
+
+<script>
+  import './copybook';
+</script>
+
+<style>
+  .desk {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: 3.4rem var(--edge) 3.6rem;
+    background: var(--red);
+    color: var(--deep);
+  }
+  /* The shadow of the counter falls on the desk. */
+  .lip {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: #a82c17;
+    clip-path: polygon(0 0, 100% 0, 100% 1.2rem, 0 5.4rem);
+  }
+  .book {
+    position: relative;
+    max-inline-size: 70rem;
+    margin-inline: auto;
+  }
+  .rings {
+    position: absolute;
+    z-index: 1;
+    inset: -1.1rem 1.4rem auto;
+    display: flex;
+    justify-content: space-between;
+  }
+  .rings i {
+    inline-size: 0.7rem;
+    block-size: 2.6rem;
+    border: 0.22rem solid var(--deep);
+    border-right-color: var(--mint-x);
+    border-radius: 0.4rem;
+  }
+  .rings i:nth-child(even) {
+    display: none;
+  }
+  .page {
+    position: relative;
+    display: grid;
+    gap: 2rem;
+    padding: 2.8rem 1.2rem 1.6rem;
+    border-radius: 0.3rem;
+    background:
+      linear-gradient(var(--red), var(--red)) var(--margin, calc(100% - 0.55rem)) 0 / 2px 100% no-repeat,
+      repeating-linear-gradient(transparent 0 calc(1.5rem - 1px), var(--mint) calc(1.5rem - 1px) 1.5rem),
+      repeating-linear-gradient(90deg, transparent 0 calc(1.5rem - 1px), var(--mint) calc(1.5rem - 1px) 1.5rem),
+      var(--white);
+    /* The sheets under this one. */
+    box-shadow: -0.3rem 0.35rem 0 var(--white-d), -0.6rem 0.7rem 0 var(--teal), -0.9rem 1.2rem 0 var(--red-d);
+  }
+  :lang(en) .page {
+    --margin: 0.55rem;
+  }
+  h2 {
+    font-size: clamp(2.5rem, 11.5vw, 4.4rem);
+    line-height: 1.2;
+  }
+  :lang(en) h2 {
+    font-size: clamp(2.2rem, 10vw, 3.9rem);
+    line-height: 1.02;
+  }
+  .words p {
+    margin-block: 0.7rem 1.3rem;
+    font-size: var(--t-lead);
+    font-weight: 600;
+    line-height: 1.6;
+  }
+  .words .note {
+    max-inline-size: 24rem;
+    margin-block: 1rem 0;
+    font-size: 1rem;
+  }
+  /* An empty place with glue on its corners. */
+  .place {
+    position: relative;
+    display: grid;
+    min-block-size: 13rem;
+    border: 4px dashed var(--mint-x);
+    border-radius: 0.3rem;
+    background: var(--mint);
+    scroll-margin-block-start: 5rem;
+  }
+  :global(.no-js) .place {
+    display: none;
+  }
+  .offer {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1.1rem;
+    padding: 1.4rem 1rem;
+    text-align: center;
+  }
+  .offer p {
+    max-inline-size: 19rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  .offer .plate {
+    --side: var(--teal);
+  }
+  .wait:empty {
+    display: none;
+  }
+  .wait {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    padding: 1rem;
+    font: 400 var(--t-sign-m) / 1.3 var(--font-sign);
+    text-align: center;
+  }
+  .place :global(iframe) {
+    position: relative;
+    display: block;
+    inline-size: 100%;
+    block-size: min(48rem, 82svh);
+    border: 0;
+    border-radius: 0.2rem;
+    opacity: 0;
+  }
+  .place:global(.ready) :global(iframe) {
+    opacity: 1;
+    background: var(--white);
+  }
+  .place:global(.asked) {
+    border: 4px solid var(--teal);
+  }
+  .place:focus-visible {
+    outline: 3px solid var(--deep);
+    outline-offset: 2px;
+  }
+  .pencil {
+    display: none;
+  }
+
+  @media (min-width: 60rem) {
+    .desk {
+      padding-block: 6rem 6.4rem;
+    }
+    .rings i:nth-child(even) {
+      display: block;
+    }
+    .rings i {
+      inline-size: 0.85rem;
+      block-size: 3rem;
+    }
+    .rings {
+      inset-inline: 3rem;
+    }
+    .page {
+      --margin: calc(100% - 3rem);
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: stretch;
+      gap: 3.4rem;
+      padding: 4.4rem 3.2rem 3.6rem;
+      padding-inline-start: 5.2rem;
+      padding-inline-end: 8.4rem;
+    }
+    :lang(en) .page {
+      --margin: 3rem;
+    }
+    /* Asked for: the form takes the whole width of the sheet. */
+    .page:has(:global(.asked)) {
+      grid-template-columns: minmax(0, 1fr);
+      padding-inline-end: 3.2rem;
+    }
+    .page:has(:global(.asked)) + .pencil {
+      display: none;
+    }
+    .pencil {
+      position: absolute;
+      inset-block-start: -2.4rem;
+      inset-inline-end: 1.2rem;
+      display: block;
+      inline-size: 5.4rem;
+      block-size: auto;
+      rotate: 7deg;
+    }
+    :lang(en) .pencil {
+      rotate: -7deg;
+    }
+  }
+</style>

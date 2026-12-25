@@ -1,0 +1,540 @@
+---
+import CafeFront from '~/components/art/CafeFront.astro';
+import CafeString from '~/components/art/CafeString.astro';
+import CafeThing from '~/components/art/CafeThing.astro';
+import SeatArt, { type SeatKind } from '~/components/home/SeatArt.astro';
+import { dir, path, useUi, type Locale } from '~/i18n';
+import { mailto, site, type HomeCopy, type Item } from '~/lib/content';
+
+interface Props {
+  copy: HomeCopy['involved'];
+  locale: Locale;
+  roles: Item<'opportunities'>[];
+}
+const { copy, locale, roles } = Astro.props;
+const t = useUi(locale);
+const note = t.formNote;
+const ahead = dir(locale) === 'rtl' ? -1 : 1;
+
+const drawn: readonly SeatKind[] = ['training', 'business-support', 'research', 'campaigns'];
+const seats = roles.map((role, index) => ({
+  ...role,
+  index,
+  /** Partners share a bench; everybody else has a chair of their own. */
+  kind: role.category === 'partner' ? ('bench' as const) : (drawn.find((k) => k === role.slug) ?? ('any' as const)),
+}));
+/** The mail link sits on the first bench, or under the row when there is none. */
+const bench = seats.find((s) => s.kind === 'bench');
+const mail = mailto(bench ? `${t.nav.involved}: ${bench.title}` : copy.partner);
+---
+
+<section class="cafe" data-cafe aria-labelledby="cafe-title">
+  <div class="ledge" aria-hidden="true"></div>
+  <div class="strings" aria-hidden="true">
+    <CafeString kind="paper" class="string paper" />
+    <CafeString kind="bulbs" class="string bulbs" />
+  </div>
+
+  <div class="pendant" data-swing aria-hidden="true">
+    <svg viewBox="0 0 80 250" focusable="false">
+      <path fill="#17707a" d="M38.500 0h3v178h-3z"></path>
+      <g data-bulb><circle cx="40" cy="222" r="38" fill="#ffc533" opacity="0.18"></circle><circle cx="40" cy="220" r="24" fill="#ffd566" opacity="0.35"></circle></g>
+      <path fill="var(--red-d)" d="M4 216q2-30 28-34h16q26 4 28 34z"></path>
+      <path fill="var(--red)" d="M18 216q0-28 20-34h10q26 4 28 34z"></path>
+      <path fill="#041719" d="M33 170h14v13H33z"></path>
+      <path fill="#d3e6df" d="M4 215h72v5H4zM30 220a10 12 0 0 0 20 0z"></path>
+      <g data-bulb><path fill="#ffd566" d="M4 215h72v5H4z"></path><path fill="#fff" d="M29 220a11 13 0 0 0 22 0z"></path></g>
+    </svg>
+  </div>
+
+  <div class="top">
+    <div class="call">
+      <h2 id="cafe-title">{copy.title}</h2>
+      <p class="intro">{copy.intro}</p>
+      <a class="plate" href={site.forms.volunteer} target="_blank" rel="noopener" aria-describedby="cafe-note">{copy.volunteer}</a>
+      <p class="note" id="cafe-note">{note[0]} <span class="ltr">{note[1]}</span> {note[2]}</p>
+    </div>
+    <div class="counter" data-counter><CafeFront /></div>
+  </div>
+
+  <div class="floor">
+    <ul class="seats">
+      {
+        seats.map((s) => (
+          <li class:list={['seat', s.kind]} data-seat>
+            {s.kind === 'bench' ? (
+              <div class="dikka">
+                <div class="back">
+                  <div class="words">
+                    <h3><a href={path(locale, `/get-involved/#${s.slug}`)}>{s.title}</a></h3>
+                    <p>{s.summary}</p>
+                  </div>
+                  {s === bench && <a class="plate teal" href={mail}>{copy.partner}</a>}
+                </div>
+                <div class="plank" aria-hidden="true">
+                  <svg class="tray" viewBox="-70 -62 140 62" focusable="false" data-tray><CafeThing kind="tray" x={0} y={0} /></svg>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div class="picture"><SeatArt kind={s.kind} index={s.index} ahead={ahead} /></div>
+                <div class="words">
+                  <h3><a href={path(locale, `/get-involved/#${s.slug}`)}>{s.title}</a></h3>
+                  <p>{s.summary}</p>
+                  {s.kind === 'training' && (
+                    <svg class="sketch" viewBox="0 0 150 96" aria-hidden="true" focusable="false">
+                      <path d="M14 40v50h122V40M8 38l12-26h110l12 26M8 38q11 14 22 0 11 14 23 0 11 14 22 0 11 14 22 0 11 14 23 0 11 14 22 0M42 12l-12 26M66 12l-13 26M75 12v26M84 12l13 26M108 12l12 26M30 90V58h30v32M74 58h48v20H74zM98 58v20" />
+                    </svg>
+                  )}
+                </div>
+              </>
+            )}
+          </li>
+        ))
+      }
+    </ul>
+    {!bench && <a class="plate sun alone" href={mail}>{copy.partner}</a>}
+  </div>
+</section>
+
+<script>
+  import './involved';
+</script>
+
+<style>
+  .cafe {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background: var(--deep);
+    color: var(--white);
+  }
+  /* The underside of the wall above: the strings are hooked to it. */
+  .ledge {
+    position: relative;
+    z-index: 2;
+    block-size: 2rem;
+    background: linear-gradient(var(--mint-d) 0 0.8rem, var(--mint-x) 0.8rem 1.3rem, var(--deep-d) 1.3rem);
+  }
+  .strings {
+    position: absolute;
+    z-index: 1;
+    inset: 1.4rem 0 auto;
+    pointer-events: none;
+  }
+  .strings :global(.string) {
+    position: absolute;
+    inset-block-start: 0;
+    /* Physical centre: the picture is wider than a phone. */
+    left: 50%;
+    inline-size: max(100%, 62rem);
+    max-inline-size: none;
+    block-size: auto;
+    transform: translateX(-50%);
+    overflow: visible;
+  }
+  /* One lamp hangs lower than the rest. */
+  .pendant {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 1.9rem;
+    inset-inline-end: 1.1rem;
+    inline-size: clamp(3rem, 16vw, 4.6rem);
+    transform-origin: 50% 0;
+    pointer-events: none;
+  }
+  .pendant :global(svg),
+  .pendant svg {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .top {
+    display: grid;
+    padding: 6.6rem var(--edge) 0;
+  }
+  h2 {
+    font-size: clamp(3.3rem, 17.6vw, 6rem);
+    /* Room for the low lamp. */
+    max-inline-size: calc(100% - 4.4rem);
+    line-height: 1.2;
+    color: var(--yellow);
+  }
+  :lang(en) h2 {
+    font-size: clamp(2.4rem, 12.9vw, 5.4rem);
+    line-height: 1;
+  }
+  .intro {
+    max-inline-size: 30rem;
+    margin-block: 0.9rem 1.3rem;
+    font-size: var(--t-lead);
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.1);
+  }
+  .note {
+    max-inline-size: 30rem;
+    margin-block-start: 0.9rem;
+    text-wrap: balance;
+    font-size: 1rem;
+    color: var(--white-d);
+  }
+  .counter {
+    margin-block-start: 1.6rem;
+    margin-inline: calc(var(--edge) * -0.4);
+  }
+  .counter :global(svg) {
+    inline-size: 100%;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  .floor {
+    position: relative;
+    margin-block-start: -0.7rem;
+    padding: 3rem var(--edge) 3.4rem;
+    background:
+      linear-gradient(var(--teal-l) 0 6px, transparent 6px),
+      repeating-linear-gradient(transparent 0 calc(7rem - 3px), #0a454b calc(7rem - 3px) 7rem),
+      var(--teal-d);
+  }
+  .top {
+    position: relative;
+    z-index: 1;
+  }
+  .seats {
+    display: grid;
+    gap: 3rem;
+  }
+  .seat {
+    position: relative;
+  }
+  .floor {
+    isolation: isolate;
+  }
+  h3 {
+    font-size: clamp(2.6rem, 11vw, 3.5rem);
+    line-height: 1.2;
+  }
+  :lang(en) h3 {
+    font-size: clamp(2.1rem, 9.4vw, 3rem);
+    line-height: 1.05;
+  }
+  h3 a {
+    text-decoration: none;
+  }
+  /* The whole place is the target. */
+  h3 a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  /* So the ring goes around the place, not around the word. */
+  h3 a:focus-visible {
+    outline: none;
+    box-shadow: none;
+  }
+  h3 a:focus-visible::after {
+    outline: 3px solid var(--white);
+    outline-offset: 4px;
+    border-radius: var(--r);
+  }
+  .seat:is(:hover, :focus-within) h3 a {
+    text-decoration: underline;
+    text-decoration-thickness: 5px;
+    text-underline-offset: 0.18em;
+    text-decoration-color: var(--orange);
+  }
+  .words p {
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.12);
+  }
+
+  /* 1. The lesson: a slate on an easel, a chair pulled up to it. */
+  .training {
+    display: grid;
+    --chair: 6.6rem;
+    grid-template-columns: minmax(0, 1fr) var(--chair);
+    align-items: end;
+  }
+  .training .words {
+    grid-area: 1 / 1;
+    position: relative;
+    margin: 0 0 2.4rem 0.6rem;
+    margin-inline-end: -1.9rem;
+    padding: 0.9rem 1.2rem 1.5rem;
+    border: 10px solid var(--wood);
+    border-block-end-color: var(--wood-d);
+    border-left-color: var(--wood-d);
+    background: linear-gradient(200deg, #0e3b3f 0 34%, var(--deep) 34%);
+    box-shadow: -7px 10px 0 var(--deep-d);
+  }
+  .training .words p {
+    padding-inline-end: 1.4rem;
+  }
+  /* The first lesson, still on the slate. */
+  .sketch {
+    position: absolute;
+    inset-block-start: 0.9rem;
+    inset-inline-end: 0.9rem;
+    inline-size: 5rem;
+    block-size: auto;
+    fill: none;
+    stroke: var(--mint-x);
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .training .words::before,
+  .training .words::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset-block: calc(100% + 10px) -3.2rem;
+    inline-size: 0.8rem;
+    background: linear-gradient(90deg, var(--wood-d) 38%, var(--wood) 38%);
+  }
+  .training .words::before {
+    left: 9%;
+    transform: skewX(8deg);
+  }
+  .training .words::after {
+    right: 12%;
+    transform: skewX(-8deg);
+  }
+  .training .picture {
+    grid-area: 1 / 2;
+    z-index: 1;
+    pointer-events: none;
+  }
+  /* The chair belongs to the target too. */
+  .training h3 a::after {
+    inset: -10px -10px -3.2rem;
+    inset-inline-end: calc(1.2rem - var(--chair));
+  }
+
+  /* 2. A consultation: the table is the picture, the chalk is under it. */
+  .business-support .picture {
+    margin-inline: -0.4rem;
+  }
+  .business-support .words,
+  .any .words {
+    margin-block-start: 0.7rem;
+  }
+  .business-support h3 {
+    color: var(--glow);
+  }
+
+  /* 3 and 4. The words stand beside the chair, on alternate sides. */
+  .research,
+  .campaigns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    column-gap: 1rem;
+    align-items: end;
+  }
+  .campaigns {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  }
+  .research .picture {
+    order: 1;
+  }
+  .campaigns h3 {
+    color: var(--glow);
+  }
+  .any .picture {
+    max-inline-size: 17rem;
+  }
+  @media (max-width: 39.99rem) {
+    .any:nth-child(even) .picture {
+      margin-inline-start: auto;
+    }
+  }
+
+  /* 5. A long bench that runs on past the edge of the picture: there is room. */
+  .bench {
+    margin-block-start: 0.6rem;
+  }
+  .dikka {
+    --out: calc(max(var(--edge), (100vw - var(--wide)) / 2) + 1.5rem);
+    position: relative;
+    margin-inline-end: calc(var(--out) * -1);
+    padding-block-end: 6.4rem;
+    /* legs */
+    background:
+      linear-gradient(90deg, var(--wood-d) 38%, var(--wood) 38%) calc(var(--leg) * 1%) 100% / 1.1rem 6rem no-repeat,
+      linear-gradient(90deg, var(--wood-d) 38%, var(--wood) 38%) 50% 100% / 1.1rem 6rem no-repeat;
+    --leg: 96;
+  }
+  :lang(en) .dikka {
+    --leg: 4;
+  }
+  .back {
+    position: relative;
+    padding: 1.1rem 1.3rem 2.9rem;
+    padding-inline-end: calc(var(--out) + 1rem);
+    border-block: 5px solid var(--wood-d);
+    background:
+      linear-gradient(var(--wood-d) 0 0) 0 calc(100% - 1.5rem) / 100% 5px no-repeat,
+      var(--wood);
+    color: var(--deep);
+  }
+  /* The end post, taller than the back. */
+  .back::before {
+    content: '';
+    position: absolute;
+    inset-block: -1.1rem -4px;
+    inset-inline-start: -0.45rem;
+    inline-size: 0.95rem;
+    border-radius: 0.4rem 0.4rem 0 0;
+    background: linear-gradient(90deg, var(--red-d) 38%, var(--red) 38%);
+  }
+  .back .plate {
+    position: relative;
+    z-index: 1;
+    margin-block-start: 1.1rem;
+  }
+  .plank {
+    position: relative;
+    margin-inline-start: -0.9rem;
+    block-size: 2.1rem;
+    background: linear-gradient(#ffe0a3 0 0.75rem, var(--wood) 0.75rem 1.6rem, var(--wood-d) 1.6rem);
+    box-shadow: 0 0.7rem 0 -0.1rem var(--deep-d);
+  }
+  .tray {
+    position: absolute;
+    inset-block-end: calc(100% - 0.35rem);
+    inset-inline-end: calc(var(--out) + 0.8rem);
+    inline-size: 8rem;
+    block-size: auto;
+    overflow: visible;
+  }
+  .alone {
+    margin-block-start: 3rem;
+  }
+
+  @media (min-width: 40rem) {
+    .training {
+      --chair: 8.4rem;
+    }
+    .seats {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 3.4rem clamp(2rem, 4.4vw, 5rem);
+    }
+    /* Each place asks for the width its furniture needs; rows fill up by themselves. */
+    .seat {
+      flex: 1 1 18rem;
+    }
+    .training {
+      flex: 1.25 1 25rem;
+    }
+    .business-support {
+      flex: 1.15 1 23rem;
+    }
+    .campaigns {
+      flex: 1.1 1 24rem;
+    }
+    .bench {
+      flex: 1.9 1 38rem;
+    }
+    .research {
+      display: block;
+    }
+    .research .picture {
+      max-inline-size: 17rem;
+    }
+    .research .words {
+      margin-block-start: 0.7rem;
+    }
+  }
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    h2,
+    :lang(en) h2 {
+      max-inline-size: calc(100% - 6rem);
+      font-size: 11vw;
+    }
+    .campaigns .picture {
+      max-inline-size: 21rem;
+      justify-self: end;
+    }
+    .sketch {
+      inset-block-start: 1.4rem;
+      inset-inline-end: 3rem;
+      inline-size: 7rem;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .ledge {
+      block-size: 2.4rem;
+    }
+    .top {
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.2fr);
+      column-gap: 6vw;
+      align-items: end;
+      max-inline-size: calc(var(--wide) + 8rem);
+      margin-inline: auto;
+      padding-block-start: clamp(9rem, 13vw, 13rem);
+    }
+    .call {
+      padding-block-end: 4rem;
+    }
+    h2,
+    :lang(en) h2 {
+      max-inline-size: none;
+      font-size: min(8.6vw, 8.6rem);
+    }
+    :lang(en) h2 {
+      font-size: min(7vw, 7rem);
+    }
+    .counter {
+      margin: 0;
+    }
+    .pendant {
+      inset-inline: 40.5% auto;
+      inline-size: clamp(4.6rem, 6vw, 6.4rem);
+    }
+    .training .words {
+      min-block-size: 17.6rem;
+    }
+    /* Wide enough to talk along the bench, not down it. */
+    .back {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 2.4rem;
+      padding-block: 1.2rem 2.8rem;
+    }
+    .back .plate {
+      margin: 0;
+    }
+    .campaigns {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    }
+    .floor {
+      padding-block: 4.5rem 5rem;
+    }
+    .seats {
+      max-inline-size: var(--wide);
+      margin-inline: auto;
+    }
+    h3 {
+      font-size: clamp(3rem, 4.4vw, 4.2rem);
+    }
+    :lang(en) h3 {
+      font-size: clamp(2.5rem, 3.4vw, 3.4rem);
+    }
+    .words p {
+      font-size: 1.25rem;
+    }
+    .sketch {
+      inset-block: auto 1rem;
+      inset-inline-end: 3.4rem;
+      inline-size: 9rem;
+      stroke-width: 3;
+    }
+  }
+</style>

@@ -1,0 +1,39 @@
+---
+import Gate from '~/components/back-a-project/Gate.astro';
+import Lane from '~/components/back-a-project/Lane.astro';
+import Notice from '~/components/back-a-project/Notice.astro';
+import ProjectLane from '~/components/back-a-project/ProjectLane.astro';
+import Ready from '~/components/back-a-project/Ready.astro';
+import TwoDoors from '~/components/back-a-project/TwoDoors.astro';
+import { marketShape } from '~/components/back-a-project/shape';
+import { localePaths, type Locale } from '~/i18n';
+import Base from '~/layouts/Base.astro';
+import { getPage, getProjects } from '~/lib/content';
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const [copy, projects] = await Promise.all([getPage('back-a-project', locale, marketShape), getProjects(locale)]);
+const live = projects.length > 0;
+---
+
+<Base locale={locale} title={copy.seo.title} description={copy.seo.description} sky="#0c4f55" dark>
+  <section class="market">
+    <Gate copy={copy} live={live} />
+    {live ? <ProjectLane items={projects} copy={copy} /> : <Lane copy={copy} />}
+  </section>
+  <Ready copy={copy.how} />
+  <Notice copy={copy.money} />
+  <TwoDoors copy={copy} locale={locale} />
+</Base>
+
+<style>
+  .market {
+    position: relative;
+    overflow: clip;
+    background: var(--teal);
+    color: var(--white);
+  }
+</style>

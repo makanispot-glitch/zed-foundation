@@ -1,0 +1,38 @@
+---
+import Doors from '~/components/home/Doors.astro';
+import Hero from '~/components/home/Hero.astro';
+import Involved from '~/components/home/Involved.astro';
+import Journey from '~/components/home/Journey.astro';
+import Programmes from '~/components/home/Programmes.astro';
+import Publications from '~/components/home/Publications.astro';
+import Trust from '~/components/home/Trust.astro';
+import Work from '~/components/home/Work.astro';
+import { localePaths, path, type Locale } from '~/i18n';
+import Base from '~/layouts/Base.astro';
+import { getHome, getNews, getOpportunities, getProgrammes, getPublications } from '~/lib/content';
+import { organisation } from '~/lib/content/organisation';
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const [home, programmes, publications, news, roles] = await Promise.all([
+  getHome(locale),
+  getProgrammes(locale),
+  getPublications(locale),
+  getNews(locale),
+  getOpportunities(locale),
+]);
+---
+
+<Base locale={locale} title={home.seo.title} description={home.seo.description} jsonLd={organisation(locale, new URL(path(locale), Astro.site))}>
+  <Hero copy={home.hero} locale={locale} news={news.slice(0, 6)} />
+  <Doors copy={home.doors} locale={locale} />
+  <Work copy={home.work} locale={locale} />
+  <Journey copy={home.journey} locale={locale} />
+  <Programmes copy={home.programmes} items={programmes} locale={locale} />
+  <Publications copy={home.publications} items={publications.slice(0, 3)} news={news.slice(0, 2)} locale={locale} />
+  <Trust copy={home.trust} locale={locale} />
+  <Involved copy={home.involved} roles={roles} locale={locale} />
+</Base>

@@ -1,0 +1,33 @@
+---
+import OpenBook from '~/components/publications/OpenBook.astro';
+import SameShelf from '~/components/publications/SameShelf.astro';
+import { publicationsShape } from '~/components/publications/shape';
+import OutLinks from '~/components/site/OutLinks.astro';
+import { locales, type Locale } from '~/i18n';
+import Base from '~/layouts/Base.astro';
+import { getBody, getPage, getPublications, type Item } from '~/lib/content';
+
+export async function getStaticPaths() {
+  const lists = await Promise.all(locales.map(async (locale) => ({ locale, items: await getPublications(locale) })));
+  return lists.flatMap(({ locale, items }) =>
+    items.map((item) => {
+      // The same kind first, then the rest of the shop.
+      const others = items.filter((p) => p !== item).sort((a, b) => Number(b.category === item.category) - Number(a.category === item.category));
+      return { params: { locale, slug: item.slug }, props: { locale, item, others: others.slice(0, 4) } };
+    }),
+  );
+}
+interface Props {
+  locale: Locale;
+  item: Item<'publications'>;
+  others: Item<'publications'>[];
+}
+const { locale, item, others } = Astro.props;
+const copy = await getPage('publications', locale, publicationsShape);
+const { Content } = await getBody('publications', item.id);
+---
+
+<Base locale={locale} title={item.seo?.title ?? item.title} description={item.seo?.description ?? item.summary} sky="#f3b155">
+  <OpenBook copy={copy} locale={locale} item={item}><Content /><OutLinks links={item.links} locale={locale} /></OpenBook>
+  {others.length > 0 && <SameShelf copy={copy} locale={locale} items={others} />}
+</Base>

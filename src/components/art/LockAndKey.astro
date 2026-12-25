@@ -1,0 +1,35 @@
+---
+/** A brass lock plate with a key in it, seen from the front. `[data-key]` turns; it is drawn turned, so the bolt is open. */
+import { ink, type Ink } from './palette';
+interface Props {
+  metal: Ink;
+  class?: string | undefined;
+}
+const { metal, class: className } = Astro.props;
+const [lit, dark] = ink[metal];
+---
+
+<svg class={className} viewBox="0 0 150 210" aria-hidden="true" focusable="false">
+  <path fill="#5f1509" d="M12 24h100q12 0 12 12v148q0 12-12 12H12q-12 0-12-12V36q0-12 12-12z"></path>
+  <path fill={ink.yellow[1]} d="M22 10h100q12 0 12 12v148q0 12-12 12H22q-12 0-12-12V22q0-12 12-12z"></path>
+  <path fill={ink.yellow[0]} d="M40 10h82q12 0 12 12v148q0 12-12 12H40q-12 0-12-12V22q0-12 12-12z"></path>
+  <g fill="#8f2210"><circle cx="46" cy="28" r="5"></circle><circle cx="116" cy="28" r="5"></circle><circle cx="46" cy="164" r="5"></circle><circle cx="116" cy="164" r="5"></circle></g>
+  <circle cx="80" cy="92" r="34" fill={ink.yellow[1]}></circle>
+  <path fill="#041719" d="M80 72a16 16 0 0 1 9 29l7 27H64l7-27a16 16 0 0 1 9-29z"></path>
+  <g data-key>
+    <rect x="70" y="82" width="20" height="20" rx="4" fill={dark}></rect>
+    <circle cx="80" cy="92" r="9" fill={lit}></circle>
+    <path fill={dark} d="M80 82h22v20H80z"></path><path fill={lit} d="M80 82h22v10H80z"></path>
+    <circle cx="124" cy="92" r="18" fill="none" stroke={dark} stroke-width="13"></circle>
+    <path fill="none" stroke={lit} stroke-width="13" d="M107 86a18 18 0 0 1 35 6"></path>
+  </g>
+</svg>
+
+<style>
+  svg {
+    overflow: visible;
+  }
+  [data-key] {
+    transform-origin: 80px 92px;
+  }
+</style>

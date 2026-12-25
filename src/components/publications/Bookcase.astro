@@ -1,0 +1,323 @@
+---
+/** The bookshop: a wall-high bookcase, and a ladder on wheels whose rungs lead to the shelves of one kind. */
+import CatOnCrate from '~/components/art/CatOnCrate.astro';
+import Pager from '~/components/site/Pager.astro';
+import { path, useUi, type Locale } from '~/i18n';
+import { publicationsPath, type PublicationsPage } from '~/lib/content';
+import BookRow from './BookRow.astro';
+import type { PublicationsCopy } from './shape';
+
+interface Props {
+  copy: PublicationsCopy;
+  locale: Locale;
+  view: PublicationsPage;
+}
+const { copy, locale, view } = Astro.props;
+const { items, page, pages, total, kind, kinds } = view;
+const t = useUi(locale);
+const front = page === 1;
+/** What this shelf is: the sentence on the first page, the kind and the number on the others. */
+const about = [kind && t.categories[kind], pages > 1 && (kind || !front) && `${t.pager.page} ${page} ${t.pager.of} ${pages}`].filter(Boolean).join(locale === 'ar' ? '، ' : ', ');
+---
+
+<section class="shop" aria-labelledby="publications-title">
+  <div class="top">
+    <h1 id="publications-title">{copy.title}</h1>
+    <p>{about || copy.lead}</p>
+  </div>
+
+  <div class:list={['room', { filtered: kinds.length > 1 }]}>
+    {kinds.length > 1 && (
+      <div class="ladder">
+        <nav aria-labelledby="ladder-title">
+          <p class="legend" id="ladder-title">{copy.filter}</p>
+          <ul class="rungs">
+            {[undefined, ...kinds].map((k) => (
+              <li>
+                <a class="rung" href={path(locale, publicationsPath(1, k))} aria-current={k === kind ? (front ? 'page' : 'true') : undefined}>{k ? t.categories[k] : copy.all}</a>
+              </li>
+            ))}
+          </ul>
+          <p class="count">{copy.count}: {total}</p>
+        </nav>
+      </div>
+    )}
+    <div class="case">
+      <i class="crown" aria-hidden="true"></i>
+      <div class="shelves">
+        {items.length > 0 ? <BookRow items={items} locale={locale} lead={front} /> : <p class="none">{copy.none}</p>}
+      </div>
+      <i class="drawers" aria-hidden="true"></i>
+    </div>
+    <div class="pages"><Pager locale={locale} page={page} pages={pages} list="publications" to={(n) => path(locale, publicationsPath(n, kind))} /></div>
+  </div>
+  <div class="floor" aria-hidden="true"><CatOnCrate class="cat" /></div>
+</section>
+
+<style>
+  .shop {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background: var(--red);
+    color: var(--white);
+  }
+  .top {
+    padding: calc(var(--head) + 0.2rem) var(--edge) 1rem;
+  }
+  h1 {
+    color: var(--yellow);
+    font-size: clamp(4.2rem, 23vw, 8rem);
+    line-height: 1.12;
+    text-shadow:
+      -0.022em 0.022em 0 var(--red-d),
+      -0.044em 0.044em 0 var(--red-d);
+  }
+  h1:lang(en) {
+    font-size: clamp(3.1rem, 17vw, 7rem);
+    line-height: 1.05;
+  }
+  .top p {
+    max-inline-size: 27rem;
+    margin-block-start: 0.2rem;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.12);
+  }
+
+  /* A ladder on its side: two rails, and the rungs are the choices. */
+  .ladder {
+    position: relative;
+    padding-inline: var(--edge);
+  }
+  .legend {
+    float: inline-start;
+    margin-inline-end: 0.7rem;
+    font: 400 1.375rem/2.8rem var(--font-sign);
+  }
+  .rungs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem 0.45rem;
+  }
+  .rung {
+    --face: var(--wood);
+    --side: var(--wood-d);
+    display: grid;
+    place-items: center;
+    min-block-size: 2.75rem;
+    min-inline-size: 2.9rem;
+    padding: 0.1rem 0.65rem 0.25rem;
+    border-radius: 0.2rem;
+    background: var(--face);
+    box-shadow: 0 5px 0 var(--side);
+    color: var(--deep);
+    font-weight: 800;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: none;
+    transition: transform var(--d1), box-shadow var(--d1);
+  }
+  .rung:hover {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 var(--side);
+  }
+  /* The rung you stand on is worn down to the paint, and gives a little. */
+  .rung[aria-current] {
+    --face: var(--white);
+    --side: var(--mint-x);
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 var(--side), inset 0 -0.35rem 0 var(--orange);
+  }
+  .rung:focus-visible {
+    outline: 3px solid var(--deep);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 8px var(--white);
+  }
+  .count {
+    margin-block: 0.75rem 0.9rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .case {
+    position: relative;
+    margin-inline: calc(var(--edge) * 0.5);
+    /* Uprights. */
+    border-inline: 0.8rem solid var(--wood);
+    border-left-color: var(--wood-d);
+  }
+  .crown {
+    display: block;
+    position: relative;
+    z-index: 2;
+    block-size: 1.9rem;
+    margin-inline: -1.3rem;
+    background: linear-gradient(var(--glow) 0 0.4rem, var(--wood) 0.4rem 1.25rem, var(--wood-d) 1.25rem 1.6rem, var(--deep-d) 1.6rem);
+    clip-path: polygon(0 0, 100% 0, calc(100% - 0.5rem) 100%, 0.5rem 100%);
+  }
+  .none {
+    padding: 3.4rem 1.4rem;
+    background: var(--deep);
+    font: 400 1.75rem/1.35 var(--font-sign);
+    text-align: center;
+  }
+  /* A row of drawers down to the floor. */
+  .drawers {
+    --n: 3;
+    display: block;
+    block-size: 5.4rem;
+    background:
+      radial-gradient(circle at 50% 46%, var(--deep) 0 0.42rem, transparent 0.46rem) 0 0 / calc(100% / var(--n)) 100%,
+      linear-gradient(90deg, var(--wood-d) 0 4px, transparent 4px) 0 0 / calc(100% / var(--n)) 100%,
+      linear-gradient(var(--glow) 0 0.4rem, var(--wood) 0.4rem calc(100% - 0.8rem), var(--wood-d) 0);
+  }
+  /* The house numbers, on the wall under the case. */
+  .pages {
+    --wall: var(--red-d);
+  }
+  .pages:has(nav) {
+    /* The cat sits up to here on a phone. */
+    padding: 2rem var(--edge) 6.8rem;
+  }
+  .floor {
+    position: relative;
+    block-size: 5.6rem;
+    margin-block-start: -0.8rem;
+    background:
+      repeating-linear-gradient(to left, var(--white) 0 3.2rem, var(--teal) 3.2rem 6.4rem) 0 100% / 100% 0.9rem no-repeat,
+      linear-gradient(var(--red-d) 0 0.6rem, transparent 0.6rem),
+      repeating-linear-gradient(90deg, var(--mint-x) 0 3px, transparent 3px 5rem),
+      var(--mint-d);
+  }
+  .floor :global(.cat) {
+    position: absolute;
+    inset-inline-end: 1.4rem;
+    inset-block-end: 2.2rem;
+    inline-size: 7.4rem;
+    block-size: auto;
+  }
+
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .case {
+      margin-inline: var(--edge);
+    }
+  }
+  @media (min-width: 60rem) {
+    .shop {
+      --side-space: max(var(--edge), (100vw - 96rem) / 2);
+    }
+    .top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 3rem;
+      padding: calc(var(--head) - 0.4rem) var(--side-space) 1.1rem;
+    }
+    h1 {
+      font-size: clamp(7rem, 11.6vw, 11.5rem);
+      line-height: 1.08;
+    }
+    h1:lang(en) {
+      font-size: clamp(5.4rem, 8.6vw, 9rem);
+    }
+    .top p {
+      max-inline-size: 25rem;
+      margin-block-end: 1.5rem;
+      font-size: var(--t-lead);
+    }
+    .room {
+      padding-inline: var(--side-space);
+    }
+    .filtered {
+      display: grid;
+      grid-template-columns: 14.5rem minmax(0, 1fr);
+      column-gap: 1.6rem;
+    }
+    .pages {
+      grid-column: -2 / -1;
+    }
+    .pages:has(nav) {
+      /* The cat sits up to here until there is room for it beside the signs. */
+      padding-block-end: 9rem;
+    }
+    .case {
+      margin: 0;
+      border-inline-width: 1.2rem;
+    }
+    .crown {
+      block-size: 2.5rem;
+      margin-inline: -2rem;
+      background: linear-gradient(var(--glow) 0 0.5rem, var(--wood) 0.5rem 1.7rem, var(--wood-d) 1.7rem 2.1rem, var(--deep-d) 2.1rem);
+    }
+
+    /* Standing up now, on wheels, from above the crown down to the floor. */
+    .ladder {
+      margin-block-start: -0.9rem;
+      padding: 0 1.4rem;
+      background:
+        linear-gradient(90deg, var(--red-d) 0 0.3rem, var(--teal-d) 0.3rem 0.6rem, var(--teal) 0.6rem 1.15rem, transparent 1.15rem) 0 0 / 100% 100% no-repeat,
+        linear-gradient(90deg, var(--red-d) 0 0.3rem, var(--teal-d) 0.3rem 0.6rem, var(--teal) 0.6rem) 100% 0 / 1.15rem 100% no-repeat,
+        repeating-linear-gradient(transparent 0 3.6rem, var(--teal) 3.6rem 4.05rem, var(--teal-d) 4.05rem 4.3rem);
+    }
+    .ladder::after {
+      content: '';
+      position: absolute;
+      z-index: 1;
+      inset: auto -0.35rem -1.2rem;
+      block-size: 1.9rem;
+      background:
+        radial-gradient(circle at 50% 50%, var(--yellow) 0 0.28rem, var(--deep) 0.32rem 0.92rem, transparent 0.96rem) 0 0 / 1.9rem 1.9rem no-repeat,
+        radial-gradient(circle at 50% 50%, var(--yellow) 0 0.28rem, var(--deep) 0.32rem 0.92rem, transparent 0.96rem) 100% 0 / 1.9rem 1.9rem no-repeat;
+    }
+    .ladder nav {
+      position: sticky;
+      inset-block-start: 5.5rem;
+      padding-block-start: 1.3rem;
+    }
+    .legend {
+      float: none;
+      margin: 0;
+      padding: 1rem 0 0.5rem;
+      background: var(--red);
+      font-size: 2rem;
+      line-height: 1.3;
+      text-align: center;
+    }
+    .rungs {
+      display: grid;
+      gap: 1.15rem;
+      margin-inline: -0.75rem;
+      padding-block: 0.2rem 0.6rem;
+      background: linear-gradient(var(--red), var(--red)) 50% 0 / calc(100% - 3.1rem) 100% no-repeat;
+    }
+    .rung {
+      min-block-size: 3.1rem;
+      font-size: 1.125rem;
+    }
+    .count {
+      margin: 0;
+      padding: 0.7rem 0.4rem 0.8rem;
+      background: var(--red);
+      text-align: center;
+    }
+    .drawers {
+      --n: 6;
+      block-size: 7rem;
+    }
+    .floor {
+      block-size: 7rem;
+      margin-block-start: -1rem;
+    }
+    .floor :global(.cat) {
+      inset-inline-end: calc(var(--side-space) + 3rem);
+      inline-size: 11rem;
+      inset-block-end: 2.6rem;
+    }
+  }
+  @media (min-width: 86rem) {
+    .pages:has(nav) {
+      padding-block-end: 4rem;
+    }
+  }
+</style>

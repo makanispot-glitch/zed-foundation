@@ -1,0 +1,222 @@
+---
+/**
+ * The news stand of the street. The masthead hangs from the rail, the kinds stand in the rack,
+ * and every story is a sheet of paper on the lines below: one or nine of them, never with a hole.
+ */
+import NewsBundle from '~/components/art/NewsBundle.astro';
+import Stock from '~/components/art/Stock.astro';
+import Pager from '~/components/site/Pager.astro';
+import { path, useUi, type Locale } from '~/i18n';
+import { newsPath, type NewsPage } from '~/lib/content';
+import KindRack from './KindRack.astro';
+import NewsCard from './NewsCard.astro';
+import { places } from './layout';
+import type { NewsCopy } from './shape';
+
+interface Props {
+  copy: NewsCopy;
+  locale: Locale;
+  view: NewsPage;
+}
+const { copy, locale, view } = Astro.props;
+const { items, page, pages, kind, kinds } = view;
+const t = useUi(locale);
+const front = page === 1;
+const spots = places(items.length, front);
+/** What this sheet of the paper is: the sentence on the first page, the kind and the number on the others. */
+const about = [kind && t.kinds[kind], pages > 1 && (kind || !front) && `${t.pager.page} ${page} ${t.pager.of} ${pages}`].filter(Boolean).join(locale === 'ar' ? '، ' : ', ');
+---
+
+<section class="stand" data-stand aria-labelledby="news-title">
+  <i class="rail" aria-hidden="true"></i>
+  <div class="wall">
+    <div class:list={['mast', { small: about }]}>
+      <i class="peg a" aria-hidden="true"></i><i class="peg b" aria-hidden="true"></i>
+      <div class="sheet">
+        <h1 id="news-title">{copy.title}</h1>
+        <p>{about || copy.lead}</p>
+      </div>
+    </div>
+    {kinds.length > 1 && <KindRack copy={copy} locale={locale} kinds={kinds} kind={kind} here={front} />}
+    <ul class="lines">
+      {items.map((n, i) => {
+        const place = spots[i];
+        return place && <NewsCard item={n} locale={locale} place={place} lead={front && i === 0} />;
+      })}
+    </ul>
+    <Pager locale={locale} page={page} pages={pages} list="news" to={(n) => path(locale, newsPath(n, kind))} />
+  </div>
+  <div class="floor" aria-hidden="true">
+    <svg viewBox="0 0 330 150" focusable="false">
+      <NewsBundle x={92} y={142} rows={7} pop={['#17707a', '#0c4f55']} />
+      <Stock kind="stool" x={206} y={145} />
+    </svg>
+  </div>
+</section>
+
+<script>
+  import './stand';
+</script>
+
+<style>
+  .stand {
+    --gap: 1.2rem;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-block-start: calc(var(--head) + 0.4rem);
+    background:
+      linear-gradient(transparent calc(100% - 7rem), var(--teal) 0),
+      repeating-linear-gradient(90deg, transparent 0 calc(5rem - 3px), var(--teal) calc(5rem - 3px) 5rem),
+      var(--teal-l);
+  }
+  /* The steel bar the masthead hangs from. */
+  .rail {
+    display: block;
+    block-size: 0.7rem;
+    background: linear-gradient(var(--white-d) 0 0.25rem, var(--deep) 0.25rem);
+  }
+  .wall {
+    display: grid;
+    gap: 1.6rem;
+    max-inline-size: 82rem;
+    margin-inline: calc(var(--edge) * 0.6);
+    padding-block-end: 2.4rem;
+  }
+  .mast {
+    position: relative;
+    margin-block-start: -0.2rem;
+    filter: drop-shadow(-0.5rem 0.55rem 0 var(--teal-d));
+  }
+  .sheet {
+    display: grid;
+    justify-items: center;
+    padding: 1.7rem 1rem 0;
+    background:
+      linear-gradient(var(--deep), var(--deep)) 50% calc(100% - 1.5rem) / calc(100% - 2rem) 0.22rem no-repeat,
+      linear-gradient(var(--deep), var(--deep)) 50% calc(100% - 1.15rem) / calc(100% - 2rem) 0.08rem no-repeat,
+      var(--white);
+    padding-block-end: 2.2rem;
+    text-align: center;
+  }
+  /* Cut by the machine, with teeth. */
+  .mast::after {
+    content: '';
+    position: absolute;
+    inset: calc(100% - 1px) 0 auto;
+    block-size: 0.55rem;
+    background: conic-gradient(from 135deg at 50% 0, var(--white) 0 90deg, transparent 0) 50% 0 / 1.1rem 0.55rem;
+  }
+  .peg {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: -1.1rem;
+    left: 10%;
+    inline-size: 1.1rem;
+    block-size: 2.6rem;
+    background: linear-gradient(90deg, var(--wood-d) 0 40%, #fbe0a8 40%);
+    border-radius: 0.15rem;
+  }
+  .peg.b {
+    left: auto;
+    right: 10%;
+  }
+  h1 {
+    font-size: clamp(3rem, 16.4vw, 9rem);
+    line-height: 1.14;
+  }
+  h1:lang(en) {
+    font-size: clamp(2rem, 10vw, 6.4rem);
+    line-height: 1.06;
+  }
+  .small h1 {
+    font-size: clamp(2.4rem, 11vw, 4.4rem);
+  }
+  .small h1:lang(en) {
+    font-size: clamp(1.8rem, 8vw, 3.6rem);
+  }
+  .sheet p {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+  .lines {
+    display: grid;
+    gap: 2rem var(--gap);
+    margin-block: 0.2rem 1rem;
+  }
+  .floor {
+    position: relative;
+    block-size: 4.6rem;
+    background:
+      repeating-linear-gradient(to left, var(--white) 0 3.2rem, var(--teal-d) 3.2rem 6.4rem) 0 100% / 100% 0.9rem no-repeat,
+      linear-gradient(var(--mint-x) 0 0.4rem, var(--mint-d) 0.4rem);
+  }
+  .floor svg {
+    position: absolute;
+    inset-inline-end: 1rem;
+    inset-block-end: 2rem;
+    inline-size: 9rem;
+    block-size: auto;
+    overflow: visible;
+  }
+
+  @media (min-width: 40rem) {
+    .stand {
+      --gap: 1.6rem;
+    }
+    .wall {
+      margin-inline: var(--edge);
+      gap: 2rem;
+      padding-block-end: 3.4rem;
+    }
+    .lines {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      row-gap: 2.4rem;
+    }
+    .floor svg {
+      inline-size: 12rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .stand {
+      --gap: 2rem;
+    }
+    .wall {
+      margin-inline: max(var(--edge), (100vw - 82rem) / 2);
+      gap: 1.8rem;
+    }
+    .sheet {
+      grid-template-columns: minmax(0, max-content) minmax(12rem, 1fr);
+      align-items: end;
+      justify-items: start;
+      column-gap: 2.4rem;
+      padding: 1.9rem 2.4rem 2.2rem;
+      text-align: start;
+    }
+    h1:lang(en) {
+      font-size: clamp(3.6rem, 6.2vw, 6.4rem);
+    }
+    .sheet p {
+      margin-inline-start: auto;
+      padding-block-end: 1.1rem;
+      font-size: 1.375rem;
+    }
+    .small .sheet p {
+      padding-block-end: 0.5rem;
+    }
+    .lines {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      row-gap: 2.6rem;
+      margin-block-end: 1.4rem;
+    }
+    .floor {
+      block-size: 6.4rem;
+    }
+    .floor svg {
+      inset-inline-end: max(var(--edge), 50vw - 41rem);
+      inset-block-end: 2.8rem;
+      inline-size: 15rem;
+    }
+  }
+</style>

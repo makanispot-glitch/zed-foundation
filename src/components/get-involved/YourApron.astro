@@ -1,0 +1,394 @@
+---
+/**
+ * An apron waiting for a name. The tape on its bib is a real field, so it works without a script;
+ * what is written there stays on the page. The three things you gain are patches sewn on the skirt.
+ */
+import CafeThing from '~/components/art/CafeThing.astro';
+import Stock from '~/components/art/Stock.astro';
+import { useUi, type Locale } from '~/i18n';
+import { site } from '~/lib/content';
+import type { JoinCopy } from './shape';
+
+interface Props {
+  copy: JoinCopy['volunteer'];
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+const note = useUi(locale).formNote;
+---
+
+<section class="yours" data-yours aria-labelledby="gains-title">
+  <div class="tiles" aria-hidden="true"></div>
+  <svg class="pegs" viewBox="0 0 520 250" aria-hidden="true" focusable="false">
+    <!-- The next pegs on the wall: a bag, a cap, and one that is still free. -->
+    <path fill="none" stroke="#c9792b" stroke-width="9" d="M62 92Q60 26 92 14"></path>
+    <path fill="none" stroke="#f3b155" stroke-width="9" d="M126 92Q124 26 92 14"></path>
+    <path fill="#c9792b" d="M34 88h120l10 140q0 8-8 8H32q-8 0-8-8z"></path>
+    <path fill="#f3b155" d="M50 88h104l10 140q0 8-8 8H46q-8 0-8-8z"></path>
+    <path fill="#c8371f" d="M72 196a30 30 0 0 1 60 0z"></path><path fill="#8f2210" d="M66 200h72v7H66z"></path>
+    <path fill="#8f2210" d="M224 74q2-52 52-54 50 2 54 54z"></path>
+    <path fill="#c8371f" d="M240 74q2-52 40-54 46 2 50 54z"></path>
+    <path fill="#8f2210" d="M208 70q60-20 126 2 8 6 0 12-60-10-122 6-12 0-12-8z"></path>
+    <path fill="#fff" d="M264 58a18 18 0 0 1 36 0z"></path>
+    <g><circle cx="92" cy="14" r="12" fill="#8f2210"></circle><circle cx="95" cy="11" r="7" fill="#e2563d"></circle></g>
+    <g><circle cx="276" cy="14" r="12" fill="#8f2210"></circle><circle cx="279" cy="11" r="7" fill="#e2563d"></circle></g>
+    <g><circle cx="460" cy="14" r="12" fill="#8f2210"></circle><circle cx="463" cy="11" r="7" fill="#e2563d"></circle></g>
+  </svg>
+  <div class="room">
+    <div class="apron" data-apron>
+      <svg class="strap" viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path fill="none" stroke="#e79d16" stroke-width="13" d="M104 124Q108 34 200 8"></path>
+        <path fill="none" stroke="#ffc533" stroke-width="13" d="M296 124Q292 34 200 8"></path>
+      </svg>
+      <div class="bib">
+        <svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path fill="#083b40" d="M84 0H316Q320 170 400 300H0Q80 170 84 0z"></path>
+          <path fill="#0c4f55" d="M100 0H316Q320 170 400 300H20Q94 170 100 0z"></path>
+          <path fill="none" stroke="#7fb3a4" stroke-width="3" stroke-dasharray="9 7" vector-effect="non-scaling-stroke" d="M110 12H308"></path>
+        </svg>
+        <label for="apron-name">{copy.nameLabel}</label>
+        <input id="apron-name" type="text" maxlength="16" autocomplete="given-name" spellcheck="false" aria-describedby="apron-note" data-name />
+        <p id="apron-note" class="small">{copy.nameNote}</p>
+      </div>
+      <div class="band" aria-hidden="true"><i class="tie a"></i><i class="tie b"></i></div>
+      <div class="skirt">
+        <h3 id="gains-title">{copy.gainsTitle}</h3>
+        <ul>
+          {copy.gains.map((g) => (
+            <li><span>{g}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+
+    <div class="go">
+      <a class="plate" href={site.forms.volunteer} target="_blank" rel="noopener" aria-describedby="join-note">{copy.action}</a>
+      <p class="note" id="join-note">{note[0]} <span class="ltr">{note[1]}</span> {note[2]}</p>
+      <p class="slip">{copy.research}</p>
+      <svg class="stuff" viewBox="0 0 330 230" aria-hidden="true" focusable="false">
+        <path fill="#7fb3a4" d="M24 218h96l-10 8H8zM150 218h160l-10 8H134z"></path>
+        <Stock kind="stool" x={30} y={222} />
+        <CafeThing kind="flyers" x={150} y={222} />
+        <CafeThing kind="reports" x={250} y={222} />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<script>
+  import './yours';
+</script>
+
+<style>
+  .yours {
+    --floor: 3.4rem;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding: 0 var(--edge) calc(var(--floor) + 1.6rem);
+    background: var(--mint);
+    color: var(--deep);
+  }
+  /* A tiled wall to shoulder height, and a rail for the hooks above it. */
+  .tiles {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      linear-gradient(var(--white) 0 0.5rem, var(--mint-d) 0.5rem 0.9rem, transparent 0.9rem) 0 9rem / 100% 100% no-repeat,
+      linear-gradient(transparent calc(100% - var(--floor)), var(--teal) calc(100% - var(--floor)) calc(100% - var(--floor) + 0.6rem), var(--mint-x) calc(100% - var(--floor) + 0.6rem)),
+      repeating-linear-gradient(90deg, transparent 0 calc(5.4rem - 3px), var(--mint-d) calc(5.4rem - 3px) 5.4rem) 0 9.9rem no-repeat,
+      repeating-linear-gradient(transparent 0 calc(5.4rem - 3px), var(--mint-d) calc(5.4rem - 3px) 5.4rem) 0 9.9rem no-repeat;
+  }
+  .room {
+    display: grid;
+    gap: 2.6rem;
+    max-inline-size: 76rem;
+    margin-inline: auto;
+  }
+
+  .apron {
+    position: relative;
+    padding-block-start: 5.6rem;
+    transform-origin: 50% 1rem;
+  }
+  .strap {
+    position: absolute;
+    inset-block-start: 0.6rem;
+    inset-inline: 0;
+    inline-size: 100%;
+    block-size: 5.2rem;
+    overflow: visible;
+  }
+  /* The hook. */
+  .apron::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 0;
+    left: calc(50% - 0.8rem);
+    inline-size: 1.6rem;
+    block-size: 1.6rem;
+    border-radius: 50%;
+    background: radial-gradient(circle at 64% 34%, var(--white) 0 20%, var(--red) 22% 60%, var(--red-d) 62%);
+  }
+  .bib {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    align-content: end;
+    min-block-size: 14.6rem;
+    padding: 1.6rem 0 1.1rem;
+    color: var(--white);
+    text-align: center;
+  }
+  .bib svg {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  label {
+    max-inline-size: 54%;
+    font-weight: 700;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  /* Woven name tape: white cotton, sewn on all round, letters in red thread. */
+  input {
+    --size: clamp(1.9rem, 8vw, 2.9rem);
+    inline-size: 60%;
+    min-block-size: 4rem;
+    margin-block: 0.7rem 0.6rem;
+    padding: 0.1rem 0.9rem;
+    border: 3px dashed var(--red);
+    border-radius: 0.2rem;
+    outline: 0.35rem solid var(--white);
+    background: var(--white);
+    box-shadow: 0 0.75rem 0 -0.1rem var(--deep-d);
+    color: var(--red);
+    caret-color: var(--red);
+    font: 400 calc(var(--size) * var(--fit, 1)) / 1.3 var(--font-sign);
+    text-align: center;
+  }
+  input:hover {
+    background: #fff8e4;
+  }
+  input:focus-visible {
+    outline: 0.35rem solid var(--white);
+    outline-offset: 0;
+    box-shadow: 0 0 0 0.7rem var(--orange);
+  }
+  .small {
+    max-inline-size: 78%;
+    font-size: 1rem;
+    line-height: 1.5;
+    text-wrap: balance;
+  }
+  .band {
+    position: relative;
+    block-size: 1.5rem;
+    background:
+      linear-gradient(var(--yellow) 0 0) 0 50% / 100% 0,
+      linear-gradient(90deg, var(--yellow-d) 0 1.6rem, var(--yellow) 1.6rem);
+  }
+  .tie {
+    display: none;
+  }
+  .skirt {
+    position: relative;
+    padding: 1.2rem 1.1rem 2.6rem;
+    border-radius: 0 0 0.9rem 0.9rem;
+    background: linear-gradient(90deg, var(--teal-d) 0 0.9rem, var(--teal) 0.9rem);
+    box-shadow: 0 0.6rem 0 var(--deep-d), -0.7rem 1.3rem 0 var(--mint-d);
+    color: var(--white);
+  }
+  .skirt::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0.6rem;
+    inset-block-end: 0.8rem;
+    border-block-start: 3px dashed var(--mint-x);
+  }
+  h3 {
+    font-size: clamp(2.2rem, 9.5vw, 3.6rem);
+    text-align: center;
+    line-height: 1.2;
+  }
+  ul {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    align-items: center;
+    row-gap: 0.4rem;
+    margin-block-start: 0.7rem;
+  }
+  li {
+    --paint: var(--orange);
+    --side: var(--orange-d);
+    display: grid;
+    place-items: center;
+    padding: 0.55rem;
+    background: var(--paint);
+    box-shadow: 0 0.35rem 0 var(--deep-d);
+    color: var(--deep);
+    font: 400 1.4rem/1.25 var(--font-sign);
+    text-align: center;
+    text-wrap: balance;
+  }
+  :lang(en) li {
+    font-size: 1.25rem;
+    line-height: 1.08;
+  }
+  li span {
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+    padding: 0.4rem 0.7rem;
+    border: 3px dashed var(--deep);
+    border-radius: inherit;
+  }
+  /* A round one, a school crest and a name tag: nobody sews on three equal patches. */
+  li:nth-child(3n + 1) {
+    grid-column: 1 / span 7;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    rotate: -5deg;
+  }
+  li:nth-child(3n + 2) {
+    --paint: var(--yellow);
+    grid-column: 8 / span 5;
+    aspect-ratio: 0.86;
+    border-radius: 0.5rem 0.5rem 50% 50%;
+    rotate: 4deg;
+  }
+  li:nth-child(3n) {
+    --paint: var(--white);
+    grid-column: 2 / span 10;
+    border-radius: 0.4rem;
+    rotate: -2deg;
+  }
+  li:nth-child(3n) span {
+    border-color: var(--red);
+    padding-block: 0.8rem;
+  }
+
+  .go {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    gap: 1rem;
+  }
+  .go .plate {
+    min-block-size: 4rem;
+    padding-inline: 2rem;
+    font-size: 1.375rem;
+  }
+  .note {
+    max-inline-size: 24rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-wrap: balance;
+  }
+  /* A slip of paper taped to the tiles. */
+  .slip {
+    position: relative;
+    max-inline-size: 23rem;
+    margin-block-start: 1.4rem;
+    padding: 1.7rem 1.4rem 1.3rem;
+    background: var(--white);
+    box-shadow: -0.5rem 0.6rem 0 var(--mint-d);
+    font-size: 1.125rem;
+    font-weight: 600;
+    rotate: -1.5deg;
+  }
+  .slip::before {
+    content: '';
+    position: absolute;
+    inset-block-start: -0.7rem;
+    left: 34%;
+    inline-size: 6.5rem;
+    block-size: 1.5rem;
+    background: var(--orange);
+    rotate: 3deg;
+  }
+  .stuff,
+  .pegs {
+    display: none;
+  }
+
+  @media (min-width: 40rem) {
+    .apron {
+      inline-size: min(100%, 35rem);
+      margin-inline: auto;
+    }
+    .skirt {
+      padding-inline: 2.4rem;
+    }
+    li,
+    :lang(en) li {
+      font-size: 1.75rem;
+    }
+    .tie {
+      position: absolute;
+      inset-block-start: 0.2rem;
+      display: block;
+      inline-size: 0.85rem;
+      block-size: 11rem;
+      background: linear-gradient(90deg, var(--yellow-d) 40%, var(--yellow) 40%);
+      transform-origin: 50% 0;
+    }
+    .tie.a {
+      left: -0.2rem;
+      transform: rotate(13deg);
+    }
+    .tie.b {
+      right: -0.2rem;
+      block-size: 9rem;
+      transform: rotate(-16deg);
+    }
+  }
+  @media (min-width: 60rem) {
+    .yours {
+      --floor: 5rem;
+      padding-block-end: 3rem;
+    }
+    .room {
+      grid-template-columns: minmax(0, 35rem) minmax(0, 1fr);
+      gap: clamp(3rem, 7vw, 7rem);
+      align-items: end;
+    }
+    .apron {
+      margin: 0;
+      margin-block-end: 5rem;
+    }
+    .pegs {
+      position: absolute;
+      inset-block-start: 0.1rem;
+      inset-inline-end: max(var(--edge), calc((100% - 76rem) / 2));
+      display: block;
+      inline-size: clamp(19rem, 30vw, 30rem);
+      block-size: auto;
+      overflow: visible;
+    }
+    .go {
+      align-content: end;
+    }
+    .go .plate {
+      min-block-size: 4.8rem;
+      padding-inline: 2.8rem;
+      font-size: 1.75rem;
+    }
+    .slip {
+      font-size: 1.1875rem;
+    }
+    .stuff {
+      display: block;
+      inline-size: min(100%, 29rem);
+      block-size: auto;
+      margin-block-start: 3rem;
+      overflow: visible;
+    }
+  }
+</style>

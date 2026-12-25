@@ -1,0 +1,105 @@
+---
+/** "الأولى": a hopscotch grid in chalk on the ground of the yard, and the stone that is thrown on it. */
+interface Props {
+  rtl: boolean;
+}
+const { rtl } = Astro.props;
+const W = 900;
+const H = 220;
+/** From the ground plan (u along the grid, v away from us, both in units of the drawing) to the picture. */
+const at = (u: number, v: number) => {
+  const x = rtl ? W - u : u;
+  const k = 0.82 + 0.18 * v;
+  return [W / 2 + (x - W / 2) * k, 14 + 192 * v ** 1.12] as const;
+};
+const C = 122;
+const plan: readonly [number, number, number][] = [
+  // column, near edge from, to
+  [0, 0.27, 0.73],
+  [1, 0, 0.5],
+  [1, 0.5, 1],
+  [2, 0.27, 0.73],
+  [3, 0, 0.5],
+  [3, 0.5, 1],
+  [4, 0.27, 0.73],
+];
+const left = 64;
+const f = (p: readonly [number, number]) => `${p[0].toFixed(1)} ${p[1].toFixed(1)}`;
+const cells = plan.map(([c, a, b], i) => {
+  const u = left + c * C;
+  return {
+    n: i + 1,
+    d: `M${f(at(u, a))}L${f(at(u + C, a))}L${f(at(u + C, b))}L${f(at(u, b))}z`,
+    mid: at(u + C / 2, (a + b) / 2),
+  };
+});
+/** Home: a half circle at the end. */
+const u0 = left + 5 * C;
+const arc = Array.from({ length: 13 }, (_, i) => {
+  const a = (i / 12) * Math.PI;
+  return at(u0 + Math.sin(a) * 150, 0.5 - Math.cos(a) * 0.5);
+});
+cells.push({ n: 8, d: `M${arc.map(f).join('L')}z`, mid: at(u0 + 62, 0.5) });
+const home = cells[7]!.mid;
+---
+
+<svg class="hop" data-hop viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+  {
+    cells.map((c) => (
+      <g data-cell data-x={c.mid[0].toFixed(1)} data-y={c.mid[1].toFixed(1)}>
+        <path class="hit" d={c.d} />
+        <path class="lit" data-lit d={c.d} />
+        <text class="n" transform={`matrix(1 0 0 0.6 ${c.mid[0].toFixed(1)} ${(c.mid[1] + 15).toFixed(1)})`}>{c.n}</text>
+      </g>
+    ))
+  }
+  <path class="chalk" d={cells.map((c) => c.d).join('')}></path>
+  <g data-stone transform={`translate(${home[0].toFixed(1)} ${home[1].toFixed(1)})`}>
+    <ellipse data-shade cx="-4" cy="8" rx="24" ry="8" fill="#041719" opacity="0.45"></ellipse>
+    <g data-rock>
+      <path fill="#8f2210" d="M-22 4l6-18 18-8 20 8 4 14-12 10h-28z"></path>
+      <path fill="#c8371f" d="M-10-6l12-16 20 8 4 12-14 8-16-2z"></path>
+      <path fill="#e2563d" d="M2-22l20 8-10 6-16-2z"></path>
+    </g>
+  </g>
+</svg>
+
+<style>
+  .hop {
+    inline-size: min(100%, 60rem);
+    block-size: auto;
+    margin-inline: auto;
+    overflow: visible;
+    user-select: none;
+  }
+  .hit {
+    fill: transparent;
+  }
+  .lit {
+    fill: var(--yellow);
+    opacity: 0;
+  }
+  [data-cell]:last-of-type .lit,
+  [data-cell]:nth-of-type(8) .lit {
+    opacity: 1;
+  }
+  :global(.js) [data-cell] {
+    cursor: pointer;
+  }
+  .chalk {
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 6;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+  .n {
+    fill: var(--white);
+    font: 400 74px/1 var(--font-sign);
+    text-anchor: middle;
+    pointer-events: none;
+  }
+  [data-cell]:nth-of-type(8) .n {
+    display: none;
+  }
+</style>

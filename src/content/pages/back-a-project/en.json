@@ -1,0 +1,86 @@
+{
+  "seo": {
+    "title": "Back a project",
+    "description": "Zed Market: small businesses whose owners need a hand to open. Soon you’ll be able to choose one and back it."
+  },
+  "title": "Zed Market",
+  "lead": "Behind every door here is someone good at their work who needs a hand to open. Soon you’ll choose a door and help its owner raise it.",
+  "soon": "Coming soon",
+  "soonText": "The market is getting ready. As soon as business owners agree to show their work, you’ll find them here.",
+  "peek": "Look inside",
+  "preview": "These are the kinds of business you’ll find in the market. No real projects are listed yet.",
+  "stalls": {
+    "food": {
+      "title": "Home cooking",
+      "text": "A small kitchen with food worth queuing for.",
+      "inside": "A kitchen with a pot boiling on the stove and boxed meals ready to go out."
+    },
+    "sewing": {
+      "title": "Sewing",
+      "text": "A machine, good cloth and clean finishing.",
+      "inside": "A sewing machine running over red cloth, with a finished galabeya on the wall."
+    },
+    "crafts": {
+      "title": "Handmade",
+      "text": "Wood, clay and things made with patience.",
+      "inside": "A potter’s wheel with a jar just shaped, and a turned-wood screen on the wall."
+    },
+    "services": {
+      "title": "Repairs and services",
+      "text": "A toolbox and skilled hands that get things working again.",
+      "inside": "A workshop where a fan spins again, a radio is lit and the tools hang in place."
+    },
+    "trade": {
+      "title": "Buying and selling",
+      "text": "A small shop that serves its street.",
+      "inside": "A small grocery with full shelves and brass scales on the counter."
+    },
+    "farming": {
+      "title": "Growing",
+      "text": "A rooftop or a patch of land that earns a living.",
+      "inside": "A greenhouse with tomatoes and greens in tubs, and a watering can."
+    }
+  },
+  "needsTitle": "What it needs",
+  "stages": {
+    "open": "Needs backing",
+    "backed": "Backed"
+  },
+  "backAction": "I want to back this project",
+  "how": {
+    "title": "How the market will work",
+    "steps": [
+      {
+        "title": "We get to know the owner",
+        "text": "We meet them and study the idea and their situation."
+      },
+      {
+        "title": "We show the project, with consent",
+        "text": "Their story, their work, and exactly what is missing."
+      },
+      {
+        "title": "You choose and back it",
+        "text": "Pick the project that speaks to you and support it."
+      },
+      {
+        "title": "You watch the door open",
+        "text": "We tell you how far the project has come."
+      }
+    ]
+  },
+  "money": {
+    "title": "Giving through this site isn’t open yet",
+    "text": "We’re preparing a clear, official way to give. Until we announce it here, this site does not accept money."
+  },
+  "owner": {
+    "title": "Do you have a project that needs backing?",
+    "text": "Send us your idea now and we’ll work out the best way to help.",
+    "action": "Submit your project"
+  },
+  "backer": {
+    "title": "Want to be among the first backers?",
+    "text": "Send us an email and we’ll write to you when the market opens.",
+    "action": "Tell me when it opens",
+    "subject": "Tell me when Zed Market opens"
+  }
+}

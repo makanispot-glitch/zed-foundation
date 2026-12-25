@@ -1,0 +1,89 @@
+---
+/**
+ * A printed publication, 3 by 4. Give it a width; everything inside scales with it.
+ * Its front is the first of these that it has: a picture, our own drawing for it, a standard cover.
+ * The title on it is real text. Where a heading beside it says the same, pass aria-hidden="true".
+ * Add the class `ajar` to any ancestor, or set `--open: 0 to 1`, to open the front a little.
+ */
+import type { HTMLAttributes } from 'astro/types';
+import { asset } from '~/i18n';
+import type { Item } from '~/lib/content';
+import FeasibilityCover from './FeasibilityCover.astro';
+import FutureJobsCover from './FutureJobsCover.astro';
+import GenderGapCover from './GenderGapCover.astro';
+import StandardCover from './StandardCover.astro';
+import { standardOf } from './choice';
+
+interface Props extends Omit<HTMLAttributes<'div'>, 'slot' | 'title'> {
+  item: Item<'publications'>;
+}
+const { item, class: className, ...rest } = Astro.props;
+const title = item.shortTitle || item.title;
+const own = {
+  'feasibility-study-guide': FeasibilityCover,
+  'gender-gap-2025': GenderGapCover,
+  'future-of-jobs-2025': FutureJobsCover,
+};
+const Art = item.coverArt || item.coverPaint ? undefined : own[item.slug as keyof typeof own];
+---
+
+<div class:list={['cover', className]} {...rest}>
+  <i class="sheet"></i>
+  <div class="front">{item.cover ? <img src={asset(item.cover.src)} alt="" loading="lazy" decoding="async" /> : Art ? <Art title={title} /> : <StandardCover title={title} locale={item.locale} {...await standardOf(item)} />}<i class="spine"></i></div>
+</div>
+
+<style>
+  .cover {
+    --hinge: 100%;
+    --turn: 1;
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 3 / 4;
+    perspective: 1500px;
+  }
+  /* A book in English is bound on the other side. */
+  :global([dir='ltr']) .cover {
+    --hinge: 0%;
+    --turn: -1;
+  }
+  .sheet,
+  .front {
+    position: absolute;
+    inset: 0;
+    border-radius: 2px;
+  }
+  /* The first page, seen when the cover opens. Lines stand for text. */
+  .sheet {
+    background:
+      repeating-linear-gradient(transparent 0 5cqi, var(--mint-d) 5cqi 7cqi) 50% 16cqi / 74% 64% no-repeat,
+      #fff;
+    box-shadow:
+      0 2px 0 #aed3c5,
+      0 4px 0 #fff,
+      0 6px 0 #7fb3a4;
+  }
+  .front {
+    overflow: hidden;
+    transform-origin: var(--hinge) 50%;
+    transform: rotateY(calc(var(--turn) * var(--open, 0) * 28deg));
+    transition: transform var(--d3) var(--ease-steel);
+  }
+  .front img {
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+  .spine {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: 4.500cqi;
+    background: linear-gradient(to left, rgb(4 23 25 / 0.3) 0 60%, rgb(4 23 25 / 0.12) 60%);
+  }
+  :global([dir='ltr']) .cover .spine {
+    background: linear-gradient(to right, rgb(4 23 25 / 0.3) 0 60%, rgb(4 23 25 / 0.12) 60%);
+  }
+  :global(.ajar) .cover {
+    --open: 1;
+  }
+</style>

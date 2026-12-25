@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="300" viewBox="0 0 200 300">
+  <title>Calculator, seen from above</title>
+  <path fill="#041719" opacity="0.3" d="M6 16h180v284H6z"/>
+  <path fill="#083b40" d="M16 0h176q8 0 8 8v272q0 8-8 8H24q-8 0-8-8z"/>
+  <path fill="#0c4f55" d="M30 0h162q8 0 8 8v264H30z"/>
+  <path fill="#d9f0e6" d="M44 20h142v52H44z"/>
+  <path fill="#aed3c5" d="M44 20h142v10H44z"/>
+  <path fill="#08292c" d="M112 42h12v22h-12zM132 42h12v22h-12zM152 42h12v22h-12zM170 56h8v8h-8z"/>
+  <path fill="#9c2813" d="M44 90h31v35h-31z"/>
+  <path fill="#c8371f" d="M48 90h27v29h-27z"/>
+  <path fill="#9c2813" d="M81 90h31v35h-31z"/>
+  <path fill="#c8371f" d="M85 90h27v29h-27z"/>
+  <path fill="#9c2813" d="M118 90h31v35h-31z"/>
+  <path fill="#c8371f" d="M122 90h27v29h-27z"/>
+  <path fill="#d85c08" d="M155 90h31v35h-31z"/>
+  <path fill="#ff7a1a" d="M159 90h27v29h-27z"/>
+  <path fill="#d3e6df" d="M44 135h31v35h-31z"/>
+  <path fill="#ffffff" d="M48 135h27v29h-27z"/>
+  <path fill="#d3e6df" d="M81 135h31v35h-31z"/>
+  <path fill="#ffffff" d="M85 135h27v29h-27z"/>
+  <path fill="#d3e6df" d="M118 135h31v35h-31z"/>
+  <path fill="#ffffff" d="M122 135h27v29h-27z"/>
+  <path fill="#d85c08" d="M155 135h31v35h-31z"/>
+  <path fill="#ff7a1a" d="M159 135h27v29h-27z"/>
+  <path fill="#d3e6df" d="M44 180h31v35h-31z"/>
+  <path fill="#ffffff" d="M48 180h27v29h-27z"/>
+  <path fill="#d3e6df" d="M81 180h31v35h-31z"/>
+  <path fill="#ffffff" d="M85 180h27v29h-27z"/>
+  <path fill="#d3e6df" d="M118 180h31v35h-31z"/>
+  <path fill="#ffffff" d="M122 180h27v29h-27z"/>
+  <path fill="#d85c08" d="M155 180h31v35h-31z"/>
+  <path fill="#ff7a1a" d="M159 180h27v29h-27z"/>
+  <path fill="#d3e6df" d="M44 225h31v35h-31z"/>
+  <path fill="#ffffff" d="M48 225h27v29h-27z"/>
+  <path fill="#d3e6df" d="M81 225h31v35h-31z"/>
+  <path fill="#ffffff" d="M85 225h27v29h-27z"/>
+  <path fill="#d3e6df" d="M118 225h31v35h-31z"/>
+  <path fill="#ffffff" d="M122 225h27v29h-27z"/>
+  <path fill="#d85c08" d="M155 225h31v35h-31z"/>
+  <path fill="#ff7a1a" d="M159 225h27v29h-27z"/>
+</svg>

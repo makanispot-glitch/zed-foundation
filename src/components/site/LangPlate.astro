@@ -1,0 +1,134 @@
+---
+/**
+ * The language switch: a small enamel plate hanging on a nail, painted on both sides.
+ * The side in front names the language it leads to; the side behind is what the other page shows.
+ */
+import { locales, other, path, swap, useUi, type Locale } from '~/i18n';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const to = other(locale);
+const here = Astro.url.pathname;
+// A page without a language in its address (the 404) leads to the other home page.
+const href = locales.some((l) => here.startsWith(path(l))) ? swap(here, to) : path(to);
+const sides = [
+  { lang: to, word: useUi(locale).switchTo, face: 'front' },
+  { lang: locale, word: useUi(to).switchTo, face: 'behind' },
+] as const;
+---
+
+<a class="lang" href={href} hreflang={to} lang={to} data-lang>
+  <span class="swing">
+    <svg viewBox="0 0 64 16" aria-hidden="true" focusable="false">
+      <path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M10 16 32 4l22 12"></path>
+      <circle cx="32" cy="4" r="4" fill="#c8371f"></circle>
+      <circle cx="33.200" cy="2.800" r="1.300" fill="#fff"></circle>
+    </svg>
+    <span class="turn">
+      {sides.map((s) => <span class:list={['side', s.face, s.lang]} lang={s.lang} aria-hidden={s.face === 'behind' ? 'true' : undefined}>{s.word}</span>)}
+    </span>
+  </span>
+  <span class="visually-hidden">{useUi(locale).switchLabel}</span>
+</a>
+
+<style>
+  .lang {
+    flex: none;
+    display: grid;
+    align-items: center;
+    min-inline-size: 4.4rem;
+    min-block-size: 2.9rem;
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  .lang:focus-visible {
+    border-radius: var(--r);
+  }
+  .swing {
+    display: block;
+    transform-origin: 50% 0.25rem;
+    perspective: 26rem;
+  }
+  svg {
+    inline-size: 4rem;
+    block-size: 1rem;
+    margin-inline: auto;
+  }
+  .turn {
+    display: grid;
+    margin-block-start: -1px;
+    transform-style: preserve-3d;
+    transition: transform 0.34s cubic-bezier(0.45, 0.05, 0.35, 1);
+  }
+  .side {
+    grid-area: 1 / 1;
+    display: grid;
+    place-items: center;
+    block-size: 1.9rem;
+    padding-inline: 0.55rem;
+    border-radius: 5px;
+    /* Enamel: a painted rim inside the edge, and the plate's own thickness below. */
+    background: var(--face);
+    box-shadow:
+      inset 0 0 0 2px var(--face),
+      inset 0 0 0 3.5px var(--rim),
+      0 3px 0 var(--edge-c);
+    color: var(--deep);
+    font: 700 1rem/1 var(--font-text);
+    backface-visibility: hidden;
+  }
+  .en {
+    --face: var(--yellow);
+    --rim: var(--red);
+    --edge-c: var(--red-d);
+  }
+  .ar {
+    --face: var(--white);
+    --rim: var(--teal-l);
+    --edge-c: var(--orange);
+    font-weight: 800;
+  }
+  .behind {
+    transform: rotateY(180deg);
+  }
+  .lang:active .turn {
+    transform: rotateY(-38deg);
+  }
+  .lang:global(.flipped) .turn {
+    transform: rotateY(-180deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .lang:hover .swing,
+    .lang:focus-visible .swing {
+      animation: swing 1.3s ease-in-out;
+    }
+    .lang:global(.flipped) .swing {
+      animation: none;
+    }
+    @keyframes swing {
+      0%,
+      100% {
+        rotate: 0deg;
+      }
+      14% {
+        rotate: 10deg;
+      }
+      34% {
+        rotate: -8deg;
+      }
+      54% {
+        rotate: 5deg;
+      }
+      74% {
+        rotate: -2.5deg;
+      }
+      90% {
+        rotate: 1deg;
+      }
+    }
+  }
+</style>

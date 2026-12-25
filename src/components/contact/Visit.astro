@@ -1,0 +1,221 @@
+---
+/** The paper map on the wall, and the sign on the door that knows what time it is in Cairo. */
+import Chain from '~/components/art/Chain.astro';
+import PaperTown from '~/components/art/PaperTown.astro';
+import { useUi, type Locale } from '~/i18n';
+import { mapHref, site } from '~/lib/content';
+import type { ContactCopy } from './shape';
+
+interface Props {
+  copy: ContactCopy['visit'];
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+const t = useUi(locale);
+const [days, from, to, until] = t.hoursValue;
+---
+
+<section class="visit" data-visit aria-labelledby="visit-title">
+  <i class="top" aria-hidden="true"></i>
+  <div class="map">
+    <i class="tape a" aria-hidden="true"></i><i class="tape b" aria-hidden="true"></i>
+    <div class="sheet"><PaperTown class="town" /></div>
+  </div>
+  <div class="words">
+    <h2 id="visit-title">{copy.title}</h2>
+    <div class="where">
+      <h3>{t.address}</h3>
+      <address>{site.address[locale]}</address>
+      <a class="plate teal" href={mapHref}>{copy.action}</a>
+    </div>
+    <div class="when">
+      <h3>{t.hours}</h3>
+      <p>{days} <span class="time"><span class="ltr">{from}</span> {to} <span class="ltr">{until}</span></span></p>
+      <!-- Filled in by the browser. The hours above are the answer without it. -->
+      <div class="status" data-status data-opens={site.hours.opens} data-closes={site.hours.closes} data-days={site.hours.days.join(' ')} hidden>
+        <Chain links={2} class="a" /><Chain links={2} class="b" />
+        <p data-say data-open={copy.open} data-closed={copy.closed}></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import './visit';
+</script>
+
+<style>
+  .visit {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    display: grid;
+    gap: 2rem;
+    padding: 4rem var(--edge) 3.6rem;
+    background: var(--yellow);
+    color: var(--deep);
+  }
+  .top {
+    position: absolute;
+    inset: 0 0 auto;
+    block-size: 1.5rem;
+    background: linear-gradient(var(--white) 0 0.6rem, var(--mint-x) 0.6rem 0.9rem, var(--yellow-d) 0.9rem);
+  }
+  .map {
+    position: relative;
+    margin-inline: calc(var(--edge) * -0.35);
+    rotate: -1.4deg;
+  }
+  .sheet {
+    padding: 0.6rem;
+    background: var(--white);
+    box-shadow: -0.7rem 0.9rem 0 var(--yellow-d);
+  }
+  .map :global(.town) {
+    inline-size: 100%;
+    block-size: 25rem;
+  }
+  .tape {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: -0.7rem;
+    inline-size: 5.4rem;
+    block-size: 1.6rem;
+    background: var(--orange);
+  }
+  .tape.a {
+    left: 1.4rem;
+    rotate: -8deg;
+  }
+  .tape.b {
+    right: 1.8rem;
+    rotate: 5deg;
+    background: var(--red);
+  }
+
+  .words {
+    display: grid;
+    gap: 1.6rem;
+  }
+  h2 {
+    font-size: clamp(3.2rem, 16.5vw, 6.4rem);
+    line-height: 1.15;
+  }
+  :lang(en) h2 {
+    font-size: clamp(2.8rem, 13.5vw, 5.6rem);
+    line-height: 0.98;
+  }
+  h3 {
+    font-size: 1.625rem;
+  }
+  address,
+  .when > p {
+    max-inline-size: 26rem;
+    font-size: 1.25rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.65;
+    text-wrap: balance;
+  }
+  .where .plate {
+    margin-block-start: 1.1rem;
+  }
+  .when {
+    position: relative;
+  }
+  .time {
+    display: block;
+    font: 400 2.5rem/1.3 var(--font-sign);
+    white-space: nowrap;
+  }
+  /* The sign on the door, green side or red side. */
+  .status {
+    position: relative;
+    inline-size: fit-content;
+    margin-block-start: 0.4rem;
+    padding-block-start: 1.5rem;
+    transform-origin: 50% 0;
+  }
+  .status::before {
+    content: '';
+    position: absolute;
+    inset: 0 -0.6rem auto;
+    block-size: 0.4rem;
+    border-radius: 0.2rem;
+    background: var(--deep);
+  }
+  .status :global(.chain) {
+    position: absolute;
+    inset-block-start: 0.1rem;
+    left: 1.2rem;
+    filter: none;
+  }
+  .status :global(.chain.b) {
+    left: auto;
+    right: 1.2rem;
+  }
+  .status :global(.chain) :global(rect) {
+    stroke: var(--teal);
+  }
+  .status :global(.chain) :global(rect[fill='#aed3c5']) {
+    fill: var(--teal-l);
+    stroke: none;
+  }
+  .status p {
+    --face: var(--red);
+    --side: var(--red-d);
+    padding: 0.5rem 1.6rem 0.7rem;
+    border-radius: var(--r);
+    background: var(--face);
+    box-shadow:
+      inset 0 0 0 0.25rem var(--face),
+      inset 0 0 0 0.42rem var(--white),
+      0 0.4rem 0 var(--side);
+    color: var(--white);
+    font: 400 1.75rem/1.4 var(--font-sign);
+    white-space: nowrap;
+  }
+  .status:global(.now) p {
+    --face: var(--green-d);
+    --side: #174a1c;
+  }
+
+  @media (min-width: 40rem) {
+    .map :global(.town) {
+      block-size: 32rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    .visit {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.42fr);
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: center;
+      padding: 6rem max(var(--edge), calc((100% - var(--wide)) / 2)) 5.4rem;
+    }
+    .words {
+      grid-area: 1 / 1;
+      gap: 2rem;
+    }
+    /* The picture runs off the wall at its far end. */
+    .map {
+      grid-area: 1 / 2;
+      margin-inline: 0 calc(min(var(--edge), 3.5rem) * -1 - 1.6rem);
+    }
+    .map :global(.town) {
+      block-size: clamp(34rem, 78svh, 44rem);
+    }
+    h2 {
+      font-size: min(8.4vw, 8.6rem);
+    }
+    :lang(en) h2 {
+      font-size: min(6.4vw, 6.8rem);
+    }
+    .tape {
+      inline-size: 8rem;
+      block-size: 2.1rem;
+    }
+    .time {
+      font-size: 3rem;
+    }
+  }
+</style>

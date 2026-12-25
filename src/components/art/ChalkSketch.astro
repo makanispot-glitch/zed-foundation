@@ -1,0 +1,55 @@
+---
+/** Small chalk drawings for a blackboard. Every stroke has length 100, so a script can draw it: [data-stroke]. */
+export type Sketch = 'time' | 'skills' | 'advice' | 'tick';
+interface Props {
+  kind: Sketch;
+  class?: string;
+}
+const { kind, class: className } = Astro.props;
+const lines: Record<Sketch, readonly (readonly [d: string, tone?: 'y' | 'o'])[]> = {
+  time: [
+    ['M62 16C30 14 14 40 18 66s26 42 50 38 40-26 36-52S88 18 58 17'],
+    ['M61 34q0 16 1 28 11 5 21 12', 'y'],
+    ['M61 25v3M61 93v3M27 60h4M91 59h4', 'o'],
+    ['M118 34h26M118 58h34M118 82h20'],
+    ['M106 32l4 5 7-10M106 56l4 5 7-10', 'y'],
+  ],
+  skills: [
+    ['M34 24q46-4 94-1 2 28 0 54-48 4-95 1-1-27 1-54z'],
+    ['M16 92q64-5 130 0M20 100q60-4 122 0'],
+    ['M66 40L52 51l14 12M96 39l15 12-14 12', 'y'],
+    ['M87 34L75 69', 'o'],
+  ],
+  advice: [
+    ['M22 58v44q38 3 76 0V58'],
+    ['M14 56l10-22q36-4 72 0l10 22q-9 12-18 1-9 12-18 0-10 12-19 0-9 12-18 0-9 11-19-1z', 'o'],
+    ['M34 101V74h22v27M66 74h22v14H66z'],
+    ['M112 10q32-5 42 6t-4 22q-10 6-22 5l-14 12 2-14q-14-4-14-15 0-10 10-16z', 'y'],
+    ['M118 22h24M118 31h16', 'y'],
+  ],
+  tick: [
+    ['M30 60q4 14 22 34Q74 48 128 18', 'y'],
+    ['M20 106q56-8 116-2'],
+  ],
+};
+---
+
+<svg class:list={['sketch', className]} viewBox="0 0 160 112" aria-hidden="true" focusable="false">
+  {lines[kind].map(([d, tone]) => <path class={tone} data-stroke pathLength="100" d={d} />)}
+</svg>
+
+<style>
+  .sketch {
+    fill: none;
+    stroke: var(--white);
+    stroke-width: 5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .y {
+    stroke: var(--yellow);
+  }
+  .o {
+    stroke: var(--orange);
+  }
+</style>

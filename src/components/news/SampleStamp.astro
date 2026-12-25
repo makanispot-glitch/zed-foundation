@@ -1,0 +1,26 @@
+---
+/** The rubber stamp on made-up stories. `data-sample` keeps them out of the public build: see scripts/verify.mjs. */
+import { useUi, type Locale } from '~/i18n';
+
+interface Props {
+  locale: Locale;
+}
+---
+
+<strong class="stamp" data-sample>{useUi(Astro.props.locale).sample}</strong>
+
+<style>
+  .stamp {
+    --ink: var(--stamp, var(--red-d));
+    display: inline-block;
+    flex: none;
+    margin-inline-start: auto;
+    padding: 0.05rem 0.75rem 0.2rem;
+    border: 3px solid var(--ink);
+    outline: 1.5px solid var(--ink);
+    outline-offset: 2px;
+    color: var(--ink);
+    font: 400 1.25rem/1.35 var(--font-sign);
+    transform: rotate(-7deg);
+  }
+</style>

@@ -1,0 +1,201 @@
+---
+/** "خطوة" is a step: the campaign lives on a painted street staircase, and its points are the footprints after it. */
+import Prose from '~/components/publications/Prose.astro';
+import { useUi, type Locale } from '~/i18n';
+import { mailto, site, type Item } from '~/lib/content';
+import Staircase from './Staircase.astro';
+import StateLine from './StateLine.astro';
+import { fit } from './fit';
+import type { ProgramsCopy } from './shape';
+
+interface Props {
+  copy: ProgramsCopy;
+  locale: Locale;
+  item: Item<'programmes'>;
+}
+const { copy, locale, item } = Astro.props;
+const t = useUi(locale);
+---
+
+<section class="khatwa" aria-labelledby="programme-title">
+  <svg class="sun" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
+    <circle cx="200" cy="200" r="200" fill="#ffc533"></circle><circle cx="200" cy="200" r="150" fill="#ffd566"></circle>
+  </svg>
+  <div class="say">
+    <StateLine item={item} locale={locale} />
+    <h1 id="programme-title" class={fit(item.title)}>{item.title}</h1>
+    <p>{item.summary}</p>
+  </div>
+  {item.glossary.length > 0 && (
+    <div class:list={['steps', { tall: item.glossary.length > 2 }]}>
+      <Staircase title={copy.glossary} words={item.glossary} />
+    </div>
+  )}
+  <div class="pave">
+    <div class="about">
+      <Prose><slot /></Prose>
+      <p class="do">
+        {item.link === 'facebook' && (
+          <a class="plate" href={site.social.facebook} target="_blank" rel="noopener">{copy.facebook} <span class="visually-hidden">{t.newTab}</span></a>
+        )}
+        <a class:list={item.link ? 'line' : 'plate'} href={mailto(`${copy.askSubject} ${item.title}`)}>{copy.ask}</a>
+      </p>
+    </div>
+    {
+      item.highlights.length > 0 && (
+        <div class="trail">
+          <h2>{copy.highlights}</h2>
+          <ul>
+            {item.highlights.map((h, i) => (
+              <li>
+                <svg class:list={['print', { other: i % 2 }]} viewBox="0 0 60 120" aria-hidden="true" focusable="false">
+                  <path d="M14 40C10 14 20 2 34 2s22 16 18 40l-6 22H20z" />
+                  <path d="M20 74h27l1 20q-2 22-15 22T19 94z" />
+                  <path class="cut" d="M12 22h42v5H12zM13 36h40v5H13zM16 50h34v5H16zM18 88h32v5H18zM20 101h28v5H20z" />
+                </svg>
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )
+    }
+  </div>
+</section>
+
+<style>
+  .khatwa {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background: var(--orange);
+  }
+  .sun {
+    position: absolute;
+    z-index: -1;
+    inset-block-start: 3.6rem;
+    inset-inline-end: -5.5rem;
+    inline-size: 15rem;
+    block-size: auto;
+  }
+  .say {
+    padding: calc(var(--head) + 0.5rem) var(--edge) 1.5rem;
+  }
+  h1 {
+    font-size: clamp(4.4rem, 24vw, 8rem);
+    line-height: 1.02;
+  }
+  h1:lang(en) {
+    font-size: clamp(3.4rem, 18.6vw, 7rem);
+    line-height: 0.92;
+  }
+  .say p {
+    max-inline-size: 27rem;
+    margin-block-start: 0.8rem;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.15);
+  }
+  .pave {
+    display: grid;
+    gap: 2.6rem;
+    padding: 2.6rem max(var(--edge), (100vw - var(--wide)) / 2) 3.2rem;
+    background:
+      linear-gradient(var(--deep-d) 0 0.5rem, transparent 0.5rem),
+      repeating-linear-gradient(transparent 0 calc(5.6rem - 3px), var(--teal-d) calc(5.6rem - 3px) 5.6rem),
+      var(--deep);
+    color: var(--white);
+  }
+  .do {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.8rem 1.6rem;
+    margin-block-start: 1.7rem;
+  }
+  .trail h2 {
+    color: var(--yellow);
+    font-size: var(--t-sign-m);
+  }
+  .trail ul {
+    display: grid;
+    gap: 0.9rem;
+    margin-block-start: 1rem;
+  }
+  .trail li {
+    display: grid;
+    grid-template-columns: 2.6rem minmax(0, 1fr);
+    gap: 1.2rem;
+    align-items: center;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.15);
+  }
+  /* Left foot, right foot. */
+  .trail li:nth-child(even) {
+    margin-inline-start: 2.6rem;
+  }
+  .print {
+    inline-size: 100%;
+    block-size: auto;
+    fill: var(--orange);
+    transform: rotate(6deg);
+  }
+  .print.other {
+    transform: rotate(-6deg) scaleX(-1);
+  }
+  .cut {
+    fill: var(--deep);
+  }
+
+  @media (min-width: 60rem) {
+    .sun {
+      inset-block-start: 5rem;
+      inset-inline-end: 31%;
+      inline-size: 24vw;
+    }
+    /* The words stand over the low steps, the high steps rise beside them. */
+    .say {
+      inline-size: 64%;
+      padding-inline-start: max(var(--edge), (100vw - 94rem) / 2 + var(--edge));
+      padding-block-start: calc(var(--head) + 1rem);
+    }
+    h1 {
+      font-size: clamp(6rem, 11vw, 11.5rem);
+    }
+    h1:lang(en) {
+      font-size: clamp(4.6rem, 7.6vw, 8rem);
+    }
+    .steps {
+      margin-block-start: 1rem;
+    }
+    /* The highest step is beside the words, not under them. */
+    .tall {
+      margin-block-start: calc(clamp(5.4rem, 8vw, 7.4rem) * -1 + 0.4rem);
+    }
+    .pave {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: clamp(3rem, 7vw, 7rem);
+      padding-block: 4.4rem 5rem;
+    }
+    .trail li {
+      grid-template-columns: 3.6rem minmax(0, 1fr);
+      gap: 1.8rem;
+      font-size: 1.5rem;
+    }
+    .trail li:nth-child(even) {
+      margin-inline-start: 4.4rem;
+    }
+  }
+  /* After the sizes above, on every screen. */
+  h1.long:is(:lang(ar), :lang(en)) {
+    font-size: clamp(2.6rem, 12.5vw, 5.4rem);
+    line-height: var(--lh-sign);
+    overflow-wrap: anywhere;
+  }
+  h1.longer:is(:lang(ar), :lang(en)) {
+    font-size: clamp(1.9rem, 8.4vw, 3.6rem);
+    line-height: var(--lh-sign);
+    overflow-wrap: anywhere;
+  }
+</style>

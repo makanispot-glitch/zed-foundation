@@ -1,0 +1,121 @@
+---
+/** The way in: a doormat in front of an open door, still seen from above, with the light of the room on it. */
+import DeskThing from '~/components/art/DeskThing.astro';
+import { path, type Locale } from '~/i18n';
+import type { WorkCopy } from './copy';
+
+interface Props {
+  copy: WorkCopy['next'];
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+---
+
+<section class="step" aria-labelledby="next-title">
+  <div class="wall" aria-hidden="true"><i class="gap"></i><i class="door"></i></div>
+  <div class="yard">
+    <div class="mat">
+      <div class="weave">
+        <h2 id="next-title">{copy.title}</h2>
+        <a class="plate sun" href={path(locale, '/get-support/')}>{copy.action}</a>
+      </div>
+    </div>
+    <DeskThing kind="shoes" class="shoes" />
+  </div>
+</section>
+
+<style>
+  .step {
+    position: relative;
+    overflow: clip;
+    --slab: clamp(5.5rem, 11vw, 9.5rem);
+    background:
+      linear-gradient(90deg, var(--mint-d) 3px, transparent 3px) 0 0 / var(--slab) 100%,
+      linear-gradient(var(--mint-d) 3px, transparent 3px) 0 2rem / 100% var(--slab),
+      var(--mint);
+  }
+  /* The front wall is cut through, the way a plan shows it. */
+  .wall {
+    position: relative;
+    block-size: 2.2rem;
+    background: linear-gradient(var(--teal-d) 0 0.5rem, var(--teal) 0.5rem);
+  }
+  .gap {
+    position: absolute;
+    inset-block: 0;
+    left: calc(50% - var(--half));
+    inline-size: calc(var(--half) * 2);
+    --half: min(38vw, 15rem);
+    background: var(--glow);
+  }
+  /* The leaf stands open into the yard. */
+  .door {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: 2.2rem;
+    left: calc(50% - min(38vw, 15rem) - 1rem);
+    inline-size: 1rem;
+    block-size: 9rem;
+    background: linear-gradient(90deg, var(--orange-d) 40%, var(--orange) 40%);
+  }
+  .yard {
+    position: relative;
+    display: grid;
+    justify-items: center;
+    padding: 2.6rem var(--edge) 4.6rem;
+  }
+  .yard::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--glow);
+    clip-path: polygon(calc(50% - min(38vw, 15rem)) 0, calc(50% + min(38vw, 15rem)) 0, calc(50% + min(48vw, 24rem)) 86%, calc(50% - min(48vw, 24rem)) 86%);
+  }
+  .mat {
+    position: relative;
+    inline-size: min(100% - 2rem, 28.5rem);
+    padding-inline: 0.9rem;
+    /* Fringe at both ends. */
+    background: repeating-linear-gradient(var(--red-d) 0 5px, transparent 5px 10px);
+  }
+  .weave {
+    display: grid;
+    justify-items: center;
+    gap: 1.3rem;
+    padding: 2.4rem 1.2rem 2.7rem;
+    background: var(--red);
+    outline: 4px solid var(--yellow);
+    outline-offset: -0.9rem;
+    box-shadow: 0 0.5rem 0 var(--red-d);
+    color: var(--white);
+    text-align: center;
+  }
+  h2 {
+    font-size: clamp(2.5rem, 11.5vw, 4.4rem);
+  }
+  .plate {
+    font-size: 1.25rem;
+  }
+  .yard :global(.shoes) {
+    position: relative;
+    inline-size: 6.4rem;
+    block-size: auto;
+    margin-block-start: 1.6rem;
+    margin-inline-start: 9rem;
+  }
+  @media (min-width: 60rem) {
+    .yard {
+      padding-block: 4rem 6rem;
+    }
+    .weave {
+      padding-block: 3.4rem 3.6rem;
+    }
+    .yard :global(.shoes) {
+      position: absolute;
+      inset-block-end: 4.4rem;
+      left: calc(50% + 17rem);
+      margin: 0;
+      inline-size: 8.6rem;
+    }
+  }
+</style>

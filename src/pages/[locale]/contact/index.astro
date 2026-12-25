@@ -1,0 +1,24 @@
+---
+import Copybook from '~/components/contact/Copybook.astro';
+import Directory from '~/components/contact/Directory.astro';
+import PhoneCounter from '~/components/contact/PhoneCounter.astro';
+import Visit from '~/components/contact/Visit.astro';
+import { contactShape } from '~/components/contact/shape';
+import { localePaths, type Locale } from '~/i18n';
+import Base from '~/layouts/Base.astro';
+import { getPage } from '~/lib/content';
+
+export const getStaticPaths = localePaths;
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const copy = await getPage('contact', locale, contactShape);
+---
+
+<Base locale={locale} title={copy.seo.title} description={copy.seo.description} sky="#0c4f55" dark>
+  <PhoneCounter copy={copy} />
+  <Copybook copy={copy.form} locale={locale} />
+  <Visit copy={copy.visit} locale={locale} />
+  <Directory copy={copy.official} locale={locale} />
+</Base>

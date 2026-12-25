@@ -1,0 +1,107 @@
+---
+/**
+ * A sign painter's cradle, hung under the letters he is painting. The brush (`data-brush`)
+ * rests in the yellow tin; its tip is at (`data-tip-x`, `data-tip-y`) in the drawing's own units.
+ */
+import CafeThing from './CafeThing.astro';
+import { ink } from './palette';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const [wood, woodD] = ink.wood;
+const ropes = [96, 684];
+const tin = (x: number, w: number, h: number, c: string, d: string, wet: string) => ({ x, w, h, c, d, wet });
+const tins = [tin(236, 78, 74, ink.red[0], ink.red[1], ink.red[0]), tin(324, 50, 42, '#fff', '#d3e6df', ink.orange[0])];
+---
+
+<svg class={className} viewBox="0 0 780 330" aria-hidden="true" focusable="false">
+  <!-- its shadow on the wall, down and to the left -->
+  <g fill="#083b40">
+    <path d="M22 262h700v22H22zM132 196h66v66h-66zM216 186h78v76h-78zM302 220h50v42h-50zM434 206h72v56h-72zM508 250q0-52 78-54t76 54z"></path>
+    <path d="M0 12h764v12H0z"></path>
+  </g>
+  <!-- the bar, bolted to the wall -->
+  <path fill="#041719" d="M10 2h762v15H10z"></path>
+  <path fill="#aed3c5" d="M10 2h762v4H10z"></path>
+  {[30, 390, 750].map((x) => <path fill="#7fb3a4" d={`M${x - 11}-4h22v26h-22z`} />)}
+  {[30, 390, 750].map((x) => <circle cx={x + 1} cy="9" r="4" fill="#041719" />)}
+  {
+    ropes.map((x) => (
+      <>
+        <path fill={woodD} d={`M${x - 17} 40h6v174h-6zM${x + 11} 40h6v174h-6z`} />
+        <path fill="#ffe0a3" d={`M${x - 15} 40h4v174h-4zM${x + 13} 40h4v174h-4z`} />
+        <path fill="#041719" d={`M${x - 5} 14h10v22h-10z`} />
+        <circle cx={x} cy="40" r="21" fill={ink.orange[1]} />
+        <circle cx={x + 2} cy="39" r="17" fill={ink.orange[0]} />
+        <circle cx={x} cy="40" r="6" fill="#041719" />
+      </>
+    ))
+  }
+  <!-- the hand rail, a slack rope -->
+  <path fill="none" stroke={woodD} stroke-width="5" d="M112 176Q390 204 668 176"></path>
+
+  <!-- the brush: long red handle, ferrule, bristles still wet -->
+  <g data-brush data-tip-x="164" data-tip-y="196">
+    <g transform="rotate(-24 164 196)">
+      <path fill={ink.red[1]} d="M155 0q9-12 18 0l5 98h-28z"></path>
+      <path fill={ink.red[0]} d="M162-5q7-3 11 5l5 98h-16z"></path>
+      <circle cx="165" cy="12" r="4" fill="#041719"></circle>
+      <path fill="#7fb3a4" d="M146 98h37v28h-37z"></path>
+      <path fill="#d9f0e6" d="M159 98h24v28h-24z"></path>
+      <path fill="#083b40" d="M146 104h37v4h-37zM146 114h37v4h-37z"></path>
+      <path fill="#fbe0a8" d="M146 126h37v26h-37z"></path>
+      <path fill={ink.yellow[1]} d="M146 146q9-5 18 0t19 0l-3 44q-8 10-16 6-10 4-15-6z"></path>
+      <path fill={ink.yellow[0]} d="M157 144q4 2 7 2 9 5 19 0l-3 44q-8 10-16 6-5 1-9-1z"></path>
+    </g>
+  </g>
+
+  <!-- yellow tin, front of the brush -->
+  <path fill={ink.white[1]} d="M146 176h70v8h-70z"></path>
+  <path fill={ink.yellow[1]} d="M148 184h66v62h-66z"></path>
+  <path fill="#fff" d="M168 184h46v62h-46z"></path>
+  <path fill={ink.white[1]} d="M148 184h20v62h-20z"></path>
+  <path fill="#fff" d="M146 176h70v7h-70z"></path>
+  <path fill={ink.yellow[0]} d="M152 176h60v12q0 6-5 6t-5-6v-2h-5v22q0 7-6 7t-6-7v-20h-6v8q0 5-5 5t-5-5v-8h-17z"></path>
+  <path fill={ink.teal[0]} d="M170 216h40v16h-40z"></path>
+  {
+    tins.map((t) => (
+      <>
+        <path fill={t.c} d={`M${t.x} ${246 - t.h}h${t.w}v${t.h}h${-t.w}z`} />
+        <path fill={t.d} d={`M${t.x} ${246 - t.h}h${t.w * 0.28}v${t.h}h${-t.w * 0.28}z`} />
+        <path fill={t.wet === t.c ? '#fff' : t.wet} d={`M${t.x} ${246 - t.h * 0.62}h${t.w}v${t.h * 0.34}h${-t.w}z`} />
+        <path fill={t.wet === t.c ? ink.white[1] : ink.orange[1]} d={`M${t.x} ${246 - t.h * 0.62}h${t.w * 0.28}v${t.h * 0.34}h${-t.w * 0.28}z`} />
+        <path fill="#fff" d={`M${t.x - 3} ${246 - t.h - 6}h${t.w + 6}v8h${-t.w - 6}z`} />
+        <path fill="#aed3c5" d={`M${t.x - 3} ${246 - t.h - 6}h${t.w * 0.28}v8h${-t.w * 0.28}z`} />
+      </>
+    ))
+  }
+  <path fill="#7fb3a4" d="M240 168h72v-6h-72z"></path>
+  <!-- small brushes in a glass jar -->
+  <path fill={woodD} d="M398 150h6v60h-6z"></path><path fill={ink.orange[0]} d="M410 142h7v70h-7z"></path><path fill={ink.teal[0]} d="M422 158h6v52h-6z"></path>
+  <path fill="#7fb3a4" d="M396 138h10v14h-10zM408 130h11v14h-11zM420 146h10v14h-10z"></path>
+  <path fill="#fff" d="M396 126q5-9 10 0v13h-10z"></path><path fill={ink.red[0]} d="M408 116q6-10 11 0v16h-11z"></path><path fill={ink.yellow[0]} d="M420 134q5-9 10 0v13h-10z"></path>
+  <path fill="#aed3c5" d="M388 196h48v50h-48z"></path>
+  <path fill="#d9f0e6" d="M401 196h35v50h-35z"></path>
+  <path fill="#7fb3a4" d="M388 214h48v32h-48z"></path><path fill="#aed3c5" d="M401 214h35v32h-35z"></path>
+  <CafeThing kind="radio" x={486} y={246} />
+  <CafeThing kind="cat" x={604} y={247} />
+
+  <!-- plank and the steel stirrups that hold it -->
+  <path fill={woodD} d="M40 244h700v24H40z"></path>
+  <path fill={wood} d="M40 244h700v15H40z"></path>
+  <path fill="#ffe0a3" d="M40 244h700v5H40z"></path>
+  <path fill={woodD} d="M330 252h90v3h-90zM470 254h40v2h-40zM210 253h50v2h-50z"></path>
+  {
+    ropes.map((x) => (
+      <>
+        <path fill="#041719" d={`M${x - 22} 206h12v68h20v-68h12v80h-44z`} />
+        <path fill="#17707a" d={`M${x + 16} 206h6v80h-6zM${x - 16} 206h6v68h-6z`} />
+      </>
+    ))
+  }
+  <!-- a rag and a bucket hung under it -->
+  <path fill={ink.white[1]} d="M250 268h54l-4 46-12-8-12 10-10-7-12 5z"></path>
+  <path fill="#fff" d="M266 268h38l-4 46-12-8-12 10-8-6z"></path>
+  <path fill={ink.red[0]} d="M276 284h18v9h-18z"></path><path fill={ink.yellow[0]} d="M268 296h12v7h-12z"></path>
+</svg>

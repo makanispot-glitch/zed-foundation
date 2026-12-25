@@ -1,0 +1,60 @@
+---
+/** The shelf the book came from, over the reading table. */
+import { path, type Locale } from '~/i18n';
+import type { Item } from '~/lib/content';
+import BookRow from './BookRow.astro';
+import type { PublicationsCopy } from './shape';
+
+interface Props {
+  copy: PublicationsCopy;
+  locale: Locale;
+  items: Item<'publications'>[];
+}
+const { copy, locale, items } = Astro.props;
+---
+
+<section class="same" aria-labelledby="same-title">
+  <div class="head">
+    <h2 id="same-title">{copy.more}</h2>
+    <a class="plate" href={path(locale, '/publications/')}>{copy.back}</a>
+  </div>
+  <div class="case"><BookRow items={items} locale={locale} level={3} /></div>
+  <i class="foot" aria-hidden="true"></i>
+</section>
+
+<style>
+  .same {
+    overflow: clip;
+    background: linear-gradient(var(--red-d) 0 0.8rem, transparent 0.8rem), var(--red);
+    color: var(--white);
+  }
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.6rem 2rem;
+    max-inline-size: 82rem;
+    margin-inline: auto;
+    padding: 2.4rem var(--edge) 1.3rem;
+  }
+  h2 {
+    font-size: var(--t-sign-l);
+  }
+  .case {
+    max-inline-size: 80rem;
+    margin-inline: max(var(--edge) * 0.5, (100vw - 80rem) / 2);
+    border: 0.9rem solid var(--wood);
+    border-block-end: 0;
+    border-left-color: var(--wood-d);
+    border-block-start: 1.1rem solid var(--wood);
+  }
+  .foot {
+    display: block;
+    block-size: 3.6rem;
+    background:
+      repeating-linear-gradient(to left, var(--white) 0 3.2rem, var(--teal) 3.2rem 6.4rem) 0 100% / 100% 0.9rem no-repeat,
+      linear-gradient(var(--wood-d) 0 0.6rem, transparent 0.6rem),
+      var(--mint-d);
+  }
+</style>

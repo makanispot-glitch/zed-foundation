@@ -1,0 +1,52 @@
+---
+import Corridor from '~/components/programs/Corridor.astro';
+import Khatwa from '~/components/programs/Khatwa.astro';
+import Lesson from '~/components/programs/Lesson.astro';
+import Workshop from '~/components/programs/Workshop.astro';
+import { programsShape } from '~/components/programs/shape';
+import OutLinks from '~/components/site/OutLinks.astro';
+import { asset, locales, type Locale } from '~/i18n';
+import Base from '~/layouts/Base.astro';
+import { getBody, getPage, getProgrammes, type Item } from '~/lib/content';
+
+export async function getStaticPaths() {
+  const lists = await Promise.all(locales.map(async (locale) => ({ locale, items: await getProgrammes(locale) })));
+  return lists.flatMap(({ locale, items }) =>
+    items.map((item) => ({ params: { locale, slug: item.slug }, props: { locale, item, others: items.filter((p) => p !== item).slice(0, 6) } })),
+  );
+}
+interface Props {
+  locale: Locale;
+  item: Item<'programmes'>;
+  others: Item<'programmes'>[];
+}
+const { locale, item, others } = Astro.props;
+const copy = await getPage('programs', locale, programsShape);
+const { Content } = await getBody('programmes', item.id);
+
+/** Two programmes have a place of their own. Any other one gets the workshop. */
+const places = {
+  education: { Place: Lesson, sky: '#d9f0e6', dark: false },
+  'khatwa-business': { Place: Khatwa, sky: '#ff7a1a', dark: false },
+};
+const { Place, sky, dark } = places[item.slug as keyof typeof places] ?? { Place: Workshop, sky: '#0c4f55', dark: true };
+---
+
+<Base locale={locale} title={item.seo?.title ?? item.title} description={item.seo?.description ?? item.summary} sky={sky} dark={dark}>
+  <Place copy={copy} locale={locale} item={item}>
+    {item.cover && <img class="photo" src={asset(item.cover.src)} alt={item.cover.alt} fetchpriority="high" />}
+    <Content />
+    <OutLinks links={item.links} locale={locale} />
+  </Place>
+  {others.length > 0 && <Corridor title={copy.more} locale={locale} items={others} back={copy.back} />}
+</Base>
+
+<style>
+  /* A print pasted on the board, above the words. */
+  .photo {
+    max-block-size: 30rem;
+    object-fit: cover;
+    border: 0.6rem solid var(--white);
+    box-shadow: -7px 8px 0 rgb(4 23 25 / 0.35);
+  }
+</style>

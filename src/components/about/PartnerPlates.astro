@@ -1,0 +1,53 @@
+---
+/** Partners as enamel plates on one wall. Renders nothing until partners are published. */
+import EnamelPlate from '~/components/home/EnamelPlate.astro';
+import type { Item } from '~/lib/content';
+
+interface Props {
+  title: string;
+  partners: Item<'partners'>[];
+}
+const { title, partners } = Astro.props;
+const tones = ['teal', 'white', 'red', 'mint'] as const;
+---
+
+{
+  partners.length > 0 && (
+    <section class="partners" aria-labelledby="partners-title">
+      <h2 id="partners-title">{title}</h2>
+      <ul>
+        {partners.map((p, i) => (
+          <li>
+            <EnamelPlate tone={tones[i % tones.length] ?? 'teal'} screws="two">
+              <h3>{p.url ? <a href={p.url}>{p.title}</a> : p.title}</h3>
+              <p>{p.summary}</p>
+            </EnamelPlate>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+<style>
+  .partners {
+    padding: var(--s5) max(var(--edge), (100vw - var(--wide)) / 2);
+    background: var(--yellow);
+  }
+  h2 {
+    font-size: var(--t-sign-l);
+  }
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem 1.6rem;
+    margin-block-start: 1.5rem;
+  }
+  li {
+    flex: 1 1 17rem;
+    --pad: 1.2rem 2.6rem;
+  }
+  h3 {
+    font-size: 1.5rem;
+  }
+</style>

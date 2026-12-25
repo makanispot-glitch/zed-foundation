@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="210" viewBox="0 0 150 210">
+  <title>Brass lock with its key</title>
+  <path fill="#5f1509" d="M12 24h100q12 0 12 12v148q0 12-12 12H12q-12 0-12-12V36q0-12 12-12z"/>
+  <path fill="#e79d16" d="M22 10h100q12 0 12 12v148q0 12-12 12H22q-12 0-12-12V22q0-12 12-12z"/>
+  <path fill="#ffc533" d="M40 10h82q12 0 12 12v148q0 12-12 12H40q-12 0-12-12V22q0-12 12-12z"/>
+  <g fill="#8f2210">
+    <circle cx="46" cy="28" r="5"/>
+    <circle cx="116" cy="28" r="5"/>
+    <circle cx="46" cy="164" r="5"/>
+    <circle cx="116" cy="164" r="5"/>
+  </g>
+  <circle cx="80" cy="92" r="34" fill="#e79d16"/>
+  <path fill="#041719" d="M80 72a16 16 0 0 1 9 29l7 27H64l7-27a16 16 0 0 1 9-29z"/>
+  <g>
+    <rect x="70" y="82" width="20" height="20" rx="4" fill="#d3e6df"/>
+    <circle cx="80" cy="92" r="9" fill="#ffffff"/>
+    <path fill="#d3e6df" d="M80 82h22v20H80z"/>
+    <path fill="#ffffff" d="M80 82h22v10H80z"/>
+    <circle cx="124" cy="92" r="18" fill="none" stroke="#d3e6df" stroke-width="13"/>
+    <path fill="none" stroke="#ffffff" stroke-width="13" d="M107 86a18 18 0 0 1 35 6"/>
+  </g>
+</svg>

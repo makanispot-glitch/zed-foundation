@@ -1,0 +1,206 @@
+---
+/** Sustainability: a patch of land watered by one channel that winds between four rows, each further on than the last. */
+import CropRow from '~/components/art/CropRow.astro';
+import DeskThing from '~/components/art/DeskThing.astro';
+import ParasolTop from '~/components/art/ParasolTop.astro';
+import type { AreaCopy } from './copy';
+
+interface Props {
+  copy: AreaCopy;
+}
+const { copy } = Astro.props;
+---
+
+<section class="land" id="sustainability" data-area aria-labelledby="sustainability-title">
+  <ParasolTop area="sustainability" class="over" />
+  <div class="head">
+    <h2 id="sustainability-title">{copy.title}</h2>
+    <p>{copy.lead}</p>
+    <DeskThing kind="can" class="can" />
+  </div>
+  <ul>
+    {
+      copy.points.map((p, i) => (
+        <li>
+          <div class="words">
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </div>
+          <div class="crop"><CropRow crop={i as 0 | 1 | 2 | 3} /></div>
+        </li>
+      ))
+    }
+  </ul>
+</section>
+
+<style>
+  .land {
+    --water: 1.1rem;
+    --flow: linear-gradient(var(--deep) 0 3px, var(--teal-l) 3px calc(100% - 4px), var(--mint-x) calc(100% - 4px));
+    position: relative;
+    overflow: clip;
+    padding-block: 4.6rem 4.4rem;
+    background:
+      radial-gradient(circle at 1rem 100%, var(--green) 0.9rem, transparent 0.95rem) 0 -0.4rem / 2rem 1.4rem repeat-x,
+      var(--green-d);
+    color: var(--white);
+  }
+  .land :global(.over) {
+    position: absolute;
+    inset-block-start: -6rem;
+    inset-inline-end: -4.6rem;
+    inline-size: 14rem;
+    block-size: 14rem;
+    border-radius: 50%;
+    box-shadow: -1rem 1.4rem 0 #1c4f24;
+  }
+  .head {
+    position: relative;
+    padding: 0 var(--edge) 2.2rem;
+  }
+  h2 {
+    font-size: clamp(3.4rem, 18vw, 5rem);
+    text-shadow: -0.05em 0.05em 0 var(--deep);
+  }
+  /* The word starts below the parasol: white letters on white cloth cannot be read. */
+  @media (max-width: 59.99rem) {
+    h2 {
+      padding-block-start: 3.6rem;
+    }
+  }
+  :lang(en) h2 {
+    font-size: clamp(2.9rem, 14.4vw, 4.6rem);
+  }
+  .head p {
+    max-inline-size: 24rem;
+    margin-block-start: 0.4rem;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.15);
+  }
+  .head :global(.can) {
+    display: none;
+  }
+
+  li {
+    position: relative;
+    padding: calc(var(--water) + 1.5rem) var(--edge) 1.6rem;
+    background: var(--flow) 0 0 / 100% var(--water) no-repeat;
+  }
+  /* The channel turns at the end of each row, first on one side, then on the other. */
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset-block: 3px -4px;
+    inset-inline-end: 0;
+    inline-size: calc(var(--water) * 0.8);
+    background: var(--teal-l);
+  }
+  li:nth-child(even)::after {
+    inset-inline: 0 auto;
+  }
+  h3 {
+    font-size: 2.2rem;
+    color: var(--glow);
+  }
+  .words p {
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.08);
+  }
+  .words {
+    padding-inline: 0.4rem;
+  }
+  .crop {
+    margin-block-start: 0.9rem;
+    margin-inline: calc(var(--edge) * -1);
+  }
+  li:nth-child(odd) .crop {
+    margin-inline-end: 0;
+  }
+  li:nth-child(even) .crop {
+    margin-inline-start: 0;
+  }
+  .crop :global(svg) {
+    inline-size: 100%;
+    block-size: 6.6rem;
+  }
+
+  @media (min-width: 60rem) {
+    .land {
+      --water: 1.7rem;
+      --side: max(var(--edge), (100vw - var(--wide) - 8rem) / 2 + var(--edge));
+      padding-block: 4.4rem 6rem;
+    }
+    .land :global(.over) {
+      inset-block-start: -12rem;
+      inset-inline-end: -8rem;
+      inline-size: 27rem;
+      block-size: 27rem;
+      box-shadow: -1.8rem 2.6rem 0 #1c4f24;
+    }
+    .head {
+      display: flex;
+      align-items: end;
+      gap: 3rem;
+      padding: 0 var(--side) 2.6rem;
+    }
+    h2,
+    :lang(en) h2 {
+      padding: 0;
+      font-size: min(10.5vw, 11rem);
+    }
+    :lang(en) h2 {
+      font-size: min(8.4vw, 8.8rem);
+    }
+    .head p {
+      padding-block-end: 1.4rem;
+      font-size: clamp(1.375rem, 1.75vw, 1.7rem);
+    }
+    :lang(en) .head p {
+      max-inline-size: 17rem;
+    }
+    :lang(en) .head :global(.can) {
+      inset-inline-start: 75%;
+    }
+    li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+      gap: 3rem;
+      align-items: center;
+      padding: calc(var(--water) + 0.9rem) var(--side) 0.9rem;
+    }
+    h3 {
+      font-size: clamp(2.6rem, 3.6vw, 3.6rem);
+    }
+    .words p {
+      font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+    }
+    .crop,
+    li:nth-child(odd) .crop,
+    li:nth-child(even) .crop {
+      margin: 0;
+      margin-inline-end: calc(var(--side) * -1);
+    }
+    li:nth-child(odd) .crop {
+      margin-inline-end: calc(var(--side) * -1 + var(--water) + 0.4rem);
+    }
+    .crop :global(svg) {
+      block-size: clamp(8.5rem, 11.5vw, 11.5rem);
+    }
+    .head :global(.can) {
+      display: none;
+      position: absolute;
+      z-index: 2;
+      inset-block-end: -3.4rem;
+      inset-inline-start: 70%;
+      inline-size: 9rem;
+      block-size: auto;
+    }
+  }
+  @media (min-width: 80rem) {
+    .head :global(.can) {
+      display: block;
+    }
+  }
+</style>

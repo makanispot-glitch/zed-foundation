@@ -1,0 +1,255 @@
+---
+/** Research: a plan of the neighbourhood spread over a dark table. Every point is a block between the streets. */
+import DeskThing from '~/components/art/DeskThing.astro';
+import ParasolTop from '~/components/art/ParasolTop.astro';
+import type { AreaCopy } from './copy';
+
+interface Props {
+  copy: AreaCopy;
+}
+const { copy } = Astro.props;
+const trees = Array.from({ length: 22 }, (_, i) => [24 + i * 45, 34 + ((i * 37) % 46), 15 + ((i * 5) % 11)] as const);
+---
+
+<section class="plan" id="research" data-area aria-labelledby="research-title">
+  <div class="sheet">
+    <div class="block title">
+      <h2 id="research-title">{copy.title}</h2>
+      <p>{copy.lead}</p>
+      <i class="square" aria-hidden="true"></i>
+    </div>
+    <ul>
+      {
+        copy.points.map((p) => (
+          <li class="block">
+            <DeskThing kind="pin" class="pin" />
+            <h3>{p.title}</h3>
+            <p>{p.text}</p>
+          </li>
+        ))
+      }
+    </ul>
+    <svg class="park" viewBox="0 0 1000 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <path fill="#2d7633" d="M-900 0h2800v110H-900z"></path>
+      <path fill="#17707a" d="M610 110q40-60 130-54t150-56h300v110z"></path><path fill="#7fb3a4" d="M600 110q40-68 136-62t138-48h14q-60 50-148 58t-118 52z"></path>
+      {trees.filter(([x]) => x < 620 || x > 960).map(([x, y, r]) => (<><circle cx={x - 5} cy={y + 7} r={r} fill="#083b40" opacity="0.45" /><circle cx={x} cy={y} r={r} fill="#3f9b45" /><circle cx={x + r * 0.25} cy={y - r * 0.25} r={r * 0.5} fill="#7fd6a0" /></>))}
+    </svg>
+    <DeskThing kind="magnifier" class="lens" />
+  </div>
+  <ParasolTop area="research" class="over" />
+  <DeskThing kind="compass" class="compass" />
+</section>
+
+<style>
+  .plan {
+    --road: 0.8rem;
+    position: relative;
+    overflow: clip;
+    padding: 7.6rem calc(var(--edge) * 0.6) 6rem;
+    background: linear-gradient(var(--wood) 0 0.8rem, var(--wood-d) 0.8rem 1.3rem, var(--deep-d) 1.3rem 1.9rem, transparent 1.9rem), var(--deep);
+    color: var(--white);
+  }
+  .plan :global(.over) {
+    position: absolute;
+    inset-block-start: -7rem;
+    inset-inline-end: -4.6rem;
+    inline-size: 14rem;
+    block-size: 14rem;
+    border-radius: 50%;
+    box-shadow: -1rem 1.4rem 0 var(--deep-d);
+  }
+  .plan :global(.thing) {
+    position: absolute;
+    block-size: auto;
+  }
+  /* The paper is the streets; the blocks are printed on it. */
+  .sheet {
+    position: relative;
+    display: grid;
+    gap: var(--road);
+    padding: var(--road);
+    background: var(--white);
+    box-shadow: -0.8rem 1rem 0 var(--deep-d);
+  }
+  ul {
+    display: grid;
+    gap: var(--road);
+  }
+  .block {
+    position: relative;
+    padding: 1.3rem 1.2rem 1.4rem;
+    background: var(--teal);
+  }
+  .title {
+    padding-block: 1.6rem 4.6rem;
+    background: var(--teal-d);
+  }
+  h2 {
+    font-size: clamp(3.2rem, 16vw, 4.4rem);
+    color: var(--yellow);
+  }
+  .title p {
+    margin-block-start: 0.5rem;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+  /* The roundabout where the streets meet. */
+  .square {
+    position: absolute;
+    z-index: 1;
+    inset-block-end: calc(var(--road) * -0.5);
+    left: 26%;
+    inline-size: 6.6rem;
+    block-size: 6.6rem;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, var(--red) 0 12%, var(--mint) 12.5% 22%, var(--green) 22.5% 60%, var(--white) 60.5%);
+    translate: -50% 50%;
+  }
+  :lang(ar) .square {
+    left: 74%;
+  }
+  h3 {
+    font-size: 2rem;
+  }
+  .block > p {
+    font-weight: 600;
+  }
+  li:nth-child(1) {
+    padding-block-start: 3.8rem;
+    background: var(--teal-l);
+  }
+  li:nth-child(2) {
+    background: var(--mint);
+    color: var(--deep);
+    margin-inline-end: 3.4rem;
+  }
+  li:nth-child(3) {
+    margin-inline-start: 3.4rem;
+  }
+  li:nth-child(4) {
+    background: var(--yellow);
+    color: var(--deep);
+    padding-block-end: 1.6rem;
+  }
+  li :global(.pin) {
+    inset-block-start: -1.1rem;
+    inset-inline-end: 0.8rem;
+    inline-size: 2.3rem;
+  }
+  .park {
+    inline-size: 100%;
+    block-size: 5.6rem;
+  }
+  .plan :global(.lens) {
+    inset-block-end: -5.4rem;
+    left: 4%;
+    inline-size: 8.6rem;
+  }
+  .plan :global(.compass) {
+    display: none;
+  }
+
+  @media (min-width: 60rem) {
+    .plan {
+      --road: 1.5rem;
+      padding: 6.5rem var(--edge) 9rem;
+    }
+    .plan :global(.over) {
+      inset-block-start: -13rem;
+      inset-inline-end: -8rem;
+      inline-size: 27rem;
+      block-size: 27rem;
+      box-shadow: -1.8rem 2.6rem 0 var(--deep-d);
+    }
+    .sheet {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      grid-template-rows: auto auto 8.5rem;
+      max-inline-size: calc(var(--wide) + 2rem);
+      margin-inline: auto;
+      box-shadow: -1.4rem 1.8rem 0 var(--deep-d);
+      rotate: 0.6deg;
+    }
+    ul {
+      display: contents;
+    }
+    .block {
+      padding: 1.8rem 2rem 2.2rem;
+    }
+    .title {
+      grid-area: 1 / 1 / auto / span 7;
+      padding: 2.4rem 2.6rem 4.4rem;
+    }
+    h2 {
+      font-size: min(8.4vw, 8.8rem);
+    }
+    :lang(en) h2 {
+      font-size: min(6.6vw, 7rem);
+    }
+    .title p {
+      font-size: clamp(1.5rem, 2.1vw, 2.1rem);
+    }
+    .square {
+      left: calc(var(--road) * -0.5);
+      inline-size: 11rem;
+      block-size: 11rem;
+    }
+    :lang(ar) .square {
+      left: calc(var(--road) * -0.5);
+    }
+    :lang(en) .square {
+      left: calc(100% + var(--road) * 0.5);
+    }
+    h3 {
+      font-size: clamp(2.2rem, 3vw, 3rem);
+    }
+    .block > p {
+      font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+    }
+    .title > p {
+      font-size: clamp(1.5rem, 2.1vw, 2.1rem);
+    }
+    li:nth-child(1) {
+      grid-area: 1 / 8 / auto / -1;
+      padding-block-start: 7.5rem;
+      padding-inline-end: 3rem;
+    }
+    li:nth-child(2) {
+      grid-area: 2 / 1 / auto / span 4;
+      margin: 0;
+    }
+    li:nth-child(3) {
+      grid-area: 2 / 5 / auto / span 4;
+      margin: 0;
+      padding-block-start: 5.4rem;
+    }
+    li:nth-child(4) {
+      grid-area: 2 / 9 / span 2 / -1;
+      padding-block-start: 5.4rem;
+    }
+    li :global(.pin) {
+      inset-block-start: -1.6rem;
+      inset-inline-end: 1.4rem;
+      inline-size: 3.2rem;
+    }
+    .park {
+      grid-area: 3 / 1 / auto / span 8;
+      block-size: 100%;
+    }
+    .plan :global(.lens) {
+      inset-block-end: -9.5rem;
+      left: 21%;
+      inline-size: clamp(12rem, 16vw, 16rem);
+    }
+    :lang(en) .plan :global(.lens) {
+      left: 74%;
+    }
+    .plan :global(.compass) {
+      display: block;
+      inset-block-end: 1rem;
+      inset-inline-start: 8%;
+      inline-size: 7rem;
+      rotate: 62deg;
+    }
+  }
+</style>

@@ -1,0 +1,109 @@
+---
+/**
+ * One place at the café, chosen by the opportunity's slug. A new opportunity gets the everyday chair,
+ * in the next colour. `[data-chair]` is what hops; `data-tuck` is how far it is pushed in before that.
+ */
+import CafeChair from '~/components/art/CafeChair.astro';
+import CafeThing from '~/components/art/CafeThing.astro';
+import Crate from '~/components/art/Crate.astro';
+import type { Ink } from '~/components/art/palette';
+export type SeatKind = 'training' | 'business-support' | 'research' | 'campaigns' | 'any';
+interface Props {
+  kind: SeatKind;
+  index: number;
+  /** Where the reading goes: -1 to the left in Arabic, 1 to the right in English. */
+  ahead: 1 | -1;
+}
+const { kind, index, ahead } = Astro.props;
+const box = { training: '0 0 130 176', 'business-support': '0 0 400 180', research: '0 0 250 246', campaigns: '0 0 280 220', any: '0 0 260 180' }[kind];
+const paints: readonly Ink[] = ['green', 'red', 'orange', 'mint'];
+const color = paints[index % paints.length] ?? 'red';
+const back = -ahead as 1 | -1;
+---
+
+<svg class={`art ${kind}`} viewBox={box} aria-hidden="true" focusable="false">
+  {
+    kind === 'training' && (
+      <>
+        <ellipse class="pool" cx="62" cy="172" rx="78" ry="17" />
+        <path class="cast" d="M12 172h98l-10 8H0z" />
+        <g data-chair data-tuck={back * 26}><CafeChair kind="side" x={ahead > 0 ? 70 : 60} y={174} color="orange" face={back} /></g>
+      </>
+    )
+  }
+  {
+    kind === 'business-support' && (
+      <>
+        <ellipse class="pool" cx="200" cy="172" rx="205" ry="24" />
+        <path class="cast" d="M22 176h94l-10 8H8zM160 176h90l-10 8h-92zM300 176h90l-10 8h-94z" />
+        <CafeThing kind="table" x={200} y={178} />
+        <CafeThing kind="ledger" x={202} y={80} />
+        <CafeThing kind="tea" x={152} y={82} />
+        <CafeThing kind="tea" x={250} y={82} />
+        <g data-chair data-tuck="30"><CafeChair kind="side" x={62} y={178} color="red" face={1} /></g>
+        <g data-chair data-tuck="-30"><CafeChair kind="side" x={338} y={178} color="wood" face={-1} /></g>
+      </>
+    )
+  }
+  {
+    kind === 'research' && (
+      <>
+        <ellipse class="pool" cx="126" cy="236" rx="140" ry="22" />
+        <path class="beam" d="M146 62L28 240h148l4-172z" />
+        <path class="cast" d="M34 240h84l-10 8H22zM146 240h92l-10 8h-94z" />
+        <Crate x={150} y={242} w={88} h={56} />
+        <CafeThing kind="desklamp" x={194} y={184} />
+        <g data-chair data-tuck="22">
+          <CafeChair kind="stool" x={82} y={242} color="mint" />
+          <CafeThing kind="reports" x={82} y={156} />
+        </g>
+      </>
+    )
+  }
+  {
+    kind === 'campaigns' && (
+      <>
+        <ellipse class="pool" cx="140" cy="210" rx="150" ry="22" />
+        <path class="cast" d="M84 214h110l-10 8H70z" />
+        <CafeThing kind="flyers" x={ahead > 0 ? 44 : 236} y={216} />
+        <g data-chair data-tuck={ahead * 20}>
+          <CafeChair kind="plastic" x={140} y={216} color="green" />
+          <CafeThing kind="megaphone" x={140} y={140} face={ahead} />
+        </g>
+        <g data-fly><CafeThing kind="flyer" x={140 + ahead * 92} y={86} turn={ahead * 14} /></g>
+        <g data-fly><CafeThing kind="flyer" x={140 + ahead * 112} y={26} turn={ahead * -12} /></g>
+        <g data-fly><CafeThing kind="flyer" x={140 + ahead * 48} y={28} turn={ahead * 24} /></g>
+      </>
+    )
+  }
+  {
+    kind === 'any' && (
+      <>
+        <ellipse class="pool" cx="130" cy="172" rx="150" ry="22" />
+        <path class="cast" d="M34 176h90l-10 8H22zM146 176h90l-10 8h-92z" />
+        <CafeThing kind="table" x={186} y={178} />
+        <CafeThing kind={index % 2 ? 'tawla' : 'tray'} x={186} y={82} />
+        <g data-chair data-tuck="24"><CafeChair kind={index % 2 ? 'cane' : 'slats'} x={74} y={178} color={color} /></g>
+      </>
+    )
+  }
+</svg>
+
+<style>
+  svg {
+    overflow: visible;
+    inline-size: 100%;
+    block-size: auto;
+  }
+  .pool {
+    fill: var(--teal);
+  }
+  .cast {
+    fill: var(--deep-d);
+    opacity: 0.55;
+  }
+  .beam {
+    fill: var(--glow);
+    opacity: 0.22;
+  }
+</style>

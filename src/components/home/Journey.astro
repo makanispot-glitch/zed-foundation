@@ -1,0 +1,716 @@
+---
+import JourneyPlace, { type Place } from './JourneyPlace.astro';
+import Awning from '~/components/art/Awning.astro';
+import CartWheel from '~/components/art/CartWheel.astro';
+import HandCart from '~/components/art/HandCart.astro';
+import Shutter from '~/components/art/Shutter.astro';
+import { path, type Locale } from '~/i18n';
+import { type HomeCopy } from '~/lib/content';
+
+interface Props {
+  copy: HomeCopy['journey'];
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+const stops = ['idea', 'study', 'training', 'papers', 'shop'] as const;
+const states = [1, 2, 3, 4, 5] as const;
+/** The cart follows the reading direction. */
+const heads = locale === 'ar' ? 'left' : 'right';
+/** Paper pennants on a sagging line: 12 to a span of 480. */
+const pennants = Array.from({ length: 12 }, (_, i) => {
+  const x = 14 + i * 38;
+  const sag = (v: number) => 6 + 40 * (1 - ((v - 240) / 240) ** 2);
+  return { d: `M${x} ${sag(x).toFixed(1)}L${x + 26} ${sag(x + 26).toFixed(1)}L${x + 13} ${(sag(x + 13) + 30).toFixed(1)}z`, c: ['--white', '--red', '--yellow', '--teal'][i % 4] };
+});
+/** Houses between the stops, and past both ends of the street for wide screens. Units along the way. */
+const between: readonly (readonly [Place, number])[] = [
+  ['balcony', -1220],
+  ['pole', -980],
+  ['narrow', -740],
+  ['trees', -500],
+  ['trees', 260],
+  ['narrow', 1020],
+  ['pole', 1780],
+  ['balcony', 2540],
+  ['trees', 3310],
+  ['narrow', 3550],
+  ['pole', 3790],
+  ['balcony', 4030],
+];
+---
+
+<section class="journey" data-journey aria-labelledby="journey-title">
+  <div class="stage" data-stage>
+    <div class="sky" aria-hidden="true">
+      <i class="sun" data-sun-low></i>
+      <!-- where the sky is tall: the paper bunting left up from the last feast -->
+      <div class="flags" data-flags>
+        {
+          [0, 1, 2, 3, 4, 5].map(() => (
+            <svg viewBox="0 0 480 84" focusable="false">
+              <path fill="none" stroke="var(--deep)" stroke-width="3" d="M0 6Q240 86 480 6" />
+              {pennants.map((p) => <path fill={`var(${p.c})`} d={p.d} />)}
+            </svg>
+          ))
+        }
+      </div>
+      <!-- the city behind: domes, minarets, dishes, water tanks -->
+      <div class="far" data-far>
+        {
+          [0, 1, 2].map(() => (
+            <svg viewBox="0 0 1200 300" focusable="false">
+              <path
+                fill="var(--orange-m)"
+                d="M0 300V170h70v-34h54v34h40v-60h18v-14h34v14h26v90h52V96h10V60l9-26 9 26v36h10v104h26v-34q0-44 46-54v-16h6v16q46 10 46 54v34h40v-92h86v26h34v-44h52v-20h20v20h30v98h44v-50h74v-28h26v28h30v80h40V90h9V52l9-26 9 26v38h9v110h40v-66h64v-24h48v90h30v-54h62V300z"
+              />
+            </svg>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- A cloth banner, strung across the street. -->
+    <div class="banner">
+      <h2 id="journey-title">{copy.title}</h2>
+      <p>{copy.intro}</p>
+    </div>
+
+    <div class="track">
+      <div class="world" aria-hidden="true" data-world>
+        <i class="garden-wall"></i>
+        {between.map(([kind, x]) => <div class="between" style={`--x:${x}`}><JourneyPlace kind={kind} heads={heads} /></div>)}
+        {
+          stops.map((kind, i) => (
+            <div class:list={['place', kind]} style={`--x:${i * 760 - 260};--row:${i + 1}`} data-place={kind}>
+              <div class="plot">
+                <JourneyPlace kind={kind} heads={heads} />
+                {kind === 'shop' && (
+                  <>
+                    <div class="door"><Shutter rows={14} lift={0.94} paint="sun" /></div>
+                    <div class="awning"><Awning /></div>
+                    <div class="fascia"><span>{copy.steps.shop.title}</span></div>
+                    <i class="spill" data-spill />
+                  </>
+                )}
+                <div class="still"><HandCart state={states[i] ?? 1} heads={heads} /></div>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+
+      <ol class="steps" data-steps>
+        {
+          stops.map((kind, i) => (
+            <li data-step style={`--row:${i + 1}`}>
+              <h3><span class="count" aria-hidden="true">{i + 1}</span>{copy.steps[kind].title}</h3>
+              <p>{copy.steps[kind].text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="pavement" aria-hidden="true"></div>
+    <!-- The one cart of the moving scene. Its chalk line runs behind it on the road. -->
+    <div class="rig" aria-hidden="true" data-rig>
+      <div class="chalk"><i data-chalk></i></div>
+      <div class="body" data-body><HandCart live heads={heads} /></div>
+      {['back', 'front'].map((w) => <svg class:list={['wheel', w]} viewBox="0 0 100 100" focusable="false" data-wheel><CartWheel /></svg>)}
+    </div>
+
+    <p class="go"><a class="plate" href={path(locale, '/get-support/')}>{copy.action}</a></p>
+  </div>
+</section>
+
+<script>
+  import './journey';
+</script>
+
+<style>
+  /* Everything on the street is drawn in units; --u is the size of one. */
+  .journey {
+    --u: calc(100vw / 560);
+    position: relative;
+    z-index: 1;
+    background: var(--orange);
+    color: var(--deep);
+  }
+  .stage {
+    position: relative;
+    display: flow-root;
+    isolation: isolate;
+    overflow: clip;
+  }
+  .sky,
+  .rig,
+  .pavement,
+  .between,
+  .garden-wall {
+    display: none;
+  }
+
+  .banner {
+    position: relative;
+    z-index: 4;
+    margin: 1.3rem 0.9rem 0;
+    padding: 0.4rem 0.75rem 0.8rem;
+    background: linear-gradient(var(--white) 0 calc(100% - 0.45rem), var(--white-d) calc(100% - 0.45rem));
+    text-align: center;
+  }
+  /* The rope it hangs from, and its two hems. */
+  .banner::before {
+    content: '';
+    position: absolute;
+    inset: -1px -3rem auto;
+    z-index: -1;
+    block-size: 3px;
+    background: var(--deep);
+  }
+  .banner::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border: 0 solid var(--red);
+    border-inline-width: 7px;
+    pointer-events: none;
+  }
+  h2 {
+    font-size: min(9.7vw, 4rem);
+    line-height: 1.2;
+    color: var(--red);
+  }
+  .banner p {
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.6;
+  }
+
+  /* ---- Standing still: five pictures of the street, one under the other. ---- */
+  .track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .world,
+  .steps {
+    display: contents;
+  }
+  .place,
+  li {
+    /* From the front: road, kerb, pavement, garden wall, and the city behind it. */
+    --street:
+      linear-gradient(var(--deep), var(--deep)) 0 100% / 100% calc(var(--u) * 32) no-repeat,
+      repeating-linear-gradient(to left, var(--white) 0 calc(var(--u) * 52), var(--teal) calc(var(--u) * 52) calc(var(--u) * 104)) 0 calc(100% - var(--u) * 31) / 100% calc(var(--u) * 12) no-repeat,
+      linear-gradient(var(--mint-x) 0 4px, var(--mint-d) 4px) 0 calc(100% - var(--u) * 40) / 100% calc(var(--u) * 36) no-repeat,
+      linear-gradient(var(--wood) 0 calc(var(--u) * 8), var(--orange-d) calc(var(--u) * 8)) 0 calc(100% - var(--u) * 74) / 100% calc(var(--u) * 86) no-repeat,
+      linear-gradient(var(--orange-m), var(--orange-m)) 8% calc(100% - var(--u) * 150) / 9% calc(var(--u) * 130 * var(--city, 1)) no-repeat,
+      linear-gradient(var(--orange-m), var(--orange-m)) 0 calc(100% - var(--u) * 150) / 14% calc(var(--u) * 64 * var(--city, 1)) no-repeat,
+      linear-gradient(var(--orange-m), var(--orange-m)) 30% calc(100% - var(--u) * 150) / 12% calc(var(--u) * 92 * var(--city, 1)) no-repeat,
+      linear-gradient(var(--orange-m), var(--orange-m)) 36% calc(100% - var(--u) * 150) / 3% calc(var(--u) * 190 * var(--city, 1)) no-repeat,
+      linear-gradient(var(--orange-m), var(--orange-m)) 62% calc(100% - var(--u) * 150) / 16% calc(var(--u) * 74 * var(--city, 1)) no-repeat,
+      linear-gradient(var(--orange-m), var(--orange-m)) 72% calc(100% - var(--u) * 150) / 8% calc(var(--u) * 150 * var(--city, 1)) no-repeat,
+      linear-gradient(var(--orange-m), var(--orange-m)) 98% calc(100% - var(--u) * 150) / 13% calc(var(--u) * 110 * var(--city, 1)) no-repeat;
+  }
+  .place {
+    grid-row: calc(var(--row) * 2 - 1);
+    position: relative;
+    block-size: calc(var(--u) * 540);
+    overflow: clip;
+    background: var(--street);
+  }
+  .plot {
+    position: absolute;
+    inset-block-end: calc(var(--u) * 76);
+    inset-inline-start: calc(50% - var(--u) * 260);
+    inline-size: calc(var(--u) * 520);
+    block-size: calc(var(--u) * 440);
+  }
+  .still {
+    position: absolute;
+    z-index: 3;
+    inset-block-end: calc(var(--u) * -62);
+    inset-inline-start: calc(var(--u) * 46);
+    inline-size: calc(var(--u) * 288);
+    block-size: calc(var(--u) * 320);
+  }
+  .shop .still {
+    inset-inline-start: calc(var(--u) * -14);
+  }
+  li {
+    grid-row: calc(var(--row) * 2);
+    margin-block-start: -1px;
+    padding: 0.5rem var(--edge) 1.6rem;
+    background: var(--deep);
+    color: var(--white);
+  }
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    font-size: clamp(2.2rem, 10vw, 3rem);
+    color: var(--yellow);
+  }
+  /* A stop, chalked on the road. */
+  .count {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: 1.55em;
+    block-size: 1.55em;
+    border: 3px dashed var(--white);
+    border-radius: 50%;
+    font-size: 0.62em;
+    line-height: 1;
+    color: var(--white);
+    padding-block-start: 0.12em;
+  }
+  li p {
+    max-inline-size: 34rem;
+    margin-block-start: 0.3rem;
+    text-wrap: balance;
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.65;
+  }
+  .go {
+    padding: 0.4rem var(--edge) 2.2rem;
+    background: var(--deep);
+  }
+
+  /* The shop. */
+  .door,
+  .awning,
+  .fascia {
+    position: absolute;
+  }
+  .door {
+    inset: calc(var(--u) * 150) calc(var(--u) * 30) 0;
+    overflow: hidden;
+    border: 0 solid var(--teal-d);
+    border-inline-width: calc(var(--u) * 9);
+  }
+  .awning {
+    z-index: 2;
+    inset: calc(var(--u) * 104) calc(var(--u) * 10) auto;
+    block-size: calc(var(--u) * 72);
+  }
+  .awning :global(svg) {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+  .fascia {
+    z-index: 1;
+    inset: calc(var(--u) * 22) calc(var(--u) * 14) auto;
+    display: grid;
+    place-items: center;
+    block-size: calc(var(--u) * 80);
+    background: var(--red);
+    border-block-end: calc(var(--u) * 7) solid var(--red-d);
+    box-shadow: inset 0 0 0 calc(var(--u) * 5) var(--red), inset 0 0 0 calc(var(--u) * 8) var(--yellow);
+    color: var(--white);
+  }
+  /* The same diamonds as on the cart. */
+  .fascia::before,
+  .fascia::after {
+    content: '';
+    position: absolute;
+    inset-block-start: calc(50% - var(--u) * 11);
+    inset-inline-start: calc(var(--u) * 92);
+    inline-size: calc(var(--u) * 22);
+    block-size: calc(var(--u) * 22);
+    background: var(--yellow);
+    border: calc(var(--u) * 6) solid var(--white);
+    transform: rotate(45deg);
+  }
+  .fascia::after {
+    inset-inline: auto calc(var(--u) * 92);
+  }
+  .fascia span {
+    font: 400 calc(var(--u) * 70)/1 var(--font-sign);
+    text-shadow: -0.03em 0.03em 0 var(--red-d), -0.06em 0.06em 0 var(--red-d);
+    transform: translateY(0.02em);
+  }
+  .fascia span:lang(en) {
+    transform: translateY(0.1em);
+  }
+  .spill {
+    position: absolute;
+    inset: 100% calc(var(--u) * 6) auto;
+    block-size: calc(var(--u) * 44);
+    background: linear-gradient(var(--glow), rgb(255 197 51 / 0.35));
+    clip-path: polygon(6% 0, 94% 0, 100% 100%, 0 100%);
+    transform-origin: 50% 0;
+  }
+
+  @media (min-width: 60rem) {
+    .journey {
+      --u: min(0.92px, calc(100vw / 1180));
+    }
+    .banner {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.6rem;
+      inline-size: fit-content;
+      margin: 1.5rem auto 0;
+      padding: 0.4rem 2.2rem 0.8rem;
+      text-align: start;
+    }
+    .banner::before {
+      inset-inline: -100vw;
+    }
+    h2 {
+      font-size: clamp(3rem, 5.2vw, 5.4rem);
+      white-space: nowrap;
+    }
+    .banner p {
+      max-inline-size: 13rem;
+      font-size: clamp(1.0625rem, 1.3vw, 1.3rem);
+    }
+    /* Text beside the picture, sides taking turns, and one road under both. */
+    .track {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .place,
+    li {
+      grid-row: var(--row);
+    }
+    .place {
+      grid-column: 1;
+      block-size: calc(var(--u) * 560);
+    }
+    .place:nth-child(odd of .place),
+    li:nth-child(even) {
+      grid-column: 1;
+    }
+    .place:nth-child(even of .place),
+    li:nth-child(odd) {
+      grid-column: 2;
+    }
+    li {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 0 var(--edge) calc(var(--u) * 236);
+      --city: 0.4;
+      background: var(--street);
+      color: var(--deep);
+    }
+    h3 {
+      font-size: clamp(3.4rem, 6vw, 6rem);
+      color: var(--deep);
+    }
+    .count {
+      border-color: var(--deep);
+      color: var(--deep);
+    }
+    li p {
+      max-inline-size: 28rem;
+      font-size: 1.375rem;
+      font-weight: 600;
+    }
+    .go {
+      padding-block: 1.6rem 2.6rem;
+      text-align: center;
+    }
+  }
+
+  /* ---- Rolling: one street, one cart. Keep the query in step with journey.ts. ---- */
+  @media (prefers-reduced-motion: no-preference) and (min-height: 39rem) {
+    :global(.js) .journey {
+      --text: 14.6rem;
+      /* The banner: two lines of title, one of text. The tallest roof must clear it. */
+      --cloth: calc(min(23.3vw, 9.6rem) + 4.5rem);
+      --u: min(calc((100svh - var(--text) - var(--cloth)) / 516), calc(100vw / 560));
+      --cx: 39%;
+      block-size: 380svh;
+    }
+    :global(.js) .stage {
+      position: sticky;
+      inset-block-start: 0;
+      block-size: 100lvh;
+      background: linear-gradient(var(--orange), var(--orange)) 0 0 / 100% 50% no-repeat, var(--deep);
+    }
+    :global(.js) .sky,
+    :global(.js) .rig,
+    :global(.js) .pavement,
+    :global(.js) .between,
+    :global(.js) .garden-wall {
+      display: block;
+    }
+    /* The cart brings its own canvas and goods to the shop. */
+    :global(.js) .still,
+    :global(.js) .awning,
+    :global(.js) .plot :global(.landed) {
+      display: none;
+    }
+    :global(.js) .place {
+      background: none;
+      overflow: visible;
+    }
+
+    /* Base line of the buildings, measured from the top of the stage. */
+    :global(.js) .sky,
+    :global(.js) .track {
+      position: absolute;
+      inset: 0 0 auto;
+      block-size: calc(100svh - var(--text) - var(--u) * 76);
+    }
+    :global(.js) .sky {
+      background: var(--orange);
+      overflow: clip;
+    }
+    .sun {
+      position: absolute;
+      inset-inline-end: 9%;
+      inset-block-end: 12%;
+      block-size: calc(var(--u) * 260);
+      aspect-ratio: 1;
+      border-radius: 50%;
+      background: var(--yellow);
+      box-shadow: 0 0 0 calc(var(--u) * 26) var(--glow);
+      opacity: 0.95;
+    }
+    .flags {
+      position: absolute;
+      inset-block-start: calc(var(--cloth) + 1.6rem);
+      inset-inline-start: calc(var(--u) * -200);
+      display: flex;
+      will-change: transform;
+    }
+    .flags svg {
+      flex: none;
+      inline-size: calc(var(--u) * 480);
+      max-inline-size: none;
+      block-size: calc(var(--u) * 84);
+    }
+    .far {
+      position: absolute;
+      inset-block-end: calc(var(--u) * 60);
+      inset-inline-start: calc(var(--u) * -300);
+      display: flex;
+      will-change: transform;
+    }
+    .far svg {
+      flex: none;
+      inline-size: calc(var(--u) * 1200);
+      max-inline-size: none;
+      block-size: calc(var(--u) * 300);
+      margin-inline-end: -1px;
+    }
+
+    :global(.js) .track {
+      display: block;
+    }
+    :global(.js) .world {
+      display: block;
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: calc(var(--cx) + var(--u) * 70);
+      inline-size: 0;
+      will-change: transform;
+    }
+    .garden-wall {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-start: calc(var(--u) * -1700);
+      inline-size: calc(var(--u) * 6500);
+      block-size: calc(var(--u) * 84);
+      background: linear-gradient(var(--wood) 0 calc(var(--u) * 9), var(--orange-d) calc(var(--u) * 9));
+    }
+    :global(.js) .place,
+    .between {
+      position: absolute;
+      inset-block-end: 0;
+      inset-inline-start: calc(var(--u) * var(--x));
+      inline-size: calc(var(--u) * 520);
+      block-size: calc(var(--u) * 440);
+    }
+    .between {
+      inline-size: calc(var(--u) * 240);
+    }
+    :global(.js) .plot {
+      inset: 0;
+    }
+
+    .pavement {
+      position: absolute;
+      inset-block-start: calc(100svh - var(--text) - var(--u) * 76);
+      inset-inline: 0;
+      z-index: -1;
+      block-size: calc(var(--u) * 44);
+      background:
+        linear-gradient(var(--mint-x) 0 4px, transparent 4px),
+        repeating-linear-gradient(to left, var(--white) 0 calc(var(--u) * 52), var(--teal) calc(var(--u) * 52) calc(var(--u) * 104)) 0 100% / 100% calc(var(--u) * 10) no-repeat,
+        var(--mint-d);
+    }
+
+    /* 288 by 320 units, wheels on the road. Zero size: it is placed by its middle and its ground. */
+    .rig {
+      position: absolute;
+      z-index: 3;
+      inset-block-start: calc(100svh - var(--text) - var(--u) * 14);
+      inset-inline-start: var(--cx);
+      inline-size: 0;
+      block-size: 0;
+      will-change: transform;
+    }
+    .body,
+    .wheel {
+      position: absolute;
+      left: calc(var(--u) * -144);
+      inset-block-end: 0;
+      inline-size: calc(var(--u) * 288);
+      max-inline-size: none;
+      block-size: calc(var(--u) * 320);
+    }
+    .wheel {
+      inline-size: calc(var(--u) * 80);
+      block-size: calc(var(--u) * 80);
+      left: calc(var(--u) * -100);
+      will-change: transform;
+    }
+    .wheel.front {
+      left: calc(var(--u) * 20);
+    }
+    .chalk {
+      position: absolute;
+      inset-block-start: calc(var(--u) * -5);
+      inset-inline-end: 0;
+      inline-size: 120vw;
+      block-size: calc(var(--u) * 6);
+      overflow: hidden;
+    }
+    .chalk i {
+      position: absolute;
+      inset-block: 0;
+      inset-inline: calc(var(--u) * -44);
+      background: repeating-linear-gradient(to right, var(--white) 0 calc(var(--u) * 26), transparent calc(var(--u) * 26) calc(var(--u) * 44));
+      will-change: transform;
+    }
+
+    :global(.js) .banner {
+      margin-block-start: 0.9rem;
+    }
+
+    /* The words are painted on the road, and drive past with it. */
+    :global(.js) .steps {
+      position: absolute;
+      inset-block-start: calc(100% + var(--u) * 76);
+      inset-inline: 0;
+      display: grid;
+      block-size: calc(var(--text) - 5rem);
+      overflow: clip;
+    }
+    :global(.js) li {
+      grid-area: 1 / 1;
+      display: block;
+      padding: 0.5rem var(--edge) 0;
+      background: none;
+      color: var(--white);
+      transition: transform 0.55s var(--ease-steel);
+    }
+    :global(.js) li p {
+      font-size: 1.125rem;
+      font-weight: 500;
+      line-height: 1.6;
+      margin: 0;
+    }
+    :global(.js) h3 {
+      font-size: clamp(2rem, 9vw, 2.8rem);
+      line-height: 1.25;
+      color: var(--yellow);
+    }
+    :global(.js) .count {
+      border-color: var(--white);
+      color: var(--white);
+    }
+    :global(.js[dir='rtl']) li {
+      --go: 1;
+    }
+    li {
+      --go: -1;
+    }
+    :global(.js) li:global(.next) {
+      transform: translateX(calc(var(--go) * -102%));
+    }
+    :global(.js) li:global(.gone) {
+      transform: translateX(calc(var(--go) * 102%));
+    }
+    :global(.js) .go {
+      position: absolute;
+      /* Above the step texts, which are stacked over the whole strip. */
+      z-index: 5;
+      inset-block-start: calc(100svh - 4.7rem);
+      inset-inline: 0;
+      padding: 0 var(--edge);
+      background: none;
+      text-align: start;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-height: 39rem) and (max-width: 21.99rem) {
+    :global(.js) .journey {
+      --text: 16.4rem;
+      --cloth: calc(23.3vw + 6.1rem);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-height: 39rem) and (min-width: 40rem) {
+    :global(.js) .journey {
+      --text: 16rem;
+      --cx: 40%;
+    }
+    :global(.js) h3 {
+      font-size: 3.4rem;
+    }
+    :global(.js) li p {
+      font-size: 1.375rem;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) and (min-height: 39rem) and (min-width: 60rem) {
+    :global(.js) .journey {
+      --text: clamp(8.2rem, 19svh, 12rem);
+      --cloth: clamp(5.5rem, 14svh, 8.5rem);
+    }
+    .flags {
+      display: none;
+    }
+    :global(.js) .banner {
+      margin-block-start: clamp(0.8rem, 2svh, 1.5rem);
+      padding-block: 0.1rem 0.55rem;
+    }
+    :global(.js) h2 {
+      font-size: min(5vw, 9.4svh);
+    }
+    :global(.js) .steps {
+      block-size: var(--text);
+    }
+    :global(.js) li {
+      display: grid;
+      grid-template-columns: auto minmax(0, 34rem);
+      justify-content: start;
+      align-items: center;
+      column-gap: clamp(1.4rem, 3vw, 3.4rem);
+      padding: 0 var(--edge) 1rem;
+      padding-inline-end: 18rem;
+    }
+    :global(.js) h3 {
+      font-size: min(6.4vw, 10.5svh);
+      white-space: nowrap;
+    }
+    :global(.js) li p {
+      font-size: clamp(1.125rem, 1.55vw, 1.6rem);
+      font-weight: 600;
+      line-height: 1.55;
+    }
+    :global(.js) .go {
+      inset-block-start: calc(100svh - var(--text));
+      inset-inline: auto var(--edge);
+      block-size: calc(var(--text) - 1rem);
+      display: grid;
+      place-items: center;
+      padding: 0;
+    }
+  }
+</style>

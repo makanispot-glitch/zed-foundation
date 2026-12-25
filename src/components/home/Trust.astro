@@ -1,0 +1,445 @@
+---
+import StreetLamp from '~/components/art/StreetLamp.astro';
+import TinPlanter from '~/components/art/TinPlanter.astro';
+import EnamelPlate from '~/components/home/EnamelPlate.astro';
+import { path, useUi, type Locale } from '~/i18n';
+import { mailto, mapHref, phoneHref, site, type HomeCopy } from '~/lib/content';
+
+interface Props {
+  copy: HomeCopy['trust'];
+  locale: Locale;
+}
+const { copy, locale } = Astro.props;
+const t = useUi(locale);
+
+/** The address as a person would read it out, so it can be compared with the one in the browser. */
+const bare = (url: string) => decodeURI(url).replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const digits = (s: string) => s.replace(/\D/g, '');
+/** Long addresses may only break after a slash, or before a question mark or an at sign. */
+const pieces = (s: string) => s.split(/(?<=\/)|(?=[?@])/);
+
+const channels = [
+  { name: t.whatsapp, href: site.whatsapp, value: digits(site.whatsapp) === digits(site.phone) ? site.phone : bare(site.whatsapp) },
+  { name: t.phone, href: phoneHref, value: site.phone },
+  { name: t.email, href: mailto(), value: site.email },
+  { name: t.facebook, href: site.social.facebook, value: bare(site.social.facebook) },
+  { name: t.linkedin, href: site.social.linkedin, value: bare(site.social.linkedin) },
+];
+const [days, from, to, until] = t.hoursValue;
+---
+
+<section class="trust" data-trust aria-labelledby="trust-title">
+  <div class="wall" aria-hidden="true">
+    <i class="cone wide" data-light></i>
+    <i class="cone near" data-light></i>
+    <i class="dado"></i>
+    <svg class="bricks" viewBox="0 0 240 150" focusable="false">
+      <path fill="var(--wood)" d="M10 34L42 8l58 6 34-14 50 16 42 44-12 40-46 32-70 12-52-22L4 92z"></path>
+      <g fill="var(--red)">
+        <path d="M44 20h46v18H30zM96 20h50v18H96zM152 20h30l20 18h-50z"></path>
+        <path d="M24 44h42v18H16zM72 44h50v18H72zM128 44h50v18h-50zM184 44h22l8 18h-30z"></path>
+        <path d="M14 68h30v18H16zM50 68h50v18H50zM106 68h50v18h-50zM162 68h48l-6 18h-42z"></path>
+        <path d="M28 92h50v18H46zM84 92h50v18H84zM140 92h50l-20 18h-30z"></path>
+      </g>
+      <path fill="var(--red-d)" d="M44 34h46v4H30zM96 34h50v4H96zM152 34h46l4 4h-50zM18 58h48v4H16zM72 58h50v4H72zM128 58h50v4h-50zM184 58h28l2 4h-30zM15 82h29v4H16zM50 82h50v4H50zM106 82h50v4h-50zM162 82h44l-2 4h-42zM42 106h36v4H46zM84 106h50v4H84zM140 106h34l-4 4h-30z"></path>
+    </svg>
+  </div>
+  <div class="cornice" aria-hidden="true"></div>
+  <StreetLamp class="lamp" />
+
+  <div class="corner">
+    <h2 id="trust-title">{copy.title}</h2>
+
+    <div class="number">
+      <EnamelPlate tone="teal" chip="bottom-left">
+        <p>
+          <span class="before">{t.registered[0]}</span>
+          <span class="digits ltr">{site.registration.number}</span>
+          <span class="year">{t.registered[1]} <span class="ltr">{site.registration.year}</span></span>
+        </p>
+      </EnamelPlate>
+      <a class="plate" href={path(locale, '/transparency/')}>{copy.action}</a>
+    </div>
+
+    <div class="address">
+      <EnamelPlate tone="white" screws="two" chip="bottom-right">
+        <h3>{t.address}</h3>
+        <address>{site.address[locale]}</address>
+        <a class="line" href={mapHref}>{t.map}</a>
+      </EnamelPlate>
+    </div>
+
+    <div class="hours">
+      <EnamelPlate tone="red" screws="one">
+        <h3>{t.hours}</h3>
+        <p>{days}<br /><span class="time"><span class="ltr">{from}</span> {to} <span class="ltr">{until}</span></span></p>
+      </EnamelPlate>
+    </div>
+
+    <div class="channels">
+      <p class="official">{copy.official}</p>
+      <!-- The bell panel by the front door: one button for every channel. -->
+      <div class="bells">
+        <EnamelPlate tone="mint">
+          <ul>
+            {
+              channels.map((c) => (
+                <li>
+                  <a href={c.href}>
+                    <i class="bell" aria-hidden="true" />
+                    <span class="name">{c.name}</span>
+                    <span class="value ltr">
+                      {pieces(c.value).map((p, i) => (<>{i > 0 && <wbr />}{p}</>))}
+                    </span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </EnamelPlate>
+      </div>
+    </div>
+    <TinPlanter class="planter" />
+  </div>
+</section>
+
+<script>
+  import './trust';
+</script>
+
+<style>
+  .trust {
+    --cap: 1.5rem;
+    --dado: 4.2rem;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background: var(--yellow-d);
+    color: var(--deep);
+  }
+
+  /* The street has gone dim; only what the lamp reaches is still yellow. */
+  .wall {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+  .cone {
+    position: absolute;
+    inset: 0;
+  }
+  .cone.wide {
+    background: var(--yellow);
+    clip-path: polygon(calc(100% - 7.6rem) 6.6rem, calc(100% - 3rem) 7.4rem, 100% 14rem, 100% 100%, 0 100%, 0 24rem);
+  }
+  .cone.near {
+    background: var(--glow);
+    clip-path: polygon(calc(100% - 7.2rem) 6.7rem, calc(100% - 3.4rem) 7.3rem, 88% 100%, 14% 100%);
+  }
+  /* Oil paint to elbow height, the way every stairwell in Cairo has it. */
+  .dado {
+    position: absolute;
+    inset: auto 0 0;
+    block-size: var(--dado);
+    background: linear-gradient(var(--deep) 0 5px, var(--orange) 5px calc(100% - 1rem), var(--orange-d) calc(100% - 1rem));
+  }
+  .bricks {
+    display: none;
+    position: absolute;
+  }
+  .cornice {
+    position: relative;
+    block-size: var(--cap);
+    background: linear-gradient(var(--white) 0 0.55rem, var(--mint-d) 0.55rem 0.9rem, var(--mint-x) 0.9rem);
+    box-shadow: 0 0.8rem 0 var(--wood-d);
+  }
+  .trust :global(.lamp) {
+    position: absolute;
+    inset-block-start: 1.6rem;
+    right: 0;
+    inline-size: 8.4rem;
+    block-size: auto;
+  }
+
+  .corner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.6rem;
+    padding: 7.4rem var(--edge) calc(var(--dado) + 1.2rem);
+  }
+  h2 {
+    font-size: clamp(2.5rem, 12.4vw, 5rem);
+  }
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  /* The plate people photograph. */
+  .number {
+    container-type: inline-size;
+    display: grid;
+    justify-items: start;
+  }
+  /* A smaller plate, screwed over the lower edge of the big one. */
+  .number .plate {
+    position: relative;
+    z-index: 2;
+    margin-block-start: -1.5rem;
+    margin-inline-start: clamp(1rem, 5cqi, 2.4rem);
+  }
+  .number :global(.enamel) {
+    --round: 1.1rem;
+    --line: 5px;
+    --at: 26px;
+    --pad: 1.5rem 1rem 1.7rem;
+    inline-size: 100%;
+    text-align: center;
+  }
+  .number p > span {
+    display: block;
+  }
+  .before {
+    font: 400 min(7.6cqi, 2.6rem)/1.3 var(--font-sign);
+    padding-inline: 1.4rem;
+    text-wrap: balance;
+  }
+  .digits {
+    margin-block: 0.02em -0.1em;
+    font: 400 32cqi/0.95 var(--font-sign);
+    /* Fired in a second layer: the figures stand a hair off the face. */
+    text-shadow: -0.03em 0.03em 0 var(--deep-d);
+  }
+  .year {
+    font: 400 min(9.6cqi, 3.2rem)/1.25 var(--font-sign);
+    color: var(--glow);
+  }
+
+  .address :global(.enamel) {
+    --pad: 1.1rem 2.5rem 0.7rem;
+  }
+  address {
+    font-size: 1.1875rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 1.7;
+    text-wrap: balance;
+  }
+
+  .hours {
+    grid-area: 4 / 1;
+    inline-size: calc(100% - 5.4rem);
+    max-inline-size: 17rem;
+    margin-inline-start: auto;
+    /* It hangs from its first screw. */
+    transform-origin: calc(100% - 21px) 21px;
+  }
+  .hours :global(.enamel) {
+    --pad: 1.1rem 1.1rem 1rem;
+    text-align: center;
+  }
+  .hours p {
+    font-weight: 600;
+  }
+  .time {
+    display: block;
+    font: 400 min(2rem, 8.4vw)/1.3 var(--font-sign);
+    white-space: nowrap;
+  }
+
+  .channels {
+    display: grid;
+    gap: 1.3rem;
+    grid-template-rows: auto 1fr;
+  }
+  .official {
+    max-inline-size: 34rem;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.15);
+  }
+  .bells {
+    --bell: 2.6rem;
+    display: grid;
+  }
+  .bells ul {
+    display: grid;
+    block-size: 100%;
+  }
+  .bells :global(.enamel) {
+    --round: 0.9rem;
+    --pad: 1.5rem 0.9rem;
+    --at: 18px;
+  }
+  .bells li + li {
+    border-block-start: 3px solid var(--mint-d);
+  }
+  .bells a {
+    display: grid;
+    grid-template-columns: var(--bell) minmax(0, 1fr);
+    column-gap: 0.75rem;
+    align-items: center;
+    min-block-size: 4.25rem;
+    padding: 0.45rem 0.35rem;
+    text-decoration: none;
+  }
+  .bell {
+    grid-row: span 2;
+    inline-size: var(--bell);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle closest-side, var(--glow) 0 22%, var(--orange) 22% 54%, var(--orange-d) 54% 67%, var(--teal) 67% 88%, var(--deep) 88%);
+    transition: transform var(--d1);
+  }
+  .name {
+    align-self: end;
+    font-weight: 800;
+    line-height: 1.5;
+  }
+  .value {
+    grid-column: 2;
+    justify-self: start;
+    align-self: start;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+    text-decoration-color: var(--mint-x);
+  }
+  :lang(ar) .value {
+    text-align: right;
+  }
+  .bells a:is(:hover, :focus-visible) .value {
+    text-decoration-color: var(--orange);
+    text-decoration-thickness: 4px;
+  }
+  .bells a:is(:hover, :focus-visible) .bell {
+    background: radial-gradient(circle closest-side, var(--white) 0 28%, var(--yellow) 28% 50%, var(--orange) 50% 67%, var(--teal) 67% 88%, var(--deep) 88%);
+    transform: scale(0.94);
+  }
+  /* It keeps the hours company: same row, on its own bracket. */
+  .corner :global(.planter) {
+    grid-area: 4 / 1;
+    justify-self: start;
+    align-self: end;
+    inline-size: clamp(4.2rem, 19vw, 6.4rem);
+    block-size: auto;
+    margin-block: -3rem -0.4rem;
+  }
+
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .corner {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      column-gap: 2rem;
+      padding-block-start: 6.6rem;
+    }
+    h2 {
+      max-inline-size: 10em;
+      padding-inline-end: 6rem;
+    }
+    h2, .number, .channels {
+      grid-column: 1 / -1;
+    }
+    .digits {
+      font-size: 28cqi;
+    }
+    .address {
+      grid-area: 3 / 1;
+    }
+    .hours {
+      grid-area: 3 / 2;
+      inline-size: auto;
+      max-inline-size: none;
+      margin: 0;
+      align-self: start;
+    }
+    .corner :global(.planter) {
+      display: none;
+    }
+    :lang(ar) .corner :global(.planter) {
+      grid-area: 1 / 2;
+      display: block;
+      justify-self: end;
+      margin: 0;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .trust {
+      --cap: 2.1rem;
+      --dado: clamp(4.6rem, 11svh, 7rem);
+    }
+    .trust :global(.lamp) {
+      inset-block-start: 2rem;
+      inline-size: clamp(10.5rem, 13.6vw, 15.5rem);
+    }
+    .cone.wide {
+      clip-path: polygon(calc(100% - clamp(9.3rem, 12vw, 13.8rem)) clamp(8.4rem, 10.6vw, 11.9rem), calc(100% - clamp(3.6rem, 4.7vw, 5.4rem)) clamp(9.4rem, 11.8vw, 13.2rem), 100% 42%, 100% 100%, 0 100%, 0 68%);
+    }
+    .cone.near {
+      clip-path: polygon(calc(100% - clamp(8.9rem, 11.4vw, 13.1rem)) clamp(8.4rem, 10.6vw, 11.9rem), calc(100% - clamp(3.9rem, 5vw, 5.8rem)) clamp(9.3rem, 11.7vw, 13.1rem), 92% 100%, 22% 100%);
+    }
+    .corner {
+      grid-template: auto auto auto / minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1.62fr);
+      grid-template-areas: 'title title title' 'number number channels' 'address hours channels';
+      gap: clamp(1.6rem, 3.4svh, 2.4rem) clamp(1.4rem, 2.6vw, 3rem);
+      max-inline-size: calc(var(--wide) + 8rem);
+      margin-inline: auto;
+      padding: clamp(1.6rem, 4svh, 2.8rem) var(--edge) calc(var(--dado) + clamp(1.4rem, 4svh, 2.6rem));
+    }
+    h2 {
+      grid-area: title;
+      font-size: min(6.4vw, 6.6rem);
+      white-space: nowrap;
+    }
+    :lang(en) h2 {
+      font-size: min(5.5vw, 5.9rem);
+    }
+    .number {
+      grid-area: number;
+    }
+    .digits {
+      font-size: min(32cqi, 27svh);
+    }
+    .address {
+      grid-area: address;
+    }
+    .hours {
+      grid-area: hours;
+      align-self: start;
+      inline-size: auto;
+      max-inline-size: none;
+      margin: 0;
+    }
+    .channels {
+      grid-area: channels;
+    }
+    .bells {
+      --bell: 3.3rem;
+    }
+    .name {
+      font-size: 1.1875rem;
+    }
+    .value {
+      font-size: clamp(1.0625rem, 1.24vw, 1.25rem);
+    }
+    /* Only Arabic leaves this end of the wall free. */
+    .corner :global(.planter) {
+      display: none;
+    }
+    :lang(ar) .corner :global(.planter) {
+      grid-area: title;
+      display: block;
+      justify-self: end;
+      align-self: start;
+      inline-size: clamp(4rem, 5.9vw, 6.6rem);
+      margin-block: calc(clamp(1.6rem, 4svh, 2.8rem) * -0.5) -4rem;
+    }
+    :lang(ar) h2 {
+      /* Clear of the lamp, unless the wall is wide enough to leave it outside. */
+      padding-inline-start: max(0px, clamp(9rem, 12.4vw, 14rem) - max(0px, (100vw - var(--wide) - 8rem) / 2));
+    }
+  }
+</style>

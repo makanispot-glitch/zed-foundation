@@ -1,0 +1,293 @@
+---
+/** One story, on its own sheet from the same stand: the words and the picture side by side, then the reading. */
+import NewsCover from '~/components/art/NewsCover.astro';
+import { onDate } from '~/components/publications/date';
+import Prose from '~/components/publications/Prose.astro';
+import { asset, path, useUi, type Locale } from '~/i18n';
+import type { Item } from '~/lib/content';
+import NewsCard from './NewsCard.astro';
+import SampleStamp from './SampleStamp.astro';
+import { drawingOf } from './cover';
+import { places } from './layout';
+import { day, kindOf } from './meta';
+import type { NewsCopy } from './shape';
+
+interface Props {
+  copy: NewsCopy;
+  locale: Locale;
+  item: Item<'news'>;
+  others: Item<'news'>[];
+}
+const { copy, locale, item, others } = Astro.props;
+const t = useUi(locale);
+const no = await drawingOf(item);
+const spots = places(others.length, false);
+---
+
+<section class="press" aria-labelledby="story-title">
+  <i class="rail" aria-hidden="true"></i>
+  <article class="sheet">
+    <i class="peg a" aria-hidden="true"></i><i class="peg b" aria-hidden="true"></i>
+    <header>
+      <p class="meta"><span class="kind">{kindOf(item.category, locale)}</span> <time datetime={day(item.publishDate)}>{onDate(item.publishDate, locale)}</time> <a class="line" href={path(locale, '/news/')}>{copy.back}</a></p>
+      <h1 id="story-title" class:list={{ long: item.title.length > 60 }}>{item.title}</h1>
+      <p class="sum">{item.summary}</p>
+    </header>
+    <div class="pic">
+      {item.cover ? <img src={asset(item.cover.src)} alt={item.cover.alt} fetchpriority="high" /> : <NewsCover slug={item.slug} kind={item.category} no={no} />}
+    </div>
+    <i class="rule" aria-hidden="true"></i>
+    {item.sample && (
+      <aside class="note">
+        <SampleStamp locale={locale} />
+        <p>{t.sampleNote}</p>
+      </aside>
+    )}
+    <div class="body"><Prose><slot /></Prose></div>
+  </article>
+</section>
+<section class="more" data-more aria-labelledby="more-title">
+  <div class="inner">
+    {others.length > 0 ? <h2 id="more-title">{copy.more}</h2> : <h2 id="more-title" class="visually-hidden">{copy.back}</h2>}
+    {
+      others.length > 0 && (
+        <ul>
+          {others.map((n, i) => {
+            const place = spots[i];
+            return place && <NewsCard item={n} locale={locale} place={place} level={3} />;
+          })}
+        </ul>
+      )
+    }
+    <a class="plate sun" href={path(locale, '/news/')}>{copy.back}</a>
+  </div>
+  <i class="kerb" aria-hidden="true"></i>
+</section>
+
+<script>
+  import './stand';
+</script>
+
+<style>
+  .press {
+    overflow: clip;
+    padding-block-start: calc(var(--head) + 0.4rem);
+    background:
+      linear-gradient(transparent calc(100% - 4rem), var(--teal-d) 0),
+      repeating-linear-gradient(90deg, transparent 0 calc(5rem - 3px), var(--teal) calc(5rem - 3px) 5rem),
+      var(--teal-l);
+  }
+  .rail {
+    display: block;
+    block-size: 0.7rem;
+    background: linear-gradient(var(--white-d) 0 0.25rem, var(--deep) 0.25rem);
+  }
+  .sheet {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-inline-size: 78rem;
+    margin: -0.2rem calc(var(--edge) * 0.6) 0;
+    padding: 0.8rem 0.8rem 2.8rem;
+    background: var(--white);
+    box-shadow: -9px 0 0 var(--teal-d);
+  }
+  .peg {
+    position: absolute;
+    z-index: 2;
+    inset-block-start: -1.1rem;
+    left: 10%;
+    inline-size: 1.1rem;
+    block-size: 2.6rem;
+    background: linear-gradient(90deg, var(--wood-d) 0 40%, #fbe0a8 40%);
+    border-radius: 0.15rem;
+  }
+  .peg.b {
+    left: auto;
+    right: 10%;
+  }
+  header {
+    order: 1;
+    padding: 1.1rem 0.3rem 1.2rem;
+  }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.2rem 0.9rem;
+    font-weight: 600;
+  }
+  .meta .line {
+    margin-inline-start: auto;
+  }
+  .kind {
+    padding: 0.02rem 0.7rem 0.12rem;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 700;
+    transform: rotate(-1.5deg);
+  }
+  h1 {
+    margin-block: 0.6rem 0.6rem;
+    font-size: clamp(2.2rem, 9.8vw, 4.6rem);
+    line-height: 1.22;
+    overflow-wrap: anywhere;
+  }
+  h1:lang(en) {
+    font-size: clamp(2rem, 8.6vw, 4.2rem);
+    line-height: 1.02;
+  }
+  h1.long,
+  h1.long:lang(en) {
+    font-size: clamp(1.8rem, 7.4vw, 3.4rem);
+  }
+  .sum {
+    overflow-wrap: anywhere;
+    max-inline-size: 44rem;
+    font-size: var(--t-lead);
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.08);
+  }
+  .pic {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 11;
+    background: var(--mint);
+  }
+  .pic :global(svg),
+  .pic img {
+    position: absolute;
+    /* A pixel past the frame, so that no seam shows at odd sizes. */
+    inset: -1px;
+    inline-size: calc(100% + 2px);
+    block-size: calc(100% + 2px);
+    max-inline-size: none;
+    object-fit: cover;
+  }
+  .rule {
+    order: 2;
+    border-block-end: 0.5rem double var(--deep);
+  }
+  /* A slip of paper pinned beside the text. */
+  .note {
+    order: 3;
+    display: grid;
+    gap: 0.7rem;
+    justify-items: start;
+    margin-block-start: 1.4rem;
+    padding: 1rem 1.1rem 1.1rem;
+    background: var(--yellow);
+    box-shadow: -7px 7px 0 var(--mint-d);
+    font-weight: 700;
+    line-height: calc(var(--lh-text) - 0.12);
+  }
+  .body {
+    order: 4;
+    padding-inline: 0.3rem;
+    margin-block-start: 1.5rem;
+  }
+
+  .more {
+    --gap: 1.2rem;
+    --shade: var(--red-d);
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    background: linear-gradient(var(--red-d) 0 0.6rem, transparent 0.6rem), var(--red);
+    color: var(--white);
+  }
+  .inner {
+    max-inline-size: 82rem;
+    margin-inline: auto;
+    padding: 2.6rem calc(var(--edge) * 0.6) 3rem;
+  }
+  .more h2 {
+    font-size: var(--t-sign-l);
+  }
+  ul {
+    display: grid;
+    gap: 2rem var(--gap);
+    margin-block: 1.4rem 2.6rem;
+  }
+  .kerb {
+    display: block;
+    block-size: 3.6rem;
+    background:
+      repeating-linear-gradient(to left, var(--white) 0 3.2rem, var(--teal-d) 3.2rem 6.4rem) 0 100% / 100% 0.9rem no-repeat,
+      linear-gradient(var(--mint-x) 0 0.4rem, var(--mint-d) 0.4rem);
+  }
+  @media (min-width: 40rem) {
+    .sheet {
+      margin-inline: var(--edge);
+    }
+    .more {
+      --gap: 1.6rem;
+    }
+    .inner {
+      padding-inline: var(--edge);
+    }
+    ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .note {
+      grid-template-columns: auto 1fr;
+      align-items: center;
+      column-gap: 1.6rem;
+    }
+  }
+  @media (min-width: 60rem) {
+    /* Words and picture share the first screen; the text then sits towards the far edge, as in a paper with a wide margin. */
+    .sheet {
+      grid-template-columns: minmax(15rem, 0.62fr) minmax(0, 0.38fr) minmax(0, 1.08fr);
+      column-gap: 2.6rem;
+      margin-inline: max(var(--edge), (100vw - 78rem) / 2);
+      padding: 1rem 1rem 4.4rem;
+    }
+    header {
+      order: 0;
+      grid-column: 1 / 3;
+      align-self: center;
+      padding: 2.4rem 0 2.4rem;
+      padding-inline-start: 2.2rem;
+    }
+    h1 {
+      font-size: clamp(3rem, 4.5vw, 4.6rem);
+    }
+    h1:lang(en) {
+      font-size: clamp(2.8rem, 4vw, 4.2rem);
+    }
+    h1.long,
+    h1.long:lang(en) {
+      font-size: clamp(2.3rem, 3.2vw, 3.4rem);
+    }
+    .pic {
+      grid-column: 3;
+      aspect-ratio: auto;
+      min-block-size: clamp(24rem, 60svh, 34rem);
+    }
+    .rule {
+      grid-column: 1 / -1;
+      margin-block-start: 1rem;
+    }
+    .note {
+      grid-column: 1;
+      grid-template-columns: auto;
+      align-self: start;
+      margin-block-start: 3rem;
+      margin-inline-start: 1.6rem;
+      padding: 1.3rem 1.4rem 1.4rem;
+      rotate: -1.5deg;
+    }
+    .body {
+      grid-column: 2 / -1;
+      margin-block-start: 2.6rem;
+      padding-inline: 0;
+    }
+    .more {
+      --gap: 2rem;
+    }
+    ul {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+</style>

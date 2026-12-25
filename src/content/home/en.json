@@ -1,0 +1,85 @@
+{
+  "seo": {
+    "title": "Zed Foundation | Your business deserves an open door",
+    "description": "An Egyptian nonprofit that helps you start a small business or fix a problem in the one you run, with training, feasibility studies and advice, step by step."
+  },
+  "hero": {
+    "title": "Your business deserves an open door",
+    "lead": "We help you start a small business, or fix a problem in the one you already run, one step at a time, until it is registered and growing.",
+    "primary": "Find your door",
+    "secondary": "Message us on WhatsApp"
+  },
+  "doors": {
+    "title": "Three doors. One is yours.",
+    "intro": "You don’t have to be ready. Pick the one closest to you and we’ll start there.",
+    "whom": "Who it’s for:",
+    "then": "What happens next",
+    "idea": {
+      "title": "I don’t have an idea yet",
+      "whom": "You want to start but don’t know where, or this is your first time in business.",
+      "then": "We meet you, learn what you’re good at, suggest ideas that suit you and your market, and prepare a feasibility study with you.",
+      "action": "Send your request"
+    },
+    "business": {
+      "title": "My business has a problem",
+      "whom": "You’re open, but management, marketing, accounts or legal paperwork is holding you back.",
+      "then": "We listen, connect you with a specialist, and work with you on a practical fix.",
+      "action": "Tell us the problem"
+    },
+    "family": {
+      "title": "A home with no income",
+      "whom": "A family without a steady income that wants to stand on its own feet.",
+      "then": "We look at your situation, suggest a project that fits, and tell you plainly what we can do.",
+      "action": "Talk to us first"
+    }
+  },
+  "work": {
+    "title": "Four floors of work",
+    "intro": "Each floor does a different job, and the stairs join them up: training leads to a business, and a business grows on good research and proper papers.",
+    "audienceTitle": "Who is this building for?",
+    "audience": ["Young people", "Women", "Refugees", "People with disabilities", "Small business owners"],
+    "floors": {
+      "sustainability": { "title": "Sustainability", "text": "We encourage businesses to waste less, recycle more and make resources last." },
+      "research": { "title": "Research and reports", "text": "We study the market and its economic challenges, and suggest practical answers." },
+      "empowerment": { "title": "Economic empowerment", "text": "Training and skills that help you find work, or start your own." },
+      "business": { "title": "Small business support", "text": "Feasibility studies, legal and accounting advice, and guidance when you hit a problem." }
+    },
+    "action": "See what we do in detail"
+  },
+  "journey": {
+    "title": "From an idea to an open shop",
+    "intro": "Five stops. You can get on at any of them.",
+    "steps": {
+      "idea": { "title": "Idea", "text": "A skill you have, or something your area is missing. We listen, and shape it into an idea that works." },
+      "study": { "title": "Study", "text": "We work out the costs and look at the market and the risks, before you spend." },
+      "training": { "title": "Training", "text": "You learn what you’re missing: planning, managing your time, digital tools." },
+      "papers": { "title": "Papers", "text": "We explain the legal and accounting steps that make your business official." },
+      "shop": { "title": "Shop", "text": "Your door is open. If you run into a problem, come back to us." }
+    },
+    "action": "Start from your stop"
+  },
+  "programmes": {
+    "title": "Learn before you open",
+    "calendarHint": "Turn the page",
+    "calendarLabel": "Khatwa Business calendar",
+    "action": "See the programme",
+    "all": "All programmes"
+  },
+  "publications": {
+    "title": "From the Zed newsstand",
+    "intro": "Guides and readings we wrote for business owners and researchers.",
+    "action": "All publications",
+    "newsTitle": "Latest news"
+  },
+  "trust": {
+    "title": "Registered, with a known address",
+    "official": "These are our official channels. If someone contacts you in our name from anywhere else, check with us first.",
+    "action": "Our registration details"
+  },
+  "involved": {
+    "title": "There’s an empty chair for you",
+    "intro": "Your time and experience can open a door for someone else. Pick a chair and join us.",
+    "volunteer": "Sign up to volunteer",
+    "partner": "Talk to us about partnering"
+  }
+}

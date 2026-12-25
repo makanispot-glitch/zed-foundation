@@ -1,0 +1,89 @@
+---
+/**
+ * A house door that is shut for the night, with a cat flap at its foot. Somebody lives behind it.
+ * `data-flap`, `data-cat-face` and `data-eyes` are moved by the script of the page.
+ */
+import { ink } from './palette';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const panels = [
+  { x: 62, y: 168, w: 80, h: 128 },
+  { x: 158, y: 168, w: 80, h: 128 },
+  { x: 62, y: 320, w: 176, h: 62 },
+];
+---
+
+<svg class={className} viewBox="0 0 300 560" aria-hidden="true" focusable="false">
+  <defs>
+    <clipPath id="flap-hole"><path d="M98 414h104v110H98z"></path></clipPath>
+    <clipPath id="fan"><path d="M42 128a108 92 0 0 1 216 0z"></path></clipPath>
+  </defs>
+  <!-- stone surround and its shadow on the wall -->
+  <path fill={ink.yellow[1]} d="M0 150Q0 24 138 16L20 560H0z"></path>
+  <path fill={ink.white[1]} d="M14 560V130C14 54 74 8 150 8s136 46 136 122v430z"></path>
+  <path fill="#fff" d="M26 560V130C26 60 80 16 150 16s126 44 126 114v430z"></path>
+  <path fill={ink.deep[1]} d="M38 560V130c0-62 50-104 112-104s112 42 112 104v430z"></path>
+  <!-- fan light: the lamp inside is off, the glass keeps a little of the sky -->
+  <g clip-path="url(#fan)">
+    <path fill={ink.teal[1]} d="M42 30h216v98H42z"></path>
+    <path fill="#17707a" d="M150 30h108v40L168 128h-18z"></path>
+    <path fill="none" stroke="#fff" stroke-width="7" d="M150 128V26M150 128 72 46M150 128l78-82M42 128h216"></path>
+    <path fill="#fff" d="M118 128a32 30 0 0 1 64 0z"></path>
+  </g>
+  <!-- the leaf -->
+  <path fill={ink.teal[1]} d="M42 134h216v412H42z"></path>
+  <path fill={ink.teal[0]} d="M52 134h206v412H52z"></path>
+  {
+    panels.map((p) => (
+      <>
+        <path fill={ink.teal[1]} d={`M${p.x} ${p.y}h${p.w}v${p.h}h-${p.w}z`} />
+        <path fill="#17707a" d={`M${p.x + 9} ${p.y}h${p.w - 9}v${p.h - 9}h-${p.w - 9}z`} />
+        <path fill={ink.teal[0]} d={`M${p.x + 18} ${p.y + 10}h${p.w - 28}v${p.h - 28}h-${p.w - 28}z`} />
+      </>
+    ))
+  }
+  <!-- three padlocks' worth of bolts, and the knocker -->
+  <path fill={ink.yellow[1]} d="M140 146h20v10h-20z"></path>
+  <circle cx="150" cy="164" r="11" fill="none" stroke={ink.yellow[0]} stroke-width="5"></circle>
+  <!-- flap -->
+  <path fill={ink.wood[1]} d="M88 402h124v132H88z"></path>
+  <path fill={ink.wood[0]} d="M94 402h118v126H94z"></path>
+  <path fill={ink.deep[1]} d="M98 414h104v110H98z"></path>
+  <g clip-path="url(#flap-hole)">
+    <g data-cat-face>
+      <path fill={ink.orange[1]} d="M108 486l2-44 30 22zM192 486l-2-44-30 22z"></path>
+      <path fill={ink.orange[0]} d="M114 478l2-28 20 16zM186 478l-2-28-20 16z"></path>
+      <path fill={ink.orange[0]} d="M104 502c0-28 20-42 46-42s46 14 46 42c0 20-6 40-46 40s-46-20-46-40z"></path>
+      <path fill={ink.orange[1]} d="M143 460h14l-3 18h-8zM122 466l11-4 3 14-8 1zM178 466l-11-4-3 14 8 1zM104 498l14 2-2 6-12-1zM196 498l-14 2 2 6 12-1z"></path>
+      <path fill="#fff" d="M128 514c0-10 10-13 22-13s22 3 22 13-10 16-22 16-22-6-22-16z"></path>
+      <path fill={ink.deep[0]} d="M144 505h12l-6 7z"></path>
+      <g data-eyes>
+        <ellipse cx="131" cy="492" rx="9" ry="10" fill="#fff"></ellipse>
+        <ellipse cx="169" cy="492" rx="9" ry="10" fill="#fff"></ellipse>
+        <g data-look>
+          <ellipse cx="132" cy="493" rx="4.500" ry="7" fill={ink.deep[0]}></ellipse>
+          <ellipse cx="168" cy="493" rx="4.500" ry="7" fill={ink.deep[0]}></ellipse>
+        </g>
+      </g>
+      <path data-asleep opacity="0" fill="none" stroke={ink.deep[0]} stroke-width="4" stroke-linecap="round" d="M122 492q9 8 18 0M160 492q9 8 18 0"></path>
+    </g>
+  </g>
+  <g data-flap>
+    <path fill={ink.red[1]} d="M100 416h100v106H100z"></path>
+    <path fill={ink.red[0]} d="M107 416h93v100h-93z"></path>
+    <path fill={ink.red[1]} d="M116 428h74v5h-74z"></path>
+    <!-- a paw print painted on it -->
+    <g fill={ink.yellow[0]}>
+      <path d="M154 466c10 0 18 12 16 20-2 7-9 5-16 5s-14 2-16-5c-2-8 6-20 16-20z"></path>
+      <ellipse cx="135" cy="466" rx="5.500" ry="7.500" transform="rotate(-24 135 466)"></ellipse>
+      <ellipse cx="147" cy="456" rx="5.500" ry="8" transform="rotate(-6 147 456)"></ellipse>
+      <ellipse cx="161" cy="456" rx="5.500" ry="8" transform="rotate(6 161 456)"></ellipse>
+      <ellipse cx="173" cy="466" rx="5.500" ry="7.500" transform="rotate(24 173 466)"></ellipse>
+    </g>
+  </g>
+  <!-- step -->
+  <path fill={ink.white[1]} d="M4 546h292v14H4z"></path>
+  <path fill="#fff" d="M4 544h292v8H4z"></path>
+</svg>

@@ -1,0 +1,440 @@
+---
+import CatOnCrate from '~/components/art/CatOnCrate.astro';
+import PierDetails from '~/components/art/PierDetails.astro';
+import ShopInterior from '~/components/art/ShopInterior.astro';
+import Shutter from '~/components/art/Shutter.astro';
+import { site, type HomeCopy, type Item } from '~/lib/content';
+import type { Locale } from '~/i18n';
+import Ticker from './Ticker.astro';
+
+interface Props {
+  copy: HomeCopy['hero'];
+  locale: Locale;
+  /** Headlines for the lit board on the road. Without news there is only the road. */
+  news: Item<'news'>[];
+}
+const { copy, locale, news } = Astro.props;
+---
+
+<section class="hero" data-hero aria-labelledby="hero-title">
+  <div class="stage" data-stage>
+    <div class:list={['facade', { told: news.length > 0 }]} data-facade>
+      <div class="sign"><h1 id="hero-title">{copy.title}</h1></div>
+      <PierDetails />
+      <div class="pitch">
+        <p>{copy.lead}</p>
+        <div class="actions">
+          <a class="plate" href="#next">{copy.primary}</a>
+          <a class="plate pale" href={site.whatsapp}>{copy.secondary}</a>
+        </div>
+      </div>
+      <div class="shop" aria-hidden="true">
+        <div class="box" data-box><i></i><i></i></div>
+        <div class="opening" data-opening>
+          <ShopInterior />
+          <i class="dusk" data-dusk></i>
+          <Shutter rows={22} lift={1} paint="sun" lock />
+        </div>
+        <i class="rail"></i><i class="rail end"></i>
+        <i class="spill" data-spill></i>
+        <CatOnCrate class="cat" />
+      </div>
+      <div class="ground" aria-hidden="true"><i class="pave"></i><i class="kerb"></i></div>
+      {news.length > 0 && <div class="news"><Ticker items={news} locale={locale} /></div>}
+    </div>
+  </div>
+</section>
+
+<script>
+  import './opening';
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    background: var(--yellow);
+  }
+  .stage {
+    position: relative;
+    overflow: clip;
+  }
+  .facade {
+    --box: clamp(1.9rem, 5.4svh, 3.6rem);
+    --rail: clamp(0.6rem, 1.2vw, 1.1rem);
+    --pave: 1.5rem;
+    --kerb: 0.8rem;
+    position: relative;
+    display: grid;
+    grid-template: var(--head) auto minmax(8rem, 1fr) auto auto / 100%;
+    grid-template-areas: '.' 'sign' 'shop' 'ground' 'pitch';
+    block-size: 100svh;
+    min-block-size: 39rem;
+    background: var(--mint);
+    color: var(--deep);
+  }
+  /* Road under everything, and past the bottom when the mobile URL bar folds away. */
+  .facade::after {
+    content: '';
+    grid-row: 5;
+    grid-column: 1;
+    margin-block-end: -20svh;
+    background: var(--deep);
+  }
+
+  .sign {
+    grid-area: sign;
+    position: relative;
+    z-index: 3;
+    container-type: inline-size;
+    margin-inline: calc(var(--edge) * 0.6);
+    padding: 0.35rem 0.5rem 0.75rem;
+    background: var(--red);
+    /* Thickness of the board, then its shadow on the wall. Light comes from the upper right. */
+    box-shadow:
+      0 8px 0 var(--red-d),
+      -8px 16px 0 var(--mint-d);
+  }
+  .sign::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 3px solid var(--yellow);
+    border-radius: 3px;
+  }
+  h1 {
+    position: relative;
+    font: 400 min(15cqi, 13svh)/1.25 var(--font-sign);
+    text-align: center;
+    text-wrap: balance;
+    color: #fff;
+    text-shadow:
+      -0.022em 0.022em 0 var(--red-d),
+      -0.044em 0.044em 0 var(--red-d);
+  }
+  /* English lines are longer and their letters shorter: three tight lines on a phone, one long one on a wall. */
+  .sign:lang(en) {
+    padding-block: 0.95rem 1.15rem;
+  }
+  h1:lang(en) {
+    font-size: min(13.6cqi, 8.6svh);
+    line-height: 0.98;
+  }
+
+  .shop {
+    grid-area: shop;
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-rows: var(--box) 1fr;
+    margin-inline: calc(var(--edge) * 1.1);
+    margin-block-start: 7px;
+  }
+  .box {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    margin-inline: calc(var(--rail) * -0.4);
+    background: linear-gradient(#2b848d 0 9%, #0c4f55 9% 70%, #083b40 70%);
+    box-shadow: 0 5px 0 #041719;
+  }
+  .box i {
+    inline-size: calc(var(--rail) * 1.8);
+    background:
+      radial-gradient(circle at 50% 26%, #d3e6df 3px, transparent 3.5px),
+      radial-gradient(circle at 50% 74%, #d3e6df 3px, transparent 3.5px),
+      #083b40;
+  }
+  .opening {
+    position: relative;
+    overflow: hidden;
+    margin-inline: var(--rail);
+    background: var(--yellow);
+  }
+  .dusk {
+    position: absolute;
+    inset: 0;
+    background: var(--red-d);
+    opacity: 0;
+  }
+  .rail {
+    position: absolute;
+    inset-block: var(--box) 0;
+    inset-inline-start: 0;
+    inline-size: var(--rail);
+    background: linear-gradient(to left, #2b848d 0 22%, #0c4f55 22% 66%, #041719 66%);
+  }
+  .rail.end {
+    inset-inline: auto 0;
+    background: linear-gradient(to right, #083b40 0 22%, #0c4f55 22% 66%, #041719 66%);
+  }
+  .spill {
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: -5%;
+    block-size: calc(var(--pave) + var(--kerb));
+    background: linear-gradient(#ffd566, rgb(255 197 51 / 0.35));
+    clip-path: polygon(6.500% 0, 93.500% 0, 100% 100%, 0 100%);
+    transform-origin: 50% 0;
+  }
+  .shop :global(.cat) {
+    position: absolute;
+    z-index: 3;
+    inset-inline-end: -0.5rem;
+    inset-block-end: calc(var(--pave) * -0.62);
+    inline-size: clamp(4.8rem, 15vmin, 10rem);
+    block-size: auto;
+  }
+
+  .ground {
+    grid-area: ground;
+  }
+  .ground i {
+    display: block;
+  }
+  .pave {
+    block-size: var(--pave);
+    background:
+      repeating-linear-gradient(to left, transparent 0 4.6rem, var(--teal) 4.6rem calc(4.6rem + 2px)),
+      var(--mint-d);
+    border-block-start: 4px solid #7fb3a4;
+  }
+  .kerb {
+    block-size: var(--kerb);
+    background: repeating-linear-gradient(to left, #fff 0 3.2rem, var(--teal) 3.2rem 6.4rem);
+    border-block-end: 4px solid #041719;
+  }
+
+  .pitch {
+    grid-area: pitch;
+    z-index: 4;
+    padding: 0.6rem var(--edge) calc(1.6rem + env(safe-area-inset-bottom));
+    background: var(--deep);
+    color: #fff;
+  }
+  .pitch p {
+    max-inline-size: 36rem;
+    font-size: clamp(1rem, 2.4vw, 1.4rem);
+    font-weight: 500;
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 0.6rem;
+    margin-block-start: 0.7rem;
+  }
+  /* Two plates of one width when they cannot stand side by side. */
+  @media (max-width: 26rem) {
+    .actions:lang(en) {
+      display: grid;
+      max-inline-size: 18rem;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .facade {
+      --pave: 2.4rem;
+      --kerb: 1.1rem;
+    }
+    .pitch {
+      padding-block: 1.5rem 2.4rem;
+    }
+    .sign:lang(en) {
+      padding-block: 1.4rem 1.7rem;
+    }
+  }
+
+  /* Wide: the sign spans the building, the text is painted on the pier beside the door. */
+  @media (min-width: 56rem) and (min-aspect-ratio: 6/5) {
+    .facade {
+      --pave: clamp(2.6rem, 6.5svh, 4rem);
+      --kerb: clamp(0.9rem, 2.1svh, 1.4rem);
+      grid-template: var(--head) auto minmax(0, 1fr) auto clamp(1.4rem, 4svh, 3rem) / minmax(20rem, 31%) minmax(0, 1fr);
+      grid-template-areas: '. .' 'sign sign' 'pitch shop' 'ground ground' 'road road';
+    }
+    .facade::after {
+      grid-area: road;
+    }
+    .sign {
+      padding-block: 0.2rem 0.8rem;
+    }
+    .facade {
+      min-block-size: 32rem;
+    }
+    h1 {
+      font-size: min(9.6cqi, 25svh);
+      white-space: nowrap;
+    }
+    .sign:lang(en) {
+      padding-block: clamp(1.1rem, 2.6svh, 1.7rem) clamp(1.3rem, 3svh, 2rem);
+    }
+    h1:lang(en) {
+      font-size: min(6.15cqi, 19svh);
+      line-height: 1;
+    }
+    .shop {
+      margin-inline: 0 calc(var(--edge) * 1.1);
+    }
+    .pitch {
+      align-self: end;
+      padding: 0 var(--edge) calc(clamp(2.2rem, 7svh, 5rem) + clamp(1.2rem, 3.8svh, 2.6rem));
+      background: none;
+      color: var(--deep);
+    }
+    .pitch p {
+      font-size: clamp(1.1rem, 1.55vw, 1.65rem);
+      font-weight: 600;
+    }
+    .actions {
+      margin-block-start: 1.4rem;
+    }
+    /* The air conditioner hangs above the words only where the wall is tall enough for both. */
+    .facade :global(.pier) {
+      container: pier / size;
+    }
+  }
+  @media (min-width: 56rem) and (max-width: 108rem) and (min-aspect-ratio: 6/5) {
+    .actions:lang(en) {
+      display: grid;
+      inline-size: max-content;
+    }
+  }
+  @container pier (max-height: 26rem) {
+    .facade :global(.pier svg),
+    .facade :global(.pier .pipe) {
+      display: none;
+    }
+  }
+  @container pier (max-height: 33rem) {
+    .facade:lang(en) :global(.pier svg),
+    .facade:lang(en) :global(.pier .pipe) {
+      display: none;
+    }
+  }
+
+  /* With news, the lit board stands on the road, against the kerb. */
+  .told {
+    grid-template-rows: var(--head) auto minmax(8rem, 1fr) auto auto auto;
+    grid-template-areas: '.' 'sign' 'shop' 'ground' 'pitch' 'news';
+  }
+  .told::after {
+    grid-row: 5 / 7;
+  }
+  .news {
+    grid-area: news;
+    position: relative;
+    z-index: 5;
+    margin-inline: calc(var(--edge) * 0.6);
+    padding-block-end: calc(0.8rem + env(safe-area-inset-bottom));
+  }
+  .told .pitch {
+    padding-block-end: 1.5rem;
+  }
+  @media (min-width: 56rem) and (min-aspect-ratio: 6/5) {
+    .told {
+      grid-template-rows: var(--head) auto minmax(0, 1fr) auto auto;
+      grid-template-areas: '. .' 'sign sign' 'pitch shop' 'ground ground' 'news news';
+    }
+    .told::after {
+      grid-area: news;
+    }
+    .told .pitch {
+      padding-block-end: calc(clamp(2.2rem, 7svh, 5rem) + clamp(0.9rem, 3svh, 2.6rem));
+    }
+    .news {
+      margin-block-start: -0.35rem;
+    }
+  }
+  /* A low screen pays for the board with a little of everything, so that the shop keeps its door. */
+  @media (max-height: 43rem) and (max-width: 55.99rem), (max-height: 43rem) and (max-aspect-ratio: 6/5) {
+    .told {
+      --box: 1.9rem;
+      --pave: 1.15rem;
+    }
+    .told .pitch {
+      padding-block: 0.45rem 0.95rem;
+    }
+    .told .pitch p {
+      line-height: 1.55;
+    }
+    .told .actions {
+      row-gap: 0.65rem;
+      margin-block-start: 0.55rem;
+    }
+    .told .actions .plate {
+      min-block-size: 2.75rem;
+    }
+    .told .news {
+      padding-block-end: calc(0.6rem + env(safe-area-inset-bottom));
+    }
+    .told .sign:lang(en) {
+      padding-block: 0.8rem 1rem;
+    }
+    .told h1:lang(en) {
+      font-size: min(12.6cqi, 8.6svh);
+    }
+  }
+  /* English buttons stand one above the other on a phone, so its door needs the room up to taller screens. */
+  @media (min-height: 43.01rem) and (max-height: 49rem) and (max-width: 26rem) {
+    .told:lang(en) {
+      --box: 1.9rem;
+      --pave: 1.15rem;
+    }
+    .told:lang(en) .pitch {
+      padding-block: 0.45rem 0.8rem;
+    }
+    .told:lang(en) .pitch p {
+      line-height: 1.5;
+    }
+    .told:lang(en) .actions {
+      row-gap: 0.6rem;
+      margin-block-start: 0.5rem;
+    }
+    .told:lang(en) .actions .plate {
+      min-block-size: 2.75rem;
+    }
+    .told:lang(en) .news {
+      padding-block-end: calc(0.6rem + env(safe-area-inset-bottom));
+    }
+  }
+  @media (max-height: 46rem) and (min-width: 56rem) and (min-aspect-ratio: 6/5) {
+    .told {
+      --pave: 2rem;
+      --kerb: 0.9rem;
+    }
+    .told :global(.pier) {
+      --plinth: 2.1rem;
+    }
+    .told .pitch {
+      padding-block-end: 3.1rem;
+    }
+    .told .pitch p {
+      font-size: clamp(1.1rem, 1.4vw, 1.5rem);
+      line-height: 1.6;
+    }
+    .told .actions {
+      margin-block-start: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) and (min-height: 39rem),
+    (prefers-reduced-motion: no-preference) and (min-height: 32rem) and (min-width: 56rem) and (min-aspect-ratio: 6/5) {
+    :global(.js) .hero {
+      block-size: calc(100lvh + 135svh);
+    }
+    :global(.js) .stage {
+      position: sticky;
+      inset-block-start: 0;
+      block-size: 100lvh;
+    }
+    /* Shut until the script raises it. */
+    :global(.js) .opening :global(.shutter) {
+      --rest: 0.012 !important;
+    }
+    :global(.js) .spill {
+      transform: scaleY(0.06);
+    }
+  }
+</style>

@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "zed-foundation",
+  "compatibility_date": "2026-12-01",
+  // Static files only. To add an API later, set "main" to a Worker script and give assets a "binding".
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "force-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

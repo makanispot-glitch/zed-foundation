@@ -1,0 +1,128 @@
+---
+/** Further down the same wall, where the new paint has not reached yet: a cloth banner tells the story in three panels. */
+import ShopInStages from '~/components/art/ShopInStages.astro';
+import type { AboutCopy } from './copy';
+
+interface Props {
+  copy: AboutCopy['story'];
+}
+const { copy } = Astro.props;
+---
+
+<section class="story" aria-labelledby="story-title">
+  <div class="inner">
+    <h2 id="story-title">{copy.title}</h2>
+    <i class="rod" aria-hidden="true"></i>
+    {
+      copy.paragraphs.map((p, i) => (
+        <div class="step">
+          <div class="panel"><ShopInStages stage={(i + 1) as 1 | 2 | 3} /></div>
+          <p>{p}</p>
+        </div>
+      ))
+    }
+  </div>
+  <div class="pavement" aria-hidden="true"></div>
+</section>
+
+<style>
+  .story {
+    position: relative;
+    background: var(--mint);
+  }
+  .inner {
+    position: relative;
+    display: grid;
+    padding: clamp(1.6rem, 4vw, 3rem) var(--edge) 3.4rem;
+    max-inline-size: calc(var(--wide) + 2rem);
+    margin-inline: auto;
+  }
+  h2 {
+    font-size: var(--t-sign-l);
+    margin-block-end: 1.4rem;
+  }
+  .rod {
+    block-size: 0.9rem;
+    margin-inline: -0.5rem;
+    border-radius: 0.45rem;
+    background: linear-gradient(var(--red-l) 0 30%, var(--red) 30% 70%, var(--red-d) 70%);
+  }
+  .step {
+    display: grid;
+  }
+  /* The cloth: white hem, the picture printed on it, one long shadow. */
+  .panel {
+    padding: 0.8rem 0.8rem 0;
+    background: linear-gradient(90deg, var(--white-d) 0 0.8rem, var(--white) 0.8rem);
+  }
+  .panel :global(svg) {
+    inline-size: 100%;
+    block-size: auto;
+  }
+  p {
+    padding: 1rem 0.9rem 1.5rem;
+    background: linear-gradient(90deg, var(--white-d) 0 0.8rem, var(--white) 0.8rem);
+    padding-inline: 1.5rem 1.1rem;
+    font-size: 1.1875rem;
+  }
+  .step:last-child p {
+    border-block-end: 0.8rem solid var(--red);
+  }
+  .pavement {
+    block-size: 5.4rem;
+    background:
+      repeating-linear-gradient(90deg, var(--teal-d) 0 clamp(2.4rem, 4vw, 3.6rem), var(--white) 0 clamp(4.8rem, 8vw, 7.2rem)) 0 100% / 100% 0.9rem no-repeat,
+      repeating-linear-gradient(90deg, var(--mint-x) 0 3px, transparent 3px clamp(5rem, 9vw, 8rem)) 0 0 / 100% calc(100% - 0.9rem) no-repeat,
+      linear-gradient(var(--mint-x) 0 5px, var(--mint-d) 5px);
+  }
+
+  @media (min-width: 48rem) {
+    /* The cloth hangs at the far side; the words stand on the wall, each beside its panel. */
+    .inner {
+      --cloth: clamp(19rem, 45%, 40rem);
+      grid-template-columns: minmax(0, 1fr) var(--cloth);
+      column-gap: clamp(2rem, 5vw, 5rem);
+      padding-block-end: 0;
+    }
+    h2 {
+      grid-area: 1 / 1;
+      align-self: end;
+      margin: 0;
+      font-size: clamp(4rem, 11vw, 10rem);
+    }
+    .rod {
+      grid-area: 1 / 2;
+      align-self: end;
+      margin-inline: -1rem;
+    }
+    .step {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      align-items: center;
+    }
+    .panel {
+      grid-area: 1 / 2;
+      box-shadow: -0.9rem 0 0 var(--mint-d);
+    }
+    .step:last-child .panel {
+      padding-block-end: 0.8rem;
+      border-block-end: 1rem solid var(--red);
+      margin-block-end: 3.5rem;
+    }
+    p,
+    .step:last-child p {
+      grid-area: 1 / 1;
+      padding: 0;
+      border: 0;
+      background: none;
+      max-inline-size: 40rem;
+      font-size: clamp(1.25rem, 1.95vw, 1.8rem);
+      line-height: calc(var(--lh-text) + 0.05);
+    }
+    .step:nth-of-type(1) p {
+      font-weight: 700;
+      font-size: clamp(1.375rem, 2.45vw, 2.25rem);
+      line-height: var(--lh-text);
+    }
+  }
+</style>

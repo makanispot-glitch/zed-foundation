@@ -1,0 +1,256 @@
+---
+/** The way into the market: its name stands on the gate, and a painted cloth hung across the lane says when. */
+import type { MarketCopy } from './shape';
+
+interface Props {
+  copy: MarketCopy;
+  /** Real projects are up: the cloth comes down. */
+  live: boolean;
+}
+const { copy, live } = Astro.props;
+---
+
+<div class:list={['gate', { live }]}>
+  <div class="arch">
+    <svg class="pigeons" viewBox="0 0 150 46" aria-hidden="true" focusable="false">
+      {
+        [0, 1].map((i) => (
+          <g transform={i ? 'translate(144 0) scale(-1 1)' : undefined}>
+            <path stroke="#ff7a1a" stroke-width="3" d="M25 34v12M32 34v12" />
+            <path fill="#fff" d="M50 13q-2-8-9-8-8 0-10 9-1 4-6 5L1 28q-2 4 3 5l12-1q5 6 13 5 13-2 14-16 1-4 1-5z" />
+            <path fill="#aed3c5" d="M1 28l24-9q9 0 10 6 0 6-9 7l-22 1q-5-1-3-5z" />
+            <circle cx="42" cy="11" r="2" fill="#08292c" />
+            <path fill="#ffc533" d="M49 11l7 4-7 1z" />
+          </g>
+        ))
+      }
+    </svg>
+    <i class="beam" aria-hidden="true"></i>
+    <h1>{copy.title}</h1>
+  </div>
+  <p class="lead">{copy.lead}</p>
+  {
+    !live && (
+      <div class="cloth" data-cloth>
+        <svg class="ropes" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path vector-effect="non-scaling-stroke" d="M0 0L12 18M0 100L12 84M100 0L88 18M100 100L88 84" />
+        </svg>
+        <svg class="sheet" viewBox="0 0 400 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path fill="#aed3c5" d="M0 8Q200 26 400 8L398 154Q200 170 2 156z" />
+          <path fill="#fff" d="M8 0Q200 18 400 0L398 146Q200 162 8 146z" />
+          <path fill="#d3e6df" d="M8 0h14v148l-14-2zM386 1l14-1-2 146-12 1zM60 5l12 1-6 146-14-1zM250 9h9l5 145h-16z" opacity="0.7" />
+          <path fill="#c8371f" d="M8 126Q200 142 398 126v7Q200 149 8 133z" />
+        </svg>
+        <div class="words">
+          <h2>{copy.soon}</h2>
+          <p>{copy.soonText}</p>
+        </div>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .gate {
+    position: relative;
+    display: grid;
+    padding: calc(var(--head) + 0.2rem) var(--edge) 0;
+  }
+  /* The letters are cut from sheet metal and stand on the beam; the tails hang in front of it. */
+  .arch {
+    position: relative;
+    margin-inline: calc(var(--edge) * -1);
+    padding-inline: calc(var(--edge) + 0.5rem);
+  }
+  h1 {
+    position: relative;
+    font-size: clamp(5.4rem, 29vw, 9rem);
+    line-height: 1.22;
+    color: var(--yellow);
+    white-space: nowrap;
+    text-shadow:
+      -0.012em 0.012em 0 var(--orange-d),
+      -0.024em 0.024em 0 var(--orange-d),
+      -0.036em 0.036em 0 var(--orange-d),
+      -0.048em 0.048em 0 var(--orange-d),
+      -0.06em 0.06em 0 var(--orange-d);
+  }
+  :lang(en) h1 {
+    font-size: clamp(3rem, 18vw, 7rem);
+    line-height: 1.16;
+  }
+  .beam {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 1.55rem;
+    block-size: 1.5rem;
+    background:
+      radial-gradient(circle, var(--yellow) 3px, transparent 3.6px) 0 0 / 3rem 1rem,
+      linear-gradient(var(--red-l) 0 0.22rem, var(--red) 0.22rem 1.05rem, var(--red-d) 1.05rem);
+    box-shadow: 0 0.6rem 0 var(--teal-d);
+  }
+  :lang(en) .beam {
+    inset-block-end: 0;
+  }
+  .pigeons {
+    position: absolute;
+    inset-inline-end: 1rem;
+    inset-block-end: 2.95rem;
+    inline-size: auto;
+    block-size: 1.7rem;
+  }
+  :lang(en) .pigeons {
+    display: none;
+  }
+  .lead {
+    max-inline-size: 34rem;
+    margin-block-start: 0.4rem;
+    font-size: var(--t-lead);
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.12);
+  }
+  :lang(en) .lead {
+    margin-block-start: 1.5rem;
+  }
+  .live .lead {
+    margin-block-end: 1.5rem;
+  }
+
+  .cloth {
+    position: relative;
+    margin: 1.1rem calc(var(--edge) * -1) 0;
+    padding: 0.7rem 2.1rem 0;
+    color: var(--deep);
+  }
+  .ropes {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    fill: none;
+    stroke: var(--wood);
+    stroke-width: 3;
+  }
+  .sheet {
+    position: absolute;
+    inset: 0.5rem 1.3rem 0;
+    inline-size: calc(100% - 2.6rem);
+    block-size: calc(100% - 0.5rem);
+  }
+  .words {
+    position: relative;
+    padding: 0.7rem 0.6rem 2rem;
+    text-align: center;
+  }
+  h2 {
+    font-size: clamp(3.4rem, 19vw, 6rem);
+    line-height: 1.15;
+    color: var(--red);
+    text-shadow: -0.03em 0.03em 0 var(--yellow);
+  }
+  :lang(en) h2 {
+    font-size: clamp(2.6rem, 13vw, 5rem);
+    line-height: 1.1;
+    margin-block-start: 0.4rem;
+  }
+  .words p {
+    font-weight: 600;
+    line-height: calc(var(--lh-text) - 0.15);
+    text-wrap: balance;
+  }
+
+  @media (min-width: 40rem) and (max-width: 59.99rem) {
+    .cloth {
+      inline-size: 100%;
+      margin-inline: 0;
+    }
+  }
+  @media (min-width: 60rem) {
+    .gate {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.95fr);
+      grid-template-areas: 'arch arch' 'lead cloth';
+      column-gap: 4vw;
+      padding-block-start: calc(var(--head) - 0.6rem);
+    }
+    .live {
+      grid-template-areas: 'arch arch' 'lead lead';
+    }
+    .arch {
+      grid-area: arch;
+    }
+    h1 {
+      font-size: clamp(9rem, 15.5vw, 16rem);
+      line-height: 1.1;
+    }
+    :lang(en) h1 {
+      font-size: clamp(7rem, 12.4vw, 13rem);
+      line-height: 1.05;
+    }
+    .beam {
+      inset-block-end: 2.7rem;
+      block-size: 2rem;
+      background:
+        radial-gradient(circle, var(--yellow) 4px, transparent 4.6px) 0 0.1rem / 4.5rem 1.2rem repeat-x,
+        linear-gradient(var(--red-l) 0 0.3rem, var(--red) 0.3rem 1.4rem, var(--red-d) 1.4rem);
+    }
+    .pigeons {
+      block-size: 2.6rem;
+      inset-block-end: 4.6rem;
+      inset-inline-end: auto;
+      inset-inline-start: 58%;
+    }
+    :lang(en) .pigeons {
+      display: block;
+      inset-block-end: 1.95rem;
+      inset-inline-start: 74%;
+    }
+    .lead {
+      grid-area: lead;
+      align-self: start;
+      max-inline-size: 36rem;
+      margin-block-start: 1rem;
+      font-size: clamp(1.375rem, 1.75vw, 1.75rem);
+    }
+    .cloth {
+      grid-area: cloth;
+      /* The dome of the pottery comes up in front of the hem, never over the words. */
+      margin: -1.4rem 0 clamp(1.6rem, 3.6vw, 5.4rem);
+      margin-inline-end: calc(var(--edge) * -1);
+      padding: 0.6rem 3rem 0;
+    }
+    :lang(en) .cloth {
+      margin-block-start: 1.4rem;
+    }
+    .words {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.6rem;
+      align-items: center;
+      padding: 0.8rem 1.4rem 2.2rem;
+      text-align: start;
+    }
+    .words p {
+      text-wrap: pretty;
+    }
+    h2,
+    :lang(en) h2 {
+      font-size: clamp(3.6rem, 6.4vw, 6.4rem);
+      margin: 0;
+    }
+    :lang(en) h2 {
+      font-size: clamp(2.8rem, 4.6vw, 4.6rem);
+      inline-size: min-content;
+      line-height: 0.95;
+    }
+  }
+  /* English runs longer: on small laptops the cloth is wider and hangs lower. */
+  @media (min-width: 60rem) and (max-width: 75rem) {
+    .gate:lang(en) {
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+      column-gap: 2vw;
+    }
+    :lang(en) .words {
+      padding: 0.8rem 0.4rem 2.8rem;
+    }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+/** One shelf board with goods standing on it. Drawn as an SVG group; y is the top of the board. */
+import Stock from './Stock.astro';
+import { ink, type Ink } from './palette';
+type Special = 'glasses' | 'spools' | 'soap' | 'kettle';
+export type Good = readonly [kind: 'jar' | 'can' | 'box' | 'bottle' | 'tin' | 'gap', color: Ink, label?: Ink] | readonly [kind: Special];
+interface Props {
+  x: number;
+  y: number;
+  w: number;
+  goods: readonly Good[];
+  board?: Ink;
+}
+const { x, y, w, goods, board = 'orange' } = Astro.props;
+const size = { jar: [36, 50], can: [28, 36], box: [44, 58], bottle: [30, 52], tin: [48, 32], gap: [30, 0], glasses: [54, 0], spools: [57, 0], soap: [58, 0], kettle: [62, 0] } as const;
+let cursor = 12;
+const items = goods.map(([kind, color = 'red', label = 'white']) => {
+  const [gw, gh] = size[kind];
+  const at = cursor;
+  cursor += gw + 7;
+  return { kind, at, gw, gh, c: ink[color][0], d: ink[color][1], l: ink[label][0] };
+});
+---
+
+<g transform={`translate(${x} ${y})`}>
+  {
+    items.map((g) => (
+      <g transform={`translate(${g.at} ${-g.gh})`}>
+        {(g.kind === 'glasses' || g.kind === 'spools' || g.kind === 'soap' || g.kind === 'kettle') && <Stock kind={g.kind} x={0} y={0} />}
+        {g.kind === 'jar' && (
+          <>
+            <path fill={g.c} d="M4 10h28q4 3 4 9v27q0 4-4 4H4q-4 0-4-4V19q0-6 4-9z" />
+            <path fill={g.d} d="M4 10h6v40H4q-4 0-4-4V19q0-6 4-9z" />
+            <path fill={g.l} d="M0 25h36v14H0z" />
+            <path fill="#08292c" d="M3 2h30v8H3z" />
+          </>
+        )}
+        {g.kind === 'can' && (
+          <>
+            <path fill={g.c} d="M0 0h28v36H0z" />
+            <path fill={g.d} d="M0 0h7v36H0z" />
+            <path fill={g.l} d="M0 10h28v13H0z" />
+          </>
+        )}
+        {g.kind === 'tin' && (
+          <>
+            <path fill={g.c} d="M0 3h48v29H0z" />
+            <path fill={g.d} d="M0 3h9v29H0z" />
+            <path fill={g.l} d="M-1 0h50v6H-1z" />
+          </>
+        )}
+        {g.kind === 'box' && (
+          <>
+            <path fill={g.c} d="M0 0h44v58H0z" />
+            <path fill={g.d} d="M0 0h9v58H0z" />
+            <circle fill={g.l} cx="26" cy="26" r="11" />
+            <path fill={g.l} d="M15 45h22v5H15z" />
+          </>
+        )}
+        {g.kind === 'bottle' && (
+          <>
+            <path fill={g.c} d="M9 6h12v5l9 9v28q0 4-4 4H4q-4 0-4-4V20l9-9z" />
+            <path fill={g.d} d="M9 6h3v5l-5 9v32H4q-4 0-4-4V20l9-9z" />
+            <path fill={g.l} d="M0 27h30v16H0z" />
+            <circle fill="#ffc533" cx="16" cy="35" r="5.500" />
+            <path fill="#fff" d="M7 0h16v7H7z" />
+            <path fill="#d3e6df" d="M7 0h4v7H7z" />
+          </>
+        )}
+      </g>
+    ))
+  }
+  <path fill={ink[board][1]} d={`M0 0h${w}v11H0z`}></path>
+  <path fill={ink[board][0]} d={`M0 0h${w}v5H0z`}></path>
+</g>

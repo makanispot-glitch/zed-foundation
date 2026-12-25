@@ -1,0 +1,51 @@
+---
+/** Four market umbrellas seen from the side, each over its own trade. The page "what we do" looks at them from above. */
+import Crate from './Crate.astro';
+import Stock from './Stock.astro';
+import { ink } from './palette';
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+const [wood, woodD] = ink.wood;
+const shades = [
+  { x: 118, y: 96, r: 116, a: ink.red, b: ink.white },
+  { x: 352, y: 58, r: 128, a: ink.teal, b: ink.yellow },
+  { x: 590, y: 104, r: 112, a: ink.yellow, b: ink.red },
+  { x: 806, y: 70, r: 118, a: ink.green, b: ink.white },
+];
+---
+
+<svg class={className} viewBox="0 0 930 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+  <path fill={ink.orange[1]} d="M-1400 280h180v-40h120v40h150v-60h90v60h200v-44h130v44h160v-30h110v30h120v-50h140v-20h90v-44h70v60h96V120h84v90h110v-54h84v70h90V148h110v64h196v50h140v-36h110v60h180v-40h160v40h500v80H-1400z"></path>
+  <path fill="#ffc533" d="M118 170h12v18h-12zM280 144h12v18h-12zM566 180h12v18h-12zM660 172h12v18h-12z"></path>
+  <path fill="#aed3c5" d="M-1400 356h3600v44H-1400z"></path><path fill="#d9f0e6" d="M-1400 356h3600v8H-1400z"></path>
+  {
+    shades.map(({ x, y, r, a, b }) => (
+      <>
+        <path fill="#7fb3a4" d={`M${x - r * 0.9} 372h${r * 1.5}l-14 12H${x - r}z`} />
+        <path fill={woodD} d={`M${x - 4} ${y - 14}h10v${372 - y}h-10z`} /><path fill={wood} d={`M${x} ${y - 14}h6v${372 - y}h-6z`} />
+        {[-1, -0.6, -0.2, 0.2, 0.6].map((k, i) => {
+          const at = (v: number) => (x + v * r).toFixed(1);
+          const c = i % 2 ? b : a;
+          return (
+            <>
+              <path fill={i === 0 ? c[1] : c[0]} d={`M${x} ${y - r * 0.42}Q${x + k * r * 0.72} ${y - r * 0.32} ${at(k)} ${y + 20}H${at(k + 0.4)}Q${x + (k + 0.4) * r * 0.72} ${y - r * 0.32} ${x} ${y - r * 0.42}z`} />
+              <path fill={c[1]} d={`M${at(k)} ${y + 20}h${(r * 0.4).toFixed(1)}v8a${(r * 0.2).toFixed(1)} 9 0 0 1-${(r * 0.4).toFixed(1)} 0z`} />
+            </>
+          );
+        })}
+        <circle cx={x + 1} cy={y - r * 0.42 - 5} r="7" fill="#041719" />
+      </>
+    ))
+  }
+  <!-- four trades: thread, accounts, papers, seedlings -->
+  <path fill={woodD} d="M44 300h150v12H44zM54 312h10v64H54zM176 312h10v64h-10z"></path><path fill={wood} d="M44 300h150v6H44z"></path>
+  <Stock kind="spools" x={52} y={300} /><Stock kind="soap" x={124} y={300} />
+  <Crate x={272} y={380} w={150} h={70} fruit="orange" leaves /><Stock kind="kettle" x={372} y={300} />
+  <path fill={ink.teal[1]} d="M514 296h154v82H514z"></path><path fill={ink.teal[0]} d="M530 296h138v82H530z"></path><path fill="#fff" d="M508 288h166v9H508z"></path>
+  {[0, 1, 2, 3, 4].map((i) => <path fill={i % 2 ? ink.red[0] : '#fff'} d={`M${528 + (i % 3) * 3} ${280 - i * 8}h56v8h-56z`} />)}
+  <path fill={ink.red[1]} d="M620 262h32v26h-32z"></path><path fill={ink.red[0]} d="M628 262h24v26h-24z"></path>
+  <Crate x={728} y={380} w={156} h={52} />
+  <g fill={ink.green[0]}><path d="M752 322q-24-20-10-46 24 18 10 46zM756 322q0-28 26-34 0 28-26 34zM806 322q-24-20-10-46 24 18 10 46zM810 322q0-28 26-34 0 28-26 34zM854 322q-20-18-8-40 20 14 8 40zM858 322q2-26 22-30 0 24-22 30z"></path></g>
+</svg>
